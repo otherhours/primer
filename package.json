@@ -1,0 +1,25 @@
+{
+  "name": "@inkline/design-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One design language for the browser, terminal, and scripts.",
+  "type": "module",
+  "engines": {"node": ">=22"},
+  "exports": {
+    ".": "./dist/themes.json",
+    "./tokens.css": "./dist/tokens.css",
+    "./web.css": "./styles/web.css",
+    "./web": "./src/web.mjs",
+    "./terminal": "./src/terminal.mjs",
+    "./themes": "./dist/themes.json"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node --test",
+    "verify": "npm run check && npm test",
+    "dev": "node scripts/serve.mjs",
+    "demo:terminal": "node examples/terminal.mjs",
+    "supernova:sync": "node scripts/supernova.mjs"
+  }
+}

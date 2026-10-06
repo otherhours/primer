@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {compile,flatten,resolve} from '../scripts/build.mjs';
+const source = JSON.parse(await readFile(new URL('../tokens/source.json',import.meta.url),'utf8'));
+const output = compile(source);const themes=JSON.parse(output['dist/themes.json']);
+const luminance = hex => hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+const contrast = (a,b) => {const values=[luminance(a),luminance(b)].sort((a,b)=>b-a);return (values[0]+.05)/(values[1]+.05);};
+test('both themes resolve the same semantic contract',()=>{assert.deepEqual(Object.keys(themes.dark).sort(),Object.keys(themes.light).sort());assert.ok(Object.keys(themes.dark).length>=70);});
+test('palette edits propagate through semantic aliases and all generated themes',()=>{const changed=structuredClone(source);changed.global.palette.violet['300'].value='#eeeeff';const built=compile(changed);assert.equal(JSON.parse(built['dist/themes.json']).dark['color.accent'],'#eeeeff');assert.match(built['dist/tokens.css'],/--il-palette-violet-300: #eeeeff/);assert.equal(JSON.parse(built['dist/tokens-studio.json']).global.palette.violet['300'].value,'#eeeeff');});
+test('resolver rejects missing, circular, malformed and mismatched references',()=>{
+ assert.throws(()=>resolve({a:{type:'color',value:'{b}'}}),/Type mismatch|Missing/);
+ assert.throws(()=>resolve({a:{type:'color',value:'{b}'},b:{type:'color',value:'{a}'}}),/Circular/);
+ assert.throws(()=>resolve({a:{type:'color',value:'{b}'},b:{type:'number',value:1}}),/Type mismatch/);
+ assert.throws(()=>resolve({a:{type:'color',value:'#fff'}}),/six-digit/);
+ assert.throws(()=>resolve({a:{type:'dimension',value:'nonsense'}}),/px/);
+ assert.throws(()=>resolve({a:{type:'number',value:'2'}}),/number/);
+ assert.throws(()=>resolve({a:{type:'cubicBezier',value:[2,0,1,1]}}),/easing/);
+});
+for (const [name,t] of Object.entries(themes)) {
+ test(`${name}: all readable foreground roles meet 4.5:1 on all three surfaces`,()=>{
+  for (const foreground of ['text','muted','subtle','accent','success','warning','error','info']) for (const background of ['canvas','surface','raised']) {
+   const ratio=contrast(t[`color.${foreground}`],t[`color.${background}`]);assert.ok(ratio>=4.5,`${foreground} on ${background}: ${ratio.toFixed(2)}`);
+  }
+ });
+ test(`${name}: button foreground and control boundaries meet contrast thresholds`,()=>{
+  for (const bg of ['accent','accentStrong']) assert.ok(contrast(t['color.onAccent'],t[`color.${bg}`])>=4.5,bg);
+  assert.ok(contrast(t['color.canvas'],t['color.error'])>=4.5,'danger label');
+  for (const bg of ['canvas','surface','raised']) for (const role of ['border','focus']) assert.ok(contrast(t[`color.${role}`],t[`color.${bg}`])>=3,`${role} on ${bg}`);
+ });
+}
+test('Supernova export preserves aliases, token sets and themes',()=>{const data=JSON.parse(output['dist/tokens-studio.json']);assert.equal(data.dark.color.accent.value,'{palette.violet.300}');assert.deepEqual(data.$metadata.tokenSetOrder,['global','dark','light']);assert.equal(data.$themes.length,2);});
+test('DTCG dimensions use structured units and aliases point to their global group',()=>{const dtcg=JSON.parse(output['dist/tokens.dtcg.json']);assert.deepEqual(dtcg.global.space['1'].$value,{value:4,unit:'px'});assert.equal(dtcg.dark.color.accent.$value,'{global.palette.violet.300}');assert.ok(dtcg.$extensions['io.inkline.terminalSymbols']);assert.equal(dtcg.global.font.body.$type,'fontFamily');assert.deepEqual(dtcg.global.font.body.$value,['Inter','ui-sans-serif','system-ui','sans-serif']);});
+test('all artifacts on disk match the compiler output',async()=>{for (const [name,content] of Object.entries(output)) assert.equal(await readFile(new URL('../'+name,import.meta.url),'utf8'),content,name);});

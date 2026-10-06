@@ -1,0 +1,51 @@
+/* Import dist/tokens.css before this stylesheet. All styles are opt-in. */
+.il-root { color: var(--il-color-text); background: var(--il-color-canvas); font-family: var(--il-font-body); font-size: var(--il-font-size-body); line-height: var(--il-font-line-height-body); }
+.il-root *, .il-root *::before, .il-root *::after { box-sizing: border-box; }
+.il-button, .il-input, .il-select, .il-tab { font: inherit; }
+.il-button, .il-tab { cursor: pointer; }
+.il-button { display: inline-flex; align-items: center; justify-content: center; gap: var(--il-space-2); min-height: 40px; padding: var(--il-space-2) var(--il-space-4); border: 1px solid transparent; border-radius: var(--il-radius-medium); font-weight: var(--il-font-weight-bold); background: var(--il-color-accent); color: var(--il-color-on-accent); transition: background var(--il-motion-fast) var(--il-motion-ease); }
+.il-button:hover { background: var(--il-color-accent-strong); }
+.il-button--secondary { color: var(--il-color-text); background: var(--il-color-surface); border-color: var(--il-color-border); }
+.il-button--secondary:hover, .il-button--ghost:hover { background: var(--il-color-raised); }
+.il-button--ghost { background: transparent; color: var(--il-color-accent); }
+.il-button--danger { background: var(--il-color-error); color: var(--il-color-canvas); }
+.il-button--danger:hover { background: var(--il-color-error); text-decoration: underline; }
+.il-button:disabled, .il-input:disabled, .il-select:disabled { opacity: .55; cursor: not-allowed; }
+.il-button[aria-busy="true"] { cursor: progress; }
+.il-button:focus-visible, .il-input:focus-visible, .il-select:focus-visible, .il-tab:focus-visible, .il-root a:focus-visible, .il-checkbox:focus-visible { outline: 2px solid var(--il-color-focus); outline-offset: 3px; }
+.il-stack { display: flex; flex-direction: column; gap: var(--il-space-4); }
+.il-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--il-space-3); }
+.il-card { background: var(--il-color-surface); border: 1px solid var(--il-color-border); border-radius: var(--il-radius-large); padding: var(--il-space-5); }
+.il-label { display: block; font-weight: var(--il-font-weight-medium); margin-bottom: var(--il-space-2); }
+.il-input, .il-select { display: block; width: 100%; min-height: 40px; background: var(--il-color-canvas); color: var(--il-color-text); padding: var(--il-space-2) var(--il-space-3); border: 1px solid var(--il-color-border); border-radius: var(--il-radius-medium); }
+.il-input[aria-invalid="true"] { border-color: var(--il-color-error); }
+.il-help { font-size: var(--il-font-size-small); color: var(--il-color-muted); margin: var(--il-space-2) 0 0; }
+.il-error { color: var(--il-color-error); }
+.il-checkbox { accent-color: var(--il-color-accent); width: 18px; height: 18px; }
+.il-badge { display: inline-flex; align-items: center; gap: var(--il-space-1); border-radius: var(--il-radius-pill); padding: 2px var(--il-space-2); border: 1px solid currentColor; font-size: var(--il-font-size-small); font-weight: var(--il-font-weight-medium); }
+.il-status--success { color: var(--il-color-success); }
+.il-status--warning { color: var(--il-color-warning); }
+.il-status--error { color: var(--il-color-error); }
+.il-status--info { color: var(--il-color-info); }
+.il-alert { border: 1px solid currentColor; border-left-width: 3px; border-radius: var(--il-radius-medium); padding: var(--il-space-3) var(--il-space-4); background: var(--il-color-surface); }
+.il-alert p { margin: 0; }
+.il-tablist { display: flex; gap: var(--il-space-1); border-bottom: 1px solid var(--il-color-border); overflow-x: auto; }
+.il-tab { border: 0; border-bottom: 2px solid transparent; background: transparent; padding: var(--il-space-3) var(--il-space-4); color: var(--il-color-muted); white-space: nowrap; }
+.il-tab[aria-selected="true"] { border-bottom-color: var(--il-color-accent); color: var(--il-color-accent); }
+.il-tabpanel { padding-top: var(--il-space-4); }
+.il-tabpanel[hidden] { display: none; }
+.il-dialog { color: var(--il-color-text); background: var(--il-color-surface); border: 1px solid var(--il-color-border); border-radius: var(--il-radius-large); padding: var(--il-space-5); width: min(480px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto; font: inherit; }
+.il-dialog::backdrop { background: rgb(0 0 0 / .65); }
+.il-dialog h2 { margin: 0 0 var(--il-space-3); }
+.il-dialog-actions { display: flex; justify-content: flex-end; gap: var(--il-space-2); margin-top: var(--il-space-5); }
+.il-table-wrap { overflow-x: auto; }
+.il-table { border-collapse: collapse; width: 100%; text-align: left; }
+.il-table caption { text-align: left; color: var(--il-color-muted); margin-bottom: var(--il-space-3); }
+.il-table th { color: var(--il-color-muted); font-weight: var(--il-font-weight-medium); }
+.il-table th, .il-table td { padding: var(--il-space-3); border-bottom: 1px solid var(--il-color-border); }
+.il-code { font-family: var(--il-font-mono); font-size: var(--il-font-size-small); background: var(--il-color-raised); border-radius: var(--il-radius-small); padding: 2px 6px; }
+.il-progress { accent-color: var(--il-color-accent); width: 100%; height: 8px; }
+.il-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) { .il-root *, .il-root *::before, .il-root *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+@media (pointer: coarse) { .il-button, .il-input, .il-select, .il-tab { min-height: 44px; } }
+@media (forced-colors: active) { .il-button, .il-badge, .il-alert, .il-card { border: 1px solid ButtonText; } .il-tab[aria-selected="true"] { border-bottom-color: Highlight; } }
