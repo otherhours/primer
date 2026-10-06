@@ -1,76 +1,87 @@
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import {flatten, resolve, tokenReference, colorHex, fontWeights} from './dtcg.mjs';
+export {flatten, resolve} from './dtcg.mjs';
 export const root = fileURLToPath(new URL('../', import.meta.url));
-export function flatten(object, prefix = '', result = {}) {
-  for (const [key, value] of Object.entries(object)) {
-    if (key.startsWith('$')) continue;
-    const name = prefix ? `${prefix}.${key}` : key;
-    if (value && typeof value === 'object' && 'value' in value && 'type' in value) result[name] = value;
-    else if (value && typeof value === 'object') flatten(value, name, result);
-    else throw new Error(`Invalid token: ${name}`);
+export const cssName = name => '--il-' + name.replace(/(?:^|\.)\$root$/, match => match.startsWith('.') ? '' : 'root').replaceAll('.', '-').replace(/[A-Z]/g, c => '-'+c.toLowerCase()).replace(/[^a-z0-9_-]/giu, c => `-u${c.codePointAt(0).toString(16)}-`);
+const sets = ['global','dark','light'];
+const genericFonts = new Set(['serif','sans-serif','monospace','cursive','fantasy','system-ui','ui-serif','ui-sans-serif','ui-monospace','ui-rounded','emoji','math','fangsong']);
+function fontStack(value) {return (Array.isArray(value) ? value : [value]).map(family => genericFonts.has(family) || /^[a-zA-Z_][\w]*$/.test(family) ? family : JSON.stringify(family)).join(', ');}
+function runtime(token) {
+  const value = token.$value;
+  switch (token.$type) {
+    case 'color': return colorHex(value);
+    case 'dimension': case 'duration': return `${value.value}${value.unit}`;
+    case 'fontFamily': return fontStack(value);
+    case 'fontWeight': return typeof value === 'number' ? value : fontWeights[value];
+    default: return value;
   }
-  return result;
 }
-const types = new Set(['color','dimension','borderRadius','fontFamilies','fontSizes','fontWeights','number','duration','cubicBezier','string']);
-export function resolve(tokens) {
-  const resolved = {};
-  function visit(name, stack = []) {
-    if (name in resolved) return resolved[name];
-    if (!tokens[name]) throw new Error(`Missing reference: ${name}`);
-    if (stack.includes(name)) throw new Error(`Circular reference: ${[...stack,name].join(' → ')}`);
-    const token = tokens[name];
-    if (!types.has(token.type)) throw new Error(`Unsupported type ${token.type}: ${name}`);
-    let value = token.value;
-    const alias = typeof value === 'string' && value.match(/^\{([^}]+)\}$/);
-    if (alias) {
-      if (tokens[alias[1]]?.type !== token.type) throw new Error(`Type mismatch: ${name}`);
-      value = visit(alias[1], [...stack,name]);
-    } else if (typeof value === 'string' && /[{}]/.test(value)) throw new Error(`Invalid reference: ${name}`);
-    if (token.type === 'color' && !/^#[\da-f]{6}$/i.test(value)) throw new Error(`Expected six-digit hex: ${name}`);
-    if (['dimension','borderRadius','fontSizes'].includes(token.type) && !/^\d+(\.\d+)?px$/.test(value)) throw new Error(`Expected px: ${name}`);
-    if (['number','fontWeights'].includes(token.type) && (typeof value !== 'number' || !Number.isFinite(value))) throw new Error(`Expected number: ${name}`);
-    if (token.type === 'duration' && !/^\d+ms$/.test(value)) throw new Error(`Expected ms: ${name}`);
-    if (token.type === 'cubicBezier' && (!Array.isArray(value) || value.length !== 4 || value.some(v => typeof v !== 'number' || !Number.isFinite(v)) || value[0] < 0 || value[0] > 1 || value[2] < 0 || value[2] > 1)) throw new Error(`Invalid easing: ${name}`);
-    resolved[name] = value;
-    return value;
+function put(object, name, token) {
+  const keys = name.split('.');let group = object;
+  for (const key of keys.slice(0,-1)) {
+    if (!Object.hasOwn(group,key)) Object.defineProperty(group,key,{value:Object.create(null),enumerable:true,writable:true,configurable:true});
+    group = group[key];
   }
-  for (const name of Object.keys(tokens)) visit(name);
-  return resolved;
+  Object.defineProperty(group,keys.at(-1),{value:token,enumerable:true,writable:true,configurable:true});
 }
-export const cssName = name => '--il-' + name.replaceAll('.', '-').replace(/[A-Z]/g, c => '-'+c.toLowerCase());
-function cssValue(token) {
-  const alias = typeof token.value === 'string' && token.value.match(/^\{([^}]+)\}$/);
-  return alias ? `var(${cssName(alias[1])})` : token.type === 'cubicBezier' ? `cubic-bezier(${token.value.join(', ')})` : token.value;
+function studioType(name, type) {
+  if (type === 'dimension') return name.startsWith('radius.') ? 'borderRadius' : name.startsWith('font.size.') ? 'fontSizes' : 'dimension';
+  return {fontFamily:'fontFamilies',fontWeight:'fontWeights'}[type] ?? type;
 }
-function declarations(tokens) {return Object.entries(tokens).filter(([,t]) => t.type !== 'string').map(([name,t]) => `  ${cssName(name)}: ${cssValue(t)};`).join('\n');}
 export function compile(source) {
-  const global = flatten(source.global);
+  for (const name of sets) if (!source[name]) throw new Error(`Missing token set: ${name}`);
+  if (Object.keys(source).some(key => !key.startsWith('$') && !sets.includes(key))) throw new Error('Inkline currently supports global, dark and light token groups only.');
+  const tokens = flatten(source);
+  const resolved = resolve(source);
+  const symbols = source.$extensions?.['io.inkline.terminalSymbols'];
+  if (!symbols || typeof symbols !== 'object' || Array.isArray(symbols)) throw new Error('Missing terminal symbol extension.');
+  for (const key of ['success','warning','error','info','progress','empty']) {
+    const value = symbols[`terminal.symbols.${key}`];
+    if (typeof value !== 'string' || !value || /[\x00-\x1f\x7f]/.test(value)) throw new Error(`Invalid terminal symbol: ${key}`);
+  }
+  if (Object.keys(symbols).some(key=>!/^terminal\.symbols\.(success|warning|error|info|progress|empty)$/.test(key))) throw new Error('Unknown terminal symbol extension key.');
+  const grouped = Object.fromEntries(sets.map(set => [set,Object.fromEntries(Object.entries(tokens).filter(([name])=>name.startsWith(set+'.')).map(([name,t])=>[name.slice(set.length+1),t]))]));
+  for (const set of sets) {
+    const names = Object.keys(grouped[set]).map(cssName);
+    if (new Set(names).size !== names.length) throw new Error(`CSS variable name collision in ${set}`);
+  }
   const themes = {};
   for (const name of ['dark','light']) {
-    if (!source[name]) throw new Error(`Missing theme ${name}`);
-    themes[name] = resolve({...global,...flatten(source[name])});
-  }
-  let css = '/* Generated from tokens/source.json. Run npm run build. */\n:root {\n'+declarations(global)+'\n}\n';
-  css += ':root, [data-inkline-theme="dark"] {\n  color-scheme: dark;\n'+declarations(flatten(source.dark))+'\n}\n';
-  css += '[data-inkline-theme="light"] {\n  color-scheme: light;\n'+declarations(flatten(source.light))+'\n}\n';
-  const dtcg = {$extensions: {'io.inkline.terminalSymbols': Object.fromEntries(Object.entries(global).filter(([,t])=>t.type === 'string').map(([name,t])=>[name,t.value]))}};
-  for (const set of ['global','dark','light']) {
-    dtcg[set] = {};
-    for (const [name,t] of Object.entries(flatten(source[set]))) {
-      if (t.type === 'string') continue; // Nonstandard string tokens live in a vendor extension.
-      const typeMap = {borderRadius:'dimension',fontFamilies:'fontFamily',fontSizes:'dimension',fontWeights:'fontWeight'};
-      let value = t.value;
-      if (['dimension','borderRadius','fontSizes'].includes(t.type)) value = {value:parseFloat(value),unit:'px'};
-      if (t.type === 'duration') value = {value:parseFloat(value),unit:'ms'};
-      if (t.type === 'fontFamilies') value = value.split(',').map(family=>family.trim().replace(/^["']|["']$/g,''));
-      if (typeof value === 'string' && /^\{/.test(value)) value = value.replace('{','{global.');
-      const keys = name.split('.');let branch = dtcg[set];
-      for (const key of keys.slice(0,-1)) branch = branch[key] ??= {};
-      branch[keys.at(-1)] = {$type:typeMap[t.type] ?? t.type,$value:value,...(t.description ? {$description:t.description} : {})};
+    themes[name] = Object.fromEntries(Object.keys(grouped.global).map(key=>[key,runtime(resolved[`global.${key}`])]));
+    // Retain existing consumer key order, including extension-owned symbol keys.
+    Object.assign(themes[name],symbols);
+    for (const key of Object.keys(grouped[name])) themes[name][key] = runtime(resolved[`${name}.${key}`]);
+    for (const key of ['terminal.space.small','terminal.space.medium','terminal.space.large','terminal.width.compact','terminal.width.normal']) {
+      if (!Number.isInteger(themes[name][key]) || themes[name][key] <= 0) throw new Error(`Terminal cell token must be a positive integer: ${key}`);
     }
   }
-  return {'dist/tokens.css':css,'dist/themes.json':JSON.stringify(themes,null,2)+'\n','dist/tokens-studio.json':JSON.stringify(source,null,2)+'\n','dist/tokens.dtcg.json':JSON.stringify(dtcg,null,2)+'\n'};
+  if (JSON.stringify(Object.keys(themes.dark).sort()) !== JSON.stringify(Object.keys(themes.light).sort())) throw new Error('Light and dark must expose the same token contract.');
+  function declarations(set) {
+    return Object.entries(grouped[set]).map(([name,t])=> {
+      const ref = tokenReference(t.$value);
+      let value;
+      if (ref && (ref.startsWith('global.') || ref.startsWith(set+'.'))) value = `var(${cssName(ref.slice(ref.indexOf('.')+1))})`;
+      else {const token=resolved[`${set}.${name}`];value = token.$type === 'cubicBezier' ? `cubic-bezier(${token.$value.join(', ')})` : runtime(token);}
+      return `  ${cssName(name)}: ${value};`;
+    }).join('\n');
+  }
+  let css = '/* Generated from DTCG tokens/source.json. Run npm run build. */\n:root {\n'+declarations('global')+'\n}\n';
+  css += ':root, [data-inkline-theme="dark"] {\n  color-scheme: dark;\n'+declarations('dark')+'\n}\n';
+  css += '[data-inkline-theme="light"] {\n  color-scheme: light;\n'+declarations('light')+'\n}\n';
+  const studio = Object.fromEntries(sets.map(set=>[set,{}]));
+  for (const set of sets) for (const [name,t] of Object.entries(grouped[set])) {
+    const ref = tokenReference(t.$value);
+    const type = resolved[`${set}.${name}`].$type;
+    const value = ref && (ref.startsWith('global.') || ref.startsWith(set+'.')) ? `{${ref.slice(ref.indexOf('.')+1)}}` : runtime(resolved[`${set}.${name}`]);
+    put(studio[set],name,{type:studioType(name,type),value,...(t.$description ? {description:t.$description} : {})});
+  }
+  for (const [name,value] of Object.entries(symbols)) put(studio.global,name,{type:'string',value});
+  studio.$themes = ['dark','light'].map(name=>({id:name,name:name[0].toUpperCase()+name.slice(1),selectedTokenSets:{global:'source',[name]:'enabled'}}));
+  studio.$metadata = {tokenSetOrder:sets};
+  const serialize = value => JSON.stringify(value,null,2)+'\n';
+  return {'dist/tokens.css':css,'dist/themes.json':serialize(themes),'dist/tokens-studio.json':serialize(studio),'dist/tokens.dtcg.json':serialize(source)};
 }
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const output = compile(JSON.parse(await readFile(path.join(root,'tokens/source.json'),'utf8')));
@@ -79,5 +90,5 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
       if (await readFile(path.join(root,file),'utf8').catch(()=>null) !== content) throw new Error(`Stale generated file: ${file}. Run npm run build.`);
     } else {await mkdir(path.dirname(path.join(root,file)),{recursive:true});await writeFile(path.join(root,file),content);}
   }
-  console.log(process.argv.includes('--check') ? 'Generated tokens are current.' : 'Built CSS, terminal themes, Tokens Studio, and DTCG exports.');
+  console.log(process.argv.includes('--check') ? 'Generated tokens are current.' : 'Built web, terminal, and Tokens Studio outputs from canonical DTCG tokens.');
 }

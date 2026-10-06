@@ -4,7 +4,7 @@
 
 Inkline shares semantic roles, language, states, and interaction intent. Web pixels and terminal cells have separate layouts. A web dialog and a terminal confirmation serve the same purpose without sharing markup or input mechanics.
 
-The identity borrows ink, feathers, quiet motion, and watchfulness from the raven direction. The catalog's typographic mark is a placeholder; it does not replace your existing raven logo.
+The identity borrows ink, feathers, quiet motion, and watchfulness from the raven direction. The Inkline sub-brand uses the Splitquill mark: two offset feather forms around a shared spine. Its angular geometry connects raven imagery with a common design foundation. The parent raven identity remains separate.
 
 ## Foundations
 

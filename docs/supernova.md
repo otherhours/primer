@@ -1,6 +1,6 @@
 # Supernova integration
 
-Inkline follows Supernova's documented CLI sync path for Tokens Studio JSON. Local tokens are authoritative; Supernova receives a copy for design-system documentation and downstream automation. This avoids two independent places editing the same values.
+Inkline follows Supernova's documented CLI sync path for Tokens Studio JSON. The canonical DTCG tokens in `tokens/source.json` are authoritative; Supernova receives a copy for design-system documentation and downstream automation. This avoids two independent places editing the same values.
 
 Official references:
 - [Tokens Studio sync and CLI arguments](https://developers.supernova.io/latest/supernova-cli/cli-commands/sync-tokens-studio-data/tokens-studio-101-bmB0dwM8)
@@ -24,7 +24,7 @@ The wrapper invokes `supernova sync-tokens` with the documented API-key, design-
 - `global` + `dark` → `Default` brand base values (`supernovaTheme: null`).
 - `global` + `light` → `Default` brand `Light` theme overrides.
 
-Payload: `dist/tokens-studio.json`. Settings: `integration/supernova.settings.json`. The DTCG export is an additional interchange artifact, not the input to this integration.
+Payload: `dist/tokens-studio.json`. Settings: `integration/supernova.settings.json`. The DTCG file is the canonical interchange copy. The build converts it into the Tokens Studio compatibility format used by this integration.
 
 ## Tokens Studio option
 

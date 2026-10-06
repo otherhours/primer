@@ -10,7 +10,7 @@ Checked locally on October 5, 2026.
 | Web component behavior | 11 real-browser checks pass at `/tests/web.html` |
 | User-facing interactions | Catalog tested for theme switching, short-name error/correction, keyboard arrows/End, dialog confirmation/Escape, focus return, ASCII preview |
 | Responsive catalog | 1440px desktop and 390px mobile; document width equals viewport width at both sizes |
-| Terminal modes and width | 18 Node tests pass overall, including NO_COLOR, forced depth, redirected output, sanitization, grapheme/CJK truncation and 8/16/32/80-column rendering |
+| Terminal modes and width | 32 Node tests pass overall, including NO_COLOR, forced depth, redirected output, sanitization, grapheme/CJK truncation and 8/16/32/80-column rendering |
 | Python script adapter | 4 unittest checks pass; example runs with shared theme values |
 | Artifact freshness | `npm run check` passes |
 | Local consumption | npm package dry-run contains required exports; JS and Python examples run |
@@ -28,3 +28,7 @@ npm run dev
 ```
 
 Open `http://localhost:4321/tests/web.html` for the browser checks. CI runs the Node/Python checks and terminal example; browser checks currently require opening this page. Review the catalog visually after palette or component changes. This record is evidence of the initial implementation, not a claim that later changes are automatically verified.
+
+## DTCG migration checks
+
+The source now uses DTCG 2025.10 token syntax and structured sRGB colors. The canonical export preserves source values and metadata. All 81 resolved per-theme values were compared with the pre-migration output and remained unchanged. A frozen DTCG input/legacy output fixture pair preserves this compiler regression check while allowing future palette edits. Additional tests cover group type inheritance, chained aliases, JSON Pointers/property references, unit/font conversion, extensions, invalid/cyclic references, and explicit unsupported-feature errors. See `docs/tokens.md` for the compiler’s supported scope.

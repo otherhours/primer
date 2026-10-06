@@ -1,8 +1,13 @@
 # Inkline
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/inkline-lockup-dark.svg">
+  <img src="assets/brand/inkline-lockup-light.svg" alt="Inkline Splitquill logo" width="320">
+</picture>
+
 One design language for web apps, terminal UIs, and scripts. Shared tokens, light and dark themes, native web components, Node and Python terminal adapters, and a local catalog to see everything together.
 
-The starting ink/violet palette is editable. The repository is the source of truth; generated files carry the same decisions into your apps and Supernova.
+The starting ink/violet palette is editable. The DTCG 2025.10 token document is the source of truth; generated files carry the same decisions into your apps and Supernova.
 
 ![Inkline catalog in dark mode](docs/screenshots/catalog-dark.jpg)
 
@@ -90,18 +95,19 @@ These `/dist` and `/styles` paths work on Inkline's preview server. In another a
 ## Understand the system
 
 ```text
-tokens/source.json                 ← edit the shared design decisions
+tokens/source.json (DTCG 2025.10)   ← edit the shared design decisions
         │
         └── npm run build
                 ├── dist/tokens.css          → web variables
                 ├── dist/themes.json         → resolved values for TUIs/scripts
                 ├── dist/tokens-studio.json  → Supernova/Tokens Studio
-                └── dist/tokens.dtcg.json    → additional token interchange
+                └── dist/tokens.dtcg.json    → canonical DTCG copy
 ```
 
 | Layer | What it owns | Where to edit |
 | --- | --- | --- |
-| Foundations | Palette, spacing, font stacks, radii, motion, terminal cell sizes/symbols | `tokens/source.json` → `global` |
+| Foundations | Palette, spacing, font stacks, radii, motion, terminal cell sizes | `tokens/source.json` → `global` |
+| Terminal symbols | ASCII/Unicode symbol strings outside standard token types | `tokens/source.json` → `$extensions.io.inkline.terminalSymbols` |
 | Semantic themes | Canvas, text, accent, focus, borders, success/warning/error/info | `tokens/source.json` → `dark` / `light` |
 | Web components | Opt-in styles and native DOM behavior | `styles/web.css`, `src/web.mjs` |
 | Terminal adapters | Output formatting, color capabilities, cell widths and script messages | `src/terminal.mjs`, `src/inkline.py` |
@@ -117,21 +123,21 @@ See [design principles](docs/design-principles.md) and [the token contract](docs
 
 Open [`tokens/source.json`](tokens/source.json).
 
-- `global.palette` contains raw six-digit hex colors.
+- `global.palette` contains structured DTCG sRGB colors: `colorSpace`, normalized `components`, and optional `alpha` (Inkline uses opaque colors).
 - `dark.color` and `light.color` assign semantic roles through aliases.
 - `global.space`, `font`, `radius`, and `motion` define web foundations.
-- `global.terminal` defines cell spacing, widths, and symbols.
+- `global.terminal` defines numeric cell spacing and widths. Symbol strings live in `$extensions.io.inkline.terminalSymbols`.
 
 For example, this semantic token uses a palette value:
 
 ```json
 "accent": {
-  "type": "color",
-  "value": "{palette.violet.300}"
+  "$type": "color",
+  "$value": "{global.palette.violet.300}"
 }
 ```
 
-Replace that palette value or point the alias at a different existing color. Review `accentStrong` (hover) and `onAccent` (button text) alongside it. Light and dark can use different aliases.
+Replace that palette token’s `$value.components` or point the alias at a different existing color. RGB components range from 0 to 1; divide an ordinary RGB channel by 255. Dimensions use objects such as `{ "value": 4, "unit": "px" }`, rather than `"4px"` strings. See the [DTCG authoring examples](docs/tokens.md#authoring). Review `accentStrong` (hover) and `onAccent` (button text) alongside it. Light and dark can use different aliases.
 
 After editing:
 
@@ -326,17 +332,29 @@ Run these from `~/repos/inkline`:
 | Python cannot find `inkline` | Run the included example or add the repo's `src/` directory to your Python import path. |
 | Supernova CLI/credentials missing | Follow the setup guide, configure the two environment variables, and verify the CLI is available. |
 
+## Logo assets
+
+The selected **Splitquill (D)** proposal has been traced into clean monochrome SVG paths. The catalog uses the mark with its wordmark and as the favicon. The logo preview above follows the README reader’s light/dark preference.
+
+- [`inkline-mark.svg`](assets/brand/inkline-mark.svg): transparent vector mark using `currentColor`, suitable for inline SVG or `<use>`.
+- [`inkline-mark-light.svg`](assets/brand/inkline-mark-light.svg) / [`inkline-mark-dark.svg`](assets/brand/inkline-mark-dark.svg): fixed charcoal/lavender versions for image embeds. “Light” and “dark” name the intended background theme.
+- [`inkline-lockup-light.svg`](assets/brand/inkline-lockup-light.svg) / [`inkline-lockup-dark.svg`](assets/brand/inkline-lockup-dark.svg): mark and wordmark presentation plates. The mark uses paths; the wordmark uses a system font stack rather than outlined lettering.
+- [`favicon.svg`](assets/brand/favicon.svg): compact dark tile for the browser tab.
+
+The SVG is a simplified vector trace of the selected raster proposal, not a lossless raster export. The catalog mark inherits `color.accent` from the tokens; the standalone plates use fixed colors.
+
 ## Repository map
 
 | Path | Purpose |
 | --- | --- |
-| `tokens/source.json` | Editable source of truth |
+| `tokens/source.json` | Canonical DTCG 2025.10 source of truth |
 | `dist/` | Generated CSS, resolved themes, Tokens Studio and DTCG exports |
 | `styles/web.css` | Opt-in HTML component styles |
 | `src/web.mjs` | Native DOM component helpers |
 | `src/terminal.mjs` | Node terminal renderer |
 | `src/inkline.py` | Python script adapter |
 | `catalog/` | Interactive design-system catalog |
+| `assets/brand/` | Splitquill vector mark, wordmark plates and favicon |
 | `examples/basic-app.html` | Runnable basic web app |
 | `examples/terminal.mjs`, `examples/script.py` | Runnable terminal/script examples |
 | `docs/` | Principles, APIs, accessibility, integration, verification and screenshots |
