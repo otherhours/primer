@@ -5,7 +5,7 @@ import re
 import sys
 from pathlib import Path
 
-_THEMES = json.loads((Path(__file__).resolve().parent.parent / "dist/themes.json").read_text())
+_THEMES = json.loads((Path(__file__).resolve().parent.parent / "dist/themes.json").read_text(encoding="utf-8"))
 _ANSI = {"text": 37, "muted": 37, "subtle": 37, "accent": 35,
          "success": 32, "warning": 33, "error": 31, "info": 34}
 
