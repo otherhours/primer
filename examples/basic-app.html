@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" data-inkline-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inkline / Basic app</title>
+  <link rel="stylesheet" href="/dist/tokens.css">
+  <link rel="stylesheet" href="/styles/web.css">
+  <style>
+    body { margin: 0; padding: var(--il-space-5); }
+    main { max-width: 640px; margin: var(--il-space-6) auto; }
+    h1 { font-size: var(--il-font-size-heading); line-height: var(--il-font-line-height-heading); }
+    a { color: var(--il-color-accent); }
+  </style>
+</head>
+<body class="il-root">
+  <main class="il-stack">
+    <header class="il-row">
+      <h1>Raven workspace</h1>
+      <button id="theme" class="il-button il-button--secondary" type="button">Switch to light</button>
+    </header>
+    <p>A small app built with Inkline. This demo runs locally; it does not save data.</p>
+    <section class="il-card il-stack" aria-label="Create a project">
+      <form id="project-form" class="il-stack"></form>
+      <div id="feedback" role="status"></div>
+    </section>
+    <a href="/">Back to the component catalog</a>
+  </main>
+  <script type="module">
+    import { createButton, createField, createAlert } from '/src/web.mjs';
+    const form = document.querySelector('#project-form');
+    const feedback = document.querySelector('#feedback');
+    const field = createField({
+      label: 'Project name', name: 'project', required: true,
+      help: 'Use at least three characters.', placeholder: 'e.g. Raven tools'
+    });
+    form.append(field.element, createButton({ label: 'Create project', type: 'submit' }));
+    field.input.addEventListener('input', () => {
+      field.setError('');
+      feedback.replaceChildren();
+    });
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const name = field.input.value.trim();
+      if (name.length < 3) {
+        field.setError('Enter a name with at least three characters.');
+        field.input.focus();
+        return;
+      }
+      field.setError('');
+      feedback.replaceChildren(createAlert({
+        tone: 'success', title: 'Project ready',
+        message: `${name} was created in this local demo.`
+      }));
+    });
+    document.querySelector('#theme').addEventListener('click', event => {
+      const next = document.documentElement.dataset.inklineTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.inklineTheme = next;
+      event.currentTarget.textContent = `Switch to ${next === 'dark' ? 'light' : 'dark'}`;
+    });
+  </script>
+</body>
+</html>
