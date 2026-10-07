@@ -2,15 +2,9 @@
 
 Primer is a token set and a type stylesheet. Apps build their own components. Nothing here is a shared button, list, dialog, or layout.
 
-<<<<<<< Updated upstream
 Dark is the identity. Light mode uses the same roles.
 
 Three brand choices live in the tokens:
-=======
-Primer shares semantic roles, language, states, and interaction intent. Web pixels and terminal cells have separate layouts. A web dialog and a terminal confirmation serve the same purpose without sharing markup or input mechanics.
-
-The shared brand family uses a faceted raven with a gold key-eye, drawn from Hyugin’s avatar. Tally, Ink and Primer use distinct breast motifs within the shared silhouette. The assets live in `packages/brand` and remain a draft for review.
->>>>>>> Stashed changes
 
 - **Sand** neutrals for canvas, text, and borders.
 - **Brown** as the only accent.
@@ -43,7 +37,6 @@ Outfit. Display is weight 800 with tracking `-0.03em`. Body is 16px, weight 400,
 
 ## Space, shape, motion
 
-<<<<<<< Updated upstream
 - **Space:** 4/8/12/16/24/32/48/64 px. Terminal spacing stays in cells.
 - **Radius:** 4px, 6px, 12px, and a pill. The app decides which control uses which.
 - **Motion:** 120ms and 160ms. Reduced motion removes animation in `.primer`.
@@ -51,6 +44,3 @@ Outfit. Display is weight 800 with tracking `-0.03em`. Body is 16px, weight 400,
 ## What Primer does not include
 
 Components, patterns, and screen layouts belong to the app. Primer does not render a shell, a list, or a dialog. Terminal and script adapters read the same color tokens when you want styled text output. They are not UI components.
-=======
-Primer supplies styling and stateless terminal renderers. It does not replace a TUI framework's event loop, input editor, focus model, or screen management.
->>>>>>> Stashed changes

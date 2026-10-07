@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="en" data-primer-theme="dark">
 <head>
-<<<<<<< Updated upstream
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Primer — style tokens and CSS type rules.">
@@ -66,46 +65,3 @@
 <script type="module" src="/catalog/catalog.mjs"></script>
 </body>
 </html>
-=======
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Primer — one design language for web, terminal, and scripts.">
-<title>Primer / Design system</title>
-<link rel="icon" type="image/svg+xml" href="/packages/brand/assets/primer/favicon.svg">
-<link rel="stylesheet" href="/dist/tokens.css"><link rel="stylesheet" href="/styles/web.css"><link rel="stylesheet" href="/catalog/catalog.css">
-</head>
-<body class="primer-root">
-<a class="skip" href="#main">Skip to content</a>
-<div class="shell">
-<aside class="sidebar" aria-label="Design system navigation">
-<a href="#overview" class="brand" aria-label="Primer home"><img class="brand-logo" src="/packages/brand/assets/primer/icon-light.svg" alt="" width="36" height="36">primer<span class="version">0.1</span></a>
-<p class="sidebar-caption">DESIGN SYSTEM</p>
-<nav><a href="#overview">Overview <span>01</span></a><a href="#foundations">Foundations <span>02</span></a><a href="#components">Components <span>03</span></a><a href="#terminal">Terminal <span>04</span></a><a href="#adoption">Get started <span>05</span></a><a href="#logo-studies">Logo studies <span>06</span></a><a href="#branding">Brand assets <span>07</span></a></nav>
-<div class="sidebar-bottom"><span class="dot"></span> Web · Terminal · Scripts<p>A common language.<br>A character of its own.</p></div>
-</aside>
-<main id="main">
-<header class="topbar"><span>Library / <strong>Overview</strong></span><button id="theme-toggle" class="primer-button primer-button--secondary" type="button">Switch to light</button></header>
-<section id="overview" class="hero">
-<div class="eyebrow"><span class="dot"></span> PRIMER DESIGN SYSTEM</div>
-<h1>One language.<br><span>Every surface.</span></h1>
-<p class="hero-copy">From a quiet command line to a rich interface.<br>A shared foundation for everything you build.</p>
-<div class="primer-row"><a class="primer-button" href="#components">Explore the library <span aria-hidden="true">↗</span></a><a class="text-link" href="#terminal">Meet the terminal <span aria-hidden="true">→</span></a></div>
-<div class="stats"><div><strong id="token-count">—</strong><span>Shared tokens</span></div><div><strong>02</strong><span>Adaptive themes</span></div><div><strong>03</strong><span>Connected surfaces</span></div></div>
-</section>
-<section id="foundations"><div class="section-heading"><div><p class="eyebrow">01 / FOUNDATIONS</p><h2>The underlying rhythm.</h2></div><p>Semantic choices, shared everywhere.</p></div>
-<div class="foundation-grid"><article class="primer-card"><div class="card-heading"><h3>Color language</h3><span class="tag">LIVE THEME</span></div><p class="muted">Names describe purpose. Palettes can change.</p><div id="swatches" class="swatches"></div></article><article class="primer-card typography"><div class="card-heading"><h3>Type & space</h3><span class="tag">FOUNDATION</span></div><div class="type-display">Aa<span>→</span></div><p>Clear prose. Precise commands.</p><code class="mono-sample">primer build --theme dark</code><div id="spacing" class="spacing"></div></article></div>
-</section>
-<section id="components"><div class="section-heading"><div><p class="eyebrow">02 / COMPONENTS</p><h2>Small pieces. Familiar patterns.</h2></div><p>Native HTML, ready to compose.</p></div>
-<div class="component-grid"><article class="primer-card"><div class="card-heading"><h3>Actions</h3><span class="tag">BUTTON</span></div><div id="buttons" class="primer-row demo-space"></div><div class="primer-row"><button class="primer-button primer-button--secondary" disabled>Unavailable</button><button class="primer-button primer-button--ghost" aria-busy="true" disabled>Saving…</button></div><p class="muted small">Visible focus. Clear intent. Honest states.</p></article>
-<article class="primer-card"><div class="card-heading"><h3>Inputs</h3><span class="tag">FIELD</span></div><form id="workspace-form" class="primer-stack demo-space"><div id="workspace-field"></div><div class="primer-row"><input class="primer-checkbox" id="notifications" type="checkbox" checked><label for="notifications">Show meaningful updates</label></div><button class="primer-button primer-button--secondary" type="submit">Create workspace</button></form><div id="form-feedback" aria-live="polite"></div></article>
-<article class="primer-card"><div class="card-heading"><h3>A shared vocabulary</h3><span class="tag">STATUS</span></div><div id="badges" class="primer-row demo-space"></div><div id="alerts" class="primer-stack"></div></article>
-<article class="primer-card"><div class="card-heading"><h3>Content & confirmation</h3><span class="tag">TABS / DIALOG</span></div><div id="tabs" class="demo-space"></div><button id="open-dialog" class="primer-button primer-button--secondary" type="button">Preview confirmation</button><p id="dialog-feedback" class="muted small" role="status"></p></article></div>
-<article class="primer-card table-card"><div class="card-heading"><h3>Workspace activity</h3><span class="tag">TABLE / PROGRESS</span></div><div class="primer-table-wrap"><table class="primer-table"><caption>Example tasks using the same status language as the terminal.</caption><thead><tr><th scope="col">Task</th><th scope="col">Surface</th><th scope="col">Status</th><th scope="col">Duration</th></tr></thead><tbody><tr><th scope="row">Build tokens</th><td>Shared</td><td><span class="primer-badge primer-status--success">Ready</span></td><td>24 ms</td></tr><tr><th scope="row">Validate contrast</th><td>Web</td><td><span class="primer-badge primer-status--success">Passed</span></td><td>12 ms</td></tr><tr><th scope="row">Connect Supernova</th><td>Integration</td><td><span class="primer-badge primer-status--warning">Not connected</span></td><td>—</td></tr></tbody></table></div><div class="progress-row"><label for="build-progress">Example build</label><progress id="build-progress" class="primer-progress" value="75" max="100">75%</progress><span>75%</span></div></article>
-</section>
-<section id="terminal"><div class="section-heading"><div><p class="eyebrow">03 / TERMINAL</p><h2>The same voice, in a different room.</h2></div><p>Color is an enhancement. Meaning stays.</p></div><div class="terminal-layout"><div class="terminal-window"><div class="terminal-title"><span class="window-dots" aria-hidden="true">● ● ●</span><span>primer / terminal preview</span><select id="terminal-mode" class="primer-select" aria-label="Terminal preview mode"><option value="unicode">Unicode</option><option value="ascii">ASCII / plain</option></select></div><pre id="terminal-output" aria-label="Terminal preview"></pre></div><div class="terminal-notes"><span class="tag">BUILT FOR CONSTRAINTS</span><h3>Less space.<br>Same clarity.</h3><p>Shared status colors. Explicit labels. Predictable output when the terminal gets narrow—or color disappears.</p><ul><li>Truecolor, 256 & 16-color adapters</li><li>NO_COLOR & redirected output</li><li>Unicode with ASCII alternatives</li><li>JSON themes for any TUI framework</li></ul></div></div></section>
-<section id="adoption"><div class="section-heading"><div><p class="eyebrow">04 / GET STARTED</p><h2>Make it yours.</h2></div><p>Change the source. Every surface follows.</p></div><div class="adoption-grid"><article class="primer-card"><h3>01 / Set your palette</h3><p>Edit <code class="primer-code">tokens/source.json</code>, then run <code class="primer-code">npm run build</code>. DTCG tokens power both themes.</p></article><article class="primer-card"><h3>02 / Choose a surface</h3><p>Import the web styles and native DOM components, use the Node terminal adapter, or load the resolved JSON in your TUI.</p></article><article class="primer-card"><h3>03 / Connect Supernova</h3><p>Tokens Studio export and CLI mapping are included. Add your account credentials, then validate the sync with a dry run.</p><a class="text-link" href="/docs/supernova.md">Read the integration guide ↗</a></article></div></section>
-<section id="logo-studies"><div class="section-heading"><div><p class="eyebrow">05 / LOGO EXPLORATION</p><h2>A familiar shape. A shared meaning.</h2></div><p>Primer · six directions</p></div><p class="muted">Earthy color, a bold silhouette, and fitted shapes whose construction says something about a design system. Each subject carries its own meaning.</p><img class="brand-sheet" src="/assets/brand/primer-studies/concepts-01.png" alt="Six Primer logo concepts: weaving shuttle, tuning fork, keystone bridge, prism, joiner’s square, and seedpod"><div class="primer-row"><a class="text-link" href="/assets/brand/primer-studies/index.html">Read the ideas behind each mark ↗</a><a class="text-link" href="/assets/brand/primer-studies/concepts-01.png" download>Download the concept sheet ↗</a></div></section>
-<section id="branding"><div class="section-heading"><div><p class="eyebrow">05 / BRAND FAMILY</p><h2>One master. Every surface.</h2></div><p>Selected printing-block mark</p></div><p class="muted">The printing block carries a shared master pattern. Its carved braces represent CSS and DTCG definitions; the enclosed token represents the reusable design decision.</p><img class="brand-sheet" src="/packages/brand/preview.svg" alt="Tally sun and cloud, Wick terminal lantern, and Primer printing-block logos"><div class="primer-row"><a class="text-link" href="/assets/brand/printing-block.svg">Printing-block SVG ↗</a><a class="text-link" href="/assets/brand/printing-block-review/comparison.png">Original vs. SVG ↗</a><a class="text-link" href="/assets/brand/hyugin-brand-assets.zip" download>Download the asset pack ↗</a><a class="text-link" href="/packages/brand/index.html">Explore exports ↗</a><a class="text-link" href="/packages/brand/README.md">Usage guide ↗</a></div></section>
-<footer><a class="brand" href="#overview"><img class="brand-logo" src="/packages/brand/assets/primer/icon-light.svg" alt="" width="36" height="36">primer<span class="version">0.1</span></a><span>Shared foundations. Individual expression.</span><a class="text-link" href="/docs/design-principles.md">Design principles ↗</a></footer>
-</main></div><script type="module" src="/catalog/catalog.mjs"></script>
-</body></html>
->>>>>>> Stashed changes

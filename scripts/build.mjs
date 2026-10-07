@@ -35,11 +35,7 @@ export function compile(source) {
   if (Object.keys(source).some(key => !key.startsWith('$') && !sets.includes(key))) throw new Error('Primer currently supports global, dark and light token groups only.');
   const tokens = flatten(source);
   const resolved = resolve(source);
-<<<<<<< Updated upstream
   const symbols = source.$extensions?.['io.primer.terminalSymbols'] ?? source.$extensions?.['io.inkline.terminalSymbols'];
-=======
-  const symbols = source.$extensions?.['io.primer.terminalSymbols'];
->>>>>>> Stashed changes
   if (!symbols || typeof symbols !== 'object' || Array.isArray(symbols)) throw new Error('Missing terminal symbol extension.');
   for (const key of ['success','warning','error','info','progress','empty']) {
     const value = symbols[`terminal.symbols.${key}`];
