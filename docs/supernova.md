@@ -1,6 +1,6 @@
 # Supernova integration
 
-Inkline follows Supernova's documented CLI sync path for Tokens Studio JSON. The canonical DTCG tokens in `tokens/source.json` are authoritative; Supernova receives a copy for design-system documentation and downstream automation. This avoids two independent places editing the same values.
+Primer follows Supernova's documented CLI sync path for Tokens Studio JSON. The canonical DTCG tokens in `tokens/source.json` are authoritative; Supernova receives a copy for design-system documentation and downstream automation. This avoids two independent places editing the same values.
 
 Official references:
 - [Tokens Studio sync and CLI arguments](https://developers.supernova.io/latest/supernova-cli/cli-commands/sync-tokens-studio-data/tokens-studio-101-bmB0dwM8)

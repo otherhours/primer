@@ -1,10 +1,10 @@
 # Terminal and script usage
 
 ```js
-import { createTerminal } from '@inkline/design-system/terminal';
+import { createTerminal } from '@primer/design-system/terminal';
 const ui = createTerminal({ theme: 'dark', columns: process.stdout.columns || 80 });
-console.log(ui.panel('Projects', ['Inkline', 'Raven tools']));
-console.log(ui.table(['PROJECT', 'STATE'], [['Inkline', 'Ready']]));
+console.log(ui.panel('Projects', ['Primer', 'Raven tools']));
+console.log(ui.table(['PROJECT', 'STATE'], [['Primer', 'Ready']]));
 console.log(ui.status('Build complete.', 'success'));
 console.log(ui.progress(3, 4, { label: 'Build' }));
 ```
@@ -13,11 +13,11 @@ console.log(ui.progress(3, 4, { label: 'Build' }));
 
 `color` accepts `truecolor`, `256`, `16`, or `none`. Automatic detection prioritizes `NO_COLOR`, then `FORCE_COLOR=0`/`TERM=dumb`, then forced depth (`1`, `2`, `3`), then TTY and terminal capability. Redirected output has no color unless explicitly forced. A missing locale defaults to ASCII decoration; use `unicode: true` only when the environment supports it.
 
-Pick `theme: 'light'` for a light terminal background. Inkline never changes a user's terminal background. Truecolor follows exact token values; 256-color finds a nearby cube/grayscale entry; 16-color uses semantic ANSI roles affected by the user's terminal palette. Contrast is tested for web token combinations; actual terminal palettes and backgrounds require local review.
+Pick `theme: 'light'` for a light terminal background. Primer never changes a user's terminal background. Truecolor follows exact token values; 256-color finds a nearby cube/grayscale entry; 16-color uses semantic ANSI roles affected by the user's terminal palette. Contrast is tested for web token combinations; actual terminal palettes and backgrounds require local review.
 
 `columns` must be an integer of at least 8. Tables allocate by content width and shrink columns; too many columns produce an explicit error. Panels, statuses, and progress stay within the requested width. Helpers return strings and never write to stdout, manage input, clear a screen, or redraw a cursor. Refresh terminal width when redrawing after a resize.
 
-Text is treated as untrusted content and strips ANSI/OSC/control codes. Output truncation preserves grapheme clusters and accounts for common CJK and emoji widths. Width is approximate: ambiguous-width characters, regional flag sequences, and terminal-specific emoji behavior may vary. User text is preserved in ASCII mode; only Inkline's own decoration changes.
+Text is treated as untrusted content and strips ANSI/OSC/control codes. Output truncation preserves grapheme clusters and accounts for common CJK and emoji widths. Width is approximate: ambiguous-width characters, regional flag sequences, and terminal-specific emoji behavior may vary. User text is preserved in ASCII mode; only Primer's own decoration changes.
 
 ## Existing TUI frameworks
 
@@ -31,7 +31,7 @@ const error = themes.dark['color.error'];
 const gap = themes.dark['terminal.space.medium']; // 2 cells
 ```
 
-Use the same approach in Python, Go, Rust, or shell templates. Full-screen TUIs should let their framework own keyboard input, focus, scrolling, screen updates, and cleanup. Inkline supplies the visual vocabulary, not a replacement terminal runtime.
+Use the same approach in Python, Go, Rust, or shell templates. Full-screen TUIs should let their framework own keyboard input, focus, scrolling, screen updates, and cleanup. Primer supplies the visual vocabulary, not a replacement terminal runtime.
 
 ## Scripts
 

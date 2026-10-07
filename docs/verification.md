@@ -7,8 +7,8 @@ Checked locally on October 5, 2026.
 | Shared editable foundations | Sand/brown product tokens in `tokens/source.json` (89 resolved values per theme, including fill and hairline roles); deterministic compilation to CSS, resolved JSON, Tokens Studio and DTCG |
 | Theme/custom palette propagation | Node tests modify a primitive and assert updated semantic values and exports |
 | Readable light/dark palettes | Both themes pass 4.5:1 text/button and 3:1 boundary/focus checks |
-| Web component behavior | 13 real-browser checks pass at `/tests/web.html`, including lists, shortcut chips, empty states, and menus |
-| User-facing interactions | Catalog tested for theme switching, short-name error/correction, keyboard arrows/End, dialog confirmation/Escape, focus return, ASCII preview |
+| Type rules | `styles/type.css` sets the Outfit scale and text colors. Primer does not ship components. |
+| User-facing review | Catalog covers theme switching and the type scale |
 | Responsive catalog | 1440px desktop and 390px mobile; document width equals viewport width at both sizes |
 | Terminal modes and width | 32 Node tests pass overall, including NO_COLOR, forced depth, redirected output, sanitization, grapheme/CJK truncation and 8/16/32/80-column rendering |
 | Python script adapter | 4 unittest checks pass; example runs with shared theme values |
@@ -27,7 +27,7 @@ python3 examples/script.py
 npm run dev
 ```
 
-Open `http://localhost:4321/tests/web.html` for the browser checks. CI runs the Node/Python checks and terminal example; browser checks currently require opening this page. Review the catalog visually after palette or component changes. This record is evidence of the initial implementation, not a claim that later changes are automatically verified.
+CI runs the Node/Python checks and the terminal example. Review the catalog visually after palette or type changes. This record is evidence of an earlier implementation pass, not a claim that later changes are automatically verified.
 
 ## DTCG migration checks
 

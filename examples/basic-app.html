@@ -1,176 +1,36 @@
 <!doctype html>
-<html lang="en" data-inkline-theme="dark">
+<html lang="en" data-primer-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inkline / Workspace</title>
+  <title>Primer / Type</title>
   <link rel="stylesheet" href="/dist/tokens.css">
-  <link rel="stylesheet" href="/styles/web.css">
+  <link rel="stylesheet" href="/styles/type.css">
   <style>
     body { margin: 0; }
-    .brand { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; letter-spacing: -0.03em; }
-    .main-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
-    @media (max-width: 720px) { .main-head { flex-direction: column; } }
-    .main-head h1 { margin: 0; font-size: var(--il-font-size-heading); line-height: var(--il-font-line-height-heading); letter-spacing: -0.03em; font-weight: var(--il-font-weight-display); }
-    .search { max-width: 280px; }
-    .rail h2 { margin: 0 0 8px; font-size: var(--il-font-size-large); letter-spacing: -0.02em; }
-    .rail dl { margin: 16px 0 0; display: grid; grid-template-columns: 96px 1fr; gap: 8px 12px; }
-    .rail dt { color: var(--il-color-muted); font-size: var(--il-font-size-small); }
-    .rail dd { margin: 0; }
-    .sidebar-note { margin-top: auto; color: var(--il-color-muted); font-size: var(--il-font-size-small); }
+    main { max-width: 40rem; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 16px; }
+    button { font: inherit; color: var(--primer-color-text); background: transparent; border: 1px solid var(--primer-color-border); border-radius: var(--primer-radius-small); padding: 4px 10px; align-self: flex-start; }
   </style>
 </head>
-<body class="il-root">
-  <div class="il-shell" id="shell">
-    <aside class="il-sidebar">
-      <div class="brand">Accounts <span class="il-kbd">⌘1</span></div>
-      <nav class="il-nav" aria-label="Workspace">
-        <a href="#companies" aria-current="page">Companies <span class="il-kbd">1</span></a>
-        <button type="button" id="nav-filings">Filings <span class="il-kbd">2</span></button>
-        <button type="button" id="nav-review">Review <span class="il-kbd">3</span></button>
-      </nav>
-      <p class="sidebar-note">Local demo. Nothing is saved or filed.</p>
-    </aside>
-    <main class="il-main" id="companies">
-      <div class="main-head">
-        <div>
-          <h1>Companies</h1>
-          <p class="il-help" style="margin:4px 0 0">One primary action. Shortcuts sit beside it.</p>
-        </div>
-        <div class="il-row">
-          <button id="theme" class="il-button il-button--ghost il-button--sm" type="button">Light</button>
-          <button id="sidebar" class="il-button il-button--secondary il-button--sm" type="button">Hide sidebar</button>
-          <span id="add"></span>
-        </div>
-      </div>
-      <form id="filter" class="search" role="search">
-        <label class="il-sr-only" for="query">Find a company</label>
-        <input id="query" class="il-input" type="search" placeholder="Find a company">
-      </form>
-      <div id="list" style="margin-top:12px"></div>
-      <div id="empty"></div>
-    </main>
-    <aside class="il-rail rail" id="detail" aria-label="Company detail">
-      <h2 id="detail-name">Select a company</h2>
-      <p id="detail-copy" class="il-help">The rail is the third column. It hides below 960px.</p>
-      <dl id="detail-facts" hidden>
-        <dt>Status</dt><dd id="detail-status"></dd>
-        <dt>Period</dt><dd id="detail-period"></dd>
-        <dt>Next</dt><dd id="detail-next"></dd>
-      </dl>
-    </aside>
-  </div>
-  <script type="module">
-    import { createButton, createField, createDialog, createList, createEmptyState, createKbd } from '/src/web.mjs';
-    const companies = [
-      { name: 'Northwind Ltd', status: 'Ready', period: '2025', next: 'Review CT600' },
-      { name: 'Harbor & Co', status: 'Draft', period: '2025', next: 'Finish accounts' },
-      { name: 'Fieldnote CIC', status: 'Filed', period: '2024', next: 'Nothing due' }
-    ];
-    const listHost = document.querySelector('#list');
-    const emptyHost = document.querySelector('#empty');
-    const query = document.querySelector('#query');
-    let selected = companies[0].name;
-
-    const addButton = createButton({ label: 'Add company', onClick: () => dialog.open() });
-    addButton.append(document.createTextNode(' '), createKbd('N'));
-    document.querySelector('#add').append(addButton);
-
-    const nameField = createField({
-      label: 'Company name', name: 'company', required: true,
-      help: 'Use the registered name.', placeholder: 'e.g. Northwind Ltd'
-    });
-    const dialog = createDialog({
-      title: 'Add company?',
-      content: nameField.element,
-      confirmLabel: 'Add company',
-      onConfirm: () => {
-        const name = nameField.input.value.trim();
-        if (name.length < 3) {
-          nameField.setError('Enter a name with at least three characters.');
-          nameField.input.focus();
-          return false;
-        }
-        companies.unshift({ name, status: 'Draft', period: '2025', next: 'Start accounts' });
-        selected = name;
-        nameField.input.value = '';
-        nameField.setError('');
-        query.value = '';
-        render();
-      }
-    });
-    document.body.append(dialog.element);
-    nameField.input.addEventListener('input', () => nameField.setError(''));
-
-    function visible() {
-      const q = query.value.trim().toLowerCase();
-      return companies.filter(company => company.name.toLowerCase().includes(q));
-    }
-    function showDetail(company) {
-      document.querySelector('#detail-name').textContent = company ? company.name : 'No match';
-      document.querySelector('#detail-copy').textContent = company
-        ? 'Detail stays in the rail so the list can stay dense.'
-        : 'Nothing matches that search.';
-      document.querySelector('#detail-facts').hidden = !company;
-      if (!company) return;
-      document.querySelector('#detail-status').textContent = company.status;
-      document.querySelector('#detail-period').textContent = company.period;
-      document.querySelector('#detail-next').textContent = company.next;
-    }
-    function render() {
-      const rows = visible();
-      listHost.replaceChildren();
-      emptyHost.replaceChildren();
-      if (!rows.length) {
-        showDetail(null);
-        emptyHost.append(createEmptyState({
-          title: 'No companies match',
-          message: 'Clear the search, or add the company you meant to open.',
-          action: createButton({ label: 'Add company', size: 'sm', onClick: () => dialog.open() })
-        }));
-        return;
-      }
-      if (!rows.some(company => company.name === selected)) selected = rows[0].name;
-      showDetail(rows.find(company => company.name === selected));
-      listHost.append(createList(rows.map(company => ({
-        label: company.name,
-        meta: company.status,
-        selected: company.name === selected,
-        onSelect: () => { selected = company.name; showDetail(company); }
-      })), { label: 'Companies' }));
-    }
-    query.addEventListener('input', render);
+<body class="primer">
+  <main>
+    <button id="theme" type="button">Switch to light</button>
+    <h1>Companies</h1>
+    <h2>Accounts for the year</h2>
+    <h3>Northwind Ltd</h3>
+    <p>This page only shows Primer type. The app supplies its own layout and controls.</p>
+    <p class="primer-small primer-muted">Filed · 2025</p>
+    <p class="primer-small primer-subtle">Hint copy stays subtle.</p>
+    <p class="primer-mono">CT600</p>
+    <p class="primer-accent">One accent, used as text.</p>
+    <p><a href="/">Back to the token catalog</a></p>
+  </main>
+  <script>
     document.querySelector('#theme').addEventListener('click', event => {
-      const next = document.documentElement.dataset.inklineTheme === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.inklineTheme = next;
-      event.currentTarget.textContent = next === 'dark' ? 'Light' : 'Dark';
+      const next = document.documentElement.dataset.primerTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.primerTheme = next;
+      event.currentTarget.textContent = `Switch to ${next === 'dark' ? 'light' : 'dark'}`;
     });
-    const shell = document.querySelector('#shell');
-    const sidebarButton = document.querySelector('#sidebar');
-    const narrow = () => matchMedia('(max-width: 720px)').matches;
-    function sidebarOpen() { return narrow() ? shell.dataset.sidebar === 'open' : shell.dataset.sidebar !== 'closed'; }
-    function syncSidebar() { sidebarButton.textContent = sidebarOpen() ? 'Hide sidebar' : 'Show sidebar'; }
-    sidebarButton.addEventListener('click', () => {
-      if (narrow()) shell.dataset.sidebar = shell.dataset.sidebar === 'open' ? '' : 'open';
-      else shell.dataset.sidebar = shell.dataset.sidebar === 'closed' ? '' : 'closed';
-      syncSidebar();
-    });
-    matchMedia('(max-width: 720px)').addEventListener('change', syncSidebar);
-    syncSidebar();
-    for (const id of ['nav-filings', 'nav-review']) {
-      document.querySelector('#' + id).addEventListener('click', event => {
-        document.querySelector('#detail-copy').textContent = `${event.currentTarget.firstChild.textContent.trim()} is not part of this local demo.`;
-      });
-    }
-    document.addEventListener('keydown', event => {
-      if (event.key !== 'n' && event.key !== 'N') return;
-      if (event.metaKey || event.ctrlKey || event.altKey) return;
-      const tag = document.activeElement?.tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-      event.preventDefault();
-      dialog.open();
-    });
-    render();
   </script>
 </body>
 </html>

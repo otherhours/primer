@@ -2,7 +2,7 @@ import sys
 import unittest
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'src'))
-from inkline import Terminal, detect_color, plain
+from primer import Terminal, detect_color, plain
 
 class ScriptAdapterTests(unittest.TestCase):
     def test_color_capabilities(self):

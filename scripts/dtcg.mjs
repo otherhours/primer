@@ -1,4 +1,4 @@
-/** DTCG 2025.10 subset used by Inkline; unsupported features fail explicitly. */
+/** DTCG 2025.10 subset used by Primer; unsupported features fail explicitly. */
 const types = new Set(['color', 'dimension', 'fontFamily', 'fontWeight', 'duration', 'cubicBezier', 'number']);
 const own = (object, key) => Object.hasOwn(object, key);
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -9,7 +9,7 @@ export function flatten(document, prefix = '', result = Object.create(null), inh
   if (!object(document)) throw new Error(`Expected DTCG object: ${prefix || 'root'}`);
   const type = document.$type ?? inheritedType;
   for (const key of Object.keys(document)) {
-    if (key === '$extends') throw new Error(`Group inheritance ($extends) is not supported by Inkline: ${prefix}`);
+    if (key === '$extends') throw new Error(`Group inheritance ($extends) is not supported by Primer: ${prefix}`);
     if (key.startsWith('$') && !metadata.has(key) && !['$value', '$ref', '$root'].includes(key)) throw new Error(`Unknown DTCG property ${key}: ${prefix}`);
   }
   if (document.$type !== undefined && !types.has(document.$type)) throw new Error(`Unsupported DTCG type ${document.$type}: ${prefix}`);
@@ -46,9 +46,9 @@ export function validateValue(type, value, name) {
   const error = message => {throw new Error(`${message}: ${name}`);};
   if (!types.has(type)) error(`Unsupported or missing DTCG type ${type}`);
   if (type === 'color') {
-    if (!object(value) || value.colorSpace !== 'srgb') error('Inkline requires structured sRGB color values');
+    if (!object(value) || value.colorSpace !== 'srgb') error('Primer requires structured sRGB color values');
     if (!Array.isArray(value.components) || value.components.length !== 3 || value.components.some(v => !finite(v) || v < 0 || v > 1)) error('sRGB components must be three numbers from 0 to 1');
-    if (value.alpha !== undefined && value.alpha !== 1) error('Inkline terminal themes require opaque colors (alpha 1)');
+    if (value.alpha !== undefined && value.alpha !== 1) error('Primer terminal themes require opaque colors (alpha 1)');
     if (value.hex !== undefined && (!/^#[\da-f]{6}$/i.test(value.hex) || value.hex.toLowerCase() !== colorHex(value))) error('Color hex fallback must match sRGB components');
   } else if (type === 'dimension' || type === 'duration') {
     if (!object(value) || !finite(value.value) || !(type === 'dimension' ? ['px','rem'] : ['ms','s']).includes(value.unit)) error(`Invalid structured ${type} value/unit`);

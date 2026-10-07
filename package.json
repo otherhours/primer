@@ -1,15 +1,14 @@
 {
-  "name": "@inkline/design-system",
+  "name": "@primer/design-system",
   "version": "0.1.0",
   "private": true,
-  "description": "Sand, brown, and Outfit. Tokens, components, and product patterns for a dense keyboard-first web app.",
+  "description": "Primer style tokens and CSS type rules.",
   "type": "module",
   "engines": {"node": ">=22"},
   "exports": {
     ".": "./dist/themes.json",
     "./tokens.css": "./dist/tokens.css",
-    "./web.css": "./styles/web.css",
-    "./web": "./src/web.mjs",
+    "./type.css": "./styles/type.css",
     "./terminal": "./src/terminal.mjs",
     "./themes": "./dist/themes.json"
   },

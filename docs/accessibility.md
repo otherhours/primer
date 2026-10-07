@@ -1,9 +1,9 @@
 # Accessibility
 
-Inkline aims for WCAG AA contrast in its intended color combinations. Automated tests enforce 4.5:1 for readable text/status roles on canvas, surface, and raised backgrounds; 4.5:1 for primary and danger button labels; and 3:1 for control boundaries and focus indicators. User palette edits must pass these checks before adoption.
+Primer aims for WCAG AA contrast on the color roles it publishes. Automated tests enforce 4.5:1 for readable text and status colors on canvas, surface, and raised backgrounds; 4.5:1 for white text on `accentFill`, `accentFillHover`, and `dangerFill`; and 3:1 for `border` and `focus` against those surfaces.
 
-Components include visible focus, visible labels, associated help/errors, native disabled states, keyboard-operable tabs, native dialog focus containment, and focus return. Tables use captions and header scopes. Progress uses a native, labeled element. Reduced-motion and forced-colors styles are supplied. Coarse pointer controls expand to at least 44px tall.
+The type stylesheet sets a visible focus outline and drops animation under reduced motion. It does not build controls. The app owns labels, keyboard behavior, names, and contrast of anything it paints with these tokens.
 
-Color never carries status alone. Terminal messages include a status word and symbol. Non-TTY output is plain unless deliberately forced. Web live announcements are reserved for changes rather than static examples.
+Color does not carry status alone. Terminal messages include a status word and symbol. Non-TTY output is plain unless deliberately forced.
 
-These checks are a foundation, not an accessibility certification. Apps must verify full keyboard workflows, content order, zoom/reflow, screen-reader output, touch targets, custom components, and the user's terminal configuration. The catalog should remain readable at narrow widths; data tables and code/terminal blocks may scroll within their own containers.
+These checks are a foundation, not an accessibility certification. Apps must verify keyboard workflows, content order, zoom, screen-reader output, and touch targets for the components they write.

@@ -1,4 +1,4 @@
-name: Verify Inkline
+name: Verify Primer
 on:
   push:
   pull_request:

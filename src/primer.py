@@ -1,4 +1,4 @@
-"""Small stdlib adapter for Inkline script messages. No output side effects."""
+"""Small stdlib adapter for Primer script messages. No output side effects."""
 import json
 import os
 import re
