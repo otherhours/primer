@@ -1,61 +1,34 @@
 <!doctype html>
-<html lang="en" data-inkline-theme="dark">
+<html lang="en" data-primer-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Inkline / Basic app</title>
+  <title>Primer / Type</title>
   <link rel="stylesheet" href="/dist/tokens.css">
-  <link rel="stylesheet" href="/styles/web.css">
+  <link rel="stylesheet" href="/styles/type.css">
   <style>
-    body { margin: 0; padding: var(--il-space-5); }
-    main { max-width: 640px; margin: var(--il-space-6) auto; }
-    h1 { font-size: var(--il-font-size-heading); line-height: var(--il-font-line-height-heading); }
-    a { color: var(--il-color-accent); }
+    body { margin: 0; }
+    main { max-width: 40rem; margin: 0 auto; padding: 48px 24px; display: flex; flex-direction: column; gap: 16px; }
+    button { font: inherit; color: var(--primer-color-text); background: transparent; border: 1px solid var(--primer-color-border); border-radius: var(--primer-radius-small); padding: 4px 10px; align-self: flex-start; }
   </style>
 </head>
-<body class="il-root">
-  <main class="il-stack">
-    <header class="il-row">
-      <h1>Raven workspace</h1>
-      <button id="theme" class="il-button il-button--secondary" type="button">Switch to light</button>
-    </header>
-    <p>A small app built with Inkline. This demo runs locally; it does not save data.</p>
-    <section class="il-card il-stack" aria-label="Create a project">
-      <form id="project-form" class="il-stack"></form>
-      <div id="feedback" role="status"></div>
-    </section>
-    <a href="/">Back to the component catalog</a>
+<body class="primer">
+  <main>
+    <button id="theme" type="button">Switch to light</button>
+    <h1>Companies</h1>
+    <h2>Accounts for the year</h2>
+    <h3>Northwind Ltd</h3>
+    <p>This page only shows Primer type. The app supplies its own layout and controls.</p>
+    <p class="primer-small primer-muted">Filed · 2025</p>
+    <p class="primer-small primer-subtle">Hint copy stays subtle.</p>
+    <p class="primer-mono">CT600</p>
+    <p class="primer-accent">One accent, used as text.</p>
+    <p><a href="/">Back to the token catalog</a></p>
   </main>
-  <script type="module">
-    import { createButton, createField, createAlert } from '/src/web.mjs';
-    const form = document.querySelector('#project-form');
-    const feedback = document.querySelector('#feedback');
-    const field = createField({
-      label: 'Project name', name: 'project', required: true,
-      help: 'Use at least three characters.', placeholder: 'e.g. Raven tools'
-    });
-    form.append(field.element, createButton({ label: 'Create project', type: 'submit' }));
-    field.input.addEventListener('input', () => {
-      field.setError('');
-      feedback.replaceChildren();
-    });
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const name = field.input.value.trim();
-      if (name.length < 3) {
-        field.setError('Enter a name with at least three characters.');
-        field.input.focus();
-        return;
-      }
-      field.setError('');
-      feedback.replaceChildren(createAlert({
-        tone: 'success', title: 'Project ready',
-        message: `${name} was created in this local demo.`
-      }));
-    });
+  <script>
     document.querySelector('#theme').addEventListener('click', event => {
-      const next = document.documentElement.dataset.inklineTheme === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.inklineTheme = next;
+      const next = document.documentElement.dataset.primerTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.primerTheme = next;
       event.currentTarget.textContent = `Switch to ${next === 'dark' ? 'light' : 'dark'}`;
     });
   </script>

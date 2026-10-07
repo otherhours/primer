@@ -13,8 +13,8 @@ test('NO_COLOR, dumb terminals, forced depth, redirected output and TTY detectio
  assert.equal(detectColor({env:{TERM:'xterm'},isTTY:true}),'16');
 });
 test('rendering emits the selected depth and always resets colors',()=>{
- for (const [color,pattern] of [['truecolor',/\x1b\[38;2;/],['256',/\x1b\[38;5;/],['16',/\x1b\[35m/]]) {const ui=createTerminal({color});const output=ui.style('Inkline','accent');assert.match(output,pattern);assert.ok(output.endsWith('\x1b[0m'));}
- assert.equal(createTerminal({color:'none'}).style('Inkline','accent',{bold:true}),'Inkline');
+ for (const [color,pattern] of [['truecolor',/\x1b\[38;2;/],['256',/\x1b\[38;5;/],['16',/\x1b\[35m/]]) {const ui=createTerminal({color});const output=ui.style('Primer','accent');assert.match(output,pattern);assert.ok(output.endsWith('\x1b[0m'));}
+ assert.equal(createTerminal({color:'none'}).style('Primer','accent',{bold:true}),'Primer');
 });
 test('untrusted content cannot inject controls or OSC hyperlinks',()=>{
  assert.equal(plain('\x1b[31mhello\x1b[0m\nworld'),'helloworld');
@@ -40,4 +40,4 @@ test('invalid inputs fail with explicit errors',()=>{
  const ui=createTerminal({color:'none'});assert.throws(()=>ui.style('x','unknown'),RangeError);assert.throws(()=>ui.progress(1,0),RangeError);assert.throws(()=>ui.table(['a'],[['a','b']]),/match/);assert.throws(()=>ui.table([],[]),/nonempty/);
 });
 
-test('ASCII fallback replaces Inkline decoration while preserving user content',()=>{const ui=createTerminal({color:'none',unicode:false,columns:32});for (const output of [ui.panel('Heading',['Plain text']),ui.status('Done','success'),ui.progress(1,2),ui.table(['Name'],[['Long text'.repeat(8)]])]) assert.match(output,/^[\x20-\x7e\n]*$/);assert.ok(ui.panel('界').includes('界'));});
+test('ASCII fallback replaces Primer decoration while preserving user content',()=>{const ui=createTerminal({color:'none',unicode:false,columns:32});for (const output of [ui.panel('Heading',['Plain text']),ui.status('Done','success'),ui.progress(1,2),ui.table(['Name'],[['Long text'.repeat(8)]])]) assert.match(output,/^[\x20-\x7e\n]*$/);assert.ok(ui.panel('界').includes('界'));});

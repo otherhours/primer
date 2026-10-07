@@ -55,7 +55,7 @@ test('unit values, font stacks and named weights translate to CSS and legacy out
  changed.global.font.body.$value=['A Font','system-ui'];
  const output=compile(changed),theme=JSON.parse(output['dist/themes.json']).dark;
  assert.equal(theme['space.1'],'.25rem'.replace(/^\./,'0.'));assert.equal(theme['motion.fast'],'0.12s');assert.equal(theme['font.weight.bold'],700);assert.equal(theme['font.body'],'"A Font", system-ui');
- assert.match(output['dist/tokens.css'],/--il-space-1: 0.25rem/);
+ assert.match(output['dist/tokens.css'],/--primer-space-1: 0.25rem/);
 });
 test('missing themes, invalid cell values and CSS-name collisions are rejected',()=>{
  const missing=structuredClone(source);delete missing.light;assert.throws(()=>compile(missing),/Missing token set/);
@@ -72,8 +72,8 @@ test('root tokens and unusual valid names generate safe CSS and preserve data ke
  changed.global.extra={$type:'number',$root:{$value:1},'a/b':{$value:2}};
  changed.global.safety=JSON.parse('{"__proto__":{"$type":"number","$value":3}}');
  const output=compile(changed);
- assert.match(output['dist/tokens.css'],/--il-extra: 1/);
- assert.match(output['dist/tokens.css'],/--il-extra-a-u2f-b: 2/);
+ assert.match(output['dist/tokens.css'],/--primer-extra: 1/);
+ assert.match(output['dist/tokens.css'],/--primer-extra-a-u2f-b: 2/);
  assert.equal(JSON.parse(output['dist/themes.json']).dark['safety.__proto__'],3);
  assert.equal(JSON.parse(output['dist/tokens-studio.json']).global.safety.__proto__.value,3);
  assert.equal(Object.prototype.value,undefined);

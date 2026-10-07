@@ -1,42 +1,67 @@
 <!doctype html>
-<html lang="en" data-inkline-theme="dark">
+<html lang="en" data-primer-theme="dark">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Inkline — one design language for web, terminal, and scripts.">
-<title>Inkline / Design system</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Primer — style tokens and CSS type rules.">
+<title>Primer</title>
 <link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg">
-<link rel="stylesheet" href="/dist/tokens.css"><link rel="stylesheet" href="/styles/web.css"><link rel="stylesheet" href="/catalog/catalog.css">
+<link rel="stylesheet" href="/dist/tokens.css">
+<link rel="stylesheet" href="/styles/type.css">
+<link rel="stylesheet" href="/catalog/catalog.css">
 </head>
-<body class="il-root">
+<body class="primer">
 <a class="skip" href="#main">Skip to content</a>
 <div class="shell">
-<aside class="sidebar" aria-label="Design system navigation">
-<a href="#overview" class="brand" aria-label="Inkline home"><svg class="brand-logo" viewBox="0 0 118 251" aria-hidden="true" focusable="false"><use href="/assets/brand/inkline-mark.svg#mark"/></svg>inkline<span class="version">0.1</span></a>
-<p class="sidebar-caption">DESIGN SYSTEM</p>
-<nav><a href="#overview">Overview <span>01</span></a><a href="#foundations">Foundations <span>02</span></a><a href="#components">Components <span>03</span></a><a href="#terminal">Terminal <span>04</span></a><a href="#adoption">Get started <span>05</span></a></nav>
-<div class="sidebar-bottom"><span class="dot"></span> Web · Terminal · Scripts<p>A common language.<br>A character of its own.</p></div>
+<aside class="sidebar">
+<a class="brand" href="#overview"><svg class="brand-logo" viewBox="0 0 118 251" aria-hidden="true" focusable="false"><use href="/assets/brand/primer-mark.svg#mark"/></svg>primer</a>
+<nav aria-label="Primer">
+<a href="#overview">Overview</a>
+<a href="#color">Color</a>
+<a href="#type">Type</a>
+<a href="#space">Space</a>
+</nav>
 </aside>
 <main id="main">
-<header class="topbar"><span>Library / <strong>Overview</strong></span><button id="theme-toggle" class="il-button il-button--secondary" type="button">Switch to light</button></header>
-<section id="overview" class="hero">
-<div class="eyebrow"><span class="dot"></span> INKLINE DESIGN SYSTEM</div>
-<h1>One language.<br><span>Every surface.</span></h1>
-<p class="hero-copy">From a quiet command line to a rich interface.<br>A shared foundation for everything you build.</p>
-<div class="il-row"><a class="il-button" href="#components">Explore the library <span aria-hidden="true">↗</span></a><a class="text-link" href="#terminal">Meet the terminal <span aria-hidden="true">→</span></a></div>
-<div class="stats"><div><strong id="token-count">—</strong><span>Shared tokens</span></div><div><strong>02</strong><span>Adaptive themes</span></div><div><strong>03</strong><span>Connected surfaces</span></div></div>
+<header class="topbar">
+<span>Tokens / <strong>Type</strong></span>
+<button id="theme-toggle" type="button">Switch to light</button>
+</header>
+<section id="overview">
+<p class="primer-small primer-muted">PRIMER</p>
+<h1>Tokens and type.</h1>
+<p class="lede primer-muted">Sand, one brown accent, and Outfit. Apps own every component.</p>
+<p class="primer-small primer-muted"><strong id="token-count">—</strong> tokens · dark and light</p>
 </section>
-<section id="foundations"><div class="section-heading"><div><p class="eyebrow">01 / FOUNDATIONS</p><h2>The underlying rhythm.</h2></div><p>Semantic choices, shared everywhere.</p></div>
-<div class="foundation-grid"><article class="il-card"><div class="card-heading"><h3>Color language</h3><span class="tag">LIVE THEME</span></div><p class="muted">Names describe purpose. Palettes can change.</p><div id="swatches" class="swatches"></div></article><article class="il-card typography"><div class="card-heading"><h3>Type & space</h3><span class="tag">FOUNDATION</span></div><div class="type-display">Aa<span>→</span></div><p>Clear prose. Precise commands.</p><code class="mono-sample">inkline build --theme dark</code><div id="spacing" class="spacing"></div></article></div>
+<section id="color">
+<h2>Color</h2>
+<p class="primer-small primer-muted">Names are roles. The app applies them.</p>
+<div id="swatches" class="swatches"></div>
 </section>
-<section id="components"><div class="section-heading"><div><p class="eyebrow">02 / COMPONENTS</p><h2>Small pieces. Familiar patterns.</h2></div><p>Native HTML, ready to compose.</p></div>
-<div class="component-grid"><article class="il-card"><div class="card-heading"><h3>Actions</h3><span class="tag">BUTTON</span></div><div id="buttons" class="il-row demo-space"></div><div class="il-row"><button class="il-button il-button--secondary" disabled>Unavailable</button><button class="il-button il-button--ghost" aria-busy="true" disabled>Saving…</button></div><p class="muted small">Visible focus. Clear intent. Honest states.</p></article>
-<article class="il-card"><div class="card-heading"><h3>Inputs</h3><span class="tag">FIELD</span></div><form id="workspace-form" class="il-stack demo-space"><div id="workspace-field"></div><div class="il-row"><input class="il-checkbox" id="notifications" type="checkbox" checked><label for="notifications">Show meaningful updates</label></div><button class="il-button il-button--secondary" type="submit">Create workspace</button></form><div id="form-feedback" aria-live="polite"></div></article>
-<article class="il-card"><div class="card-heading"><h3>A shared vocabulary</h3><span class="tag">STATUS</span></div><div id="badges" class="il-row demo-space"></div><div id="alerts" class="il-stack"></div></article>
-<article class="il-card"><div class="card-heading"><h3>Content & confirmation</h3><span class="tag">TABS / DIALOG</span></div><div id="tabs" class="demo-space"></div><button id="open-dialog" class="il-button il-button--secondary" type="button">Preview confirmation</button><p id="dialog-feedback" class="muted small" role="status"></p></article></div>
-<article class="il-card table-card"><div class="card-heading"><h3>Workspace activity</h3><span class="tag">TABLE / PROGRESS</span></div><div class="il-table-wrap"><table class="il-table"><caption>Example tasks using the same status language as the terminal.</caption><thead><tr><th scope="col">Task</th><th scope="col">Surface</th><th scope="col">Status</th><th scope="col">Duration</th></tr></thead><tbody><tr><th scope="row">Build tokens</th><td>Shared</td><td><span class="il-badge il-status--success">Ready</span></td><td>24 ms</td></tr><tr><th scope="row">Validate contrast</th><td>Web</td><td><span class="il-badge il-status--success">Passed</span></td><td>12 ms</td></tr><tr><th scope="row">Connect Supernova</th><td>Integration</td><td><span class="il-badge il-status--warning">Not connected</span></td><td>—</td></tr></tbody></table></div><div class="progress-row"><label for="build-progress">Example build</label><progress id="build-progress" class="il-progress" value="75" max="100">75%</progress><span>75%</span></div></article>
+<section id="type">
+<h2>Type</h2>
+<p class="primer-display">Display</p>
+<h2>Heading</h2>
+<h3>Title</h3>
+<p>Body copy is 16px Outfit. Hierarchy is size and weight.</p>
+<p class="primer-small primer-muted">Small muted text for metadata.</p>
+<p class="primer-small primer-subtle">Subtle text for hints.</p>
+<p class="primer-mono">primer build --theme dark</p>
+<p>
+<span class="primer-accent">Accent</span>
+<span class="primer-success">Success</span>
+<span class="primer-warning">Warning</span>
+<span class="primer-error">Error</span>
+<span class="primer-info">Info</span>
+</p>
 </section>
-<section id="terminal"><div class="section-heading"><div><p class="eyebrow">03 / TERMINAL</p><h2>The same voice, in a different room.</h2></div><p>Color is an enhancement. Meaning stays.</p></div><div class="terminal-layout"><div class="terminal-window"><div class="terminal-title"><span class="window-dots" aria-hidden="true">● ● ●</span><span>inkline / terminal preview</span><select id="terminal-mode" class="il-select" aria-label="Terminal preview mode"><option value="unicode">Unicode</option><option value="ascii">ASCII / plain</option></select></div><pre id="terminal-output" aria-label="Terminal preview"></pre></div><div class="terminal-notes"><span class="tag">BUILT FOR CONSTRAINTS</span><h3>Less space.<br>Same clarity.</h3><p>Shared status colors. Explicit labels. Predictable output when the terminal gets narrow—or color disappears.</p><ul><li>Truecolor, 256 & 16-color adapters</li><li>NO_COLOR & redirected output</li><li>Unicode with ASCII alternatives</li><li>JSON themes for any TUI framework</li></ul></div></div></section>
-<section id="adoption"><div class="section-heading"><div><p class="eyebrow">04 / GET STARTED</p><h2>Make it yours.</h2></div><p>Change the source. Every surface follows.</p></div><div class="adoption-grid"><article class="il-card"><h3>01 / Set your palette</h3><p>Edit <code class="il-code">tokens/source.json</code>, then run <code class="il-code">npm run build</code>. DTCG tokens power both themes.</p></article><article class="il-card"><h3>02 / Choose a surface</h3><p>Import the web styles and native DOM components, use the Node terminal adapter, or load the resolved JSON in your TUI.</p></article><article class="il-card"><h3>03 / Connect Supernova</h3><p>Tokens Studio export and CLI mapping are included. Add your account credentials, then validate the sync with a dry run.</p><a class="text-link" href="/docs/supernova.md">Read the integration guide ↗</a></article></div></section>
-<footer><a class="brand" href="#overview"><svg class="brand-logo" viewBox="0 0 118 251" aria-hidden="true" focusable="false"><use href="/assets/brand/inkline-mark.svg#mark"/></svg>inkline<span class="version">0.1</span></a><span>Shared foundations. Individual expression.</span><a class="text-link" href="/docs/design-principles.md">Design principles ↗</a></footer>
-</main></div><script type="module" src="/catalog/catalog.mjs"></script>
-</body></html>
+<section id="space">
+<h2>Space</h2>
+<p class="primer-small primer-muted">4px steps. Use the variables in app CSS.</p>
+<div id="spacing" class="spacing"></div>
+</section>
+</main>
+</div>
+<script type="module" src="/catalog/catalog.mjs"></script>
+</body>
+</html>

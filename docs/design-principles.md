@@ -1,48 +1,46 @@
 # Design principles
 
-## One meaning, several expressions
+Primer is a token set and a type stylesheet. Apps build their own components. Nothing here is a shared button, list, dialog, or layout.
 
-Inkline shares semantic roles, language, states, and interaction intent. Web pixels and terminal cells have separate layouts. A web dialog and a terminal confirmation serve the same purpose without sharing markup or input mechanics.
+Dark is the identity. Light mode uses the same roles.
 
-The identity borrows ink, feathers, quiet motion, and watchfulness from the raven direction. The Inkline sub-brand uses the Splitquill mark: two offset feather forms around a shared spine. Its angular geometry connects raven imagery with a common design foundation. The parent raven identity remains separate.
+Three brand choices live in the tokens:
 
-## Foundations
+- **Sand** neutrals for canvas, text, and borders.
+- **Brown** as the only accent.
+- **Outfit** for prose. Mono is for code, shortcuts, and figures.
 
-- **Color:** `canvas`, `surface`, and `raised` describe backgrounds. `text`, `muted`, and `subtle` describe readable foregrounds. `accent`, `accentStrong`, and `onAccent` describe primary actions. `border` and `focus` describe controls. Status roles are `success`, `warning`, `error`, and `info`.
-- **Space:** web spacing is 0/4/8/12/16/24/32/48/64 px. Terminal spacing is 1/2/4 cells; pixel space is never blindly converted into cells.
-- **Typography:** a system sans stack for prose and a system monospace stack for commands. No downloaded font is required. The `Inter` preference is used only if already installed.
-- **Shape:** restrained 4/8/12 px radii and pills for badges. Terminal borders use character decoration with ASCII alternatives.
-- **Motion:** 120/200 ms for feedback. Reduced-motion mode removes animation and transition.
-- **Themes:** dark is the default; light supplies the same semantic contract. Avoid attaching meaning to literal palette names.
+Do not add a second hue, a purple or blue gradient, or a serif.
 
-## Status and language
+## Color
 
-| Intent | Web | Terminal/scripts |
-| --- | --- | --- |
-| Success | Success badge or confirmation | `SUCCESS` plus check/plus |
-| Warning | Warning text and a useful next action | `WARNING` plus `!` |
-| Error | Field-level error or actionable alert | `ERROR` plus cross/x; nonzero exit code belongs to the app |
-| Info | Context or neutral feedback | `INFO` plus `i` |
-| Busy | Disabled action with `aria-busy`; progress | Progress line; interactive redraw only on a TTY |
-| Empty | Explain what belongs here and offer an action | An explicit “No items” message |
+| Role | Use |
+| --- | --- |
+| `canvas`, `surface` | Page background. In dark mode they are the same step. |
+| `raised` | A slightly lifted neutral for the app to use where it needs one. |
+| `text`, `muted`, `subtle` | Readable foregrounds. Size and weight carry hierarchy. `muted` is for secondary copy. |
+| `accent`, `accentStrong` | Accent-colored text. |
+| `accentFill`, `accentFillHover`, `onAccent` | A brown fill and the white label that clears 4.5:1 on it. The app applies these; Primer does not draw the control. |
+| `border` | A boundary that clears 3:1. |
+| `borderSubtle` | A hairline. Not a focus color. |
+| `success`, `warning`, `error`, `info` | Status text colors. |
+| `dangerFill` | A red fill whose white label clears 4.5:1. |
+| `focus` | A 2px solid focus color. No glow. |
 
-Prefer “Create project,” “Save changes,” and “Delete workspace” to ambiguous verbs. State what happened, then the next useful action. Never imply successful remote work when a connection is missing. Live regions announce new outcomes, not every static card.
+`accentFill` is `#976E4D`, darker than `#AD7F58`, so white text clears 4.5:1. Accent text in dark mode is `#DBB594`. Subtle text is `#86857D`. Hairline `#2A2A28` is `borderSubtle`.
 
-## Keyboard and navigation
+Use the brown rarely. Do not paint large regions with the accent fill.
 
-Web tab order follows document order. Horizontal tabs support arrows and Home/End. Escape dismisses a modal; focus returns to its trigger. TUI apps should offer an obvious help action, consistent navigation keys, a visible selection, and a predictable escape/back action. Specific keybindings belong to the host framework; do not override shell or screen-reader conventions globally.
+## Type
 
-## Components and parity
+Outfit. Display is weight 800 with tracking `-0.03em`. Body is 16px, weight 400, line height 1.5. Small text is 13px. Mono uses the system mono stack. Figures in columns use tabular numerals, which `.primer` sets.
 
-| Pattern | Web implementation | Terminal implementation |
-| --- | --- | --- |
-| Action | Button helper and CSS | Application keybinding or prompt; use shared action language |
-| Field | Label, help, validation helper | Host TUI input; same label and validation wording |
-| Status | Badge and alert helpers | `status()` with explicit text |
-| Container | Card | `panel()` |
-| Data | Semantic HTML table | Width-constrained `table()` |
-| Progress | Labeled native `<progress>` | `progress()` string |
-| Sections | Keyboard tabs helper | Host TUI tabs/list; shared labels |
-| Confirmation | Native dialog helper | Host prompt; explicit default and cancellation |
+## Space, shape, motion
 
-Inkline supplies styling and stateless terminal renderers. It does not replace a TUI framework's event loop, input editor, focus model, or screen management.
+- **Space:** 4/8/12/16/24/32/48/64 px. Terminal spacing stays in cells.
+- **Radius:** 4px, 6px, 12px, and a pill. The app decides which control uses which.
+- **Motion:** 120ms and 160ms. Reduced motion removes animation in `.primer`.
+
+## What Primer does not include
+
+Components, patterns, and screen layouts belong to the app. Primer does not render a shell, a list, or a dialog. Terminal and script adapters read the same color tokens when you want styled text output. They are not UI components.

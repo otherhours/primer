@@ -9,7 +9,7 @@ References:
 
 ## Authoring
 
-Primitive tokens live in `global`; semantic theme roles live in `dark` and `light`. These group names and how Inkline combines them are application conventions. They do not claim implementation of the separate DTCG Resolver Module for theme contexts.
+Primitive tokens live in `global`; semantic theme roles live in `dark` and `light`. These group names and how Primer combines them are application conventions. They do not claim implementation of the separate DTCG Resolver Module for theme contexts.
 
 A token has `$value` and a type declared with `$type`, inherited from a parent group, or inferred from a whole-token alias. `$description`, `$deprecated`, and `$extensions` are preserved in the DTCG output.
 
@@ -41,19 +41,19 @@ A token has `$value` and a type declared with `$type`, inherited from a parent g
 }
 ```
 
-This fragment illustrates the syntax; a full Inkline source also requires `light` and the terminal symbol extension.
+This fragment illustrates the syntax; a full Primer source also requires `light` and the terminal symbol extension.
 
-Colors use normalized red/green/blue components from 0 to 1. Divide an 8-bit RGB channel by 255; `[196/255, 181/255, 253/255]` corresponds to `#c4b5fd` (JSON needs the evaluated numbers, not expressions). Components are authoritative. The optional six-digit `hex` fallback must agree with the components or the build fails. Fully opaque colors may omit `alpha`; Inkline's current terminal contract requires opacity 1.
+Colors use normalized red/green/blue components from 0 to 1. Divide an 8-bit RGB channel by 255; `[196/255, 181/255, 253/255]` corresponds to `#c4b5fd` (JSON needs the evaluated numbers, not expressions). Components are authoritative. The optional six-digit `hex` fallback must agree with the components or the build fails. Fully opaque colors may omit `alpha`; Primer's current terminal contract requires opacity 1.
 
 Dimensions use `{ "value": 4, "unit": "px" }` or `rem`. Durations use `ms` or `s`. Font families are a single name or an ordered array. Font weights are numeric (1–1000) or supported DTCG weight names. Cubic Bézier values are four numbers; terminal cell sizes and widths use `number`.
 
 ## References and validation
 
-Whole-token aliases are fully qualified: `{global.palette.violet.300}`. The compiler also supports chained aliases, inherited group types, group `$root` tokens, local JSON Pointers via `$ref`, and property-level references inside structured values.
+Whole-token aliases are fully qualified: `{global.palette.brown.300}`. The compiler also supports chained aliases, inherited group types, group `$root` tokens, local JSON Pointers via `$ref`, and property-level references inside structured values.
 
 ```json
 {
-  "accent": { "$type": "color", "$ref": "#/global/palette/violet/300/$value" },
+  "accent": { "$type": "color", "$ref": "#/global/palette/brown/300/$value" },
   "gap": {
     "$type": "dimension",
     "$value": {
@@ -68,14 +68,14 @@ The compiler rejects cycles, missing paths, incompatible whole-token types, inva
 
 ## Supported scope
 
-The source follows DTCG syntax. Inkline's compiler is a deliberately scoped translation tool, not a complete DTCG implementation or a conformance-certified tool. It supports the types used by this system: `color`, `dimension`, `fontFamily`, `fontWeight`, `duration`, `cubicBezier`, and `number`.
+The source follows DTCG syntax. Primer's compiler is a deliberately scoped translation tool, not a complete DTCG implementation or a conformance-certified tool. It supports the types used by this system: `color`, `dimension`, `fontFamily`, `fontWeight`, `duration`, `cubicBezier`, and `number`.
 
 Current output limits:
 
 - Only opaque sRGB colors are translated. Other color spaces, `none` components, and alpha below 1 fail explicitly; they are not silently flattened or approximated.
 - Composite types such as shadows, gradients, borders and typography require future transforms and currently fail explicitly.
 - Group `$extends` and external-file references are not implemented. Local JSON Pointers are supported.
-- Theme composition uses Inkline's `global` plus `dark`/`light` groups, rather than a DTCG resolver document.
+- Theme composition uses Primer's `global` plus `dark`/`light` groups, rather than a DTCG resolver document.
 
 ## Terminal extensions
 
@@ -83,7 +83,7 @@ Arbitrary symbol strings are not standard token types. They live in the source's
 
 ```json
 "$extensions": {
-  "io.inkline.terminalSymbols": {
+  "io.primer.terminalSymbols": {
     "terminal.symbols.success": "✓",
     "terminal.symbols.warning": "!",
     "terminal.symbols.error": "×",
@@ -98,7 +98,7 @@ The application adapters still receive these established dotted keys. Their six 
 
 ## Outputs
 
-- `tokens.css`: CSS custom properties named `--il-` plus kebab-case paths. Same-set/global curly aliases remain CSS variable references. Property pointers and cross-theme references are resolved during the build.
+- `tokens.css`: CSS custom properties named `--primer-` plus kebab-case paths. Same-set/global curly aliases remain CSS variable references. Property pointers and cross-theme references are resolved during the build.
 - `themes.json`: `dark` and `light` objects with existing dotted keys and resolved app-facing values. Colors become six-digit hex; dimensions/durations become unit strings; font stacks become CSS strings; terminal cells remain numbers.
 - `tokens.dtcg.json`: a serialized copy of the canonical source, retaining structured values, aliases, metadata and extensions.
 - `tokens-studio.json`: a generated legacy `type`/`value` compatibility document with global/dark/light sets, aliases, `$themes` and token ordering. Dimension roles map to Tokens Studio types as needed. Use this for the existing Supernova CLI integration.

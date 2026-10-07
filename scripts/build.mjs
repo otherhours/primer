@@ -4,7 +4,7 @@ import path from 'node:path';
 import {flatten, resolve, tokenReference, colorHex, fontWeights} from './dtcg.mjs';
 export {flatten, resolve} from './dtcg.mjs';
 export const root = fileURLToPath(new URL('../', import.meta.url));
-export const cssName = name => '--il-' + name.replace(/(?:^|\.)\$root$/, match => match.startsWith('.') ? '' : 'root').replaceAll('.', '-').replace(/[A-Z]/g, c => '-'+c.toLowerCase()).replace(/[^a-z0-9_-]/giu, c => `-u${c.codePointAt(0).toString(16)}-`);
+export const cssName = name => '--primer-' + name.replace(/(?:^|\.)\$root$/, match => match.startsWith('.') ? '' : 'root').replaceAll('.', '-').replace(/[A-Z]/g, c => '-'+c.toLowerCase()).replace(/[^a-z0-9_-]/giu, c => `-u${c.codePointAt(0).toString(16)}-`);
 const sets = ['global','dark','light'];
 const genericFonts = new Set(['serif','sans-serif','monospace','cursive','fantasy','system-ui','ui-serif','ui-sans-serif','ui-monospace','ui-rounded','emoji','math','fangsong']);
 function fontStack(value) {return (Array.isArray(value) ? value : [value]).map(family => genericFonts.has(family) || /^[a-zA-Z_][\w]*$/.test(family) ? family : JSON.stringify(family)).join(', ');}
@@ -32,10 +32,10 @@ function studioType(name, type) {
 }
 export function compile(source) {
   for (const name of sets) if (!source[name]) throw new Error(`Missing token set: ${name}`);
-  if (Object.keys(source).some(key => !key.startsWith('$') && !sets.includes(key))) throw new Error('Inkline currently supports global, dark and light token groups only.');
+  if (Object.keys(source).some(key => !key.startsWith('$') && !sets.includes(key))) throw new Error('Primer currently supports global, dark and light token groups only.');
   const tokens = flatten(source);
   const resolved = resolve(source);
-  const symbols = source.$extensions?.['io.inkline.terminalSymbols'];
+  const symbols = source.$extensions?.['io.primer.terminalSymbols'] ?? source.$extensions?.['io.inkline.terminalSymbols'];
   if (!symbols || typeof symbols !== 'object' || Array.isArray(symbols)) throw new Error('Missing terminal symbol extension.');
   for (const key of ['success','warning','error','info','progress','empty']) {
     const value = symbols[`terminal.symbols.${key}`];
@@ -68,8 +68,8 @@ export function compile(source) {
     }).join('\n');
   }
   let css = '/* Generated from DTCG tokens/source.json. Run npm run build. */\n:root {\n'+declarations('global')+'\n}\n';
-  css += ':root, [data-inkline-theme="dark"] {\n  color-scheme: dark;\n'+declarations('dark')+'\n}\n';
-  css += '[data-inkline-theme="light"] {\n  color-scheme: light;\n'+declarations('light')+'\n}\n';
+  css += ':root, [data-primer-theme="dark"] {\n  color-scheme: dark;\n'+declarations('dark')+'\n}\n';
+  css += '[data-primer-theme="light"] {\n  color-scheme: light;\n'+declarations('light')+'\n}\n';
   const studio = Object.fromEntries(sets.map(set=>[set,{}]));
   for (const set of sets) for (const [name,t] of Object.entries(grouped[set])) {
     const ref = tokenReference(t.$value);
