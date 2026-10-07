@@ -4,10 +4,10 @@ Checked locally on October 5, 2026.
 
 | Requirement | Evidence |
 | --- | --- |
-| Shared editable foundations | 81 tokens per theme in `tokens/source.json`; deterministic compilation to CSS, resolved JSON, Tokens Studio and DTCG |
+| Shared editable foundations | Sand/brown product tokens in `tokens/source.json` (89 resolved values per theme, including fill and hairline roles); deterministic compilation to CSS, resolved JSON, Tokens Studio and DTCG |
 | Theme/custom palette propagation | Node tests modify a primitive and assert updated semantic values and exports |
 | Readable light/dark palettes | Both themes pass 4.5:1 text/button and 3:1 boundary/focus checks |
-| Web component behavior | 11 real-browser checks pass at `/tests/web.html` |
+| Web component behavior | 13 real-browser checks pass at `/tests/web.html`, including lists, shortcut chips, empty states, and menus |
 | User-facing interactions | Catalog tested for theme switching, short-name error/correction, keyboard arrows/End, dialog confirmation/Escape, focus return, ASCII preview |
 | Responsive catalog | 1440px desktop and 390px mobile; document width equals viewport width at both sizes |
 | Terminal modes and width | 32 Node tests pass overall, including NO_COLOR, forced depth, redirected output, sanitization, grapheme/CJK truncation and 8/16/32/80-column rendering |

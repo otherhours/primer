@@ -1,48 +1,65 @@
 # Design principles
 
-## One meaning, several expressions
+The product this system is for is a tool: dense, fast, keyboard-driven, and calm. Dark is the identity. Light mode uses the same roles and does not invent a second personality.
 
-Inkline shares semantic roles, language, states, and interaction intent. Web pixels and terminal cells have separate layouts. A web dialog and a terminal confirmation serve the same purpose without sharing markup or input mechanics.
+Brand is three choices, stored as tokens:
 
-The identity borrows ink, feathers, quiet motion, and watchfulness from the raven direction. The Inkline sub-brand uses the Splitquill mark: two offset feather forms around a shared spine. Its angular geometry connects raven imagery with a common design foundation. The parent raven identity remains separate.
+- **Sand** neutrals for canvas, text, hairlines, and hover fills.
+- **Brown** as the only accent. It marks the primary action, the selected row, and keyboard focus.
+- **Outfit** for everything except shortcuts, code, and numeric tables, which use the mono stack.
 
-## Foundations
+Do not add a second hue, a purple or blue gradient, or a serif.
 
-- **Color:** `canvas`, `surface`, and `raised` describe backgrounds. `text`, `muted`, and `subtle` describe readable foregrounds. `accent`, `accentStrong`, and `onAccent` describe primary actions. `border` and `focus` describe controls. Status roles are `success`, `warning`, `error`, and `info`.
-- **Space:** web spacing is 0/4/8/12/16/24/32/48/64 px. Terminal spacing is 1/2/4 cells; pixel space is never blindly converted into cells.
-- **Typography:** a system sans stack for prose and a system monospace stack for commands. No downloaded font is required. The `Inter` preference is used only if already installed.
-- **Shape:** restrained 4/8/12 px radii and pills for badges. Terminal borders use character decoration with ASCII alternatives.
-- **Motion:** 120/200 ms for feedback. Reduced-motion mode removes animation and transition.
-- **Themes:** dark is the default; light supplies the same semantic contract. Avoid attaching meaning to literal palette names.
+## Color
 
-## Status and language
+| Role | Use |
+| --- | --- |
+| `canvas`, `surface` | Page and cards. In dark mode they are the same step. A hairline separates them. |
+| `raised` | Hover fills and compact raised rows. Not a drop shadow. |
+| `text`, `muted`, `subtle` | Readable foregrounds. Hierarchy is weight and size first; only secondary copy shifts to `muted`. |
+| `accent`, `accentStrong` | Accent-colored **text** on a dark or light surface. |
+| `accentFill`, `accentFillHover`, `onAccent` | The primary button. Fill is brown. Label is white. |
+| `border` | Control boundaries. These clear 3:1. |
+| `borderSubtle` | Hairlines on cards, lists, and shells. These are separators, not focus rings. |
+| `success`, `warning`, `error`, `info` | Status text. |
+| `dangerFill` | Destructive button fill, with white `onAccent`. |
+| `focus` | A 2px solid ring. No glow. |
 
-| Intent | Web | Terminal/scripts |
+The published brown fill `#AD7F58` with white text is about 3.5:1, under the 4.5:1 bar this system enforces for button labels. `accentFill` is `#976E4D` so white text clears 4.5:1. Accent text stays the lighter brown (`#DBB594` in dark mode). Subtle text is `#86857D` rather than `#7C7B74`, which sits just under 4.5:1 on the canvas. Hairline `#2A2A28` is `borderSubtle`; control borders are a stronger sand step.
+
+Treat brown as rare. One primary action per surface. Do not paint large regions with the accent fill.
+
+## Space, type, shape, motion
+
+- **Space:** 4/8/12/16/24/32/48/64 px. Product screens rarely need more than 32px inside a column. Terminal spacing stays in cells and is not a pixel conversion.
+- **Type:** Outfit, with display weight 800 and tracking `-0.03em` for the largest titles. Body is 16px / 400 / 1.5. Mono chips and figure columns use tabular numerals.
+- **Shape:** buttons and inputs are 4px (`radius.small`) and 40px tall. Compact rows are 32px. Cards are 6px (`radius.medium`). Badges and key chips use the same 4px corner, not a full pill.
+- **Motion:** 120ms and 160ms, transform and opacity, standard ease. Nothing longer than 300ms. Reduced motion removes transitions.
+- **Elevation:** pages and cards are flat. Dialogs, menus, and toasts get a hairline plus a layered shadow. The scrim is a dark translucent layer without blur.
+
+## Layout
+
+The app frame is a 240px sidebar, a fluid main column, and an optional 320px detail rail. Below 960px the rail collapses. Below 720px the sidebar collapses behind a toggle. Lists stay lists on small screens; they do not turn into cards.
+
+## Language and status
+
+Prefer “Add company,” “Save changes,” and “Delete Harbor & Co” to vague verbs. State the outcome, then the next action. Never imply a remote filing succeeded when the app has only updated local state.
+
+| Intent | Web | Terminal and scripts |
 | --- | --- | --- |
-| Success | Success badge or confirmation | `SUCCESS` plus check/plus |
-| Warning | Warning text and a useful next action | `WARNING` plus `!` |
-| Error | Field-level error or actionable alert | `ERROR` plus cross/x; nonzero exit code belongs to the app |
-| Info | Context or neutral feedback | `INFO` plus `i` |
-| Busy | Disabled action with `aria-busy`; progress | Progress line; interactive redraw only on a TTY |
-| Empty | Explain what belongs here and offer an action | An explicit “No items” message |
+| Success | Badge or confirmation | `SUCCESS` plus check |
+| Warning | Warning text and a next action | `WARNING` plus `!` |
+| Error | Field error or alert | `ERROR` plus cross; the app owns the exit code |
+| Info | Context | `INFO` plus `i` |
+| Busy | Disabled control with `aria-busy` and a label such as “Saving…” | Progress line |
+| Empty | What is missing, and one action | An explicit “No items” line |
 
-Prefer “Create project,” “Save changes,” and “Delete workspace” to ambiguous verbs. State what happened, then the next useful action. Never imply successful remote work when a connection is missing. Live regions announce new outcomes, not every static card.
+Color does not carry status alone. Live regions announce new outcomes, not static cards.
 
-## Keyboard and navigation
+## Keyboard
 
-Web tab order follows document order. Horizontal tabs support arrows and Home/End. Escape dismisses a modal; focus returns to its trigger. TUI apps should offer an obvious help action, consistent navigation keys, a visible selection, and a predictable escape/back action. Specific keybindings belong to the host framework; do not override shell or screen-reader conventions globally.
+Tab order follows the document. Horizontal tabs use arrows and Home/End. Lists do the same vertically. Escape dismisses a dialog or menu and returns focus to the control that opened it. Show shortcuts as mono chips next to the action. The host app owns the key binding.
 
-## Components and parity
+## What the system does not do
 
-| Pattern | Web implementation | Terminal implementation |
-| --- | --- | --- |
-| Action | Button helper and CSS | Application keybinding or prompt; use shared action language |
-| Field | Label, help, validation helper | Host TUI input; same label and validation wording |
-| Status | Badge and alert helpers | `status()` with explicit text |
-| Container | Card | `panel()` |
-| Data | Semantic HTML table | Width-constrained `table()` |
-| Progress | Labeled native `<progress>` | `progress()` string |
-| Sections | Keyboard tabs helper | Host TUI tabs/list; shared labels |
-| Confirmation | Native dialog helper | Host prompt; explicit default and cancellation |
-
-Inkline supplies styling and stateless terminal renderers. It does not replace a TUI framework's event loop, input editor, focus model, or screen management.
+Inkline supplies tokens, opt-in styles, and stateless DOM helpers. It does not file accounts, store data, or replace a framework. React, Solid, Vue, or server-rendered markup can use the same class names. The helpers are a vanilla adapter, not a required runtime.

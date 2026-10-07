@@ -49,11 +49,11 @@ Dimensions use `{ "value": 4, "unit": "px" }` or `rem`. Durations use `ms` or `s
 
 ## References and validation
 
-Whole-token aliases are fully qualified: `{global.palette.violet.300}`. The compiler also supports chained aliases, inherited group types, group `$root` tokens, local JSON Pointers via `$ref`, and property-level references inside structured values.
+Whole-token aliases are fully qualified: `{global.palette.brown.300}`. The compiler also supports chained aliases, inherited group types, group `$root` tokens, local JSON Pointers via `$ref`, and property-level references inside structured values.
 
 ```json
 {
-  "accent": { "$type": "color", "$ref": "#/global/palette/violet/300/$value" },
+  "accent": { "$type": "color", "$ref": "#/global/palette/brown/300/$value" },
   "gap": {
     "$type": "dimension",
     "$value": {

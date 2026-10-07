@@ -4,7 +4,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root = fileURLToPath(new URL('../',import.meta.url));
 const port = Number(process.env.PORT || 4321);
-const mime = {'.html':'text/html','.css':'text/css','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.md':'text/plain'};
+const mime = {'.html':'text/html','.css':'text/css','.mjs':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.md':'text/plain','.woff2':'font/woff2'};
 http.createServer(async(req,res)=> {
   try {
     const pathname = decodeURIComponent(new URL(req.url,'http://localhost').pathname);

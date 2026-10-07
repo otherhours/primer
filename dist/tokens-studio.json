@@ -1,112 +1,120 @@
 {
   "global": {
     "palette": {
-      "ink": {
+      "sand": {
+        "25": {
+          "type": "color",
+          "value": "#eeeeec"
+        },
         "50": {
           "type": "color",
-          "value": "#f7f9fc"
+          "value": "#f7f6f3"
         },
         "100": {
           "type": "color",
-          "value": "#ecf0f5"
+          "value": "#eeede7"
         },
         "200": {
           "type": "color",
-          "value": "#d9e0e9"
+          "value": "#e4e2db"
         },
         "300": {
           "type": "color",
-          "value": "#b8c3d1"
+          "value": "#b5b3ad"
         },
         "400": {
           "type": "color",
-          "value": "#8b9bb0"
+          "value": "#86857d"
         },
         "500": {
           "type": "color",
-          "value": "#697a91"
+          "value": "#6a6962"
         },
         "600": {
           "type": "color",
-          "value": "#52627a"
-        },
-        "700": {
-          "type": "color",
-          "value": "#3c485c"
+          "value": "#5c5a54"
         },
         "800": {
           "type": "color",
-          "value": "#252d3b"
+          "value": "#1c1b19"
         },
-        "900": {
+        "850": {
           "type": "color",
-          "value": "#191e29"
+          "value": "#2a2a28"
         },
         "950": {
           "type": "color",
-          "value": "#10131a"
+          "value": "#111110"
         }
       },
-      "violet": {
+      "brown": {
         "300": {
           "type": "color",
-          "value": "#c4b5fd"
+          "value": "#dbb594"
         },
         "400": {
           "type": "color",
-          "value": "#aa94f5"
+          "value": "#e7cdb6"
         },
-        "500": {
+        "600": {
           "type": "color",
-          "value": "#8965e8"
+          "value": "#976e4d"
         },
         "700": {
           "type": "color",
-          "value": "#6336bc"
+          "value": "#815c40"
         },
         "800": {
           "type": "color",
-          "value": "#4e2997"
+          "value": "#6b4a32"
+        },
+        "900": {
+          "type": "color",
+          "value": "#543a27"
         }
       },
-      "mint": {
+      "green": {
         "300": {
           "type": "color",
-          "value": "#9be1c4"
+          "value": "#6a9f75"
         },
         "700": {
           "type": "color",
-          "value": "#196849"
+          "value": "#1b5e3a"
         }
       },
       "amber": {
         "300": {
           "type": "color",
-          "value": "#f3cd83"
+          "value": "#b8933c"
         },
         "700": {
           "type": "color",
-          "value": "#815714"
+          "value": "#7a5610"
         }
       },
-      "rose": {
+      "red": {
         "300": {
           "type": "color",
-          "value": "#ffa4b4"
+          "value": "#e7a3a3"
         },
         "700": {
           "type": "color",
-          "value": "#a12848"
+          "value": "#8a3030"
+        },
+        "800": {
+          "type": "color",
+          "value": "#8a3e3e"
         }
       },
       "blue": {
         "300": {
           "type": "color",
-          "value": "#9acafa"
+          "value": "#5e9ea3"
         },
         "700": {
           "type": "color",
-          "value": "#235c98"
+          "value": "#1a5960"
         }
       },
       "white": {
@@ -159,7 +167,7 @@
       },
       "medium": {
         "type": "borderRadius",
-        "value": "8px"
+        "value": "6px"
       },
       "large": {
         "type": "borderRadius",
@@ -173,20 +181,20 @@
     "font": {
       "body": {
         "type": "fontFamilies",
-        "value": "Inter, ui-sans-serif, system-ui, sans-serif"
+        "value": "Outfit, ui-sans-serif, system-ui, sans-serif"
       },
       "mono": {
         "type": "fontFamilies",
-        "value": "\"SFMono-Regular\", Consolas, \"Liberation Mono\", monospace"
+        "value": "ui-monospace, \"SFMono-Regular\", \"SF Mono\", Menlo, Consolas, monospace"
       },
       "size": {
         "small": {
           "type": "fontSizes",
-          "value": "12px"
+          "value": "13px"
         },
         "body": {
           "type": "fontSizes",
-          "value": "14px"
+          "value": "16px"
         },
         "large": {
           "type": "fontSizes",
@@ -194,11 +202,11 @@
         },
         "heading": {
           "type": "fontSizes",
-          "value": "28px"
+          "value": "24px"
         },
         "display": {
           "type": "fontSizes",
-          "value": "56px"
+          "value": "60px"
         }
       },
       "weight": {
@@ -212,13 +220,17 @@
         },
         "bold": {
           "type": "fontWeights",
-          "value": 650
+          "value": 600
+        },
+        "display": {
+          "type": "fontWeights",
+          "value": 800
         }
       },
       "lineHeight": {
         "body": {
           "type": "number",
-          "value": 1.6
+          "value": 1.5
         },
         "heading": {
           "type": "number",
@@ -233,7 +245,7 @@
       },
       "normal": {
         "type": "duration",
-        "value": "200ms"
+        "value": "160ms"
       },
       "ease": {
         "type": "cubicBezier",
@@ -253,6 +265,10 @@
       "sidebar": {
         "type": "dimension",
         "value": "240px"
+      },
+      "rail": {
+        "type": "dimension",
+        "value": "320px"
       }
     },
     "terminal": {
@@ -312,55 +328,71 @@
     "color": {
       "canvas": {
         "type": "color",
-        "value": "{palette.ink.950}"
+        "value": "{palette.sand.950}"
       },
       "surface": {
         "type": "color",
-        "value": "{palette.ink.900}"
+        "value": "{palette.sand.950}",
+        "description": "Cards and panels. Same tier as the canvas; a hairline border separates them."
       },
       "raised": {
         "type": "color",
-        "value": "{palette.ink.800}"
+        "value": "{palette.sand.800}",
+        "description": "Hover fills and raised rows."
       },
       "text": {
         "type": "color",
-        "value": "{palette.ink.50}"
+        "value": "{palette.sand.25}"
       },
       "muted": {
         "type": "color",
-        "value": "{palette.ink.300}",
+        "value": "{palette.sand.300}",
         "description": "Secondary readable text, never disabled text."
       },
       "subtle": {
         "type": "color",
-        "value": "{palette.ink.400}"
+        "value": "{palette.sand.400}"
       },
       "border": {
         "type": "color",
-        "value": "{palette.ink.500}",
-        "description": "Visible boundaries for controls."
+        "value": "{palette.sand.500}",
+        "description": "Control boundaries. Must clear 3:1 on every surface."
+      },
+      "borderSubtle": {
+        "type": "color",
+        "value": "{palette.sand.850}",
+        "description": "Hairline separators. Not a control boundary."
       },
       "accent": {
         "type": "color",
-        "value": "{palette.violet.300}",
-        "description": "Primary interactive color; use onAccent for foreground."
+        "value": "{palette.brown.300}",
+        "description": "Accent-toned text on dark fills. Rare: selection and quiet actions."
       },
       "accentStrong": {
         "type": "color",
-        "value": "{palette.violet.400}"
+        "value": "{palette.brown.400}"
+      },
+      "accentFill": {
+        "type": "color",
+        "value": "{palette.brown.600}",
+        "description": "Primary action fill. White text. Darkened from brown.9 so labels clear 4.5:1."
+      },
+      "accentFillHover": {
+        "type": "color",
+        "value": "{palette.brown.700}"
       },
       "onAccent": {
         "type": "color",
-        "value": "{palette.ink.950}"
+        "value": "{palette.white}"
       },
       "focus": {
         "type": "color",
-        "value": "{palette.violet.300}",
+        "value": "{palette.brown.300}",
         "description": "Keyboard focus indicator."
       },
       "success": {
         "type": "color",
-        "value": "{palette.mint.300}"
+        "value": "{palette.green.300}"
       },
       "warning": {
         "type": "color",
@@ -368,7 +400,12 @@
       },
       "error": {
         "type": "color",
-        "value": "{palette.rose.300}"
+        "value": "{palette.red.300}"
+      },
+      "dangerFill": {
+        "type": "color",
+        "value": "{palette.red.800}",
+        "description": "Destructive action fill. White text."
       },
       "info": {
         "type": "color",
@@ -380,7 +417,7 @@
     "color": {
       "canvas": {
         "type": "color",
-        "value": "{palette.ink.50}"
+        "value": "{palette.sand.50}"
       },
       "surface": {
         "type": "color",
@@ -388,34 +425,48 @@
       },
       "raised": {
         "type": "color",
-        "value": "{palette.ink.100}"
+        "value": "{palette.sand.100}"
       },
       "text": {
         "type": "color",
-        "value": "{palette.ink.950}"
+        "value": "{palette.sand.950}"
       },
       "muted": {
         "type": "color",
-        "value": "{palette.ink.600}",
+        "value": "{palette.sand.600}",
         "description": "Secondary readable text, never disabled text."
       },
       "subtle": {
         "type": "color",
-        "value": "{palette.ink.600}"
+        "value": "{palette.sand.600}"
       },
       "border": {
         "type": "color",
-        "value": "{palette.ink.600}",
-        "description": "Visible boundaries for controls."
+        "value": "{palette.sand.500}",
+        "description": "Control boundaries. Must clear 3:1 on every surface."
+      },
+      "borderSubtle": {
+        "type": "color",
+        "value": "{palette.sand.200}",
+        "description": "Hairline separators. Not a control boundary."
       },
       "accent": {
         "type": "color",
-        "value": "{palette.violet.700}",
-        "description": "Primary interactive color; use onAccent for foreground."
+        "value": "{palette.brown.800}",
+        "description": "Accent-toned text on light fills."
       },
       "accentStrong": {
         "type": "color",
-        "value": "{palette.violet.800}"
+        "value": "{palette.brown.900}"
+      },
+      "accentFill": {
+        "type": "color",
+        "value": "{palette.brown.600}",
+        "description": "Primary action fill. White text."
+      },
+      "accentFillHover": {
+        "type": "color",
+        "value": "{palette.brown.700}"
       },
       "onAccent": {
         "type": "color",
@@ -423,12 +474,12 @@
       },
       "focus": {
         "type": "color",
-        "value": "{palette.violet.700}",
+        "value": "{palette.brown.800}",
         "description": "Keyboard focus indicator."
       },
       "success": {
         "type": "color",
-        "value": "{palette.mint.700}"
+        "value": "{palette.green.700}"
       },
       "warning": {
         "type": "color",
@@ -436,7 +487,12 @@
       },
       "error": {
         "type": "color",
-        "value": "{palette.rose.700}"
+        "value": "{palette.red.700}"
+      },
+      "dangerFill": {
+        "type": "color",
+        "value": "{palette.red.800}",
+        "description": "Destructive action fill. White text."
       },
       "info": {
         "type": "color",

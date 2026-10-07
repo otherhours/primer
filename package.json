@@ -2,7 +2,7 @@
   "name": "@inkline/design-system",
   "version": "0.1.0",
   "private": true,
-  "description": "One design language for the browser, terminal, and scripts.",
+  "description": "Sand, brown, and Outfit. Tokens, components, and product patterns for a dense keyboard-first web app.",
   "type": "module",
   "engines": {"node": ">=22"},
   "exports": {

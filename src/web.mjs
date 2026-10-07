@@ -4,12 +4,18 @@ const id = prefix => `il-${prefix}-${++sequence}`;
 const statuses = new Set(['success','warning','error','info']);
 function status(value) {if (!statuses.has(value)) throw new RangeError(`Unknown status: ${value}`);return value;}
 function element(tag, className, text) {const node = document.createElement(tag);node.className = className;if (text !== undefined) node.textContent = String(text);return node;}
-export function createButton({label, variant = 'primary', disabled = false, type = 'button', onClick} = {}) {
-  if (!['primary','secondary','ghost','danger'].includes(variant)) throw new RangeError(`Unknown button variant: ${variant}`);
-  const button = element('button',`il-button il-button--${variant}`,label ?? 'Continue');
+const buttonVariants = new Set(['primary','secondary','surface','subtle','outline','ghost','plain','danger']);
+export function createButton({label, variant = 'primary', size = 'md', disabled = false, type = 'button', onClick} = {}) {
+  if (!buttonVariants.has(variant)) throw new RangeError(`Unknown button variant: ${variant}`);
+  if (!['sm','md'].includes(size)) throw new RangeError(`Unknown button size: ${size}`);
+  const button = element('button',`il-button il-button--${variant}${size === 'sm' ? ' il-button--sm' : ''}`,label ?? 'Continue');
   button.type = type;button.disabled = disabled;
   if (onClick) button.addEventListener('click',onClick);
   return button;
+}
+export function createKbd(keys) {
+  const label = Array.isArray(keys) ? keys.join(' ') : String(keys ?? '');
+  return element('kbd','il-kbd',label);
 }
 export function createField({label, name, type = 'text', value = '', help = '', required = false, disabled = false, placeholder = ''} = {}) {
   if (!label) throw new Error('Fields require a visible label.');
@@ -71,4 +77,70 @@ export function createDialog({title, content, confirmLabel = 'Continue', onConfi
   const error = element('p','il-help il-error');error.setAttribute('role','alert');dialog.append(error);actions.append(cancel,confirm);dialog.append(actions);
   dialog.addEventListener('close',()=>{cycle++;if (opener?.isConnected) opener.focus();});
   return {element:dialog,open() {if (dialog.open) return;cycle++;confirm.disabled = false;confirm.removeAttribute('aria-busy');error.textContent = '';opener = document.activeElement;dialog.showModal();},close(value) {dialog.close(value);}};
+}
+/** Dense selectable rows. Hover carries the affordance; selection uses the accent text color. */
+export function createList(items, {label = 'Items'} = {}) {
+  if (!items?.length) throw new Error('Lists require at least one item.');
+  const root = element('div','il-list');root.setAttribute('role','listbox');root.setAttribute('aria-label',label);
+  const options = [];
+  function select(index, focus = false) {
+    options.forEach((option,i) => {option.setAttribute('aria-selected',String(i === index));option.tabIndex = i === index ? 0 : -1;});
+    if (focus) options[index].focus();
+  }
+  items.forEach((item,i) => {
+    const option = element('button','il-list-item');option.type = 'button';option.setAttribute('role','option');
+    option.append(element('span','il-list-label',item.label ?? 'Item'));
+    if (item.meta) option.append(element('span','il-list-meta',item.meta));
+    if (item.kbd) option.append(createKbd(item.kbd));
+    option.addEventListener('click',()=>{select(i);item.onSelect?.(item,i);});
+    option.addEventListener('keydown',event => {
+      const next = {'ArrowDown':Math.min(items.length-1,i+1),'ArrowUp':Math.max(0,i-1),'Home':0,'End':items.length-1}[event.key];
+      if (next !== undefined) {event.preventDefault();select(next,true);}
+    });
+    options.push(option);root.append(option);
+  });
+  const initial = items.findIndex(item => item.selected);
+  select(initial >= 0 ? initial : 0);
+  return root;
+}
+/** One explanation and one next action. Pass a button node as action. */
+export function createEmptyState({title, message = '', action} = {}) {
+  if (!title) throw new Error('Empty states require a title.');
+  const root = element('div','il-empty');
+  root.append(element('h3','',title));
+  if (message) root.append(element('p','',message));
+  if (action) root.append(action);
+  return root;
+}
+/** Button-triggered menu. Escape returns focus to the trigger. */
+export function createMenu({label = 'Actions', items = []} = {}) {
+  if (!items.length) throw new Error('Menus require at least one item.');
+  const root = element('div','il-menu');
+  const trigger = createButton({label,variant:'secondary',size:'sm'});
+  trigger.setAttribute('aria-haspopup','menu');trigger.setAttribute('aria-expanded','false');
+  const menu = element('div','il-menu-list');menu.setAttribute('role','menu');menu.hidden = true;
+  const entries = [];
+  function close(focusTrigger = false) {menu.hidden = true;trigger.setAttribute('aria-expanded','false');if (focusTrigger) trigger.focus();}
+  function open() {menu.hidden = false;trigger.setAttribute('aria-expanded','true');entries[0]?.focus();}
+  items.forEach((item,i) => {
+    const entry = element('button','il-menu-item');entry.type = 'button';entry.setAttribute('role','menuitem');
+    entry.append(element('span','il-list-label',item.label ?? 'Action'));
+    if (item.kbd) entry.append(createKbd(item.kbd));
+    entry.addEventListener('click',()=>{close(false);item.onSelect?.(item,i);});
+    entry.addEventListener('keydown',event => {
+      const next = {'ArrowDown':(i+1)%items.length,'ArrowUp':(i+items.length-1)%items.length,'Home':0,'End':items.length-1}[event.key];
+      if (next !== undefined) {event.preventDefault();entries[next].focus();}
+      if (event.key === 'Escape') {event.preventDefault();close(true);}
+    });
+    entries.push(entry);menu.append(entry);
+  });
+  trigger.addEventListener('click',()=>{if (menu.hidden) open();else close();});
+  trigger.addEventListener('keydown',event => {if (event.key === 'ArrowDown') {event.preventDefault();open();}});
+  root.append(trigger,menu);
+  return {element:root,close,open};
+}
+/** Fixed live region for transient outcomes. */
+export function createToaster() {
+  const region = element('div','il-toasts');region.setAttribute('aria-live','polite');
+  return {element:region,push({title, message, tone = 'info'} = {}) {const node = createAlert({title,message,tone});node.classList.add('il-toast');region.append(node);return node;}};
 }

@@ -7,7 +7,7 @@
 
 One design language for web apps, terminal UIs, and scripts. Shared tokens, light and dark themes, native web components, Node and Python terminal adapters, and a local catalog to see everything together.
 
-The starting ink/violet palette is editable. The DTCG 2025.10 token document is the source of truth; generated files carry the same decisions into your apps and Supernova.
+The palette is sand neutrals with a single brown accent and Outfit for type. Dark is the product theme. The DTCG 2025.10 token document is the source of truth; generated files carry the same decisions into your apps and Supernova.
 
 ![Inkline catalog in dark mode](docs/screenshots/catalog-dark.jpg)
 
@@ -71,9 +71,9 @@ With the same server running, open [the basic app](http://localhost:4321/example
 
 ![Basic Inkline app with local success feedback](docs/screenshots/basic-app.jpg)
 
-The complete example lives in [`examples/basic-app.html`](examples/basic-app.html). It uses the token stylesheet, component stylesheet, and native DOM helpers to build a labeled form, inline errors, success feedback, and a theme switch.
+The complete example lives in [`examples/basic-app.html`](examples/basic-app.html). It uses the token stylesheet, component stylesheet, and native DOM helpers to build the product shell: a 240px sidebar, a dense company list, a 320px detail rail, shortcut chips, and one primary action.
 
-Try a two-character name to see validation, then enter a longer name to see success. The example is local and does not save data or call an API. You can use its structure as the starting point for a real app.
+Search for a name that is not in the list to see the empty state. Choose **Add company** (or press `N` outside a field) and submit a two-character name to see validation, then a longer name to see it appear in the list. The example is local and does not save data or call an API. Use its structure as the starting point for the product app. See [patterns](docs/patterns.md).
 
 The three pieces every web app needs are:
 
@@ -133,7 +133,7 @@ For example, this semantic token uses a palette value:
 ```json
 "accent": {
   "$type": "color",
-  "$value": "{global.palette.violet.300}"
+  "$value": "{global.palette.brown.300}"
 }
 ```
 
@@ -152,8 +152,8 @@ For a quick web-only experiment, override variables after importing the styles:
 
 ```css
 [data-inkline-theme="dark"] {
-  --il-color-accent: #c4b5fd;
-  --il-color-on-accent: #10131a;
+  --il-color-accent-fill: #976e4d;
+  --il-color-on-accent: #ffffff;
 }
 ```
 
@@ -185,7 +185,7 @@ Plain HTML apps can copy/serve the styles and import the DOM module by URL, as t
 
 React, Vue, Svelte, and server-rendered apps can render native elements using `.il-button`, `.il-card`, `.il-input`, and the other classes. The supplied helpers are an optional vanilla adapter, not framework wrappers. Keep real labels, button types, error associations, and keyboard behavior when building your own components.
 
-See [web usage and component APIs](docs/web.md) and [accessibility expectations](docs/accessibility.md).
+See [web usage and component APIs](docs/web.md), [product patterns](docs/patterns.md), and [accessibility expectations](docs/accessibility.md). The workspace example at `/examples/basic-app.html` is the shell a product app should start from: sidebar, dense list, detail rail, one primary action, and an empty search.
 
 ## Use Inkline in terminals and scripts
 
@@ -240,7 +240,7 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 
 `npm run verify` checks generated-file freshness and runs the Node tests, including alias propagation, color contrast, ANSI/NO_COLOR behavior, Unicode widths, and narrow-terminal rendering. Python checks are a separate command.
 
-With the preview server running, open [browser component checks](http://localhost:4321/tests/web.html). That page runs checks for labels, validation, literal string handling, keyboard tabs, dialogs, error recovery, and async confirmation behavior. It should finish with **11 passed; 0 failed**.
+With the preview server running, open [browser component checks](http://localhost:4321/tests/web.html). That page runs checks for labels, validation, literal string handling, keyboard tabs, dialogs, error recovery, and async confirmation behavior. It should finish with **13 passed; 0 failed**.
 
 Browser checks are separate from `npm run verify` and are currently not run in CI. The GitHub workflow runs Node/Python checks and the terminal example.
 

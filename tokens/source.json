@@ -18,123 +18,15 @@
   },
   "global": {
     "palette": {
-      "ink": {
-        "950": {
+      "sand": {
+        "25": {
           "$type": "color",
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.06274509803921569,
-              0.07450980392156863,
-              0.10196078431372549
-            ],
-            "alpha": 1
-          }
-        },
-        "900": {
-          "$type": "color",
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.09803921568627451,
-              0.11764705882352941,
-              0.1607843137254902
-            ],
-            "alpha": 1
-          }
-        },
-        "800": {
-          "$type": "color",
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.1450980392156863,
-              0.17647058823529413,
-              0.23137254901960785
-            ],
-            "alpha": 1
-          }
-        },
-        "700": {
-          "$type": "color",
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.23529411764705882,
-              0.2823529411764706,
-              0.3607843137254902
-            ],
-            "alpha": 1
-          }
-        },
-        "600": {
-          "$type": "color",
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.3215686274509804,
-              0.3843137254901961,
-              0.47843137254901963
-            ],
-            "alpha": 1
-          }
-        },
-        "500": {
-          "$type": "color",
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.4117647058823529,
-              0.47843137254901963,
-              0.5686274509803921
-            ],
-            "alpha": 1
-          }
-        },
-        "400": {
-          "$type": "color",
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.5450980392156862,
-              0.6078431372549019,
-              0.6901960784313725
-            ],
-            "alpha": 1
-          }
-        },
-        "300": {
-          "$type": "color",
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.7215686274509804,
-              0.7647058823529411,
-              0.8196078431372549
-            ],
-            "alpha": 1
-          }
-        },
-        "200": {
-          "$type": "color",
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.8509803921568627,
-              0.8784313725490196,
-              0.9137254901960784
-            ],
-            "alpha": 1
-          }
-        },
-        "100": {
-          "$type": "color",
-          "$value": {
-            "colorSpace": "srgb",
-            "components": [
-              0.9254901960784314,
-              0.9411764705882353,
-              0.9607843137254902
+              0.9333333333333333,
+              0.9333333333333333,
+              0.9254901960784314
             ],
             "alpha": 1
           }
@@ -145,22 +37,44 @@
             "colorSpace": "srgb",
             "components": [
               0.9686274509803922,
-              0.9764705882352941,
-              0.9882352941176471
+              0.9647058823529412,
+              0.9529411764705882
             ],
             "alpha": 1
           }
-        }
-      },
-      "violet": {
+        },
+        "100": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9333333333333333,
+              0.9294117647058824,
+              0.9058823529411765
+            ],
+            "alpha": 1
+          }
+        },
+        "200": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8941176470588236,
+              0.8862745098039215,
+              0.8588235294117647
+            ],
+            "alpha": 1
+          }
+        },
         "300": {
           "$type": "color",
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.7686274509803922,
               0.7098039215686275,
-              0.9921568627450981
+              0.7019607843137254,
+              0.6784313725490196
             ],
             "alpha": 1
           }
@@ -170,9 +84,9 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.6666666666666666,
-              0.5803921568627451,
-              0.9607843137254902
+              0.5254901960784314,
+              0.5215686274509804,
+              0.49019607843137253
             ],
             "alpha": 1
           }
@@ -182,21 +96,21 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.5372549019607843,
-              0.396078431372549,
-              0.9098039215686274
+              0.41568627450980394,
+              0.4117647058823529,
+              0.3843137254901961
             ],
             "alpha": 1
           }
         },
-        "700": {
+        "600": {
           "$type": "color",
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.38823529411764707,
-              0.21176470588235294,
-              0.7372549019607844
+              0.3607843137254902,
+              0.35294117647058826,
+              0.32941176470588235
             ],
             "alpha": 1
           }
@@ -206,23 +120,71 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.3058823529411765,
-              0.1607843137254902,
-              0.592156862745098
+              0.10980392156862745,
+              0.10588235294117647,
+              0.09803921568627451
+            ],
+            "alpha": 1
+          }
+        },
+        "850": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.16470588235294117,
+              0.16470588235294117,
+              0.1568627450980392
+            ],
+            "alpha": 1
+          }
+        },
+        "950": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.06666666666666667,
+              0.06666666666666667,
+              0.06274509803921569
             ],
             "alpha": 1
           }
         }
       },
-      "mint": {
+      "brown": {
         "300": {
           "$type": "color",
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.6078431372549019,
-              0.8823529411764706,
-              0.7686274509803922
+              0.8588235294117647,
+              0.7098039215686275,
+              0.5803921568627451
+            ],
+            "alpha": 1
+          }
+        },
+        "400": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9058823529411765,
+              0.803921568627451,
+              0.7137254901960784
+            ],
+            "alpha": 1
+          }
+        },
+        "600": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.592156862745098,
+              0.43137254901960786,
+              0.30196078431372547
             ],
             "alpha": 1
           }
@@ -232,9 +194,59 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.09803921568627451,
-              0.40784313725490196,
-              0.28627450980392155
+              0.5058823529411764,
+              0.3607843137254902,
+              0.25098039215686274
+            ],
+            "alpha": 1
+          }
+        },
+        "800": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4196078431372549,
+              0.2901960784313726,
+              0.19607843137254902
+            ],
+            "alpha": 1
+          }
+        },
+        "900": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.32941176470588235,
+              0.22745098039215686,
+              0.15294117647058825
+            ],
+            "alpha": 1
+          }
+        }
+      },
+      "green": {
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.41568627450980394,
+              0.6235294117647059,
+              0.4588235294117647
+            ],
+            "alpha": 1
+          }
+        },
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.10588235294117647,
+              0.3686274509803922,
+              0.22745098039215686
             ],
             "alpha": 1
           }
@@ -246,9 +258,9 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.9529411764705882,
-              0.803921568627451,
-              0.5137254901960784
+              0.7215686274509804,
+              0.5764705882352941,
+              0.23529411764705882
             ],
             "alpha": 1
           }
@@ -258,23 +270,23 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.5058823529411764,
-              0.3411764705882353,
-              0.0784313725490196
+              0.47843137254901963,
+              0.33725490196078434,
+              0.06274509803921569
             ],
             "alpha": 1
           }
         }
       },
-      "rose": {
+      "red": {
         "300": {
           "$type": "color",
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              1.0,
-              0.6431372549019608,
-              0.7058823529411765
+              0.9058823529411765,
+              0.6392156862745098,
+              0.6392156862745098
             ],
             "alpha": 1
           }
@@ -284,9 +296,21 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.6313725490196078,
-              0.1568627450980392,
-              0.2823529411764706
+              0.5411764705882353,
+              0.18823529411764706,
+              0.18823529411764706
+            ],
+            "alpha": 1
+          }
+        },
+        "800": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5411764705882353,
+              0.24313725490196078,
+              0.24313725490196078
             ],
             "alpha": 1
           }
@@ -298,9 +322,9 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.6039215686274509,
-              0.792156862745098,
-              0.9803921568627451
+              0.3686274509803922,
+              0.6196078431372549,
+              0.6392156862745098
             ],
             "alpha": 1
           }
@@ -310,9 +334,9 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.13725490196078433,
-              0.3607843137254902,
-              0.596078431372549
+              0.10196078431372549,
+              0.34901960784313724,
+              0.3764705882352941
             ],
             "alpha": 1
           }
@@ -323,9 +347,9 @@
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            1.0,
-            1.0,
-            1.0
+            1,
+            1,
+            1
           ],
           "alpha": 1
         }
@@ -407,7 +431,7 @@
       "medium": {
         "$type": "dimension",
         "$value": {
-          "value": 8,
+          "value": 6,
           "unit": "px"
         }
       },
@@ -430,7 +454,7 @@
       "body": {
         "$type": "fontFamily",
         "$value": [
-          "Inter",
+          "Outfit",
           "ui-sans-serif",
           "system-ui",
           "sans-serif"
@@ -439,9 +463,11 @@
       "mono": {
         "$type": "fontFamily",
         "$value": [
+          "ui-monospace",
           "SFMono-Regular",
+          "SF Mono",
+          "Menlo",
           "Consolas",
-          "Liberation Mono",
           "monospace"
         ]
       },
@@ -449,14 +475,14 @@
         "small": {
           "$type": "dimension",
           "$value": {
-            "value": 12,
+            "value": 13,
             "unit": "px"
           }
         },
         "body": {
           "$type": "dimension",
           "$value": {
-            "value": 14,
+            "value": 16,
             "unit": "px"
           }
         },
@@ -470,14 +496,14 @@
         "heading": {
           "$type": "dimension",
           "$value": {
-            "value": 28,
+            "value": 24,
             "unit": "px"
           }
         },
         "display": {
           "$type": "dimension",
           "$value": {
-            "value": 56,
+            "value": 60,
             "unit": "px"
           }
         }
@@ -493,13 +519,17 @@
         },
         "bold": {
           "$type": "fontWeight",
-          "$value": 650
+          "$value": 600
+        },
+        "display": {
+          "$type": "fontWeight",
+          "$value": 800
         }
       },
       "lineHeight": {
         "body": {
           "$type": "number",
-          "$value": 1.6
+          "$value": 1.5
         },
         "heading": {
           "$type": "number",
@@ -518,7 +548,7 @@
       "normal": {
         "$type": "duration",
         "$value": {
-          "value": 200,
+          "value": 160,
           "unit": "ms"
         }
       },
@@ -544,6 +574,13 @@
         "$type": "dimension",
         "$value": {
           "value": 240,
+          "unit": "px"
+        }
+      },
+      "rail": {
+        "$type": "dimension",
+        "$value": {
+          "value": 320,
           "unit": "px"
         }
       }
@@ -579,55 +616,71 @@
     "color": {
       "canvas": {
         "$type": "color",
-        "$value": "{global.palette.ink.950}"
+        "$value": "{global.palette.sand.950}"
       },
       "surface": {
         "$type": "color",
-        "$value": "{global.palette.ink.900}"
+        "$value": "{global.palette.sand.950}",
+        "$description": "Cards and panels. Same tier as the canvas; a hairline border separates them."
       },
       "raised": {
         "$type": "color",
-        "$value": "{global.palette.ink.800}"
+        "$value": "{global.palette.sand.800}",
+        "$description": "Hover fills and raised rows."
       },
       "text": {
         "$type": "color",
-        "$value": "{global.palette.ink.50}"
+        "$value": "{global.palette.sand.25}"
       },
       "muted": {
         "$type": "color",
-        "$value": "{global.palette.ink.300}",
+        "$value": "{global.palette.sand.300}",
         "$description": "Secondary readable text, never disabled text."
       },
       "subtle": {
         "$type": "color",
-        "$value": "{global.palette.ink.400}"
+        "$value": "{global.palette.sand.400}"
       },
       "border": {
         "$type": "color",
-        "$value": "{global.palette.ink.500}",
-        "$description": "Visible boundaries for controls."
+        "$value": "{global.palette.sand.500}",
+        "$description": "Control boundaries. Must clear 3:1 on every surface."
+      },
+      "borderSubtle": {
+        "$type": "color",
+        "$value": "{global.palette.sand.850}",
+        "$description": "Hairline separators. Not a control boundary."
       },
       "accent": {
         "$type": "color",
-        "$value": "{global.palette.violet.300}",
-        "$description": "Primary interactive color; use onAccent for foreground."
+        "$value": "{global.palette.brown.300}",
+        "$description": "Accent-toned text on dark fills. Rare: selection and quiet actions."
       },
       "accentStrong": {
         "$type": "color",
-        "$value": "{global.palette.violet.400}"
+        "$value": "{global.palette.brown.400}"
+      },
+      "accentFill": {
+        "$type": "color",
+        "$value": "{global.palette.brown.600}",
+        "$description": "Primary action fill. White text. Darkened from brown.9 so labels clear 4.5:1."
+      },
+      "accentFillHover": {
+        "$type": "color",
+        "$value": "{global.palette.brown.700}"
       },
       "onAccent": {
         "$type": "color",
-        "$value": "{global.palette.ink.950}"
+        "$value": "{global.palette.white}"
       },
       "focus": {
         "$type": "color",
-        "$value": "{global.palette.violet.300}",
+        "$value": "{global.palette.brown.300}",
         "$description": "Keyboard focus indicator."
       },
       "success": {
         "$type": "color",
-        "$value": "{global.palette.mint.300}"
+        "$value": "{global.palette.green.300}"
       },
       "warning": {
         "$type": "color",
@@ -635,7 +688,12 @@
       },
       "error": {
         "$type": "color",
-        "$value": "{global.palette.rose.300}"
+        "$value": "{global.palette.red.300}"
+      },
+      "dangerFill": {
+        "$type": "color",
+        "$value": "{global.palette.red.800}",
+        "$description": "Destructive action fill. White text."
       },
       "info": {
         "$type": "color",
@@ -647,7 +705,7 @@
     "color": {
       "canvas": {
         "$type": "color",
-        "$value": "{global.palette.ink.50}"
+        "$value": "{global.palette.sand.50}"
       },
       "surface": {
         "$type": "color",
@@ -655,34 +713,48 @@
       },
       "raised": {
         "$type": "color",
-        "$value": "{global.palette.ink.100}"
+        "$value": "{global.palette.sand.100}"
       },
       "text": {
         "$type": "color",
-        "$value": "{global.palette.ink.950}"
+        "$value": "{global.palette.sand.950}"
       },
       "muted": {
         "$type": "color",
-        "$value": "{global.palette.ink.600}",
+        "$value": "{global.palette.sand.600}",
         "$description": "Secondary readable text, never disabled text."
       },
       "subtle": {
         "$type": "color",
-        "$value": "{global.palette.ink.600}"
+        "$value": "{global.palette.sand.600}"
       },
       "border": {
         "$type": "color",
-        "$value": "{global.palette.ink.600}",
-        "$description": "Visible boundaries for controls."
+        "$value": "{global.palette.sand.500}",
+        "$description": "Control boundaries. Must clear 3:1 on every surface."
+      },
+      "borderSubtle": {
+        "$type": "color",
+        "$value": "{global.palette.sand.200}",
+        "$description": "Hairline separators. Not a control boundary."
       },
       "accent": {
         "$type": "color",
-        "$value": "{global.palette.violet.700}",
-        "$description": "Primary interactive color; use onAccent for foreground."
+        "$value": "{global.palette.brown.800}",
+        "$description": "Accent-toned text on light fills."
       },
       "accentStrong": {
         "$type": "color",
-        "$value": "{global.palette.violet.800}"
+        "$value": "{global.palette.brown.900}"
+      },
+      "accentFill": {
+        "$type": "color",
+        "$value": "{global.palette.brown.600}",
+        "$description": "Primary action fill. White text."
+      },
+      "accentFillHover": {
+        "$type": "color",
+        "$value": "{global.palette.brown.700}"
       },
       "onAccent": {
         "$type": "color",
@@ -690,12 +762,12 @@
       },
       "focus": {
         "$type": "color",
-        "$value": "{global.palette.violet.700}",
+        "$value": "{global.palette.brown.800}",
         "$description": "Keyboard focus indicator."
       },
       "success": {
         "$type": "color",
-        "$value": "{global.palette.mint.700}"
+        "$value": "{global.palette.green.700}"
       },
       "warning": {
         "$type": "color",
@@ -703,7 +775,12 @@
       },
       "error": {
         "$type": "color",
-        "$value": "{global.palette.rose.700}"
+        "$value": "{global.palette.red.700}"
+      },
+      "dangerFill": {
+        "$type": "color",
+        "$value": "{global.palette.red.800}",
+        "$description": "Destructive action fill. White text."
       },
       "info": {
         "$type": "color",

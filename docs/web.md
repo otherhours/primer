@@ -18,7 +18,8 @@ Import `src/web.mjs` or the package's `/web` export in a browser module. Helpers
 
 ```js
 import { createButton, createField, createAlert, createBadge,
-         createTabs, createDialog } from '@inkline/design-system/web';
+         createTabs, createDialog, createList, createEmptyState,
+         createKbd, createMenu } from '@inkline/design-system/web';
 const field = createField({ label: 'Name', name: 'name', help: 'A short name.' });
 app.append(field.element);
 field.setError('This name is already taken.');
@@ -41,11 +42,13 @@ app.append(createButton({ label: 'Delete workspace', variant: 'danger', onClick:
 
 `onConfirm` may return `false` to keep the dialog open. Rejection shows a generic error and re-enables confirmation. Escape/cancel dismisses it. The native dialog owns focus containment; Inkline returns focus to the opener. Apps must explain consequences and own authorization for destructive actions.
 
-Button variants: `primary`, `secondary`, `ghost`, `danger`. Status tones: `success`, `warning`, `error`, `info`. Use `live: true` on alerts only for newly added asynchronous feedback; static content should not be repeatedly announced.
+Button variants: `primary` (brown fill, white label), `secondary` / `surface`, `subtle`, `outline`, `ghost` / `plain` (accent text), and `danger` (danger fill, white label). Sizes: `md` (40px) and `sm` (32px). Status tones: `success`, `warning`, `error`, `info`. Use `live: true` on alerts only for newly added asynchronous feedback; static content should not be repeatedly announced.
+
+`createList` builds a 32px listbox. `createEmptyState` requires a title and takes one action node. `createKbd` renders a shortcut chip as text. `createMenu` opens on click or ArrowDown and closes on Escape, returning focus to the trigger. See [patterns](patterns.md) for the shell, list, and empty-state composition.
 
 ## HTML patterns
 
-Available classes include `.il-card`, `.il-row`, `.il-stack`, `.il-label`, `.il-input`, `.il-select`, `.il-checkbox`, `.il-help`, `.il-error`, `.il-badge`, `.il-alert`, `.il-table-wrap`, `.il-table`, `.il-progress`, `.il-code`, and `.il-sr-only`.
+Available classes include `.il-card`, `.il-row`, `.il-stack`, `.il-label`, `.il-input`, `.il-textarea`, `.il-select`, `.il-checkbox`, `.il-help`, `.il-error`, `.il-badge`, `.il-alert`, `.il-table-wrap`, `.il-table`, `.il-progress`, `.il-code`, `.il-kbd`, `.il-shell`, `.il-sidebar`, `.il-main`, `.il-rail`, `.il-nav`, `.il-list`, `.il-list-item`, `.il-empty`, `.il-menu`, `.il-toasts`, and `.il-sr-only`.
 
 Style classes do not add semantics. Supply actual `<label for>`, table captions/headers, button types, field descriptions, and progress labels. Framework components can render these native patterns directly. A disabled button is unavailable; a busy action also needs `aria-busy="true"` and an informative label such as “Saving…”.
 
