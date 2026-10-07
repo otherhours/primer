@@ -1,13 +1,13 @@
 {
   "$extensions": {
-    "io.inkline": {
+    "io.primer": {
       "specVersion": "2025.10",
       "themes": [
         "dark",
         "light"
       ]
     },
-    "io.inkline.terminalSymbols": {
+    "io.primer.terminalSymbols": {
       "terminal.symbols.success": "✓",
       "terminal.symbols.warning": "!",
       "terminal.symbols.error": "×",

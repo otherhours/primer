@@ -1,8 +1,13 @@
 # Primer
 
 <picture>
+<<<<<<< Updated upstream
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/primer-lockup-dark.svg">
   <img src="assets/brand/primer-lockup-light.svg" alt="Primer Splitquill logo" width="320">
+=======
+  <source media="(prefers-color-scheme: dark)" srcset="packages/brand/assets/primer/lockup-dark.svg">
+  <img src="packages/brand/assets/primer/lockup-light.svg" alt="Primer printing-block logo with carved braces and a token" width="320">
+>>>>>>> Stashed changes
 </picture>
 
 Style tokens and CSS type rules for web apps, plus resolved themes for terminal output. No shared components. Dark and light themes, Outfit, and a local catalog of the tokens and type scale.
@@ -84,10 +89,14 @@ Every web page needs the theme attribute, the token variables, and the type rule
     <link rel="stylesheet" href="/dist/tokens.css">
     <link rel="stylesheet" href="/styles/type.css">
   </head>
+<<<<<<< Updated upstream
   <body class="primer">
     <h1>Companies</h1>
     <p class="primer-muted">Secondary copy.</p>
   </body>
+=======
+  <body class="primer-root">...</body>
+>>>>>>> Stashed changes
 </html>
 ```
 
@@ -110,13 +119,21 @@ tokens/source.json (DTCG 2025.10)   ← edit the shared design decisions
 | Foundations | Palette, spacing, font stacks, radii, motion, terminal cell sizes | `tokens/source.json` → `global` |
 | Terminal symbols | ASCII/Unicode symbol strings outside standard token types | `tokens/source.json` → `$extensions.io.primer.terminalSymbols` |
 | Semantic themes | Canvas, text, accent, focus, borders, success/warning/error/info | `tokens/source.json` → `dark` / `light` |
+<<<<<<< Updated upstream
 | Type | Outfit scale and text colors. Not components | `styles/type.css` |
+=======
+| Web components | Opt-in styles and native DOM behavior | `styles/web.css`, `src/web.mjs` |
+>>>>>>> Stashed changes
 | Terminal adapters | Output formatting, color capabilities, cell widths and script messages | `src/terminal.mjs`, `src/primer.py` |
 | Catalog | Examples and visual reference | `catalog/` |
 
 Use semantic names such as `color.error` instead of hardcoding a particular red in each app. The web uses pixels; the terminal uses cells. Status meanings and language are shared, while each surface owns its layout and input behavior.
 
+<<<<<<< Updated upstream
 Primer does not ship components. The app owns markup, layout, and behavior, and reads these tokens from its own CSS. The terminal adapter returns formatted strings. A full-screen TUI framework still owns input, focus, scrolling, redraws, and its event loop.
+=======
+Primer's terminal adapter returns formatted strings. A full-screen TUI framework still owns input, focus, scrolling, redraws, and its event loop. The web helpers are vanilla DOM components; framework apps can use the same CSS classes and native HTML patterns.
+>>>>>>> Stashed changes
 
 See [design principles](docs/design-principles.md), [type rules](docs/type.md), and [the token contract](docs/tokens.md).
 
@@ -153,8 +170,13 @@ For a quick web-only experiment, override variables after importing the styles:
 
 ```css
 [data-primer-theme="dark"] {
+<<<<<<< Updated upstream
   --primer-color-accent-fill: #976e4d;
   --primer-color-on-accent: #ffffff;
+=======
+  --primer-color-accent: #c4b5fd;
+  --primer-color-on-accent: #10131a;
+>>>>>>> Stashed changes
 }
 ```
 
@@ -172,15 +194,30 @@ In a bundler-based app, import the styles in order:
 
 ```js
 import '@primer/design-system/tokens.css';
+<<<<<<< Updated upstream
 import '@primer/design-system/type.css';
 
 document.documentElement.dataset.primerTheme = 'dark';
 document.querySelector('#app').classList.add('primer');
+=======
+import '@primer/design-system/web.css';
+import { createButton, createField } from '@primer/design-system/web';
+
+const app = document.querySelector('#app'); // Your page supplies this container.
+app.classList.add('primer-root');
+document.documentElement.dataset.primerTheme = 'dark';
+const field = createField({ label: 'Project name', name: 'project', required: true });
+app.append(field.element, createButton({ label: 'Create project' }));
+>>>>>>> Stashed changes
 ```
 
 Plain HTML apps can serve the two stylesheets, as the type example does. Bare package imports need a bundler or import-map setup; a browser cannot resolve npm package names on its own.
 
+<<<<<<< Updated upstream
 Use the custom properties in the app's own CSS. Primer does not provide button, field, list, or dialog classes.
+=======
+React, Vue, Svelte, and server-rendered apps can render native elements using `.primer-button`, `.primer-card`, `.primer-input`, and the other classes. The supplied helpers are an optional vanilla adapter, not framework wrappers. Keep real labels, button types, error associations, and keyboard behavior when building your own components.
+>>>>>>> Stashed changes
 
 See [type rules](docs/type.md) and [accessibility expectations](docs/accessibility.md).
 
@@ -327,33 +364,56 @@ Run these from `~/repos/primer`:
 | Python cannot find `primer` | Run the included example or add the repo's `src/` directory to your Python import path. |
 | Supernova CLI/credentials missing | Follow the setup guide, configure the two environment variables, and verify the CLI is available. |
 
-## Logo assets
+## Printing-block identity
 
-The selected **Splitquill (D)** proposal has been traced into clean monochrome SVG paths. The catalog uses the mark with its wordmark and as the favicon. The logo preview above follows the README reader’s light/dark preference.
+The selected logo is printing-block variant A: one master pattern carried into different applications. The carved `{ }` points to CSS declarations and DTCG token definitions; the token between them represents a reusable design decision. Evergreen and apricot connect the mark to Tally and Wick.
 
+<<<<<<< Updated upstream
 - [`primer-mark.svg`](assets/brand/primer-mark.svg): transparent vector mark using `currentColor`, suitable for inline SVG or `<use>`.
 - [`primer-mark-light.svg`](assets/brand/primer-mark-light.svg) / [`primer-mark-dark.svg`](assets/brand/primer-mark-dark.svg): fixed charcoal and brown versions for image embeds. “Light” and “dark” name the intended background theme.
 - [`primer-lockup-light.svg`](assets/brand/primer-lockup-light.svg) / [`primer-lockup-dark.svg`](assets/brand/primer-lockup-dark.svg): mark and wordmark presentation plates. The mark uses paths; the wordmark uses a system font stack rather than outlined lettering.
 - [`favicon.svg`](assets/brand/favicon.svg): compact dark tile for the browser tab.
+=======
+The SVG follows the selected A’s original silhouette, brace contours, and token angle, with flat colors replacing the generated texture. [Compare the original and SVG](assets/brand/printing-block-review/comparison.png).
+>>>>>>> Stashed changes
 
-The SVG is a simplified vector trace of the selected raster proposal, not a lossless raster export. The catalog mark inherits `color.accent` from the tokens; the standalone plates use fixed colors.
+The editable geometry is in [`packages/brand/src/printing-block.mjs`](packages/brand/src/printing-block.mjs). The generated [SVG master](assets/brand/printing-block.svg), [monochrome mark](assets/brand/printing-block-mono.svg), icons, and wordmarks are part of the [brand package](packages/brand/README.md). The design system is named **Primer** (pronounced “prim-er”).
+
+![Tally, Wick and Primer logos](packages/brand/preview.png)
+
+- [Download the asset pack](assets/brand/hyugin-brand-assets.zip).
+- [Preview the identity in the catalog](http://localhost:4321/#branding) or [browse exports](http://localhost:4321/packages/brand/index.html).
+- [Manifest](packages/brand/manifest.json) and [brand palette](packages/brand/tokens.json).
+- [Earlier logo exploration](assets/brand/primer-studies/README.md).
+
+The catalog and README use the printing-block logo. Tally and Wick exports are derived from their existing repository SVG masters. Their application repositories were not modified. Interface tokens remain separate from the brand illustration palette. Wordmark SVGs use live text, while PNGs preserve the rendered appearance.
 
 ## Repository map
 
 | Path | Purpose |
 | --- | --- |
+| `packages/brand/` | Shared Tally, Wick and Primer branding assets |
 | `tokens/source.json` | Canonical DTCG 2025.10 source of truth |
 | `dist/` | Generated CSS, resolved themes, Tokens Studio and DTCG exports |
 | `styles/type.css` | CSS type rules |
 | `src/terminal.mjs` | Node terminal renderer |
 | `src/primer.py` | Python script adapter |
 | `catalog/` | Interactive design-system catalog |
+<<<<<<< Updated upstream
 | `assets/brand/` | Splitquill vector mark, wordmark plates and favicon |
 | `examples/basic-app.html` | Type specimen |
+=======
+| `assets/brand/` | Shared brand download archive and earlier logo studies |
+| `examples/basic-app.html` | Runnable basic web app |
+>>>>>>> Stashed changes
 | `examples/terminal.mjs`, `examples/script.py` | Runnable terminal/script examples |
 | `docs/` | Principles, APIs, accessibility, integration, verification and screenshots |
 | `tests/` | Node and Python tests |
 | `integration/supernova.settings.json` | Supernova mapping and dry-run setting |
 | `.github/workflows/verify.yml` | CI checks |
 
+<<<<<<< Updated upstream
 The package is private at version 0.1.0. `@primer/design-system` is a local working name; registry availability is unverified. Before publishing, choose a final package identity, license, and release policy. Updating the design system does not automatically install it into your existing apps or deploy a website.
+=======
+The package is private at version 0.1.0. `@primer/design-system` is the private local package identity. Before publishing, verify registry availability and choose a license and release policy. Updating the design system does not automatically install it into your existing apps or deploy a website.
+>>>>>>> Stashed changes

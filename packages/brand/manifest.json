@@ -1,0 +1,79 @@
+{
+  "version": "0.1.0",
+  "status": "draft",
+  "reference": "https://github.com/hyugin",
+  "palette": {
+    "charcoal": "#202a2c",
+    "slate": "#354345",
+    "facet": "#4a5858",
+    "paper": "#f6f3e9",
+    "gold": "#bc9a50",
+    "rust": "#b65e41",
+    "ink": "#71639a",
+    "primer": "#193f37",
+    "evergreen": "#193f37",
+    "apricot": "#f2bf79"
+  },
+  "products": {
+    "hyugin": {
+      "name": "Hyugin",
+      "role": "Earlier raven study",
+      "accent": "#bc9a50",
+      "files": {
+        "mark": "assets/hyugin/mark.svg",
+        "mark-mono": "assets/hyugin/mark-mono.svg",
+        "mark-micro": "assets/hyugin/mark-micro.svg",
+        "icon-light": "assets/hyugin/icon-light.svg",
+        "icon-dark": "assets/hyugin/icon-dark.svg",
+        "favicon": "assets/hyugin/favicon.svg",
+        "lockup-light": "assets/hyugin/lockup-light.svg",
+        "lockup-dark": "assets/hyugin/lockup-dark.svg"
+      }
+    },
+    "tally": {
+      "name": "Tally",
+      "role": "Daily planning",
+      "accent": "#F1BC75",
+      "files": {
+        "mark": "assets/tally/mark.svg",
+        "mark-mono": "assets/tally/mark-mono.svg",
+        "mark-micro": "assets/tally/mark-micro.svg",
+        "icon-light": "assets/tally/icon-light.svg",
+        "icon-dark": "assets/tally/icon-dark.svg",
+        "favicon": "assets/tally/favicon.svg",
+        "lockup-light": "assets/tally/lockup-light.svg",
+        "lockup-dark": "assets/tally/lockup-dark.svg"
+      }
+    },
+    "wick": {
+      "name": "Wick",
+      "role": "Terminal launcher",
+      "accent": "#f2bf79",
+      "files": {
+        "mark": "assets/wick/mark.svg",
+        "mark-mono": "assets/wick/mark-mono.svg",
+        "mark-micro": "assets/wick/mark-micro.svg",
+        "icon-light": "assets/wick/icon-light.svg",
+        "icon-dark": "assets/wick/icon-dark.svg",
+        "favicon": "assets/wick/favicon.svg",
+        "lockup-light": "assets/wick/lockup-light.svg",
+        "lockup-dark": "assets/wick/lockup-dark.svg"
+      }
+    },
+    "primer": {
+      "name": "Primer",
+      "role": "Shared design language",
+      "accent": "#193f37",
+      "files": {
+        "mark": "assets/primer/mark.svg",
+        "mark-mono": "assets/primer/mark-mono.svg",
+        "mark-micro": "assets/primer/mark-micro.svg",
+        "icon-light": "assets/primer/icon-light.svg",
+        "icon-dark": "assets/primer/icon-dark.svg",
+        "favicon": "assets/primer/favicon.svg",
+        "lockup-light": "assets/primer/lockup-light.svg",
+        "lockup-dark": "assets/primer/lockup-dark.svg"
+      }
+    }
+  }
+}
