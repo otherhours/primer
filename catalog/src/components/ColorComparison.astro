@@ -1,7 +1,7 @@
 ---
 import themes from '../../../dist/themes.json';
-import {colorSources, colorFamilies, icorColors, primerColors} from '../data/color-collections.mjs';
-const colors = [...primerColors(themes.dark), ...icorColors];
+import {colorSources, colorFamilies, icorColors, vueColors, primerColors} from '../data/color-collections.mjs';
+const colors = [...primerColors(themes.dark), ...icorColors, ...vueColors];
 ---
 <div class="color-comparison not-content" data-palette="primer">
   <div class="palette-controls">
@@ -9,14 +9,14 @@ const colors = [...primerColors(themes.dark), ...icorColors];
       <select aria-label="Swatch view" disabled>
         <option value="primer" selected>Primer</option>
         <option value="icor">ICOR Inkline</option>
-        <option value="vue" disabled>Vue Inkline — coming next</option>
+        <option value="vue">Vue Inkline</option>
         <option value="all">Compare all</option>
       </select>
     </label>
     <p class="palette-status" role="status">Showing Primer’s current palette.</p>
   </div>
   <div class="collection-summary">
-    {colorSources.map(source => <div data-source={source.id} hidden={source.id !== 'primer'}><strong>{source.name}</strong><small>{source.note}</small></div>)}
+    {colorSources.map(source => <div data-source={source.id} hidden={source.id !== 'primer'}><strong>{source.url ? <a href={source.url}>{source.name}</a> : source.name}</strong><small>{source.note}</small></div>)}
   </div>
   {colorFamilies.map(family => <section class="comparison-family" data-sources={[...new Set(colors.filter(color => color.family === family.id).map(color => color.source))].join(' ')} hidden={!colors.some(color => color.family === family.id && color.source === 'primer')} aria-label={`${family.name} comparison`}>
     <h3>{family.name}</h3>
@@ -36,7 +36,7 @@ const colors = [...primerColors(themes.dark), ...icorColors];
             {color.key && <small class="primitive-key">{color.key}</small>}
           </div>)}
         </div>
-        {!colors.some(color => color.family === family.id && color.source === source.id) && <p class="collection-empty">{source.id === 'vue' ? 'Palette not added yet.' : 'No primitives in this family.'}</p>}
+        {!colors.some(color => color.family === family.id && color.source === source.id) && <p class="collection-empty">No primitives in this family.</p>}
       </div>)}
     </div>
   </section>)}
@@ -57,13 +57,15 @@ const colors = [...primerColors(themes.dark), ...icorColors];
         family.hidden = selected !== 'all' && !family.dataset.sources?.split(' ').includes(selected);
       });
       status.textContent = selected === 'all'
-        ? 'Comparing Primer and ICOR Inkline. Vue Inkline is the next source.'
+        ? 'Comparing Primer, ICOR Inkline, and Vue Inkline.'
         : selected === 'icor'
           ? 'Showing ICOR Inkline candidate primitives. Ink / Paper variants appear together.'
-          : 'Showing Primer’s current palette.';
+          : selected === 'vue'
+            ? 'Showing Vue Inkline v4.7.2 extracted primitives.'
+            : 'Showing Primer’s current palette.';
     }
     picker.addEventListener('change', () => showPalette(picker.value));
-    showPalette(document.documentElement.dataset.palette === 'icor' ? 'icor' : 'primer');
+    showPalette(document.documentElement.dataset.palette || 'primer');
     document.addEventListener('primer:palette-change', event => showPalette((event as CustomEvent<string>).detail));
   });
 </script>

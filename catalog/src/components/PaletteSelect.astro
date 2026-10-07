@@ -8,14 +8,14 @@ import ThemeSync from './ThemeSync.astro';
     <select aria-label="Site palette" data-site-palette>
       <option value="primer">Primer</option>
       <option value="icor">ICOR Inkline</option>
-      <option value="vue" disabled>Vue Inkline — coming next</option>
+      <option value="vue">Vue Inkline</option>
     </select>
   </label>
   <ThemeSelect />
 </div>
 <script>
   function updatePalette(palette: string) {
-    const selected = palette === 'icor' ? 'icor' : 'primer';
+    const selected = ['icor', 'vue'].includes(palette) ? palette : 'primer';
     document.documentElement.dataset.palette = selected;
     document.querySelectorAll<HTMLSelectElement>('[data-site-palette]').forEach(picker => {picker.value = selected;});
     // Keep the color page's isolated collection in sync with the site palette.

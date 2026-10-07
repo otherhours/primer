@@ -1,8 +1,10 @@
+import vueInkline from './vue-inkline.json' with {type: 'json'};
+
 // Exploration-only source data. These candidates do not enter Primer's token build.
 export const colorSources = [
   {id: 'primer', name: 'Primer', note: 'Current palette'},
   {id: 'icor', name: 'ICOR Inkline', note: 'Candidate primitives · Ink / Paper'},
-  {id: 'vue', name: 'Vue Inkline', note: 'Next source · palette not added'},
+  {id: 'vue', name: 'Vue Inkline', note: `v${vueInkline.source.version} · extracted primitives`, url: vueInkline.source.valuesUrl},
 ];
 
 export const colorFamilies = [
@@ -15,6 +17,8 @@ export const colorFamilies = [
   {id: 'blue', name: 'Blue / cyan'},
   {id: 'indigo', name: 'Indigo'},
   {id: 'burgundy', name: 'Burgundy'},
+  {id: 'purple', name: 'Purple'},
+  {id: 'pink', name: 'Pink'},
 ];
 
 const pairedColors = [
@@ -45,3 +49,11 @@ export function primerColors(theme) {
     return {source: 'primer', family: families[hue] || hue, name: `${hue[0].toUpperCase()}${hue.slice(1)}${shade ? ` ${shade}` : ''}`, key, variants: [{name: 'Primitive', hex: hex.toUpperCase()}]};
   });
 }
+
+// Upstream role names identify the extracted ramps; they do not define Primer roles.
+export const vueColors = Object.entries(vueInkline.colors).map(([key, hex]) => {
+  const hue = key.split('-')[0];
+  const families = {gray:'neutrals', white:'neutrals', black:'neutrals', dark:'neutrals', light:'neutrals', primary:'blue', secondary:'purple', success:'green', info:'blue', warning:'yellow', danger:'red', teal:'blue'};
+  const name = key.split('-').map(word => word[0].toUpperCase()+word.slice(1)).join(' ');
+  return {source:'vue', family:families[hue] || hue, name, key:`color-${key}`, variants:[{name:'Primitive', hex}]};
+});
