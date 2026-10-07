@@ -15,4 +15,4 @@ Primer needs to explain a visual vocabulary shared by web and terminal applicati
 
 [Astro Starlight](https://starlight.astro.build/) supplies navigation, static search, theme selection, code formatting, and responsive documentation. Primer owns its visual specimens and token explorer. Content lives in Markdown and MDX, so changes can be reviewed in Git and edited with an LLM.
 
-There is no hosted editor or presentation account to maintain. [GitHub Pages deployment](https://docs.astro.build/en/guides/deploy/github/) publishes a static build from the repository.
+There is no hosted editor or presentation account to maintain. [GitLab Pages](https://docs.gitlab.com/user/project/pages/) publishes a static build from the repository.

@@ -36,22 +36,20 @@ npm run docs:build
 npm run docs:preview
 ```
 
-This builds a root-hosted site into `site/`. For GitHub Pages:
+This builds a root-hosted site into `site/`. For GitLab Pages:
 
 ```sh
 npm run pages
 PRIMER_SITE_BASE=/primer/ npm run docs:preview
 ```
 
-Open the printed preview URL with `/primer/` appended. `npm run pages` defaults to the `/primer/` base. Override `PRIMER_SITE_BASE` for a different repository path. Set `PRIMER_SITE_URL` to the production origin when using another domain. The workflow reads both origin and base path from GitHub Pages metadata, including custom domains and root-hosted sites.
+Open the printed preview URL with `/primer/` appended. `npm run pages` defaults to the `/primer/` base. Override `PRIMER_SITE_BASE` for a different project path. Set `PRIMER_SITE_URL` to the production origin when using another domain.
 
-[The Pages workflow](.github/workflows/pages.yml) runs on pushes to `main` or manually from **Actions → Publish Primer docs → Run workflow**. It installs lockfile dependencies, checks token freshness and Node/Python adapters, builds the site and search index, verifies internal paths, and uploads `site/`. A separate deployment job publishes that verified artifact using the `github-pages` environment.
+[The GitLab pipeline](.gitlab-ci.yml) runs on branch pushes, merge requests, and **Build > Pipelines > New pipeline**. It installs lockfile dependencies with Node 24 from `mise.toml`, checks token freshness and Node/Python adapters, and builds the site. On the default branch, the `pages` job publishes `public/` to GitLab Pages at `https://hyugin.gitlab.io/primer/`.
 
-In **Settings → Pages**, the source must be **GitHub Actions**. Private repositories require a GitHub plan that supports Pages. No extra deployment secret is needed; the workflow uses GitHub’s built-in token and OIDC permissions. Commit the Astro site, scripts, package lockfile, and workflow together before pushing to `main`. A local build does not publish the site.
+Enable the `macos` shell runner for this project and turn on Pages before the first deploy. A local build does not publish the site.
 
-See the [deployment setup and current activation status](docs/deployment.md).
-
-See [GitHub’s custom workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) for environment protection and hosting requirements.
+See the [deployment setup](docs/deployment.md).
 
 ## Edit documentation
 

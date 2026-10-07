@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 export default defineConfig({
-  site: process.env.PRIMER_SITE_URL || 'https://hyugin.github.io', base: process.env.PRIMER_SITE_BASE || '/', outDir: '../site',
+  site: process.env.PRIMER_SITE_URL || 'https://hyugin.gitlab.io', base: process.env.PRIMER_SITE_BASE || '/', outDir: '../site',
   vite: {server: {watch: {usePolling:true, interval:500}}},
   integrations: [starlight({title: 'Primer', description: 'One visual vocabulary for web and terminal.',
     logo: {light: './src/assets/primer-mark-light.svg', dark: './src/assets/primer-mark-dark.svg', alt: 'Primer printing block'},

@@ -1,0 +1,68 @@
+# Run on the personal macOS shell runner tagged `macos`.
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"'
+    - if: '$CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS && $CI_PIPELINE_SOURCE == "push"'
+      when: never
+    - if: '$CI_COMMIT_BRANCH && $CI_PIPELINE_SOURCE == "push"'
+
+stages:
+  - test
+  - deploy
+
+variables:
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  TZ: "UTC"
+
+default:
+  tags:
+    - macos
+  interruptible: true
+  before_script:
+    # LaunchAgents may not inherit the interactive shell's Homebrew PATH.
+    - export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+    - command -v mise
+    - mise trust mise.toml
+    - mise install node python
+    - mise exec node python -- npm ci
+  cache:
+    key:
+      prefix: macos-npm
+      files:
+        - package-lock.json
+    paths:
+      - .npm/
+
+checks:
+  stage: test
+  timeout: 20 minutes
+  script:
+    - mise exec node python -- npm run verify
+    - mise exec node python -- npm run pages
+    - mise exec node python -- python3 -m unittest discover -s tests -p 'test_*.py'
+    - mise exec node python -- npm run demo:terminal
+
+pages:
+  stage: deploy
+  needs:
+    - checks
+  interruptible: false
+  timeout: 20 minutes
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"'
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "web"'
+  variables:
+    PRIMER_SITE_URL: "https://hyugin.gitlab.io"
+    PRIMER_SITE_BASE: "/primer/"
+  script:
+    - mise exec node python -- npm run verify
+    - mise exec node python -- python3 -m unittest discover -s tests -p 'test_*.py'
+    - mise exec node python -- npm run pages
+    - rm -rf public
+    - mkdir public
+    - cp -R site/. public/
+  artifacts:
+    paths:
+      - public

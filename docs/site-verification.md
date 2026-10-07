@@ -10,6 +10,6 @@ Verified October 7, 2026:
 - Desktop dark/light and mobile layouts.
 - Existing Node and Python adapter tests and generated-file freshness.
 
-Screenshots live in `docs/screenshots/`. The site is built locally; the GitHub Pages workflow is prepared but a public deployment has not been verified.
+Screenshots live in `docs/screenshots/`. The site is built locally; the GitLab Pages job is prepared but a public deployment has not been verified.
 
 A scoped override pins the code-formatting dependency `postcss-selector-parser` to its patched 7.1.6+ line. Revisit this override when upstream dependencies adopt the patched version. The production build validates the formatter with this override.

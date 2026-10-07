@@ -27,7 +27,7 @@ python3 examples/script.py
 npm run dev
 ```
 
-CI runs the Node/Python checks and the terminal example. Review the catalog visually after palette or type changes. This record is evidence of an earlier implementation pass, not a claim that later changes are automatically verified.
+GitLab CI on the `macos` runner runs the Node/Python checks, the site build, and the terminal example. Review the catalog visually after palette or type changes. This record is evidence of an earlier implementation pass, not a claim that later changes are automatically verified.
 
 ## DTCG migration checks
 
