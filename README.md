@@ -44,7 +44,7 @@ npm run build
 npm run dev
 ```
 
-Keep that terminal running, then open [http://localhost:4321](http://localhost:4321) in a browser. The server prints the URL when ready. Pushes to `main` also publish this catalog to [GitHub Pages](https://hyugin.github.io/inkline/).
+Keep that terminal running, then open [http://localhost:4321](http://localhost:4321) in a browser. The server prints the URL when ready. Pushes to `main` build this catalog for [GitHub Pages](https://hyugin.github.io/primer/). The site is served after Pages is enabled for the repository.
 
 The catalog lets you:
 
