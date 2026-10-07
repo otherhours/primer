@@ -1,135 +1,80 @@
+<p align="center"><img src="assets/brand/primer-mark-dark.svg" alt="Primer printing block" height="120"></p>
+
 # Primer
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/primer-lockup-dark.svg">
-  <img src="assets/brand/primer-lockup-light.svg" alt="Primer Splitquill logo" width="320">
-</picture>
+One visual vocabulary for web apps, terminal apps, and scripts. Sand neutrals, one brown accent, and Outfit. Primer supplies **DTCG tokens and CSS type rules**; applications own their components and behavior.
 
-Style tokens and CSS type rules for web apps, plus resolved themes for terminal output. No shared components. Dark and light themes, Outfit, and a local catalog of the tokens and type scale.
+The documentation site uses **Astro + Starlight**: search, navigation, theme selection, code snippets, visual specimens, and an interactive token explorer. There is no hosted presentation account to configure.
 
-The palette is sand neutrals with a single brown accent and Outfit for type. Dark is the product theme. The DTCG 2025.10 token document is the source of truth; generated files carry the same decisions into your apps and Supernova.
 
-![Primer catalog in dark mode](docs/screenshots/catalog-dark.jpg)
 
-## What's in this guide
+## Run locally
 
-- [Run the localhost catalog](#run-the-localhost-catalog)
-- [Run the basic web app](#run-the-basic-web-app)
-- [Understand the system](#understand-the-system)
-- [Change colors and other tokens](#change-colors-and-other-tokens)
-- [Use Primer in another web app](#use-primer-in-another-web-app)
-- [Use Primer in terminals and scripts](#use-primer-in-terminals-and-scripts)
-- [Run the checks](#run-the-checks)
-- [Screenshots and visual review](#screenshots-and-visual-review)
-- [Connect Supernova](#connect-supernova)
-- [Commands and troubleshooting](#commands-and-troubleshooting)
-
-## Run the localhost catalog
-
-**Requirements:** Node.js 22 or newer, with npm. Node 24 is used in CI. Python 3 is only needed for the Python adapter and its tests. The core system has no npm dependencies, so you can run it without `npm install`.
-
-Check what is installed:
+Use Node **22.12+** (CI uses Node 24) and npm. From this repository:
 
 ```sh
-node --version
-npm --version
-python3 --version  # Optional unless you use the Python adapter
-```
-
-Start the catalog:
-
-```sh
-cd ~/repos/primer
-npm run build
+npm ci
 npm run dev
 ```
 
-Keep that terminal running, then open [http://localhost:4321](http://localhost:4321) in a browser. The server prints the URL when ready. Pushes to `main` build this catalog for [GitHub Pages](https://hyugin.github.io/primer/). The site is served after Pages is enabled for the repository.
+Open the localhost URL printed by Astro, normally **http://localhost:4321/**. Keep the process running; `Ctrl+C` stops it. Use `PORT=4322 npm run dev` to choose another port.
 
-The catalog lets you:
+The dev command builds tokens and copies canonical guides before starting Astro. It checks token, guide, type-rule, and brand changes every second; Astro hot-reloads site edits. Core token generation and terminal adapters have no runtime dependencies. Documentation development requires the installed dev dependencies.
 
-- Switch between light and dark themes.
-- Review color roles, typography, and spacing.
-- Try buttons, field validation, keyboard tabs, and confirmation dialogs.
-- Inspect statuses, tables, progress, and Unicode/ASCII terminal previews.
+- **Foundations:** color, type, spacing, shape, and actual terminal output.
+- **Token explorer:** search/filter the generated contract, compare dark and light, inspect aliases, and copy CSS variables.
+- **Guides:** web and terminal integration, accessibility, token authoring, and contributions.
+- **Brand assets:** the current printing block SVG downloads.
+- **Site inspiration:** [research and references](catalog/src/content/docs/project/inspiration.md).
 
-**Stop the server:** press `Ctrl+C` in the terminal that started it. Run `npm run dev` again whenever you want to reopen the catalog.
+Open **http://localhost:4321/examples/basic-app.html** for the standalone type example. Site search is indexed during production builds; use the production preview below to test search.
 
-**Use another port:** if 4321 is occupied, run:
+## Build and deploy the site
 
 ```sh
-PORT=4322 npm run dev
+npm run docs:build
+npm run docs:preview
 ```
 
-Then use `http://localhost:4322` for every URL below. The server listens on `127.0.0.1`; this is a local preview, not a deployment or a LAN server.
+This builds a root-hosted site into `site/`. For GitHub Pages:
 
-**Refresh after edits:** there is no hot reload or token watcher. Run `npm run build` after token changes, then reload the browser. Edits to HTML, CSS, or JavaScript only need a browser reload.
-
-## Run the basic web app
-
-With the same server running, open [the basic app](http://localhost:4321/examples/basic-app.html).
-
-![Basic Primer app with local success feedback](docs/screenshots/basic-app.jpg)
-
-The example lives in [`examples/basic-app.html`](examples/basic-app.html). It loads the token stylesheet and the type rules, then sets display, heading, body, muted, and mono text. It does not include components.
-
-Every web page needs the theme attribute, the token variables, and the type rules:
-
-```html
-<html lang="en" data-primer-theme="dark">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>My Primer app</title>
-    <link rel="stylesheet" href="/dist/tokens.css">
-    <link rel="stylesheet" href="/styles/type.css">
-  </head>
-  <body class="primer">
-    <h1>Companies</h1>
-    <p class="primer-muted">Secondary copy.</p>
-  </body>
-</html>
+```sh
+npm run pages
+PRIMER_SITE_BASE=/primer/ npm run docs:preview
 ```
 
-These `/dist` and `/styles` paths work on Primer's preview server. In another app, import the files through your bundler or serve them from your own assets directory.
+Open the printed preview URL with `/primer/` appended. `npm run pages` defaults to the `/primer/` base. Override `PRIMER_SITE_BASE` for a different repository path. Set `PRIMER_SITE_URL` to the production origin when using another domain. The workflow reads both origin and base path from GitHub Pages metadata, including custom domains and root-hosted sites.
 
-## Understand the system
+[The Pages workflow](.github/workflows/pages.yml) runs on pushes to `main` or manually from **Actions → Publish Primer docs → Run workflow**. It installs lockfile dependencies, checks token freshness and Node/Python adapters, builds the site and search index, verifies internal paths, and uploads `site/`. A separate deployment job publishes that verified artifact using the `github-pages` environment.
 
-```text
-tokens/source.json (DTCG 2025.10)   ← edit the shared design decisions
-        │
-        └── npm run build
-                ├── dist/tokens.css          → web variables
-                ├── dist/themes.json         → resolved values for TUIs/scripts
-                ├── dist/tokens-studio.json  → Supernova/Tokens Studio
-                └── dist/tokens.dtcg.json    → canonical DTCG copy
+In **Settings → Pages**, the source must be **GitHub Actions**. Private repositories require a GitHub plan that supports Pages. No extra deployment secret is needed; the workflow uses GitHub’s built-in token and OIDC permissions. Commit the Astro site, scripts, package lockfile, and workflow together before pushing to `main`. A local build does not publish the site.
+
+See the [deployment setup and current activation status](docs/deployment.md).
+
+See [GitHub’s custom workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages) for environment protection and hosting requirements.
+
+## Edit documentation
+
+| Location | Maintain here |
+| --- | --- |
+| `docs/*.md` | Canonical usage, principles, and integration guides |
+| `catalog/src/content/docs/` | Foundation MDX, homepage, brand page, and research |
+| `catalog/src/components/` | Documentation specimens and token explorer |
+| `catalog/src/styles/custom.css` | Primer's Starlight appearance |
+| `catalog/astro.config.mjs` | Navigation, site origin, and hosting base |
+| `tokens/source.json` | Canonical DTCG token decisions |
+| `styles/type.css` | Application type rules |
+
+The build copies `docs/*.md` into ignored Starlight guide pages and rewrites guide links. Edit the originals in `docs/`, not generated `catalog/src/content/docs/guides/` or `catalog/public/`. Specimens read the generated themes and DTCG source directly; there is no second token list to update.
+
+## Change tokens
+
+```sh
+npm run build
+npm run verify
 ```
 
-| Layer | What it owns | Where to edit |
-| --- | --- | --- |
-| Foundations | Palette, spacing, font stacks, radii, motion, terminal cell sizes | `tokens/source.json` → `global` |
-| Terminal symbols | ASCII/Unicode symbol strings outside standard token types | `tokens/source.json` → `$extensions.io.primer.terminalSymbols` |
-| Semantic themes | Canvas, text, accent, focus, borders, success/warning/error/info | `tokens/source.json` → `dark` / `light` |
-| Type | Outfit scale and text colors. Not components | `styles/type.css` |
-| Terminal adapters | Output formatting, color capabilities, cell widths and script messages | `src/terminal.mjs`, `src/primer.py` |
-| Catalog | Examples and visual reference | `catalog/` |
-
-Use semantic names such as `color.error` instead of hardcoding a particular red in each app. The web uses pixels; the terminal uses cells. Status meanings and language are shared, while each surface owns its layout and input behavior.
-
-Primer does not ship components. The app owns markup, layout, and behavior, and reads these tokens from its own CSS. The terminal adapter returns formatted strings. A full-screen TUI framework still owns input, focus, scrolling, redraws, and its event loop.
-
-See [design principles](docs/design-principles.md), [type rules](docs/type.md), and [the token contract](docs/tokens.md).
-
-## Change colors and other tokens
-
-Open [`tokens/source.json`](tokens/source.json).
-
-- `global.palette` contains structured DTCG sRGB colors: `colorSpace`, normalized `components`, and optional `alpha` (Primer uses opaque colors).
-- `dark.color` and `light.color` assign semantic roles through aliases.
-- `global.space`, `font`, `radius`, and `motion` define web foundations.
-- `global.terminal` defines numeric cell spacing and widths. Symbol strings live in `$extensions.io.primer.terminalSymbols`.
-
-For example, this semantic token uses a palette value:
+Edit `tokens/source.json`, then rebuild; commit source and generated `dist/` outputs together. Dark and light semantic roles alias the shared palette. Dimensions use structured DTCG values; terminal spacing uses cells. See [token authoring](docs/tokens.md).
 
 ```json
 "accent": {
@@ -138,232 +83,92 @@ For example, this semantic token uses a palette value:
 }
 ```
 
-Replace that palette token’s `$value.components` or point the alias at a different existing color. RGB components range from 0 to 1; divide an ordinary RGB channel by 255. Dimensions use objects such as `{ "value": 4, "unit": "px" }`, rather than `"4px"` strings. See the [DTCG authoring examples](docs/tokens.md#authoring). Review `accentStrong` (hover) and `onAccent` (button text) alongside it. Light and dark can use different aliases.
+Review related foreground/background roles and both themes. CSS-only overrides do not update terminal or integration exports.
 
-After editing:
-
-```sh
-npm run build
-npm run verify
-```
-
-Reload the catalog and inspect both themes. The checks will tell you if a change causes poor text/control contrast, invalid references, or stale outputs. Edit the source rather than generated `dist/` files.
-
-For a quick web-only experiment, override variables after importing the styles:
-
-```css
-[data-primer-theme="dark"] {
-  --primer-color-accent-fill: #976e4d;
-  --primer-color-on-accent: #ffffff;
-}
-```
-
-CSS overrides do not update terminal themes or Supernova exports. Move a design you want to keep into `tokens/source.json` and rebuild.
-
-## Use Primer in another web app
-
-From an existing npm app, install the local repository:
+## Use in a web app
 
 ```sh
 npm install "$HOME/repos/primer"
 ```
 
-In a bundler-based app, import the styles in order:
-
 ```js
 import '@primer/design-system/tokens.css';
 import '@primer/design-system/type.css';
-
 document.documentElement.dataset.primerTheme = 'dark';
-document.querySelector('#app').classList.add('primer');
 ```
 
-Plain HTML apps can serve the two stylesheets, as the type example does. Bare package imports need a bundler or import-map setup; a browser cannot resolve npm package names on its own.
+Add `.primer` to your app root. Use variables in application-owned CSS:
 
-Use the custom properties in the app's own CSS. Primer does not provide button, field, list, or dialog classes.
+```css
+.app-panel {
+  background: var(--primer-color-raised);
+  color: var(--primer-color-text);
+  padding: var(--primer-space-4);
+}
+```
 
-See [type rules](docs/type.md) and [accessibility expectations](docs/accessibility.md).
+Plain HTML can serve `dist/tokens.css`, `styles/type.css`, and the bundled font with their relative paths preserved. See [web usage](docs/web.md), [type rules](docs/type.md), and [accessibility](docs/accessibility.md).
 
-## Use Primer in terminals and scripts
-
-### Run the included examples
-
-From the Primer repo:
+## Use in terminal apps and scripts
 
 ```sh
-npm run demo:terminal                  # Automatic color detection
-node examples/terminal.mjs --color     # Explicit truecolor demo
-NO_COLOR=1 npm run demo:terminal        # No ANSI colors
-python3 examples/script.py             # Python example
+npm run demo:terminal
+node examples/terminal.mjs --color
+NO_COLOR=1 npm run demo:terminal
+python3 examples/script.py
 ```
-
-The Node example shows a panel, table, statuses, and progress. The Python example sends success to stdout and its warning to stderr.
-
-### Add it to a Node script or TUI
-
-After the local npm install above, use an ES module (`.mjs` or a package with `"type": "module"`):
 
 ```js
 import { createTerminal } from '@primer/design-system/terminal';
-
-const ui = createTerminal({ theme: 'dark', columns: process.stdout.columns || 80 });
+const ui = createTerminal({theme: 'dark', columns: process.stdout.columns || 80});
 console.log(ui.status('Build complete.', 'success'));
 console.log(ui.table(['PROJECT', 'STATE'], [['Primer', 'Ready']]));
-console.log(ui.progress(3, 4, { label: 'Build' }));
 ```
 
-Use `theme: 'light'` for a light terminal background. Color modes are `truecolor`, `256`, `16`, and `none`; Unicode decoration has ASCII alternatives. Auto detection respects `NO_COLOR` and redirected output. See [terminal capabilities and limitations](docs/terminal.md).
+The Node adapter returns strings. It respects terminal capabilities and `NO_COLOR`, with ASCII fallbacks. A TUI framework owns interaction and redraws. Other languages can read `dist/themes.json` using keys such as `color.text` and `terminal.space.medium`.
 
-### Add it to Python or another language
+The Python adapter lives in `src/primer.py` and reads the adjacent `dist/` directory; it is not a pip package. See [terminal usage and limitations](docs/terminal.md).
 
-For a quick Python check from the repo:
-
-```sh
-PYTHONPATH=./src python3 -c 'from primer import Terminal; print(Terminal().status("Ready", "success"))'
-```
-
-Keep `src/primer.py` beside the repository's `dist/` directory when using that adapter; it reads the generated theme file by location. There is no pip package yet.
-
-Other languages/frameworks can load `dist/themes.json` directly. It has `dark` and `light` objects with keys like `color.text`, `color.canvas`, `color.error`, and `terminal.space.medium`.
-
-For machine-readable output, let your app emit clean JSON on stdout and diagnostics on stderr. Apps own their exit codes and interaction loop; styling should not change those contracts.
-
-## Run the checks
+## Verify
 
 ```sh
 npm run verify
 python3 -m unittest discover -s tests -p 'test_*.py'
+npm run pages
 ```
 
-`npm run verify` checks generated-file freshness and runs the Node tests, including alias propagation, color contrast, ANSI/NO_COLOR behavior, Unicode widths, and narrow-terminal rendering. Python checks are a separate command.
+Core checks cover generated output freshness, aliases, contrast, terminal color modes, Unicode widths, and narrow layouts. The static site build also produces Pagefind search. Review desktop/mobile, both themes, token search and copy, site search, and the real terminal demo when changing visual foundations.
 
-The GitHub workflow runs Node/Python checks and the terminal example.
+## Screenshots
 
-For manual review, switch the catalog between light and dark and read the type scale at a narrow width. See the [verification record](docs/verification.md) and the [contribution guide](docs/contributing.md).
+The documentation captures were refreshed October 7, 2026, before restoring the selected printing-block logo. They are manual snapshots and still show the previous mark:
 
-## Screenshots and visual review
-
-The README images are actual catalog captures from October 5, 2026. They are snapshots, not generated automatically when tokens change.
-
-| Screenshot | Theme | Viewport |
-| --- | --- | --- |
-| [Desktop dark](docs/screenshots/catalog-dark.jpg) | Dark | 1440 × 1000 |
-| [Desktop light](docs/screenshots/catalog-light.jpg) | Light | 1440 × 1000 |
-| [Mobile](docs/screenshots/catalog-mobile.jpg) | Light | 390 × 844 |
-| [Basic app](docs/screenshots/basic-app.jpg) | Dark | 1000 × 760 |
-
-![Primer catalog in light mode](docs/screenshots/catalog-light.jpg)
-
-<details>
-<summary>Mobile preview</summary>
-
-<img src="docs/screenshots/catalog-mobile.jpg" alt="Primer catalog in light mode at a mobile viewport" width="390">
-
-</details>
-
-### Refresh the screenshots
-
-1. Run `npm run build`, then `npm run dev` if the server is not already running.
-2. Reload the catalog, return to Overview, and choose the desired theme.
-3. Use your browser's responsive viewport controls to review desktop (1440 × 1000) and mobile (390 × 844). These are viewport dimensions, not the whole browser window.
-4. Capture the page with your browser's screenshot feature, or use your operating system's screenshot tool. On macOS, `Shift+Command+5` opens capture controls; `Shift+Command+4` lets you select a region. An OS capture will include whatever region you select and may not match the viewport dimensions exactly.
-5. Save updated images under `docs/screenshots/`, keeping the README's filenames or updating its links. Use `.jpg` for JPEG and `.png` for PNG; renaming the extension does not convert the image.
-6. Inspect type size, text wrapping, and horizontal overflow before committing.
-
-For a terminal screenshot, run the Node example in your actual terminal and capture that window. Also review plain output with `NO_COLOR=1`; a web terminal preview does not verify your terminal's font, palette, or background.
-
-## Connect Supernova
-
-The export and mapping are included; the account connection is not configured. Supernova's official CLI 2.3.3 accepted the local payload/settings during initial verification. Live sync still needs your credentials and target design system.
-
-1. In Supernova, select/create a design system with a `Default` brand and a `Light` theme, or edit `integration/supernova.settings.json` to match your existing names.
-2. Install the CLI version checked with this repo:
-
-   ```sh
-   npm install --global @supernovaio/cli@2.3.3
-   ```
-
-3. Supply `SUPERNOVA_API_KEY` and `SUPERNOVA_DESIGN_SYSTEM_ID` through your shell environment or secret manager. The sync script does not automatically read `.env` files.
-4. Build, verify, and run the initial dry run:
-
-   ```sh
-   npm run build
-   npm run verify
-   npm run supernova:sync
-   ```
-
-5. After a successful dry run, change `settings.dryRun` to `false` in the mapping file and rerun the sync to write the tokens to Supernova.
-
-Dark maps to the brand's base values; light maps to its `Light` theme. Keep credentials out of Git. The full [Supernova setup guide](docs/supernova.md) covers mapping, Tokens Studio alternatives, official references, and remote verification limits.
-
-## Commands and troubleshooting
-
-Run these from `~/repos/primer`:
-
-| Command | Purpose |
+| Capture | Viewport |
 | --- | --- |
-| `npm run build` | Regenerate all token outputs |
-| `npm run dev` | Run the catalog/basic-app server on port 4321 |
-| `PORT=4322 npm run dev` | Run the preview on another port |
-| `npm run check` | Reject missing or stale generated artifacts |
-| `npm test` | Run Node tests |
-| `npm run verify` | Run artifact freshness and Node tests |
-| `npm run demo:terminal` | Show the Node terminal example |
-| `python3 examples/script.py` | Show the Python example |
-| `python3 -m unittest discover -s tests -p 'test_*.py'` | Run Python tests |
-| `npm run supernova:sync` | Run the configured dry/live token sync |
+| [Dark desktop](docs/screenshots/catalog-dark.jpg) | 1440 × 1000 |
+| [Light desktop](docs/screenshots/catalog-light.jpg) | 1440 × 1000 |
+| [Light mobile](docs/screenshots/catalog-mobile.jpg) | 390 × 844 |
+| [Basic app](docs/screenshots/basic-app.jpg) | 1000 × 760 |
 
-| Symptom | What to do |
+To refresh, run the site, select a theme, set your browser's responsive viewport, and capture the page. Save actual JPEGs under these filenames (changing an extension does not convert an image). Review wrapping and overflow before committing. Terminal screenshots should come from your actual terminal; browser specimens do not verify its palette or font.
+
+## Identity and optional integrations
+
+Primer uses the selected **printing-block A** logo: carved braces and a token inside a printing block. The [SVG master](assets/brand/primer-mark.svg) preserves its original evergreen and apricot colors. The authoritative geometry and shared Tally/Wick assets live in `packages/brand/`; edit `packages/brand/src/printing-block.mjs` to change the mark.
+
+Supernova exports remain optional. Follow the [integration guide](docs/supernova.md) to configure credentials, mapping, and the dry run. The documentation site does not require Supernova or zeroheight.
+
+The package is private at version 0.1.0. Before publishing a package, choose its registry identity, license, and release policy. Updating Primer does not automatically install it into other apps.
+
+## Troubleshooting
+
+| Symptom | Action |
 | --- | --- |
-| `node` or `npm` not found | Install/activate Node 22+ using your preferred Node setup; reopen the terminal and check the versions. |
-| Browser cannot reach localhost | Keep `npm run dev` running; use the URL/port printed by the server. |
-| `EADDRINUSE` | Use `PORT=4322 npm run dev`, or stop the preview you previously started with `Ctrl+C`. |
-| Colors don't update | Rebuild after token edits, then reload the page. Check whether a CSS override is masking the new value. |
-| `Stale generated file` | Run `npm run build`, then `npm run verify`. |
-| Contrast check fails | Adjust the relevant foreground/background pair in both themes, then rebuild and verify. |
-| HTML opened from disk looks broken | Use the localhost URL; absolute asset paths and modules expect the preview server. |
-| Bare package import fails in a browser | Use a bundler for npm imports, or serve the files and import them by URL like the basic app. |
-| Terminal output has no color | Check `NO_COLOR`, TTY/redirected output, and terminal capabilities; `--color` explicitly enables the demo's truecolor output. |
-| Python cannot find `primer` | Run the included example or add the repo's `src/` directory to your Python import path. |
-| Supernova CLI/credentials missing | Follow the setup guide, configure the two environment variables, and verify the CLI is available. |
-
-## Printing-block identity
-
-The selected logo is printing-block variant A: one master pattern carried into different applications. The carved `{ }` points to CSS declarations and DTCG token definitions; the token between them represents a reusable design decision. Evergreen and apricot connect the mark to Tally and Wick.
-
-- [`primer-mark.svg`](assets/brand/primer-mark.svg): transparent vector mark using `currentColor`, suitable for inline SVG or `<use>`.
-- [`primer-mark-light.svg`](assets/brand/primer-mark-light.svg) / [`primer-mark-dark.svg`](assets/brand/primer-mark-dark.svg): fixed charcoal and brown versions for image embeds. “Light” and “dark” name the intended background theme.
-- [`primer-lockup-light.svg`](assets/brand/primer-lockup-light.svg) / [`primer-lockup-dark.svg`](assets/brand/primer-lockup-dark.svg): mark and wordmark presentation plates. The mark uses paths; the wordmark uses a system font stack rather than outlined lettering.
-- [`favicon.svg`](assets/brand/favicon.svg): compact dark tile for the browser tab.
-
-The editable geometry is in [`packages/brand/src/printing-block.mjs`](packages/brand/src/printing-block.mjs). The generated [SVG master](assets/brand/printing-block.svg), [monochrome mark](assets/brand/printing-block-mono.svg), icons, and wordmarks are part of the [brand package](packages/brand/README.md). The design system is named **Primer** (pronounced “prim-er”).
-
-![Tally, Wick and Primer logos](packages/brand/preview.png)
-
-- [Download the asset pack](assets/brand/hyugin-brand-assets.zip).
-- [Preview the identity in the catalog](http://localhost:4321/#branding) or [browse exports](http://localhost:4321/packages/brand/index.html).
-- [Manifest](packages/brand/manifest.json) and [brand palette](packages/brand/tokens.json).
-- [Earlier logo exploration](assets/brand/primer-studies/README.md).
-
-The catalog and README use the printing-block logo. Tally and Wick exports are derived from their existing repository SVG masters. Their application repositories were not modified. Interface tokens remain separate from the brand illustration palette. Wordmark SVGs use live text, while PNGs preserve the rendered appearance.
-
-## Repository map
-
-| Path | Purpose |
-| --- | --- |
-| `packages/brand/` | Shared Tally, Wick and Primer branding assets |
-| `tokens/source.json` | Canonical DTCG 2025.10 source of truth |
-| `dist/` | Generated CSS, resolved themes, Tokens Studio and DTCG exports |
-| `styles/type.css` | CSS type rules |
-| `src/terminal.mjs` | Node terminal renderer |
-| `src/primer.py` | Python script adapter |
-| `catalog/` | Interactive design-system catalog |
-| `assets/brand/` | Splitquill vector mark, wordmark plates and favicon |
-| `examples/basic-app.html` | Type specimen |
-| `examples/terminal.mjs`, `examples/script.py` | Runnable terminal/script examples |
-| `docs/` | Principles, APIs, accessibility, integration, verification and screenshots |
-| `tests/` | Node and Python tests |
-| `integration/supernova.settings.json` | Supernova mapping and dry-run setting |
-| `.github/workflows/verify.yml` | CI checks |
-
-The package is private at version 0.1.0. `@primer/design-system` is a local working name; registry availability is unverified. Before publishing, choose a final package identity, license, and release policy. Updating the design system does not automatically install it into your existing apps or deploy a website.
+| Site cannot start | Check Node 22.12+ and run `npm ci`. |
+| Port is occupied | Use `PORT=4322 npm run dev`; open the printed URL. |
+| Search unavailable in dev | Build and run the production preview. |
+| Pages preview is missing assets | Set `PRIMER_SITE_BASE=/primer/` for both build and preview. |
+| Token changes fail checks | Fix invalid aliases or contrast, then rebuild. |
+| Generated files are stale | Run `npm run build` and commit the outputs. |
+| A guide edit disappears | Edit canonical `docs/*.md`, not generated guide copies. |
+| Terminal has no color | Check redirected output, `NO_COLOR`, and terminal capabilities. |

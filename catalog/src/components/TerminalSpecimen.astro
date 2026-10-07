@@ -1,0 +1,13 @@
+---
+import {createTerminal} from '../../../src/terminal.mjs';
+import ThemeSync from './ThemeSync.astro';
+function sample(unicode) {
+ const ui=createTerminal({theme:'dark',columns:48,color:'none',unicode});
+ return [ui.panel('Projects',['One visual vocabulary.','Web / terminal / scripts']),ui.table(['PROJECT','STATE'],[['Tally','Ready'],['Wick','Ready'],['Primer','Ready']]),ui.status('Build complete.','success'),ui.progress(3,4,{label:'Build'})].join('\n\n');
+}
+---
+<ThemeSync />
+<div class="terminal-demo"><label>Decoration<select aria-label="Terminal decoration"><option value="unicode">Unicode</option><option value="ascii">ASCII</option></select></label><pre data-mode="unicode">{sample(true)}</pre><pre data-mode="ascii" hidden>{sample(false)}</pre></div>
+<script>
+ document.querySelectorAll('.terminal-demo').forEach(root=>{root.querySelector('select').addEventListener('change',event=>{for(const sample of root.querySelectorAll('[data-mode]')) sample.hidden=sample.dataset.mode!==event.target.value;});});
+</script>

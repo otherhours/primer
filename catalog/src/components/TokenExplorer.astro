@@ -1,0 +1,27 @@
+---
+import themes from '../../../dist/themes.json';
+import source from '../../../tokens/source.json';
+import {flatten} from '../../../scripts/dtcg.mjs';
+import ThemeSync from './ThemeSync.astro';
+const {category} = Astro.props;
+const flat = flatten(source);
+const cssName = key => '--primer-' + key.replace(/[A-Z]/g,c=>'-'+c.toLowerCase()).replaceAll('.','-');
+const entries = Object.keys(themes.dark).filter(key=>!category || key.startsWith(category)).map(key=>({key,dark:themes.dark[key],light:themes.light[key],token:flat['dark.'+key] || flat['global.'+key],css:cssName(key), lightToken:flat['light.'+key] || flat['global.'+key]}));
+---
+<ThemeSync />
+<div class="token-explorer">
+  <div class="token-controls"><label>Find a token<input type="search" placeholder="Try accent, space, brown…" /></label>{!category && <label>Category<select><option value="">All tokens</option>{[...new Set(entries.map(e=>e.key.split('.')[0]))].map(c=><option value={c}>{c}</option>)}</select></label>}</div>
+  <p class="token-count" aria-live="polite">{entries.length} tokens</p>
+  <div class="token-table-wrap"><table class="token-table"><thead><tr><th>Token / source</th><th>Dark</th><th>Light</th><th>Use</th></tr></thead><tbody>{entries.map(e=><tr data-key={e.key} data-category={e.key.split('.')[0]}><th scope="row"><code>{e.key}</code><small>{e.token?.$description || (typeof e.token?.$value === 'string' ? e.token.$value : e.token?.$type || 'Primer extension')}</small>{typeof e.token?.$value === 'string' && <small>Dark: {e.token.$value}</small>}{typeof e.lightToken?.$value === 'string' && e.lightToken.$value !== e.token?.$value && <small>Light: {e.lightToken.$value}</small>}</th>{['dark','light'].map(mode=><td>{String(e[mode]).startsWith('#') && <span class="token-chip" style={`background:${e[mode]}`}></span>}<code>{Array.isArray(e[mode]) ? e[mode].join(', ') : String(e[mode])}</code></td>)}<td>{!e.key.startsWith('terminal.') ? <button type="button" data-copy={`var(${e.css})`} aria-label={`Copy CSS for ${e.key}`}>Copy CSS</button> : <code>JSON</code>}</td></tr>)}</tbody></table></div>
+  <p class="empty-tokens" hidden>No tokens match. Try a different name or category.</p>
+  <p class="copy-status" role="status"></p>
+</div>
+<script>
+  document.querySelectorAll('.token-explorer').forEach(root=>{
+    const input = root.querySelector('input'); const select = root.querySelector('select');
+    const rows = [...root.querySelectorAll('tbody tr')];
+    function filter() {let count=0; for (const row of rows) {row.hidden = !(row.textContent.toLowerCase().includes(input.value.toLowerCase()) && (!select?.value || row.dataset.category === select.value)); if (!row.hidden) count++;} root.querySelector('.token-count').textContent = `${count} tokens`; root.querySelector('.empty-tokens').hidden = count !== 0;}
+    input.addEventListener('input',filter); select?.addEventListener('change',filter);
+    root.querySelectorAll('[data-copy]').forEach(button=>button.addEventListener('click',async()=>{try {await navigator.clipboard.writeText(button.dataset.copy); root.querySelector('.copy-status').textContent = `Copied ${button.dataset.copy}`;} catch {root.querySelector('.copy-status').textContent = `Copy this value: ${button.dataset.copy}`;}}));
+  });
+</script>

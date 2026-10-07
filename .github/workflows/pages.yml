@@ -1,34 +1,70 @@
-name: Publish catalog
+name: Publish Primer docs
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
-  pages: write
-  id-token: write
+
+# Let an in-flight deployment finish; retain only the newest pending build.
 concurrency:
-  group: pages
+  group: github-pages
   cancel-in-progress: false
+
 jobs:
   build:
+    name: Verify and build documentation
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Check out repository
+        uses: actions/checkout@v6
+      - name: Set up Node
+        uses: actions/setup-node@v6
         with:
           node-version: 24
-      - run: npm run build
-      - run: node scripts/pages.mjs
-      - uses: actions/upload-pages-artifact@v3
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Read Pages configuration
+        id: pages
+        uses: actions/configure-pages@v5
+      - name: Install dependencies
+        run: npm ci
+      - name: Verify tokens and Node adapter
+        run: npm run verify
+      - name: Verify Python adapter
+        run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Build site and verify internal paths
+        env:
+          PRIMER_SITE_URL: ${{ steps.pages.outputs.origin }}
+          PRIMER_SITE_BASE: ${{ steps.pages.outputs.base_path }}/
+        run: npm run pages
+      - name: Upload static site
+        uses: actions/upload-pages-artifact@v4
         with:
           path: site
+
   deploy:
+    name: Deploy to GitHub Pages
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
+      - name: Deploy verified artifact
+        id: deployment
         uses: actions/deploy-pages@v4

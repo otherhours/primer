@@ -1,0 +1,22 @@
+---
+title: Space & shape
+description: Consistent rhythm in pixels and terminal cells.
+---
+import TokenExplorer from '../../../components/TokenExplorer.astro';
+import themes from '../../../../../dist/themes.json';
+
+## A rhythm you can see
+
+Pixels and terminal cells are different units. Share the intention—compact, comfortable, generous—without pretending the dimensions are interchangeable.
+
+<div className="space-specimens">{Object.entries(themes.dark).filter(([key])=>key.startsWith('space.')).map(([key,value])=><div><code>{key}</code><span style={{width:value}}></span><small>{value}</small></div>)}</div>
+
+<TokenExplorer category="space." />
+
+## Radius and motion
+
+Use motion to explain a change of state. Respect reduced-motion preferences in the app. Radius should support hierarchy without turning every region into a card.
+
+<TokenExplorer category="radius." />
+<TokenExplorer category="motion." />
+<TokenExplorer category="terminal.space." />

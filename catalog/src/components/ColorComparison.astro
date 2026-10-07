@@ -1,0 +1,106 @@
+---
+import themes from '../../../dist/themes.json';
+import {colorSources, colorFamilies, icorColors, primerColors} from '../data/color-collections.mjs';
+const colors = [...primerColors(themes.dark), ...icorColors];
+---
+<div class="color-comparison not-content" data-palette="primer">
+  <div class="palette-controls">
+    <label>Swatch view
+      <select aria-label="Swatch view" disabled>
+        <option value="primer" selected>Primer</option>
+        <option value="icor">ICOR Inkline</option>
+        <option value="vue" disabled>Vue Inkline — coming next</option>
+        <option value="all">Compare all</option>
+      </select>
+    </label>
+    <p class="palette-status" role="status">Showing Primer’s current palette.</p>
+  </div>
+  <div class="collection-summary">
+    {colorSources.map(source => <div data-source={source.id} hidden={source.id !== 'primer'}><strong>{source.name}</strong><small>{source.note}</small></div>)}
+  </div>
+  {colorFamilies.map(family => <section class="comparison-family" data-sources={[...new Set(colors.filter(color => color.family === family.id).map(color => color.source))].join(' ')} hidden={!colors.some(color => color.family === family.id && color.source === 'primer')} aria-label={`${family.name} comparison`}>
+    <h3>{family.name}</h3>
+    <div class="comparison-columns">
+      {colorSources.map(source => <div class="collection-column" data-source={source.id} hidden={source.id !== 'primer'}>
+        <h4>{source.name}</h4>
+        <div class="collection-swatches">
+          {colors.filter(color => color.family === family.id && color.source === source.id).map(color => <div class="comparison-color">
+            <div class="color-name">{color.name}</div>
+            <div class="color-variants">
+              {color.variants.map(variant => <div class="comparison-swatch">
+                <span class="color-sample" style={`background:${variant.hex}`} role="img" aria-label={`${source.name}, ${color.name}, ${variant.name}, ${variant.hex}`}></span>
+                <small>{source.name} · {variant.name}</small>
+                <code>{variant.hex}</code>
+              </div>)}
+            </div>
+            {color.key && <small class="primitive-key">{color.key}</small>}
+          </div>)}
+        </div>
+        {!colors.some(color => color.family === family.id && color.source === source.id) && <p class="collection-empty">{source.id === 'vue' ? 'Palette not added yet.' : 'No primitives in this family.'}</p>}
+      </div>)}
+    </div>
+  </section>)}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.color-comparison').forEach(root => {
+    const picker = root.querySelector<HTMLSelectElement>('select');
+    const status = root.querySelector<HTMLElement>('.palette-status');
+    if (!picker || !status) return;
+    picker.disabled = false;
+    function showPalette(selected: string) {
+      picker.value = selected;
+      root.dataset.palette = selected;
+      root.querySelectorAll<HTMLElement>('[data-source]').forEach(column => {
+        column.hidden = selected !== 'all' && column.dataset.source !== selected;
+      });
+      root.querySelectorAll<HTMLElement>('.comparison-family').forEach(family => {
+        family.hidden = selected !== 'all' && !family.dataset.sources?.split(' ').includes(selected);
+      });
+      status.textContent = selected === 'all'
+        ? 'Comparing Primer and ICOR Inkline. Vue Inkline is the next source.'
+        : selected === 'icor'
+          ? 'Showing ICOR Inkline candidate primitives. Ink / Paper variants appear together.'
+          : 'Showing Primer’s current palette.';
+    }
+    picker.addEventListener('change', () => showPalette(picker.value));
+    showPalette(document.documentElement.dataset.palette === 'icor' ? 'icor' : 'primer');
+    document.addEventListener('primer:palette-change', event => showPalette((event as CustomEvent<string>).detail));
+  });
+</script>
+<style>
+  .color-comparison {margin-block:1.5rem;color:var(--sl-color-white)}
+  .collection-summary,.comparison-columns {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+  [hidden] {display:none!important}
+  .palette-controls {display:flex;align-items:end;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}
+  .palette-controls label {display:grid;gap:.4rem;font-size:13px}
+  .palette-controls select {padding:.65rem;background:var(--sl-color-black);color:var(--sl-color-white);border:1px solid var(--sl-color-gray-4);border-radius:4px;font:inherit}
+  .palette-status {font-size:13px;color:var(--sl-color-gray-2);margin:0}
+  .color-comparison:not([data-palette="all"]) .collection-summary,
+  .color-comparison:not([data-palette="all"]) .comparison-columns {grid-template-columns:1fr}
+  .color-comparison:not([data-palette="all"]) .collection-swatches {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .collection-summary {padding:1rem;border:1px solid var(--sl-color-gray-5)}
+  .collection-summary strong,.collection-summary small {display:block}
+  small,.collection-empty {color:var(--sl-color-gray-2);font-size:11px;line-height:1.5}
+  .collection-summary small {margin-top:.3rem}
+  .comparison-family {padding-block:1.5rem;border-bottom:1px solid var(--sl-color-gray-5)}
+  h3 {font-size:1.3rem;letter-spacing:-.025em;margin:0 0 1rem}
+  h4 {font-size:13px;font-weight:500;margin:0 0 .75rem}
+  .collection-column {min-width:0}
+  .collection-swatches {display:grid;gap:1rem}
+  .comparison-color {min-width:0}
+  .color-name {font-size:13px;margin-bottom:.4rem}
+  .color-variants {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+  .color-variants:has(> :only-child) {grid-template-columns:1fr}
+  .comparison-swatch {min-width:0}
+  .color-sample {display:block;height:64px;border:1px solid var(--sl-color-gray-4);border-radius:4px}
+  .comparison-swatch small {display:block;margin-top:.4rem;overflow-wrap:anywhere}
+  .comparison-swatch code {display:block;font-size:12px;margin-top:.2rem}
+  .primitive-key {display:block;overflow-wrap:anywhere;margin-top:.25rem}
+  .collection-empty {margin:0;padding:1rem;border:1px dashed var(--sl-color-gray-5)}
+  @media(max-width:700px) {
+    .collection-summary,.comparison-columns {grid-template-columns:1fr}
+    .collection-column+.collection-column {padding-top:1rem;border-top:1px solid var(--sl-color-gray-5)}
+    .collection-swatches,.color-comparison:not([data-palette="all"]) .collection-swatches {grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:380px) {.collection-swatches,.color-comparison:not([data-palette="all"]) .collection-swatches {grid-template-columns:1fr}}
+</style>

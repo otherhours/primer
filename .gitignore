@@ -7,3 +7,7 @@ __pycache__/
 *.pyc
 work/
 site/
+
+catalog/.astro/
+catalog/public/
+catalog/src/content/docs/guides/

@@ -1,0 +1,39 @@
+---
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import ThemeSync from './ThemeSync.astro';
+---
+<ThemeSync />
+<div class="site-appearance">
+  <label class="site-palette">Palette
+    <select aria-label="Site palette" data-site-palette>
+      <option value="primer">Primer</option>
+      <option value="icor">ICOR Inkline</option>
+      <option value="vue" disabled>Vue Inkline — coming next</option>
+    </select>
+  </label>
+  <ThemeSelect />
+</div>
+<script>
+  function updatePalette(palette: string) {
+    const selected = palette === 'icor' ? 'icor' : 'primer';
+    document.documentElement.dataset.palette = selected;
+    document.querySelectorAll<HTMLSelectElement>('[data-site-palette]').forEach(picker => {picker.value = selected;});
+    // Keep the color page's isolated collection in sync with the site palette.
+    document.dispatchEvent(new CustomEvent('primer:palette-change', {detail: selected}));
+  }
+  updatePalette(document.documentElement.dataset.palette || 'primer');
+  document.querySelectorAll<HTMLSelectElement>('[data-site-palette]').forEach(picker => {
+    picker.addEventListener('change', () => {
+      updatePalette(picker.value);
+      try {localStorage.setItem('primer-palette', picker.value);} catch {}
+    });
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === 'primer-palette' || event.key === null) updatePalette(event.newValue || 'primer');
+  });
+</script>
+<style>
+  .site-appearance {display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+  .site-palette {display:flex;align-items:center;gap:.5rem;font-size:12px;color:var(--sl-color-gray-2)}
+  select {font:inherit;color:var(--sl-color-white);background:var(--sl-color-black);border:1px solid var(--sl-color-gray-4);border-radius:4px;padding:.4rem;max-width:12rem}
+</style>

@@ -4,7 +4,9 @@
   "private": true,
   "description": "Primer style tokens and CSS type rules.",
   "type": "module",
-  "engines": {"node": ">=22"},
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "exports": {
     ".": "./dist/themes.json",
     "./tokens.css": "./dist/tokens.css",
@@ -17,9 +19,18 @@
     "check": "node scripts/build.mjs --check",
     "test": "node --test",
     "verify": "npm run check && npm test",
-    "dev": "node scripts/serve.mjs",
-    "pages": "npm run build && node scripts/pages.mjs",
+    "dev": "node scripts/dev.mjs",
+    "pages": "node scripts/pages.mjs",
     "demo:terminal": "node examples/terminal.mjs",
-    "supernova:sync": "node scripts/supernova.mjs"
+    "supernova:sync": "node scripts/supernova.mjs",
+    "docs:build": "npm run build && node scripts/site-assets.mjs && astro build --root catalog && node scripts/check-site.mjs",
+    "docs:preview": "astro preview --ignore-lock --root catalog --host 127.0.0.1"
+  },
+  "devDependencies": {
+    "@astrojs/starlight": "^0.42.5",
+    "astro": "^7.3.6"
+  },
+  "overrides": {
+    "postcss-selector-parser": "^7.1.6"
   }
 }

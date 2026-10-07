@@ -1,0 +1,28 @@
+---
+title: Color
+description: Compare Primer and ICOR Inkline color primitives, alongside Primer’s semantic roles.
+---
+import TokenExplorer from '../../../components/TokenExplorer.astro';
+import ColorComparison from '../../../components/ColorComparison.astro';
+
+## Explore color primitives
+
+Use the site’s **Palette** picker to try **Primer** or **ICOR Inkline** across the entire catalog. Light / Dark stays separate: ICOR uses Ink colors in dark mode and Paper colors in light mode. The ICOR preview uses provisional UI roles; Primer’s published tokens remain unchanged.
+
+The **Swatch view** below follows your site palette. Choose **Compare all** to view the candidate primitives side-by-side by hue and family. ICOR’s paired colors show **Ink / Paper** together; its dark and paper neutrals stay in their supplied order. Neutral names are numbered here for reference.
+
+These are visual ingredients for choosing a future palette — for example, Primer neutrals with ICOR orange. Family grouping does not imply equivalent shades or semantic roles. ICOR’s “Success” and “Destructive” are source color names only. **Vue Inkline** is the next source; its palette has not been added yet.
+
+<ColorComparison />
+
+## Choose a role before a shade
+
+Use `color.text` for primary reading, `color.muted` for supporting information, and `color.accent` for emphasis. Keep `accentFill` and `onAccent` together for filled controls. Status colors communicate state; brown carries the identity.
+
+<TokenExplorer category="color." />
+
+## The palette underneath
+
+Palette values are the ingredients; semantic roles are the application contract. Changing a role's alias updates both CSS and the resolved terminal theme after a build.
+
+<TokenExplorer category="palette." />

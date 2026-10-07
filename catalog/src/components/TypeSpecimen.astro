@@ -1,0 +1,6 @@
+---
+import themes from '../../../dist/themes.json';
+import ThemeSync from './ThemeSync.astro';
+---
+<ThemeSync />
+<div class="type-specimens">{[['display','One glance is enough.'],['heading','A clear place to begin.'],['large','The next thing that matters.'],['body','A shared language makes different applications feel familiar.'],['small','Updated today · Three projects ready']].map(([size,text])=><div><span class="eyebrow">{size} / {themes.dark[`font.size.${size}`]}</span><p style={`font-size:var(--primer-font-size-${size});font-weight:${size==='display'?800: size==='heading'?800:400};line-height:${size==='display'?1:1.5}`}>{text}</p></div>)}</div>

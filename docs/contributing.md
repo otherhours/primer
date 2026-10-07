@@ -7,4 +7,4 @@
 5. Run the terminal example with plain output and truecolor.
 6. Update the usage documents. Commit generated artifacts alongside source changes.
 
-CI uses Node 24 and Python 3.12 without downloading core dependencies. The package is private at version 0.1.0. Before a public release, choose the registry identity, add a license you intend to grant, and decide which API is stable. No license was selected on your behalf.
+CI uses Node 24 and Python 3.12. Run `npm ci` for the Astro documentation dependencies, then `npm run pages` to verify the site build. Core token generation and adapters have no runtime dependencies. The package is private at version 0.1.0. Before a public release, choose the registry identity, add a license you intend to grant, and decide which API is stable. No license was selected on your behalf.

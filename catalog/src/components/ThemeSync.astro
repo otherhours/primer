@@ -1,0 +1,5 @@
+<script>
+  function syncTheme() {document.documentElement.dataset.primerTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';}
+  syncTheme();
+  new MutationObserver(syncTheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+</script>
