@@ -65,3 +65,22 @@ pages:
   artifacts:
     paths:
       - site/
+
+# Temporary validation job for the isolated local Docker runner.
+docker-isolation-smoke:
+  stage: test
+  before_script: []
+  cache: []
+  script:
+    - |
+      set -euo pipefail
+      test "$(id -u)" = 1000
+      test ! -e /Users/hgo
+      test ! -e /var/run/docker.sock
+      awk '/^CapEff:/ { if ($2 != "0000000000000000") exit 1; print "Effective Linux capabilities: none" }' /proc/self/status
+      node --version
+      python3 --version
+      bun --version
+      gitleaks version
+      trivy --version
+      echo "Docker runner isolation checks passed"
