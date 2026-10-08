@@ -60,9 +60,8 @@ pages:
     - mise exec node python -- npm run verify
     - mise exec node python -- python3 -m unittest discover -s tests -p 'test_*.py'
     - mise exec node python -- npm run pages
-    - rm -rf public
-    - mkdir public
-    - cp -R site/. public/
+  pages:
+    publish: site
   artifacts:
     paths:
-      - public
+      - site/

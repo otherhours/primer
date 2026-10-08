@@ -45,9 +45,9 @@ PRIMER_SITE_BASE=/primer/ npm run docs:preview
 
 Open the printed preview URL with `/primer/` appended. `npm run pages` defaults to the `/primer/` base. Override `PRIMER_SITE_BASE` for a different project path. Set `PRIMER_SITE_URL` to the production origin when using another domain.
 
-[The GitLab pipeline](.gitlab-ci.yml) runs on branch pushes, merge requests, and **Build > Pipelines > New pipeline**. It installs lockfile dependencies with Node 24 from `mise.toml`, checks token freshness and Node/Python adapters, and builds the site. On the default branch, the `pages` job publishes `public/` to GitLab Pages at `https://hyugin.gitlab.io/primer/`.
+[The GitLab pipeline](.gitlab-ci.yml) runs on branch pushes, merge requests, and **Build > Pipelines > New pipeline**. It installs lockfile dependencies with Node 24 from `mise.toml`, checks token freshness and Node/Python adapters, and builds the site. On the default branch, the `pages` job publishes `site/` directly with `pages.publish` to GitLab Pages at `https://hyugin.gitlab.io/primer/`.
 
-Enable the `macos` shell runner for this project and turn on Pages before the first deploy. A local build does not publish the site.
+Enable the `macos` shell runner for this project. In **Deploy > Pages**, turn off **Use unique domain** so the deployment uses the configured `/primer/` project path. A local build does not publish the site.
 
 See the [deployment setup](docs/deployment.md).
 
