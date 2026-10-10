@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" data-primer-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today board studies</title>
+    <link rel="stylesheet" href="common.css">
+    <style>
+      body {
+        background:
+          radial-gradient(circle at 16% 12%, color-mix(in srgb, var(--primer-color-accent) 9%, transparent), transparent 28rem),
+          var(--primer-color-canvas);
+      }
+
+      .gallery {
+        width: min(1120px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 72px 0 80px;
+      }
+
+      .gallery-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(260px, 420px);
+        gap: 48px;
+        align-items: end;
+        margin-bottom: 48px;
+      }
+
+      .gallery h1 {
+        max-width: 700px;
+        font-size: clamp(44px, 7vw, 84px);
+      }
+
+      .gallery-intro {
+        color: var(--primer-color-muted);
+        font-size: 18px;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+
+      .round {
+        margin-top: 52px;
+      }
+
+      .round-heading {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 16px;
+        color: var(--primer-color-muted);
+        font-size: 13px;
+      }
+
+      .round-heading::after {
+        height: 1px;
+        flex: 1;
+        background: var(--primer-color-border-subtle);
+        content: "";
+      }
+
+      .study {
+        position: relative;
+        overflow: hidden;
+        min-height: 340px;
+        border: 1px solid var(--primer-color-border-subtle);
+        border-radius: 18px;
+        background: var(--primer-color-surface);
+        padding: 28px;
+        transition:
+          transform var(--primer-motion-normal) var(--primer-motion-ease),
+          border-color var(--primer-motion-normal) var(--primer-motion-ease);
+      }
+
+      .study:hover {
+        border-color: var(--primer-color-border);
+        transform: translateY(-4px);
+      }
+
+      .study:nth-child(1) {
+        grid-column: span 2;
+        min-height: 390px;
+      }
+
+      .round-two .study:nth-child(1),
+      .round-three .study:nth-child(1) {
+        grid-column: auto;
+        min-height: 380px;
+      }
+
+      .round-two .study,
+      .round-three .study {
+        min-height: 380px;
+        border-color: color-mix(in srgb, var(--primer-color-accent) 30%, var(--primer-color-border-subtle));
+      }
+
+      .round-three .study {
+        background:
+          linear-gradient(145deg, color-mix(in srgb, var(--primer-color-accent) 5%, transparent), transparent 48%),
+          var(--primer-color-surface);
+      }
+
+      .study-number {
+        color: var(--primer-color-accent);
+        font: 12px var(--primer-font-mono);
+      }
+
+      .study h2 {
+        margin-top: 12px;
+        font-size: 30px;
+      }
+
+      .study p {
+        max-width: 490px;
+        margin-top: 8px;
+        color: var(--primer-color-muted);
+      }
+
+      .miniature {
+        position: absolute;
+        right: -24px;
+        bottom: -40px;
+        width: 68%;
+        height: 230px;
+        border: 1px solid var(--primer-color-border-subtle);
+        border-radius: 14px 0 0 0;
+        background:
+          linear-gradient(90deg, var(--primer-color-raised) 18%, transparent 18%),
+          var(--primer-color-canvas);
+        box-shadow: var(--prototype-shadow);
+        transform: rotate(-2deg);
+      }
+
+      .miniature::before,
+      .miniature::after {
+        position: absolute;
+        border: 1px solid var(--primer-color-border-subtle);
+        border-radius: 6px;
+        background: var(--primer-color-surface);
+        content: "";
+      }
+
+      .miniature::before {
+        inset: 44px 16px 20px 24%;
+      }
+
+      .miniature::after {
+        top: 60px;
+        right: 32px;
+        bottom: 36px;
+        width: 32%;
+        border-left-color: var(--primer-color-accent);
+      }
+
+      .study:nth-child(2) .miniature {
+        background:
+          linear-gradient(90deg, transparent 33%, var(--primer-color-border-subtle) 33% 33.3%, transparent 33.3% 66%, var(--primer-color-border-subtle) 66% 66.3%, transparent 66.3%),
+          var(--primer-color-canvas);
+      }
+
+      .study:nth-child(3) .miniature::before {
+        inset: 24px 34% 20px 24px;
+      }
+
+      .study:nth-child(4) .miniature {
+        background:
+          linear-gradient(var(--primer-color-raised) 42%, transparent 42%),
+          var(--primer-color-canvas);
+      }
+
+      .open-label {
+        position: absolute;
+        right: 24px;
+        top: 24px;
+        color: var(--primer-color-subtle);
+        font: 11px var(--primer-font-mono);
+      }
+
+      @media (max-width: 760px) {
+        .gallery {
+          width: min(100% - 28px, 560px);
+          padding-top: 40px;
+        }
+
+        .gallery-header {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .study:nth-child(1) {
+          grid-column: auto;
+        }
+
+        .round-two .study:nth-child(1),
+        .round-two .study,
+        .round-three .study:nth-child(1),
+        .round-three .study {
+          min-height: 330px;
+        }
+
+        .study {
+          min-height: 320px;
+        }
+      }
+    </style>
+  </head>
+  <body class="primer">
+    <main class="gallery">
+      <header class="gallery-header">
+        <div>
+          <div class="eyebrow">Open Sunsama · Today board</div>
+          <h1>A better shape for the day.</h1>
+        </div>
+        <p class="gallery-intro">
+          Layout studies that replace the empty center island with useful rhythm,
+          stronger hierarchy, and a more intentional relationship between tasks and time.
+        </p>
+      </header>
+
+      <section class="round" aria-labelledby="round-three-heading">
+        <div class="round-heading" id="round-three-heading">Round 3 · Integration-ready</div>
+        <div class="gallery-grid round-three">
+          <a class="study" href="current-board-wide.html">
+            <span class="study-number">W3 / WIDER BOARD</span>
+            <span class="open-label">Open study ↗</span>
+            <h2>The current board, with room to breathe</h2>
+            <p>The same task list and timeline, expanded to use the available window with more balanced columns.</p>
+            <span class="miniature" aria-hidden="true"></span>
+          </a>
+          <a class="study" href="task-led-board.html">
+            <span class="study-number">T3 / TASK-LED BOARD</span>
+            <span class="open-label">Open study ↗</span>
+            <h2>Tasks lead, calendar supports</h2>
+            <p>The current task experience stays dominant while scheduled commitments move into a compact rail.</p>
+            <span class="miniature" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="round" aria-labelledby="round-two-heading">
+        <div class="round-heading" id="round-two-heading">Round 2 · Slow productivity</div>
+        <div class="gallery-grid round-two">
+          <a class="study" href="split-focus-v2.html">
+            <span class="study-number">S2 / QUIET SPLIT</span>
+            <span class="open-label">Open study ↗</span>
+            <h2>Choose what deserves care</h2>
+            <p>Intentions and protected moments share the day without turning every task into an appointment.</p>
+            <span class="miniature" aria-hidden="true"></span>
+          </a>
+          <a class="study" href="day-cockpit-v2.html">
+            <span class="study-number">C2 / STEADY DAY</span>
+            <span class="open-label">Open study ↗</span>
+            <h2>Protected, not packed</h2>
+            <p>A whole-day cockpit built around care, deliberate limits, open time, and permission to continue tomorrow.</p>
+            <span class="miniature" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="round" aria-labelledby="round-one-heading">
+        <div class="round-heading" id="round-one-heading">Round 1 · Initial explorations</div>
+        <div class="gallery-grid" aria-label="Board layout studies">
+        <a class="study" href="split-focus.html">
+          <span class="study-number">01 / SPLIT FOCUS</span>
+          <span class="open-label">Open study ↗</span>
+          <h2>Work and time, side by side</h2>
+          <p>A calm, full-width split that gives equal weight to the task stack and the calendar.</p>
+          <span class="miniature" aria-hidden="true"></span>
+        </a>
+        <a class="study" href="flow-lanes.html">
+          <span class="study-number">02 / FLOW LANES</span>
+          <span class="open-label">Open ↗</span>
+          <h2>Now, next, later</h2>
+          <p>The day becomes a lightweight progression instead of one long list.</p>
+          <span class="miniature" aria-hidden="true"></span>
+        </a>
+        <a class="study" href="agenda-ribbon.html">
+          <span class="study-number">03 / AGENDA RIBBON</span>
+          <span class="open-label">Open ↗</span>
+          <h2>A plan with a pulse</h2>
+          <p>Tasks run down the page while time stays visible as a compact ribbon.</p>
+          <span class="miniature" aria-hidden="true"></span>
+        </a>
+        <a class="study" href="day-cockpit.html">
+          <span class="study-number">04 / DAY COCKPIT</span>
+          <span class="open-label">Open ↗</span>
+          <h2>Dense, but composed</h2>
+          <p>A bento-like workspace for people who want context, progress, and planning at once.</p>
+          <span class="miniature" aria-hidden="true"></span>
+        </a>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
