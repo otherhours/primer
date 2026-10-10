@@ -56,7 +56,7 @@ See the [deployment setup](docs/deployment.md).
 | Location | Maintain here |
 | --- | --- |
 | `docs/*.md` | Canonical usage, principles, and integration guides |
-| `catalog/src/content/docs/` | Foundation MDX, homepage, brand page, and research |
+| `catalog/src/content/docs/` | Foundation MDX, homepage, brand page, dashboard specimens, and research |
 | `catalog/src/components/` | Documentation specimens and token explorer |
 | `catalog/src/styles/custom.css` | Primer's Starlight appearance |
 | `catalog/astro.config.mjs` | Navigation, site origin, and hosting base |

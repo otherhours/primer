@@ -1,0 +1,102 @@
+---
+title: Dashboards
+description: Visual rules for Vite dashboard pages. Sand surfaces, one brown series, status color only for status.
+---
+import DashboardSpecimens from '../../components/DashboardSpecimens.astro';
+
+Dashboard pages are application-owned HTML. Primer still does not ship charts, cards, or a shell. These specimens are the contract for Vite pages while Notion databases move to Supabase.
+
+Build each page as static HTML with Vite. Import the token and type stylesheets, set `data-primer-theme` on `<html>`, and put `.primer` on the page root. See [web usage](../guides/web/) and [type rules](../guides/type/).
+
+## One question per page
+
+A page answers one question. The title names it. One muted sentence gives the grain: which table, which window, when it was read. A second question with its own filters is a second page.
+
+Notion databases become tables first. Add a chart only after the table can answer the question. A colored Notion select is a label, not a palette entry.
+
+<DashboardSpecimens kind="page" />
+
+`color.raised` is the hovered row, not the card. `color.accentFill` is for a rare action, never a chart area or a metric tile. Keep the content column near 1120px. Below 720px, stack the panels.
+
+| Region | Treatment |
+| --- | --- |
+| Page | `color.canvas`. Dark is the default. |
+| Section gap | `space.6` (32px). |
+| Panel | `color.surface`, 1px `color.borderSubtle`, `radius.medium`, padding `space.4` or `space.5`. |
+| Filter row | Text and a bottom edge on the active filter. No filled chips. |
+| Figure | The value in Outfit, weight 800. Unit and comparison in `.primer-small` and `color.muted`. |
+| Missing | An em dash in `color.muted`. Never `0` for unknown. |
+
+Show two to four figures. A fifth figure is another table row. Do not paint the tile to match the delta. Color the comparison words only when the direction has a meaning, and repeat that meaning in text.
+
+## Which mark
+
+Position carries the value. Color names the series or the status. Bars start at zero. More than three series means small multiples, or a return to the table.
+
+<DashboardSpecimens kind="marks" />
+
+| Question | Mark | Avoid |
+| --- | --- | --- |
+| Change over time, one measure | Line. Points only when the series is short. | Area fill behind a single line. Dual axes. |
+| Change over time, two or three measures | Lines, labeled at the last point. | A legend far from the lines. |
+| Rank | Horizontal bars, sorted. | Vertical bars with rotated labels. |
+| Part of a whole, up to four parts | One stacked bar, or the table. | Pie, donut, gauge. |
+| Distribution | Histogram in sand, one brown threshold. | A smoothed curve with no bins. |
+| One row against a target | The number, then a short bar from zero. | A radial gauge. |
+
+## Series color
+
+The same measure keeps the same slot on every page. Palette steps do not follow the theme, so choose the sand step from `[data-primer-theme]`. Accent and status roles already resolve.
+
+<DashboardSpecimens kind="series" />
+
+| Slot | Dark | Light | Use |
+| --- | --- | --- | --- |
+| Primary | `--primer-color-accent` | `--primer-color-accent` | The measure the page is about. |
+| Secondary | `--primer-palette-sand-300` | `--primer-palette-sand-500` | A comparison series. |
+| Tertiary | `--primer-palette-sand-500` | `--primer-palette-sand-800` | A baseline or a third series. |
+| Status | `--primer-color-success`, `--primer-color-warning`, `--primer-color-error`, `--primer-color-info` | same roles | Only when the datum is that status. |
+
+Marks clear about 3:1 against `color.canvas`. Labels use `color.text` or `color.muted` and clear 4.5:1. Do not invent a hue per Notion select, tag, or Supabase enum.
+
+A diverging scale is only for a signed deviation from a stated midpoint: `color.error`, sand, `color.success`. Label the midpoint, as the strip above does.
+
+## Axes, grids, labels
+
+Horizontal gridlines use `color.borderSubtle`. No vertical grid, no plot border, no tint behind the series. Tick labels are 13px in `color.muted`, four to six of them. Direct-label a series at its last point. A legend, swatch then name, is only for a plot the label cannot reach.
+
+The primary stroke is 1.5px. Other strokes are 1px. Bars have no stroke. Points are 4px, and the focused point grows without changing hue. The tooltip is `color.surface`, a `color.border` edge, and one line: series, value, date.
+
+## Tables
+
+The table is the accessible form of the chart. Header text is muted, weight 600. Numerics align right and stay tabular. Row padding is `space.2` by `space.3`. Hover fills the row with `color.raised`. The selected row keeps a 2px `color.accent` edge and `aria-selected`. Status is a word first; the status color may tint that word.
+
+Put the source table on the page. When a bar chart cannot show every row, the last table row reads “N more”.
+
+## States
+
+<DashboardSpecimens kind="states" />
+
+| State | Show |
+| --- | --- |
+| Loading | The title and a muted line. No shimmer and no skeleton chart. |
+| Empty | The title and one sentence naming the filter that produced nothing. |
+| Error | The sentence in `color.error`. Do not draw a partial chart from a failed query. |
+| Stale | The page note carries the read time. A failed refresh is `color.warning` text. |
+
+## Motion and keyboard
+
+A filter change may fade in `motion.fast` (120ms). No path-draw intro. Chart code follows `.primer` and drops animation under reduced motion.
+
+Interactive marks are buttons or links with a 2px `color.focus` outline and no glow. The focused point in the line specimen is that outline. The table stays in the same tab order.
+
+## Leave these out
+
+- A second brand hue, a purple or blue gradient, or a categorical rainbow.
+- Pie, donut, gauge, 3D, and dual-axis charts.
+- Drop shadows, glass, and large accent fills.
+- Colored filter chips that compete with the data.
+- Sparklines with no printed value.
+- Decoration that does not name a measure, a series, or a status.
+
+Draw marks in SVG. Read series colors from the custom properties so a theme switch repaints the page.
