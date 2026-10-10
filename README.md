@@ -23,7 +23,7 @@ The dev command builds tokens and copies canonical guides before starting Astro.
 
 - **Foundations:** color, type, spacing, shape, and actual terminal output.
 - **Token explorer:** search/filter the generated contract, compare dark and light, inspect aliases, and copy CSS variables.
-- **Guides:** web and terminal integration, accessibility, token authoring, and contributions.
+- **Guides:** web and terminal integration, accessibility, dashboards, token authoring, and contributions.
 - **Brand assets:** the current printing block SVG downloads.
 - **Site inspiration:** [research and references](catalog/src/content/docs/project/inspiration.md).
 

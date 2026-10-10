@@ -29,7 +29,7 @@ Do not add a second hue, a purple or blue gradient, or a serif.
 
 `accentFill` is `#976E4D`, darker than `#AD7F58`, so white text clears 4.5:1. Accent text in dark mode is `#DBB594`. Subtle text is `#86857D`. Hairline `#2A2A28` is `borderSubtle`.
 
-Use the brown rarely. Do not paint large regions with the accent fill.
+Use the brown rarely. Do not paint large regions with the accent fill. Dashboard marks follow the same rule: one brown series, sand for comparison, status color only for status. See [dashboards](dashboards.md).
 
 ## Type
 
