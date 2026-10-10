@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en" data-primer-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wider Board · Today board study</title>
+    <link rel="stylesheet" href="common.css">
+    <style>
+      :root {
+        --prototype-sidebar-width: 56px;
+        --prototype-topbar-height: 44px;
+      }
+
+      .topbar {
+        padding-inline: 12px;
+      }
+
+      .brand-mark {
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+      }
+
+      .brand {
+        font-size: 13px;
+      }
+
+      .today-toolbar {
+        display: flex;
+        min-height: 58px;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-bottom: 1px solid var(--primer-color-border-subtle);
+        padding: 10px 24px;
+      }
+
+      .board-canvas {
+        display: grid;
+        width: calc(100% - 48px);
+        min-height: calc(100vh - 126px);
+        margin: 24px auto 0;
+        grid-template-columns: minmax(380px, 0.82fr) minmax(520px, 1.18fr);
+        overflow: hidden;
+        border: 1px solid var(--primer-color-border-subtle);
+        border-radius: var(--primer-radius-large);
+        background: var(--primer-color-surface);
+      }
+
+      .board-column {
+        padding: clamp(22px, 2.7vw, 38px);
+      }
+
+      .tasks-column {
+        display: flex;
+        flex-direction: column;
+        border-right: 1px solid var(--primer-color-border-subtle);
+      }
+
+      .column-header {
+        display: flex;
+        min-height: 62px;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+
+      .column-header h1,
+      .column-header h2 {
+        margin-top: 3px;
+        font-size: 22px;
+      }
+
+      .column-header p {
+        margin-top: 5px;
+        color: var(--primer-color-muted);
+        font-size: 12px;
+      }
+
+      .tasks-column .add-task {
+        margin-bottom: 10px;
+      }
+
+      .tasks-column .task-list {
+        gap: 6px;
+      }
+
+      .tasks-column .task-line {
+        min-height: 45px;
+      }
+
+      .board-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: auto;
+        padding-top: 28px;
+        color: var(--primer-color-subtle);
+        font-size: 11px;
+      }
+
+      .calendar-column {
+        background:
+          linear-gradient(color-mix(in srgb, var(--primer-color-raised) 32%, transparent), transparent 120px),
+          var(--primer-color-surface);
+      }
+
+      .calendar-grid {
+        position: relative;
+      }
+
+      .calendar-grid .hour {
+        min-height: 68px;
+        margin-left: 68px;
+      }
+
+      .calendar-grid .hour > span {
+        left: -54px;
+      }
+
+      .scheduled-block {
+        position: absolute;
+        z-index: 2;
+        right: 0;
+        left: 68px;
+      }
+
+      .scheduled-block.release {
+        top: 24px;
+        min-height: 58px;
+      }
+
+      .scheduled-block.critique {
+        top: 174px;
+        min-height: 78px;
+      }
+
+      .open-label {
+        position: absolute;
+        right: 10px;
+        bottom: 8px;
+        color: var(--primer-color-subtle);
+        font-size: 10px;
+      }
+
+      .now-line {
+        position: absolute;
+        z-index: 3;
+        top: 126px;
+        right: 0;
+        left: 68px;
+        height: 1px;
+        background: var(--primer-color-accent);
+      }
+
+      .now-line::before {
+        position: absolute;
+        top: -4px;
+        left: 0;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--primer-color-accent);
+        content: "";
+      }
+
+      @media (max-width: 940px) {
+        .board-canvas {
+          width: calc(100% - 32px);
+          grid-template-columns: 1fr;
+        }
+
+        .tasks-column {
+          border-right: 0;
+          border-bottom: 1px solid var(--primer-color-border-subtle);
+        }
+
+        .calendar-column {
+          min-height: 560px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .board-canvas {
+          width: 100%;
+          margin-top: 0;
+          border-right: 0;
+          border-left: 0;
+          border-radius: 0;
+        }
+
+        .board-column {
+          padding: 22px 16px;
+        }
+
+        .today-toolbar {
+          flex-wrap: wrap;
+          padding-inline: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body class="primer">
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html"><span class="brand-mark">O</span><span>Demo workspace</span></a>
+        <span class="demo-label">Changes stay in this browser</span>
+        <div class="topbar-actions">
+          <button class="text-button">Search <span class="primer-mono">⌘K</span></button>
+          <button class="icon-button" data-theme-toggle aria-label="Use dark theme">◐</button>
+          <span class="avatar">DW</span>
+        </div>
+      </header>
+
+      <aside class="sidebar" aria-label="Primary navigation">
+        <div class="sidebar-group">
+          <button class="icon-button" aria-label="Overview">⌘</button>
+          <button class="icon-button" aria-current="page" aria-label="Tasks">☷</button>
+          <button class="icon-button" aria-label="Calendar">□</button>
+          <button class="icon-button" aria-label="Analytics">⌁</button>
+        </div>
+        <div class="sidebar-group"><button class="icon-button" aria-label="Settings">⚙</button></div>
+      </aside>
+
+      <main class="workspace">
+        <div class="today-toolbar">
+          <div class="date-switch">
+            <button class="icon-button" aria-label="Previous day">‹</button>
+            <p class="page-date">Fri, Oct 9</p>
+            <button class="icon-button" aria-label="Next day">›</button>
+          </div>
+          <div class="view-switch" aria-label="View">
+            <button aria-pressed="false">Today</button><button aria-pressed="true">Board</button><button aria-pressed="false">All</button>
+          </div>
+        </div>
+
+        <section class="board-canvas">
+          <div class="board-column tasks-column">
+            <header class="column-header">
+              <div><div class="eyebrow">Friday</div><h1>October 9</h1><p>Tasks selected for today</p></div>
+              <span class="section-count"><span data-total-count>7</span>&nbsp;tasks</span>
+            </header>
+            <button class="add-task"><span>＋ Add a task</span></button>
+            <div class="task-list">
+              <article class="task-line"><div class="task-main"><button class="check" aria-label="Complete release checklist" aria-pressed="false"></button><div class="task-copy"><strong>Release checklist</strong></div></div><span class="time">about 1 hour</span></article>
+              <article class="task-line"><div class="task-main"><button class="check" aria-label="Complete design critique" aria-pressed="false"></button><div class="task-copy"><strong>Design critique</strong></div></div><span class="time">about 1 hour</span></article>
+              <article class="task-line"><div class="task-main"><button class="check" aria-label="Complete support queue" aria-pressed="false"></button><div class="task-copy"><strong>Support queue</strong></div></div><span class="time">about 1 hour</span></article>
+              <article class="task-line"><div class="task-main"><button class="check" aria-label="Complete metrics writeup" aria-pressed="false"></button><div class="task-copy"><strong>Metrics writeup</strong></div></div><span class="time">about 1 hour</span></article>
+              <article class="task-line"><div class="task-main"><button class="check" aria-label="Complete partner email" aria-pressed="false"></button><div class="task-copy"><strong>Partner email</strong></div></div><span class="time">about 1 hour</span></article>
+              <article class="task-line"><div class="task-main"><button class="check" aria-label="Complete incident notes" aria-pressed="false"></button><div class="task-copy"><strong>Incident notes</strong></div></div><span class="time">about 1 hour</span></article>
+              <article class="task-line"><div class="task-main"><button class="check" aria-label="Complete plan tomorrow" aria-pressed="false"></button><div class="task-copy"><strong>Plan tomorrow</strong></div></div><span class="time">about 1 hour</span></article>
+            </div>
+            <footer class="board-footer"><span data-completion-label>0 of 7 complete</span><span>Unfinished tasks can move forward</span></footer>
+          </div>
+
+          <div class="board-column calendar-column">
+            <header class="column-header">
+              <div><div class="eyebrow">Fri</div><h2>Oct 9</h2><p>Synced calendars and protected time</p></div>
+              <button class="text-button">››</button>
+            </header>
+            <div class="calendar-grid">
+              <div class="calendar-hours">
+                <div class="hour"><span>9 AM</span></div>
+                <div class="hour"><span>10 AM</span></div>
+                <div class="hour"><span>11 AM</span></div>
+                <div class="hour"><span>12 PM</span></div>
+                <div class="hour"><span>1 PM</span></div>
+                <div class="hour"><span>2 PM</span></div>
+                <div class="hour"><span>3 PM</span></div>
+              </div>
+              <article class="event scheduled-block release"><div class="event-title"><strong>Release checklist</strong><span class="time">9:30–10:15</span></div><p>Protected time</p></article>
+              <article class="event scheduled-block critique"><div class="event-title"><strong>Design critique</strong><span class="time">11:30–12:30</span></div><p>Team room</p></article>
+              <div class="now-line" aria-label="Current time"></div>
+              <span class="open-label">Open time remains unscheduled</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <nav class="prototype-nav" aria-label="Prototype navigation"><a href="index.html">⌂</a><a href="current-board-wide.html" aria-current="page">W3</a><a href="task-led-board.html">T3</a></nav>
+    </div>
+    <script src="common.js"></script>
+  </body>
+</html>
