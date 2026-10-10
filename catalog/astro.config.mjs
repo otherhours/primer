@@ -10,7 +10,7 @@ export default defineConfig({
     sidebar: [
       {label: 'Start here', items: [{label:'Overview', slug:''}, 'guides/design-principles']},
       {label: 'Foundations', items: ['foundations/color','foundations/type','foundations/space','foundations/terminal','tokens/explorer']},
-      {label: 'Use Primer', items: ['guides/web','guides/terminal','guides/tokens','guides/accessibility']},
+      {label: 'Use Primer', items: ['guides/web','guides/terminal','guides/tokens','guides/accessibility','guides/dashboards']},
       {label: 'Project', items: ['brand/assets','guides/contributing','guides/deployment','guides/supernova','project/inspiration']}
     ],
   })],
