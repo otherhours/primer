@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Tally concept prototype — a calm planner for fewer, better things."
+    >
+    <title>Tally — concept studies</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Tally navigation">
+        <a class="brand" href="#today" aria-label="Tally home">
+          <img src="../packages/brand/src/reference/tally.svg" alt="">
+          <span>Tally</span>
+        </a>
+
+        <nav class="primary-nav">
+          <p class="nav-label">Workspace</p>
+          <a class="nav-item active" href="#today" data-screen-link="today">
+            <span class="nav-icon">⌁</span>
+            Today
+            <kbd>T</kbd>
+          </a>
+          <a class="nav-item" href="#week" data-screen-link="week">
+            <span class="nav-icon">▦</span>
+            Natural pace
+            <kbd>W</kbd>
+          </a>
+          <a class="nav-item" href="#craft" data-screen-link="craft">
+            <span class="nav-icon">✦</span>
+            Craft
+            <kbd>C</kbd>
+          </a>
+          <a class="nav-item" href="#holding" data-screen-link="holding">
+            <span class="nav-icon">◌</span>
+            Holding tank
+            <span class="nav-count">8</span>
+          </a>
+          <a class="nav-item" href="workbench.html">
+            <span class="nav-icon">⌘</span>
+            10 utility directions
+            <span class="nav-count">↗</span>
+          </a>
+        </nav>
+
+        <div class="commitment-meter">
+          <div class="meter-heading">
+            <span>Active commitments</span>
+            <strong>2 of 3</strong>
+          </div>
+          <div class="meter-track" aria-label="Two of three commitment slots filled">
+            <span></span><span></span><i></i>
+          </div>
+          <p>One open slot. Starting less makes room to finish well.</p>
+        </div>
+
+        <button class="profile" type="button">
+          <span class="avatar">HG</span>
+          <span><strong>Hugo</strong><small>Quiet season</small></span>
+          <span aria-hidden="true">•••</span>
+        </button>
+      </aside>
+
+      <main>
+        <section class="screen active" id="today" data-screen="today">
+          <header class="topbar">
+            <div>
+              <p class="eyebrow">Saturday, October 10</p>
+              <h1>Give the good work room.</h1>
+            </div>
+            <div class="topbar-actions">
+              <button class="icon-button" type="button" aria-label="Search">⌕</button>
+              <button class="button secondary" type="button" data-action="open-reflection">
+                Close the day
+              </button>
+              <button class="button primary" type="button" data-action="open-add">
+                <span>＋</span> Add work
+              </button>
+            </div>
+          </header>
+
+          <div class="principle-strip">
+            <span class="principle-mark">○</span>
+            <p><strong>Your calendar is an attention plan.</strong> Moving a session never makes the work late.</p>
+            <button type="button" aria-label="Dismiss principle">×</button>
+          </div>
+
+          <div class="today-layout">
+            <section class="attention-column" aria-labelledby="attention-title">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Today’s attention</p>
+                  <h2 id="attention-title">Two things are enough</h2>
+                </div>
+                <span class="soft-badge">3h 15m planned</span>
+              </div>
+
+              <article class="task-card hero-task" data-focus-task="Shape the Tally planning prototype">
+                <div class="task-topline">
+                  <span class="project-dot apricot"></span>
+                  <span>Primer / Tally</span>
+                  <button class="more-button" type="button" aria-label="Task options">•••</button>
+                </div>
+                <h3>Shape the Tally planning prototype</h3>
+                <p>Find the interaction that makes “fewer, better things” feel natural—not restrictive.</p>
+                <div class="quality-note">
+                  <span>✦</span>
+                  <p><strong>Good looks like</strong>A clear point of view, explored through several real screens.</p>
+                </div>
+                <div class="task-meta">
+                  <span>~ 2h</span>
+                  <span>Deep work</span>
+                  <button type="button" data-action="focus">Enter focus →</button>
+                </div>
+              </article>
+
+              <article class="task-card compact-task" data-focus-task="Review the token naming">
+                <button class="task-check" type="button" aria-label="Mark complete"></button>
+                <div>
+                  <h3>Review the token naming</h3>
+                  <p>Primer system · <span>~ 45m</span></p>
+                </div>
+                <span class="attention-chip">11:30</span>
+              </article>
+
+              <button class="open-slot" type="button" data-action="open-add">
+                <span>＋</span>
+                <span><strong>One slot is open</strong><small>Pull from the holding tank only if it helps.</small></span>
+              </button>
+
+              <div class="pace-message">
+                <span class="weather-glyph">◒</span>
+                <div><strong>A lighter day fits the week.</strong><p>You’ve had three high-focus mornings. Leave margin for the work to settle.</p></div>
+              </div>
+            </section>
+
+            <section class="calendar-panel" aria-labelledby="calendar-title">
+              <div class="calendar-heading">
+                <div>
+                  <p class="eyebrow">Attention map</p>
+                  <h2 id="calendar-title">Saturday</h2>
+                </div>
+                <div class="calendar-controls">
+                  <button type="button" aria-label="Previous day">‹</button>
+                  <button type="button">Today</button>
+                  <button type="button" aria-label="Next day">›</button>
+                </div>
+              </div>
+              <div class="day-calendar">
+                <div class="time-labels" aria-hidden="true">
+                  <span>8 AM</span><span>9</span><span>10</span><span>11</span>
+                  <span>12 PM</span><span>1</span><span>2</span><span>3</span><span>4</span>
+                </div>
+                <div class="calendar-grid">
+                  <div class="calendar-block ritual">
+                    <small>8:30</small><strong>Morning walk + notes</strong>
+                  </div>
+                  <button class="calendar-block focus-block" type="button" data-action="focus">
+                    <small>9:30–11:15 · Attention reserved</small>
+                    <strong>Shape the Tally prototype</strong>
+                    <span>Working session 1 of 2</span>
+                  </button>
+                  <div class="calendar-block meeting">
+                    <small>1:00–1:30</small><strong>Lunch with Mira</strong>
+                  </div>
+                  <div class="calendar-block review-block">
+                    <small>2:30–3:15 · Flexible</small><strong>Review token naming</strong>
+                  </div>
+                  <div class="now-line"><span>10:42</span></div>
+                </div>
+              </div>
+              <footer class="calendar-footer">
+                <span>↔</span>
+                <p><strong>Sessions can move.</strong> Estimates protect your attention; they don’t grade your output.</p>
+              </footer>
+            </section>
+          </div>
+        </section>
+
+        <section class="screen" id="week" data-screen="week">
+          <header class="topbar">
+            <div><p class="eyebrow">October 5–11</p><h1>Work has a rhythm.</h1></div>
+            <div class="topbar-actions">
+              <button class="button secondary" type="button">This season: Quiet</button>
+              <button class="button primary" type="button">Set weekly rhythm</button>
+            </div>
+          </header>
+          <div class="week-intro">
+            <p>Plan intensity, not just availability.</p>
+            <span>4 deep sessions · 2 light days · 1 day off</span>
+          </div>
+          <div class="week-grid">
+            <article class="day-card past">
+              <span>MON 05</span><strong>Deep</strong><div class="rhythm-bar deep"></div>
+              <h3>Prototype foundations</h3><p>2 sessions · 3h 20m</p><small>Felt clear and spacious</small>
+            </article>
+            <article class="day-card past">
+              <span>TUE 06</span><strong>Deep</strong><div class="rhythm-bar deep"></div>
+              <h3>Token architecture</h3><p>2 sessions · 3h 40m</p><small>Stopped at a good edge</small>
+            </article>
+            <article class="day-card">
+              <span>WED 07</span><strong>Light</strong><div class="rhythm-bar light"></div>
+              <h3>Calls + correspondence</h3><p>4 small commitments</p><small>Protected the afternoon</small>
+            </article>
+            <article class="day-card">
+              <span>THU 08</span><strong>Deep</strong><div class="rhythm-bar deep"></div>
+              <h3>Catalog direction</h3><p>1 long session · 2h 50m</p><small>Worth continuing</small>
+            </article>
+            <article class="day-card today">
+              <span>SAT 10</span><strong>Light</strong><div class="rhythm-bar light"></div>
+              <h3>Tally concept</h3><p>2 things · 3h 15m</p><small>Today</small>
+            </article>
+            <article class="day-card rest">
+              <span>SUN 11</span><strong>Off</strong><div class="rhythm-bar off"></div>
+              <h3>Nothing planned</h3><p>Let the week resolve.</p><small>Rest is part of the pace</small>
+            </article>
+          </div>
+          <div class="season-panel">
+            <div><p class="eyebrow">Six-week view</p><h2>Quiet season</h2><p>Fewer launches. Longer design loops. Protect mornings for making.</p></div>
+            <div class="season-chart" aria-label="Weekly intensity gradually easing">
+              <span style="--height: 72%"></span><span style="--height: 88%"></span>
+              <span style="--height: 64%"></span><span class="current" style="--height: 52%"></span>
+              <span style="--height: 42%"></span><span style="--height: 34%"></span>
+            </div>
+          </div>
+        </section>
+
+        <section class="screen" id="craft" data-screen="craft">
+          <header class="topbar">
+            <div><p class="eyebrow">Quality room</p><h1>Define better before doing more.</h1></div>
+            <button class="button primary" type="button">Save craft note</button>
+          </header>
+          <div class="craft-layout">
+            <aside class="craft-list">
+              <p class="nav-label">Active work · 2</p>
+              <button class="craft-list-item active" type="button">
+                <span class="project-dot apricot"></span>
+                <span><strong>Tally prototype</strong><small>Primer · In progress</small></span>
+              </button>
+              <button class="craft-list-item" type="button">
+                <span class="project-dot evergreen"></span>
+                <span><strong>Token naming</strong><small>Primer · In review</small></span>
+              </button>
+              <p class="nav-label">Recently finished</p>
+              <button class="craft-list-item muted" type="button">
+                <span class="project-dot gray"></span>
+                <span><strong>Printing block mark</strong><small>Shipped Oct 7</small></span>
+              </button>
+            </aside>
+            <article class="craft-document">
+              <div class="document-kicker"><span class="project-dot apricot"></span> Primer / Tally <span>•</span> Edited today</div>
+              <h2>Shape the Tally planning prototype</h2>
+              <p class="document-lede">The work isn’t done when the screens exist. It’s done when the product has a calm, coherent point of view.</p>
+              <section class="craft-section">
+                <div class="craft-number">01</div>
+                <div><p class="eyebrow">Purpose</p><h3>What is this work trying to change?</h3>
+                  <p>Help people make meaningful progress without turning every estimate, calendar block, and checkbox into a verdict.</p>
+                </div>
+              </section>
+              <section class="craft-section highlighted">
+                <div class="craft-number">02</div>
+                <div><p class="eyebrow">Good looks like</p><h3>A quality bar, not a finish line</h3>
+                  <ul>
+                    <li>Calendar blocks read as reserved attention, not due dates.</li>
+                    <li>The interface makes a small active list feel generous.</li>
+                    <li>Estimates stay useful without becoming a score.</li>
+                    <li>At least one interaction feels uniquely Tally.</li>
+                  </ul>
+                </div>
+              </section>
+              <section class="craft-section">
+                <div class="craft-number">03</div>
+                <div><p class="eyebrow">Evidence</p><h3>How will you recognize quality?</h3>
+                  <div class="evidence-row"><span>◐</span><p><strong>Quiet test</strong>Can you see what matters in under five seconds?</p></div>
+                  <div class="evidence-row"><span>↔</span><p><strong>Reschedule test</strong>Does moving work feel neutral—not like failure?</p></div>
+                </div>
+              </section>
+            </article>
+            <aside class="craft-aside">
+              <p class="eyebrow">Working history</p>
+              <div class="history-stat"><strong>3</strong><span>attention sessions</span></div>
+              <div class="history-stat"><strong>4h 40m</strong><span>time invested</span></div>
+              <p class="estimate-note">Original estimate was ~4h. That’s context, not a problem.</p>
+              <button class="button secondary full" type="button" data-action="focus">Continue the work</button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="screen" id="holding" data-screen="holding">
+          <header class="topbar">
+            <div><p class="eyebrow">Holding tank</p><h1>Not now doesn’t mean never.</h1></div>
+            <div class="topbar-actions"><button class="button secondary" type="button">Filter</button><button class="button primary" type="button" data-action="open-add">Capture idea</button></div>
+          </header>
+          <div class="holding-callout">
+            <span class="principle-mark">◌</span>
+            <div><strong>Your active list has one open slot.</strong><p>Pull only when a commitment is finished—or when you deliberately set it down.</p></div>
+            <button class="button secondary" type="button">Review commitments</button>
+          </div>
+          <div class="holding-layout">
+            <div class="holding-list">
+              <div class="list-heading"><span>Possible work</span><span>8 items</span></div>
+              <article class="holding-item"><span class="drag-handle">⠿</span><div><h3>Explore an analog weekly view</h3><p>Primer / Tally · Design idea</p></div><span class="size">~ 2h</span><button type="button">Pull →</button></article>
+              <article class="holding-item"><span class="drag-handle">⠿</span><div><h3>Interview three slow-productivity readers</h3><p>Tally research · Waiting for a reason</p></div><span class="size">~ 3h</span><button type="button">Pull →</button></article>
+              <article class="holding-item"><span class="drag-handle">⠿</span><div><h3>Mobile focus companion</h3><p>Someday · Interesting, not urgent</p></div><span class="size">?</span><button type="button">Pull →</button></article>
+              <article class="holding-item"><span class="drag-handle">⠿</span><div><h3>Write the Tally principles</h3><p>Primer / Tally · Writing</p></div><span class="size">~ 90m</span><button type="button">Pull →</button></article>
+              <article class="holding-item"><span class="drag-handle">⠿</span><div><h3>Prototype calendar integrations</h3><p>Technical exploration · Needs scoping</p></div><span class="size">~ 1d</span><button type="button">Pull →</button></article>
+            </div>
+            <aside class="incubator">
+              <p class="eyebrow">Incubator</p><h2>Ideas worth letting rest</h2>
+              <p>Some work gets better before you touch it. Tally can bring an idea back when its context changes—not because a date arrived.</p>
+              <div class="incubator-card"><span>Sleeping 12 days</span><strong>A “quality debt” reflection</strong><p>Return when the craft language is settled.</p></div>
+              <div class="incubator-card"><span>Sleeping 3 weeks</span><strong>Seasonal planning modes</strong><p>Return at the end of Quiet season.</p></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="focus-screen" id="focus" aria-hidden="true">
+          <header>
+            <a class="brand" href="#today"><img src="../packages/brand/src/reference/tally.svg" alt=""><span>Tally</span></a>
+            <button class="button secondary" type="button" data-action="exit-focus">Leave focus</button>
+          </header>
+          <div class="focus-content">
+            <p class="eyebrow">Primer / Tally · Attention session</p>
+            <h1 data-focus-heading>Shape the Tally planning prototype</h1>
+            <div class="focus-intention"><span>✦</span><p><strong>Good looks like</strong>A clear point of view, explored through several real screens.</p></div>
+            <div class="breathing-orbit"><span>42:18</span><small>elapsed, not remaining</small></div>
+            <p class="focus-prompt">Stay while the work has your attention.<br>You can stop at a good edge.</p>
+            <div class="focus-actions">
+              <button class="button secondary" type="button" data-action="pause-focus">Pause</button>
+              <button class="button primary" type="button" data-action="finish-session">Finish this session</button>
+            </div>
+          </div>
+          <footer><span>Session estimate ~ 90m</span><span>No countdown. No overtime.</span></footer>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="add-dialog">
+      <form method="dialog">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">Capture work</p><h2>Where should this live?</h2></div>
+          <button class="close-button" value="cancel" aria-label="Close">×</button>
+        </div>
+        <label for="work-title">What needs attention?</label>
+        <input id="work-title" name="title" placeholder="Name the work, not the outcome" required>
+        <fieldset>
+          <legend>Choose deliberately</legend>
+          <label class="choice-card"><input type="radio" name="destination" value="holding" checked><span><strong>Holding tank</strong><small>Keep it visible without making it active.</small></span></label>
+          <label class="choice-card"><input type="radio" name="destination" value="active"><span><strong>Active commitment</strong><small>Use the last open slot.</small></span></label>
+        </fieldset>
+        <div class="dialog-actions"><button class="button secondary" value="cancel">Cancel</button><button class="button primary" value="default">Capture work</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="reflection-dialog">
+      <form method="dialog">
+        <div class="dialog-heading">
+          <div><p class="eyebrow">Gentle close</p><h2>What is worth carrying forward?</h2></div>
+          <button class="close-button" value="cancel" aria-label="Close">×</button>
+        </div>
+        <p class="dialog-copy">You gave 2h 35m to meaningful work. The estimate was 3h 15m. Neither number defines the day.</p>
+        <label for="reflection">Leave a note for tomorrow</label>
+        <textarea id="reflection" rows="4" placeholder="The work is at a good edge because…"></textarea>
+        <div class="dialog-actions"><button class="button secondary" value="cancel">Not yet</button><button class="button primary" value="default">Set the day down</button></div>
+      </form>
+    </dialog>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta
+      name="description"
+      content="Ten Tally features prototyped inside a faithful Sunsama-style workspace."
+    >
+    <title>Tally · Sunsama feature studies</title>
+    <link rel="stylesheet" href="workbench-sunsama.css">
+  </head>
+  <body>
+    <div class="workspace" id="workspace">
+      <aside class="left-panel">
+        <div class="workspace-name">
+          <button class="workspace-menu" type="button" data-action="workspace-menu">Tally⌄</button>
+          <button type="button" data-action="collapse-nav" aria-label="Collapse navigation">«</button>
+        </div>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <button type="button" data-view="board"><span>⌂</span>Home<kbd>H</kbd></button>
+          <button type="button" data-view="today" class="active"><span>☷</span>Today<kbd>T</kbd></button>
+          <button type="button" data-view="focus"><span>▱</span>Focus<kbd>F</kbd></button>
+        </nav>
+
+        <p class="nav-caption">DAY</p>
+        <div class="rituals">
+          <button type="button" data-action="planning">♧ <span>Daily planning</span></button>
+          <button type="button" data-action="shutdown">▢ <span>Daily shutdown</span></button>
+          <button type="button" data-action="highlights">♢ <span>Daily highlights</span></button>
+        </div>
+
+        <p class="nav-caption">WEEK</p>
+        <div class="rituals">
+          <button type="button" data-action="weekly-planning">▢ <span>Weekly planning</span></button>
+          <button type="button" data-action="weekly-review">▤ <span>Weekly review</span></button>
+        </div>
+
+        <div class="feature-switcher">
+          <label for="feature-select">TALLY FEATURE STUDY</label>
+          <select id="feature-select" aria-label="Choose feature study"></select>
+          <div>
+            <button type="button" data-action="previous-feature" aria-label="Previous feature">‹</button>
+            <span id="feature-position">01 / 10</span>
+            <button type="button" data-action="next-feature" aria-label="Next feature">›</button>
+          </div>
+        </div>
+
+        <div class="left-bottom">
+          <a href="workbench.html">← Original directions</a>
+          <button type="button" data-action="reset">Reset demo</button>
+          <small>Sunsama baseline · persistent demo</small>
+        </div>
+      </aside>
+
+      <button class="expand-nav" type="button" data-action="expand-nav" aria-label="Expand navigation">»</button>
+
+      <section class="center-panel">
+        <header class="toolbar">
+          <button type="button" data-action="open-date">▣ <span id="date-name">Today</span></button>
+          <button class="plain-nav" type="button" data-action="previous-day" aria-label="Previous day">‹</button>
+          <button class="plain-nav" type="button" data-action="next-day" aria-label="Next day">›</button>
+          <button class="plain-nav" type="button" data-action="return-today" id="return-today" hidden aria-label="Return to Today">×</button>
+          <div class="feature-context" id="feature-context"></div>
+          <div class="toolbar-right">
+            <select id="channel-filter" aria-label="Filter by channel">
+              <option value="">☷ Filter</option>
+              <option value="product">product</option>
+              <option value="client">client</option>
+              <option value="admin">admin</option>
+              <option value="planning">planning</option>
+            </select>
+            <button type="button" data-action="toggle-layout" id="layout-toggle">▤ <span>Daily task list</span></button>
+          </div>
+        </header>
+        <div class="task-canvas" id="task-canvas"></div>
+      </section>
+
+      <aside class="right-panel">
+        <header class="right-toolbar">
+          <button type="button" data-action="calendar-menu" id="right-title">☷ Calendars</button>
+          <span id="right-label"></span>
+        </header>
+        <div id="right-content"></div>
+      </aside>
+
+      <nav class="tool-rail" aria-label="Right panel tools">
+        <button type="button" data-panel="calendar" class="selected" aria-label="Calendar"><span class="google-cal">10</span></button>
+        <button type="button" data-panel="notion" aria-label="Notion"><b class="notion">N</b></button>
+        <button type="button" data-panel="asana" aria-label="Asana"><span class="asana">●<br>● ●</span></button>
+        <button type="button" data-panel="linear" aria-label="Linear"><span class="linear">L</span></button>
+        <button type="button" data-panel="jira" aria-label="Jira"><span class="jira">◆</span></button>
+        <div class="rail-separator"></div>
+        <button type="button" data-panel="backlog" aria-label="Backlog">▤</button>
+        <button type="button" data-panel="archive" aria-label="Archive">▣</button>
+        <button type="button" data-panel="search" aria-label="Search tasks">⌕</button>
+        <button type="button" data-panel="objectives" aria-label="Weekly objectives">ϟ</button>
+        <button type="button" data-action="add-task" aria-label="Add task">＋</button>
+        <button type="button" data-action="about" class="rail-help" aria-label="About this prototype">?</button>
+      </nav>
+    </div>
+
+    <dialog id="task-dialog" aria-labelledby="task-dialog-title">
+      <form id="task-form">
+        <div class="modal-top">
+          <span id="task-dialog-label">Task</span>
+          <button type="button" data-close aria-label="Close dialog">×</button>
+        </div>
+        <h2 id="task-dialog-title"></h2>
+        <div id="task-dialog-body"></div>
+        <div class="modal-footer">
+          <button type="button" data-close>Cancel</button>
+          <button type="submit" class="primary" id="task-submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="date-dialog" aria-labelledby="date-dialog-title">
+      <form id="date-form">
+        <div class="modal-top">
+          <strong id="date-dialog-title">Go to a day</strong>
+          <button type="button" data-close aria-label="Close date picker">×</button>
+        </div>
+        <label>Date<input type="date" id="date-input" value="2026-10-10"></label>
+        <div class="modal-footer">
+          <button type="button" data-close>Cancel</button>
+          <button class="primary" type="submit">Go to date</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="menu-dialog" aria-labelledby="menu-dialog-title">
+      <div class="modal-top">
+        <span id="menu-dialog-label">Actions</span>
+        <button type="button" data-close aria-label="Close menu">×</button>
+      </div>
+      <h2 id="menu-dialog-title"></h2>
+      <div id="menu-dialog-body"></div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="workbench-sunsama.js"></script>
+  </body>
+</html>
