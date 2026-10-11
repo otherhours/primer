@@ -14,7 +14,7 @@ Open [`index.html`](index.html) directly in your browser (double-click it in Fin
 
 Search or filter the list, preview a study on the same page, switch to a 390px narrow preview, or choose **Open full page**. Each selection has a bookmarkable hash, such as `index.html#sunsama-calendar`. The existing HTML, CSS, JavaScript, and assets stay in their original folders; keep the repository together when copying it. No installation, build, or server is needed for these prototypes. Some studies use optional Google Fonts; their fallback fonts work without a network connection. Demo persistence depends on the browser’s local-file storage support.
 
-All Tally prototypes live under `prototypes/`: `concept/` contains the original concept app, `workbench/` contains the shared Sunsama workspace and Today layout implementation, and `commitments/` contains the commitment-history studies. The Today gallery and layout entry pages sit directly in `prototypes/`.
+All Tally prototypes live under `prototypes/`: `concept/` contains the original concept app, `workbench/` contains the shared Sunsama workspace and Today layout implementation, and `commitments/` contains the commitment-history studies. The minimal launcher at `prototypes/index.html` links directly to every study; layout entry pages also sit directly in `prototypes/`.
 
 The Astro documentation site below still uses its own development server.
 
@@ -74,6 +74,12 @@ See the [deployment setup](docs/deployment.md).
 | `styles/type.css` | Application type rules |
 
 The build copies `docs/*.md` into ignored Starlight guide pages and rewrites guide links. Edit the originals in `docs/`, not generated `catalog/src/content/docs/guides/` or `catalog/public/`. Specimens read the generated themes and DTCG source directly; there is no second token list to update.
+
+## Design skills and reviews
+
+The repository includes [Brad Frost's seven design skills](https://github.com/bradfrost/skills) and a local `primer-design` skill for Primer's token-and-type scope. Use them for design-system and product inspections, token architecture, adoption plans, ASCII wireframes, page conversion, and Storybook backfills where applicable. Complete supporting references and the upstream MIT notice are retained in `skills/`; `.agents/skills/` links make the skills discoverable in project sessions.
+
+See [design skills and example prompts](docs/design-skills.md) and [design review conventions](docs/design-review.md). Run `npm run skills:check` to verify the imported copies and discovery links.
 
 ## Change tokens
 

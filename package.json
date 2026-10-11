@@ -17,6 +17,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
+    "skills:check": "node scripts/check-skills.mjs",
     "test": "node --test",
     "verify": "npm run check && npm test",
     "dev": "node scripts/dev.mjs",

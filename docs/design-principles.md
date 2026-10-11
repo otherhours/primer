@@ -44,3 +44,13 @@ Outfit. Display is weight 800 with tracking `-0.03em`. Body is 16px, weight 400,
 ## What Primer does not include
 
 Components, patterns, and screen layouts belong to the app. Primer does not render a shell, a list, or a dialog. Terminal and script adapters read the same color tokens when you want styled text output. They are not UI components.
+
+## Compose from foundations
+
+Use semantic roles such as `color.text`, `color.surface`, and `color.accentFill` in application CSS. Keep foreground/fill pairs together; a semantic name does not guarantee contrast against every other role. Palette primitives describe available values, while semantic roles describe their intended jobs.
+
+Build hierarchy with type, spacing, and grouping before adding decoration. Use a border to communicate a boundary and a raised surface to communicate a distinct layer. A card grid, badge, or accent block should serve the content or interaction rather than appear by default.
+
+Before creating a new token or local visual variant, check whether an existing role already represents that decision. Repeated use alone does not make a product pattern part of Primer: promote a decision when it belongs to the shared foundations and needs to change consistently across consumers. Applications can keep their own component-specific aliases and layouts.
+
+Treat the catalog and prototypes as examples, not exported component contracts. A design-system review should assess the foundations Primer promises. Product reviews should separately assess the components and behavior the application owns. See [design review](design-review.md) and [design skills](design-skills.md).

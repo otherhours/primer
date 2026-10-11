@@ -47,6 +47,24 @@ Colors use normalized red/green/blue components from 0 to 1. Divide an 8-bit RGB
 
 Dimensions use `{ "value": 4, "unit": "px" }` or `rem`. Durations use `ms` or `s`. Font families are a single name or an ordered array. Font weights are numeric (1–1000) or supported DTCG weight names. Cubic Bézier values are four numbers; terminal cell sizes and widths use `number`.
 
+## Architecture and consumption
+
+Primer maps to the definitions → usage → components vocabulary used by Brad Frost's token architecture skill:
+
+| Tier | Primer location | Consumer rule |
+| --- | --- | --- |
+| Definitions | `global.palette`, spacing, type, radius, motion, and terminal scales | Author shared values here |
+| Usage | `dark` and `light` semantic roles such as `color.text` and `color.accentFill` | Prefer these roles for themed product decisions |
+| Components | Optional aliases in the consuming application | Add only for independently adjustable component decisions |
+
+Primer intentionally stops at foundations. A button can use `--primer-color-accent-fill` and `--primer-color-on-accent` directly; it does not need a second pair of aliases just to complete a three-tier diagram. An app may introduce its own component aliases when different button variants need independent mapping. Those aliases belong to the app unless Primer's ownership scope changes.
+
+Within the canonical source, prefer aliases for semantic roles when a definition already represents the value. A new raw semantic value needs a reason: otherwise a shared palette change may bypass it. Keep readable labels paired with their filled surfaces, and resolve both sides in each theme before checking contrast.
+
+Judge tier structure from this source, not resolved `themes.json`: a literal in generated output may have originated from a valid alias chain. In product reviews, inspect authored CSS and templates, exclude generated/vendor copies, and distinguish hardcoded foundation values from application-owned structural CSS. An alias graph check does not prove that a product consumes the roles correctly.
+
+See [design skills](design-skills.md) for the imported architecture workflow and [design review](design-review.md) for evidence and verification conventions.
+
 ## References and validation
 
 Whole-token aliases are fully qualified: `{global.palette.brown.300}`. The compiler also supports chained aliases, inherited group types, group `$root` tokens, local JSON Pointers via `$ref`, and property-level references inside structured values.

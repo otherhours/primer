@@ -1,0 +1,511 @@
+{
+  "repository": "https://github.com/bradfrost/skills",
+  "commit": "edd87805c9ca330e16d6caa961eee763a15e484d",
+  "importedOn": "2026-10-11",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "ds-adoption-plan/SKILL.md",
+      "upstreamPath": "skills/design-systems/ds-adoption-plan/SKILL.md",
+      "sha256": "354f32d7dfd2bbe5ff6876d0fa98e0d7b1bbaebbefa9e75ee1f8f31a33e18b61"
+    },
+    {
+      "path": "ds-adoption-plan/intake/ADOPTION-INTAKE.md",
+      "upstreamPath": "skills/design-systems/ds-adoption-plan/intake/ADOPTION-INTAKE.md",
+      "sha256": "b0095f1222d813757c1e62c794939b698906ab22cc718f4e704ed4838d9baf45"
+    },
+    {
+      "path": "ds-adoption-plan/phases/phase-1-teardown.md",
+      "upstreamPath": "skills/design-systems/ds-adoption-plan/phases/phase-1-teardown.md",
+      "sha256": "2449155ea4cdbf015769fc2409aec60cf5b356638f4a584e9773c48f5c19f320"
+    },
+    {
+      "path": "ds-adoption-plan/phases/phase-2-parts-mapping.md",
+      "upstreamPath": "skills/design-systems/ds-adoption-plan/phases/phase-2-parts-mapping.md",
+      "sha256": "179a8a229f73b75bddedaa00cc9a157f810bf5898961cf6819ac07b485407e71"
+    },
+    {
+      "path": "ds-adoption-plan/phases/phase-3-estimate.md",
+      "upstreamPath": "skills/design-systems/ds-adoption-plan/phases/phase-3-estimate.md",
+      "sha256": "21b417513efe8d785960c645c8bc3fa3006e7af5efbe67300bba6476e90c43df"
+    },
+    {
+      "path": "ds-adoption-plan/phases/phase-4-build-schedule.md",
+      "upstreamPath": "skills/design-systems/ds-adoption-plan/phases/phase-4-build-schedule.md",
+      "sha256": "ff2bee01418f7b800e7d63fba701705006da8de4aefa37d2797965ac44bf1ec7"
+    },
+    {
+      "path": "ds-adoption-plan/reference/FIGMA-ACCESS.md",
+      "upstreamPath": "skills/design-systems/ds-adoption-plan/reference/FIGMA-ACCESS.md",
+      "sha256": "3ea50f43a9a8a48e4f2ac8927f5f08121f1591478cb0a3615a5689130d6b8a79"
+    },
+    {
+      "path": "ds-adoption-plan/templates/baseline.md",
+      "upstreamPath": "skills/design-systems/ds-adoption-plan/templates/baseline.md",
+      "sha256": "8b9eb6d8e8a1ac4e34a9128b4fc5d4619d76d4fcba237e7d2a56eee61cab9725"
+    },
+    {
+      "path": "ds-adoption-plan/templates/ds-adoption-plan.md",
+      "upstreamPath": "skills/design-systems/ds-adoption-plan/templates/ds-adoption-plan.md",
+      "sha256": "b94628e71122c041609a580f8f1539dc82bd3c4fb8e509042c78e8c1c65dee60"
+    },
+    {
+      "path": "ds-adoption-plan/templates/mapping.md",
+      "upstreamPath": "skills/design-systems/ds-adoption-plan/templates/mapping.md",
+      "sha256": "5d473f65ce104c59007335dc3062dc1f503a984f4b1aa301fd95ca18e5269ee2"
+    },
+    {
+      "path": "ds-ascii/ARCHETYPES.md",
+      "upstreamPath": "skills/design-systems/ds-ascii/ARCHETYPES.md",
+      "sha256": "3cb38e478acbf78f8c43b92092caf836502cf4a5762ea8eeba72d989fa109ac0"
+    },
+    {
+      "path": "ds-ascii/GRAMMAR.md",
+      "upstreamPath": "skills/design-systems/ds-ascii/GRAMMAR.md",
+      "sha256": "53174b02e2a9ceb8762e315b9cb99e35e26c5a1d413b5942c10fda3e67f081c7"
+    },
+    {
+      "path": "ds-ascii/SKILL.md",
+      "upstreamPath": "skills/design-systems/ds-ascii/SKILL.md",
+      "sha256": "0aa51006a186933e9816cacb67c5957b707befdaea750f4c359eb99622c7f788"
+    },
+    {
+      "path": "ds-ascii/examples/build_proof_gate.py",
+      "upstreamPath": "skills/design-systems/ds-ascii/examples/build_proof_gate.py",
+      "sha256": "3afb20c5cb11bf547fa6992ce82f31be45ba6a1bbb3717ce077332ff2d28df27"
+    },
+    {
+      "path": "ds-ascii/examples/eddie-homepage.txt",
+      "upstreamPath": "skills/design-systems/ds-ascii/examples/eddie-homepage.txt",
+      "sha256": "7a063eadc36be4dbe19c6b590cbc1db763cfa1e8d72bbb1e7ae04725e0f4c80b"
+    },
+    {
+      "path": "ds-ascii/examples/material-web-homepage.txt",
+      "upstreamPath": "skills/design-systems/ds-ascii/examples/material-web-homepage.txt",
+      "sha256": "7e26cf81b82aef5db210318909a2761f3aea2e7b1a8459151c3fc9b6e73f7558"
+    },
+    {
+      "path": "ds-ascii/intake/PROFILE-INTAKE.md",
+      "upstreamPath": "skills/design-systems/ds-ascii/intake/PROFILE-INTAKE.md",
+      "sha256": "09ae7962a13de2a0a1453741dd73a05c5e307da274cfe4a183eec9d1ef4c940f"
+    },
+    {
+      "path": "ds-ascii/profiles/PROFILE-FORMAT.md",
+      "upstreamPath": "skills/design-systems/ds-ascii/profiles/PROFILE-FORMAT.md",
+      "sha256": "8415a0f593b7256e75eed792c97d0816028d696841537ae846952db5ca933b3e"
+    },
+    {
+      "path": "ds-ascii/profiles/eddie.md",
+      "upstreamPath": "skills/design-systems/ds-ascii/profiles/eddie.md",
+      "sha256": "3c5f153d2ffcd8e1e9ad81bd7afa104a0c6188b83a7251543b44f7a38d148979"
+    },
+    {
+      "path": "ds-ascii/profiles/material-web.md",
+      "upstreamPath": "skills/design-systems/ds-ascii/profiles/material-web.md",
+      "sha256": "3dbabd165fa1c6db61a1c9a9262c9c0c9ce247bdee63c056df6ecd2c6655db54"
+    },
+    {
+      "path": "ds-ascii/reference/CAPABILITIES.md",
+      "upstreamPath": "skills/design-systems/ds-ascii/reference/CAPABILITIES.md",
+      "sha256": "c6a07def4972771c75ee25911763135bd73092bf769542c6ab96136bbd98a5d4"
+    },
+    {
+      "path": "ds-ascii/reference/FIGMA-ACCESS.md",
+      "upstreamPath": "skills/design-systems/ds-ascii/reference/FIGMA-ACCESS.md",
+      "sha256": "3ea50f43a9a8a48e4f2ac8927f5f08121f1591478cb0a3615a5689130d6b8a79"
+    },
+    {
+      "path": "ds-ascii/tools/build_example.py",
+      "upstreamPath": "skills/design-systems/ds-ascii/tools/build_example.py",
+      "sha256": "2b11e322dd06e7193926cca756012da9373743db44e495ce3389c6eb3250d231"
+    },
+    {
+      "path": "ds-inspection/SKILL.md",
+      "upstreamPath": "skills/design-systems/ds-inspection/SKILL.md",
+      "sha256": "5e9555e021041ea5598e8e42887aa298b38f7bd1137ec31d308aedfc179e8e07"
+    },
+    {
+      "path": "ds-inspection/intake/GARAGE-INTAKE.md",
+      "upstreamPath": "skills/design-systems/ds-inspection/intake/GARAGE-INTAKE.md",
+      "sha256": "30b83656649443df694358dd478874d63598181e8572265520e22ff618482970"
+    },
+    {
+      "path": "ds-inspection/reference/FIGMA-ACCESS.md",
+      "upstreamPath": "skills/design-systems/ds-inspection/reference/FIGMA-ACCESS.md",
+      "sha256": "3ea50f43a9a8a48e4f2ac8927f5f08121f1591478cb0a3615a5689130d6b8a79"
+    },
+    {
+      "path": "ds-inspection/stations/station-01-coverage-gaps.md",
+      "upstreamPath": "skills/design-systems/ds-inspection/stations/station-01-coverage-gaps.md",
+      "sha256": "e9e459e3299c330be8b0cec16fdc42d31bee5d3f08b68da37fb4d8890198a11a"
+    },
+    {
+      "path": "ds-inspection/stations/station-02-best-practices.md",
+      "upstreamPath": "skills/design-systems/ds-inspection/stations/station-02-best-practices.md",
+      "sha256": "aef5e733154c0bda72ad2d569ffa992d598f05508810bbd6e849cb6fa3e0f65b"
+    },
+    {
+      "path": "ds-inspection/stations/station-03-accessibility.md",
+      "upstreamPath": "skills/design-systems/ds-inspection/stations/station-03-accessibility.md",
+      "sha256": "9f8ab1e2e7cb930ad687c6ed95d26084d7f57dad0de9f5931fc954f9de401f2b"
+    },
+    {
+      "path": "ds-inspection/stations/station-04-shared-language.md",
+      "upstreamPath": "skills/design-systems/ds-inspection/stations/station-04-shared-language.md",
+      "sha256": "0b3f6e0996a51fd63ed9efe375d51304ca376da077d6218ca8545404d68b967f"
+    },
+    {
+      "path": "ds-inspection/stations/station-05-testing-validation.md",
+      "upstreamPath": "skills/design-systems/ds-inspection/stations/station-05-testing-validation.md",
+      "sha256": "de61a81fcf169f32b6cc4ca9f6b0c1ec25ff5265987f6ec09c7fe5e0f9fc6e8b"
+    },
+    {
+      "path": "ds-inspection/stations/station-06-orchestration.md",
+      "upstreamPath": "skills/design-systems/ds-inspection/stations/station-06-orchestration.md",
+      "sha256": "cccc17a682ce45b00c7c3696ae5a1d546b7425586ae28d599ce0cda14993a471"
+    },
+    {
+      "path": "ds-inspection/stations/station-07-governance-version-control.md",
+      "upstreamPath": "skills/design-systems/ds-inspection/stations/station-07-governance-version-control.md",
+      "sha256": "d15becff071f9b7c25e4ef4d0d22608854a35f48c75ab7d0384fef482178b6bc"
+    },
+    {
+      "path": "ds-inspection/stations/station-08-feedback-adoption.md",
+      "upstreamPath": "skills/design-systems/ds-inspection/stations/station-08-feedback-adoption.md",
+      "sha256": "8141ac20adfb2ce71c824c3daee3b553a9b77b888ebf6c25d8a9920b90b6d73e"
+    },
+    {
+      "path": "ds-inspection/stations/station-09-machine-readable-docs.md",
+      "upstreamPath": "skills/design-systems/ds-inspection/stations/station-09-machine-readable-docs.md",
+      "sha256": "cc7af1782656cdf3bea86621b41321d10832b66d77959786acdad3688548eb05"
+    },
+    {
+      "path": "ds-inspection/stations/station-10-agent-access.md",
+      "upstreamPath": "skills/design-systems/ds-inspection/stations/station-10-agent-access.md",
+      "sha256": "c2090370680c2816a5ded8758c2a9f7aa45e03fb22edc4c4feba6afbf48ee90e"
+    },
+    {
+      "path": "ds-inspection/templates/inspection-report.md",
+      "upstreamPath": "skills/design-systems/ds-inspection/templates/inspection-report.md",
+      "sha256": "e3bad4c0aa122b3da06754d6a68cf5e4db3080acf891cd7b3c4d2d640651ac54"
+    },
+    {
+      "path": "ds-inspection/templates/work-order.md",
+      "upstreamPath": "skills/design-systems/ds-inspection/templates/work-order.md",
+      "sha256": "6076c30527638218a0b06adb0089adb68932db0aaa63adbe229212969a89fa43"
+    },
+    {
+      "path": "ds-token-architecture/SKILL.md",
+      "upstreamPath": "skills/design-systems/ds-token-architecture/SKILL.md",
+      "sha256": "9db785dfafed5c80ee944e14a070aeda94c5f483041f6e1f48cc329c5d2d351e"
+    },
+    {
+      "path": "ds-token-architecture/checks/check-01-tier-ladder.md",
+      "upstreamPath": "skills/design-systems/ds-token-architecture/checks/check-01-tier-ladder.md",
+      "sha256": "e751f83096343c8a9f3de7cb683ba265960e91efa1935e3603194ad778ad9f02"
+    },
+    {
+      "path": "ds-token-architecture/checks/check-02-references.md",
+      "upstreamPath": "skills/design-systems/ds-token-architecture/checks/check-02-references.md",
+      "sha256": "936aed10e1e89a11fb9123014b28b1fdfcfced6870c4f7ae18a98ebf6e2c64f9"
+    },
+    {
+      "path": "ds-token-architecture/checks/check-03-naming.md",
+      "upstreamPath": "skills/design-systems/ds-token-architecture/checks/check-03-naming.md",
+      "sha256": "80a1f2bfa824668956aa260bca20fd9b79d4b92bb6b927dd4c6ce44cf7fbab9a"
+    },
+    {
+      "path": "ds-token-architecture/checks/check-04-color-semantics.md",
+      "upstreamPath": "skills/design-systems/ds-token-architecture/checks/check-04-color-semantics.md",
+      "sha256": "ab2c01f486f188bcd032b2975cbaea285420387cfafa3636e13770fd5593622e"
+    },
+    {
+      "path": "ds-token-architecture/checks/check-05-beyond-color.md",
+      "upstreamPath": "skills/design-systems/ds-token-architecture/checks/check-05-beyond-color.md",
+      "sha256": "80b764a7a4195f79db36cfe4aba5c2238fc656b38e97e0253a9bb322196d9c57"
+    },
+    {
+      "path": "ds-token-architecture/checks/check-06-tier-3-discipline.md",
+      "upstreamPath": "skills/design-systems/ds-token-architecture/checks/check-06-tier-3-discipline.md",
+      "sha256": "8d2acef81eb569a22b71baa622ed5f440f66fe7bec64bee833ead7611bc2cace"
+    },
+    {
+      "path": "ds-token-architecture/checks/check-07-themes.md",
+      "upstreamPath": "skills/design-systems/ds-token-architecture/checks/check-07-themes.md",
+      "sha256": "16a57c5f4033d3a70b601558e013d97f33ad3563dcdfcc691af5404e3ea77993"
+    },
+    {
+      "path": "ds-token-architecture/checks/check-08-hardcoded-in-practice.md",
+      "upstreamPath": "skills/design-systems/ds-token-architecture/checks/check-08-hardcoded-in-practice.md",
+      "sha256": "20c3f4d011a7e145089383f29ef1661a81061056df59a4fea10724fcc5908042"
+    },
+    {
+      "path": "ds-token-architecture/checks/check-09-build-publishing-governance.md",
+      "upstreamPath": "skills/design-systems/ds-token-architecture/checks/check-09-build-publishing-governance.md",
+      "sha256": "6af62a90cef69a0db8d0cf4b5eba34664c05904b943873d302d27f4948bb58fd"
+    },
+    {
+      "path": "ds-token-architecture/establish/ESTABLISH.md",
+      "upstreamPath": "skills/design-systems/ds-token-architecture/establish/ESTABLISH.md",
+      "sha256": "5f6c3ba5aa47da5ed43f10e80daedf2a6b016193c1d706c2fd9cc53e48b9d334"
+    },
+    {
+      "path": "ds-token-architecture/intake/TOKEN-INTAKE.md",
+      "upstreamPath": "skills/design-systems/ds-token-architecture/intake/TOKEN-INTAKE.md",
+      "sha256": "a071542ba3da93911834d662552880c858e58b8d3cc3e89c887cff3cc834266d"
+    },
+    {
+      "path": "ds-token-architecture/reference/FIGMA-ACCESS.md",
+      "upstreamPath": "skills/design-systems/ds-token-architecture/reference/FIGMA-ACCESS.md",
+      "sha256": "3ea50f43a9a8a48e4f2ac8927f5f08121f1591478cb0a3615a5689130d6b8a79"
+    },
+    {
+      "path": "ds-token-architecture/reference/SUBATOMIC-ARCHITECTURE.md",
+      "upstreamPath": "skills/design-systems/ds-token-architecture/reference/SUBATOMIC-ARCHITECTURE.md",
+      "sha256": "6e2d751fc3ee64c2fa6dcaea0c0d1dec6d8b9f2fb509a9f4b1fd3cbd4a33a7e4"
+    },
+    {
+      "path": "ds-token-architecture/templates/ladder.md",
+      "upstreamPath": "skills/design-systems/ds-token-architecture/templates/ladder.md",
+      "sha256": "ad2265d52730abe8b8c8c3a034b3f149663cbeb7bd0eacf2e08dad5a175e107a"
+    },
+    {
+      "path": "ds-token-architecture/templates/report.md",
+      "upstreamPath": "skills/design-systems/ds-token-architecture/templates/report.md",
+      "sha256": "b8854395c6639b2b92432f8a1bbeab1bd2249033763f4e1506b7c329e8fa6a30"
+    },
+    {
+      "path": "ds-token-architecture/templates/work-order.md",
+      "upstreamPath": "skills/design-systems/ds-token-architecture/templates/work-order.md",
+      "sha256": "6af189e233bdcb186ec94390917d406516c56b584b209ecb35091af6e3699055"
+    },
+    {
+      "path": "product-inspection/SKILL.md",
+      "upstreamPath": "skills/product-design/product-inspection/SKILL.md",
+      "sha256": "7f75344ece3c737a16800450b28af791380a51b3bcbd1937c6b134171cf0fe1b"
+    },
+    {
+      "path": "product-inspection/intake/PRODUCT-INTAKE.md",
+      "upstreamPath": "skills/product-design/product-inspection/intake/PRODUCT-INTAKE.md",
+      "sha256": "2ed8a91c8cfee972d9a3e3e096ff22d79dc84eacfafa353f724a6dfd265ea4f3"
+    },
+    {
+      "path": "product-inspection/reference/FIGMA-ACCESS.md",
+      "upstreamPath": "skills/product-design/product-inspection/reference/FIGMA-ACCESS.md",
+      "sha256": "3ea50f43a9a8a48e4f2ac8927f5f08121f1591478cb0a3615a5689130d6b8a79"
+    },
+    {
+      "path": "product-inspection/stations/station-01-design-system-adoption.md",
+      "upstreamPath": "skills/product-design/product-inspection/stations/station-01-design-system-adoption.md",
+      "sha256": "4b8dfe5b9b6e5ee0e58a5045809ed83b32bc704149a3b9e2b8c0d5ee26872d43"
+    },
+    {
+      "path": "product-inspection/stations/station-02-best-practices.md",
+      "upstreamPath": "skills/product-design/product-inspection/stations/station-02-best-practices.md",
+      "sha256": "d11f949a3f3eef9c7cada94a3f00ba66038cd1b52bfcd3c51d39c9197689fa8e"
+    },
+    {
+      "path": "product-inspection/stations/station-03-accessibility.md",
+      "upstreamPath": "skills/product-design/product-inspection/stations/station-03-accessibility.md",
+      "sha256": "501ec7541d0c5e16104579c2ba5a804a4f64a856955210471e30d7144efcfb8e"
+    },
+    {
+      "path": "product-inspection/stations/station-04-content-ia.md",
+      "upstreamPath": "skills/product-design/product-inspection/stations/station-04-content-ia.md",
+      "sha256": "c4c971df7c5b1660dc85809e2e6d909aa068285a07af84460124273009c491b7"
+    },
+    {
+      "path": "product-inspection/stations/station-05-usability.md",
+      "upstreamPath": "skills/product-design/product-inspection/stations/station-05-usability.md",
+      "sha256": "fe208d682a1846273078130856d6247663f5903418901a9afd5c9213d9344b45"
+    },
+    {
+      "path": "product-inspection/stations/station-06-visual-design.md",
+      "upstreamPath": "skills/product-design/product-inspection/stations/station-06-visual-design.md",
+      "sha256": "711168ed3410ff3e5e518722b6a901ece3daa029f14b69f9d733681d2e0020b4"
+    },
+    {
+      "path": "product-inspection/stations/station-07-performance.md",
+      "upstreamPath": "skills/product-design/product-inspection/stations/station-07-performance.md",
+      "sha256": "50614053985422efbc438c4d369f70ce5561b0aea2cb3bb1947975bb6cecabc2"
+    },
+    {
+      "path": "product-inspection/stations/station-08-security-privacy.md",
+      "upstreamPath": "skills/product-design/product-inspection/stations/station-08-security-privacy.md",
+      "sha256": "70912eaeaaf59ad799f9f2a3913bd5581a88b5b5c2d91069523b855197b07aa7"
+    },
+    {
+      "path": "product-inspection/stations/station-09-testing-validation.md",
+      "upstreamPath": "skills/product-design/product-inspection/stations/station-09-testing-validation.md",
+      "sha256": "334c50bfb7f617884d89ca07a792a3674a3b4b5f2b973bd702066fa7c25b80d3"
+    },
+    {
+      "path": "product-inspection/stations/station-10-measurement-feedback.md",
+      "upstreamPath": "skills/product-design/product-inspection/stations/station-10-measurement-feedback.md",
+      "sha256": "979870d57d126a62aa6b25b9796c9fe76519ef0bde553758609141ab906e3a74"
+    },
+    {
+      "path": "product-inspection/templates/inspection-report.md",
+      "upstreamPath": "skills/product-design/product-inspection/templates/inspection-report.md",
+      "sha256": "08eb8fe4f39c35d7ee6b34a91796b5d6bcead63d60e362636653bbd57281b0f1"
+    },
+    {
+      "path": "product-inspection/templates/work-order.md",
+      "upstreamPath": "skills/product-design/product-inspection/templates/work-order.md",
+      "sha256": "66d6710901c3fd05cad8bf002bec163c1545fe9633e3d1945406fc7e3d3d746b"
+    },
+    {
+      "path": "product-to-storybook/SKILL.md",
+      "upstreamPath": "skills/product-design/product-to-storybook/SKILL.md",
+      "sha256": "780624dc0c7437d496902eb83e9e2ab884674439f5c1a7a719c7459891f9cfde",
+      "upstreamSha256": "1e1f9372f24075e305452ffded843716a88aa898bc19f7b441baf424f8e4a322",
+      "note": "Local compatibility repair: quote the unchanged description to fix invalid upstream YAML containing a colon followed by a space."
+    },
+    {
+      "path": "product-to-storybook/intake/PRODUCT-INTAKE.md",
+      "upstreamPath": "skills/product-design/product-to-storybook/intake/PRODUCT-INTAKE.md",
+      "sha256": "7deab4a50626f98bf98c6e845fc436c30d6c324bf00e43955b0d6774e3bffa1b"
+    },
+    {
+      "path": "product-to-storybook/intake/STORYBOOK-INTAKE.md",
+      "upstreamPath": "skills/product-design/product-to-storybook/intake/STORYBOOK-INTAKE.md",
+      "sha256": "b483b78bbe45b3f2843d5708caca0680810f37da7c563b523cbdf5b23a548800"
+    },
+    {
+      "path": "product-to-storybook/phases/phase-1-inventory.md",
+      "upstreamPath": "skills/product-design/product-to-storybook/phases/phase-1-inventory.md",
+      "sha256": "4784f1e2322c3c2fbeb411ab5080d402bd748dd2c545a53c31b2f830665c1eca"
+    },
+    {
+      "path": "product-to-storybook/phases/phase-2-capture.md",
+      "upstreamPath": "skills/product-design/product-to-storybook/phases/phase-2-capture.md",
+      "sha256": "4d4fe7735c322f2da685b09343b194a33655994ba031b1ddec8e303aeff070a1"
+    },
+    {
+      "path": "product-to-storybook/phases/phase-3-relocation.md",
+      "upstreamPath": "skills/product-design/product-to-storybook/phases/phase-3-relocation.md",
+      "sha256": "09d04c81bedcca068e2708a9fc499a60ed2e0f5ef176642600133abc5dba2345"
+    },
+    {
+      "path": "product-to-storybook/phases/phase-4-proof.md",
+      "upstreamPath": "skills/product-design/product-to-storybook/phases/phase-4-proof.md",
+      "sha256": "27cd8ddef1440d5826528f86a98a46e1761e5b624c2a0054474b9aae00a1fd92"
+    },
+    {
+      "path": "product-to-storybook/phases/refresh.md",
+      "upstreamPath": "skills/product-design/product-to-storybook/phases/refresh.md",
+      "sha256": "7a4aa41f1bd86bc45437094b41e64d69eb8ebbc567cfc6a4198080a120651b9c"
+    },
+    {
+      "path": "product-to-storybook/reference/CAPABILITIES.md",
+      "upstreamPath": "skills/product-design/product-to-storybook/reference/CAPABILITIES.md",
+      "sha256": "6eb3dfebb852cf03d6dd44ed69b3bfca1955828d7489d1ecb85919044372d6e2"
+    },
+    {
+      "path": "product-to-storybook/reference/MARKERS.md",
+      "upstreamPath": "skills/product-design/product-to-storybook/reference/MARKERS.md",
+      "sha256": "a2f086661956b2266c485297689354ca3a0e8be9bc0428e850f6b8f70b9ea3e9"
+    },
+    {
+      "path": "product-to-storybook/templates/drift.md",
+      "upstreamPath": "skills/product-design/product-to-storybook/templates/drift.md",
+      "sha256": "df2a340c677fadd2864c7413cb333f0d8bde837b01eedeec6336eee1ab497944"
+    },
+    {
+      "path": "product-to-storybook/templates/gaps.md",
+      "upstreamPath": "skills/product-design/product-to-storybook/templates/gaps.md",
+      "sha256": "b0bbad8bdd2bcb732e14f7b894cab29ce9870377bfc301f1ea56067c00581de3"
+    },
+    {
+      "path": "product-to-storybook/templates/garage.md",
+      "upstreamPath": "skills/product-design/product-to-storybook/templates/garage.md",
+      "sha256": "a386a71061ac7eb963c4ffeed1345e398c0560ac162ff78a9642868bc6f7d256"
+    },
+    {
+      "path": "product-to-storybook/templates/inventory.md",
+      "upstreamPath": "skills/product-design/product-to-storybook/templates/inventory.md",
+      "sha256": "faef20988ee06a8047afee8abb7002eafd722774f612f208dd0bb27d6ffa2f43"
+    },
+    {
+      "path": "product-to-storybook/templates/report.md",
+      "upstreamPath": "skills/product-design/product-to-storybook/templates/report.md",
+      "sha256": "b18e93bc0f3d509957a5411f30dce2d2f6eadc9963213491f2d41f139722492d"
+    },
+    {
+      "path": "product-to-storybook/templates/storybook.md",
+      "upstreamPath": "skills/product-design/product-to-storybook/templates/storybook.md",
+      "sha256": "656bdc05e4ece8b406e260a4868592c42aee90265692ee091ef76d49737827a1"
+    },
+    {
+      "path": "vibe-killer/SKILL.md",
+      "upstreamPath": "skills/product-design/vibe-killer/SKILL.md",
+      "sha256": "25a08bdb0a603b5a8413ad0223c1b8173e60389ac263ce1d3c54f19915c31006"
+    },
+    {
+      "path": "vibe-killer/intake/SYSTEM-INTAKE.md",
+      "upstreamPath": "skills/product-design/vibe-killer/intake/SYSTEM-INTAKE.md",
+      "sha256": "50456d9c6274eb8cffd910760eb18147a5c1a3df272966c8eb90c8ec5cfbcd0f"
+    },
+    {
+      "path": "vibe-killer/phases/phase-1-forensics.md",
+      "upstreamPath": "skills/product-design/vibe-killer/phases/phase-1-forensics.md",
+      "sha256": "30e2c3d87230a5aaaff5c120e0e737122912877b4c8d841074d9373bd791c4d1"
+    },
+    {
+      "path": "vibe-killer/phases/phase-2-mapping.md",
+      "upstreamPath": "skills/product-design/vibe-killer/phases/phase-2-mapping.md",
+      "sha256": "e2b7ae6257586c0e2d0f49dd4057cf164a55bcbca83913e798f0f0a42aaa0aba"
+    },
+    {
+      "path": "vibe-killer/phases/phase-3-conversion.md",
+      "upstreamPath": "skills/product-design/vibe-killer/phases/phase-3-conversion.md",
+      "sha256": "56fba941bbb342e2d4ee27c07b636c17c79608d61776b0c721881d878c208149"
+    },
+    {
+      "path": "vibe-killer/phases/phase-4-proof.md",
+      "upstreamPath": "skills/product-design/vibe-killer/phases/phase-4-proof.md",
+      "sha256": "a72b60e1db2a291acde3c5e8381f2b02ef3c870a358a4a9270ce39a1a5523d50"
+    },
+    {
+      "path": "vibe-killer/reference/CAPABILITIES.md",
+      "upstreamPath": "skills/product-design/vibe-killer/reference/CAPABILITIES.md",
+      "sha256": "17f0b4b4e6d2d6a9843df412c9330e307d10201598193ed7ef523571fc76be2b"
+    },
+    {
+      "path": "vibe-killer/reference/FIGMA-ACCESS.md",
+      "upstreamPath": "skills/product-design/vibe-killer/reference/FIGMA-ACCESS.md",
+      "sha256": "3ea50f43a9a8a48e4f2ac8927f5f08121f1591478cb0a3615a5689130d6b8a79"
+    },
+    {
+      "path": "vibe-killer/reference/THE-TELLS.md",
+      "upstreamPath": "skills/product-design/vibe-killer/reference/THE-TELLS.md",
+      "sha256": "7159e7c9760961f16af4b241373cd298fbca774b2b89417979d8fee16a16012b"
+    },
+    {
+      "path": "vibe-killer/templates/autopsy.md",
+      "upstreamPath": "skills/product-design/vibe-killer/templates/autopsy.md",
+      "sha256": "3d9ff17d2f2bb09a00b83bd10e2d1e6b8973acfe9d6315d95b4c98fa05478fde"
+    },
+    {
+      "path": "vibe-killer/templates/receipt.md",
+      "upstreamPath": "skills/product-design/vibe-killer/templates/receipt.md",
+      "sha256": "78e79d0d96520b90983920794ba9f400302c854a7809b762b4937acbfede98a9"
+    },
+    {
+      "path": "vibe-killer/templates/system.md",
+      "upstreamPath": "skills/product-design/vibe-killer/templates/system.md",
+      "sha256": "be8b51c0b674dd7a33c9f5cce198a56648df4bcad0ea765c98dd2b8a65db8d1a"
+    },
+    {
+      "path": "product-to-storybook/reference/FIGMA-ACCESS.md",
+      "upstreamPath": "skills/design-systems/ds-inspection/reference/FIGMA-ACCESS.md",
+      "sha256": "3ea50f43a9a8a48e4f2ac8927f5f08121f1591478cb0a3615a5689130d6b8a79",
+      "note": "Local addition: repairs the missing reference named by product-to-storybook/SKILL.md."
+    },
+    {
+      "path": "LICENSE.bradfrost",
+      "upstreamPath": "LICENSE",
+      "sha256": "d95846c0b31086af4e0897e19402fcade534182416b34e8facebbaf1215c8ccb"
+    }
+  ]
+}
