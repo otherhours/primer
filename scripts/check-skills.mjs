@@ -21,7 +21,7 @@ assert(recorded.has('LICENSE.bradfrost'), 'The upstream license must be retained
 
 const names = (await readdir(library, {withFileTypes: true}))
   .filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
-assert.equal(names.length, 8, 'Expected seven imported skills and primer-design.');
+assert.equal(names.length, 7, 'Expected six imported skills and primer-design.');
 for (const name of names) {
   const entrypoint = await readFile(path.join(library, name, 'SKILL.md'), 'utf8');
   const frontmatter = entrypoint.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1];

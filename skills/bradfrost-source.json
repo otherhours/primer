@@ -355,88 +355,6 @@
       "sha256": "66d6710901c3fd05cad8bf002bec163c1545fe9633e3d1945406fc7e3d3d746b"
     },
     {
-      "path": "product-to-storybook/SKILL.md",
-      "upstreamPath": "skills/product-design/product-to-storybook/SKILL.md",
-      "sha256": "780624dc0c7437d496902eb83e9e2ab884674439f5c1a7a719c7459891f9cfde",
-      "upstreamSha256": "1e1f9372f24075e305452ffded843716a88aa898bc19f7b441baf424f8e4a322",
-      "note": "Local compatibility repair: quote the unchanged description to fix invalid upstream YAML containing a colon followed by a space."
-    },
-    {
-      "path": "product-to-storybook/intake/PRODUCT-INTAKE.md",
-      "upstreamPath": "skills/product-design/product-to-storybook/intake/PRODUCT-INTAKE.md",
-      "sha256": "7deab4a50626f98bf98c6e845fc436c30d6c324bf00e43955b0d6774e3bffa1b"
-    },
-    {
-      "path": "product-to-storybook/intake/STORYBOOK-INTAKE.md",
-      "upstreamPath": "skills/product-design/product-to-storybook/intake/STORYBOOK-INTAKE.md",
-      "sha256": "b483b78bbe45b3f2843d5708caca0680810f37da7c563b523cbdf5b23a548800"
-    },
-    {
-      "path": "product-to-storybook/phases/phase-1-inventory.md",
-      "upstreamPath": "skills/product-design/product-to-storybook/phases/phase-1-inventory.md",
-      "sha256": "4784f1e2322c3c2fbeb411ab5080d402bd748dd2c545a53c31b2f830665c1eca"
-    },
-    {
-      "path": "product-to-storybook/phases/phase-2-capture.md",
-      "upstreamPath": "skills/product-design/product-to-storybook/phases/phase-2-capture.md",
-      "sha256": "4d4fe7735c322f2da685b09343b194a33655994ba031b1ddec8e303aeff070a1"
-    },
-    {
-      "path": "product-to-storybook/phases/phase-3-relocation.md",
-      "upstreamPath": "skills/product-design/product-to-storybook/phases/phase-3-relocation.md",
-      "sha256": "09d04c81bedcca068e2708a9fc499a60ed2e0f5ef176642600133abc5dba2345"
-    },
-    {
-      "path": "product-to-storybook/phases/phase-4-proof.md",
-      "upstreamPath": "skills/product-design/product-to-storybook/phases/phase-4-proof.md",
-      "sha256": "27cd8ddef1440d5826528f86a98a46e1761e5b624c2a0054474b9aae00a1fd92"
-    },
-    {
-      "path": "product-to-storybook/phases/refresh.md",
-      "upstreamPath": "skills/product-design/product-to-storybook/phases/refresh.md",
-      "sha256": "7a4aa41f1bd86bc45437094b41e64d69eb8ebbc567cfc6a4198080a120651b9c"
-    },
-    {
-      "path": "product-to-storybook/reference/CAPABILITIES.md",
-      "upstreamPath": "skills/product-design/product-to-storybook/reference/CAPABILITIES.md",
-      "sha256": "6eb3dfebb852cf03d6dd44ed69b3bfca1955828d7489d1ecb85919044372d6e2"
-    },
-    {
-      "path": "product-to-storybook/reference/MARKERS.md",
-      "upstreamPath": "skills/product-design/product-to-storybook/reference/MARKERS.md",
-      "sha256": "a2f086661956b2266c485297689354ca3a0e8be9bc0428e850f6b8f70b9ea3e9"
-    },
-    {
-      "path": "product-to-storybook/templates/drift.md",
-      "upstreamPath": "skills/product-design/product-to-storybook/templates/drift.md",
-      "sha256": "df2a340c677fadd2864c7413cb333f0d8bde837b01eedeec6336eee1ab497944"
-    },
-    {
-      "path": "product-to-storybook/templates/gaps.md",
-      "upstreamPath": "skills/product-design/product-to-storybook/templates/gaps.md",
-      "sha256": "b0bbad8bdd2bcb732e14f7b894cab29ce9870377bfc301f1ea56067c00581de3"
-    },
-    {
-      "path": "product-to-storybook/templates/garage.md",
-      "upstreamPath": "skills/product-design/product-to-storybook/templates/garage.md",
-      "sha256": "a386a71061ac7eb963c4ffeed1345e398c0560ac162ff78a9642868bc6f7d256"
-    },
-    {
-      "path": "product-to-storybook/templates/inventory.md",
-      "upstreamPath": "skills/product-design/product-to-storybook/templates/inventory.md",
-      "sha256": "faef20988ee06a8047afee8abb7002eafd722774f612f208dd0bb27d6ffa2f43"
-    },
-    {
-      "path": "product-to-storybook/templates/report.md",
-      "upstreamPath": "skills/product-design/product-to-storybook/templates/report.md",
-      "sha256": "b18e93bc0f3d509957a5411f30dce2d2f6eadc9963213491f2d41f139722492d"
-    },
-    {
-      "path": "product-to-storybook/templates/storybook.md",
-      "upstreamPath": "skills/product-design/product-to-storybook/templates/storybook.md",
-      "sha256": "656bdc05e4ece8b406e260a4868592c42aee90265692ee091ef76d49737827a1"
-    },
-    {
       "path": "vibe-killer/SKILL.md",
       "upstreamPath": "skills/product-design/vibe-killer/SKILL.md",
       "sha256": "25a08bdb0a603b5a8413ad0223c1b8173e60389ac263ce1d3c54f19915c31006"
@@ -495,12 +413,6 @@
       "path": "vibe-killer/templates/system.md",
       "upstreamPath": "skills/product-design/vibe-killer/templates/system.md",
       "sha256": "be8b51c0b674dd7a33c9f5cce198a56648df4bcad0ea765c98dd2b8a65db8d1a"
-    },
-    {
-      "path": "product-to-storybook/reference/FIGMA-ACCESS.md",
-      "upstreamPath": "skills/design-systems/ds-inspection/reference/FIGMA-ACCESS.md",
-      "sha256": "3ea50f43a9a8a48e4f2ac8927f5f08121f1591478cb0a3615a5689130d6b8a79",
-      "note": "Local addition: repairs the missing reference named by product-to-storybook/SKILL.md."
     },
     {
       "path": "LICENSE.bradfrost",

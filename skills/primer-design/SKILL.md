@@ -34,7 +34,6 @@ Read the selected sibling skill's `SKILL.md` and follow its relevant references.
 - **`ds-adoption-plan`**: map colors, spacing, and type to Primer's existing contracts. Map components to verified application components. Separate foundation drift from deliberate app-owned layout CSS.
 - **`ds-ascii`**: label regions with verified application components where available. Otherwise use upstream's `<unmapped: archetype>` notation and explain application ownership in the legend; do not invent `PrimerCard` or `PrimerButton`.
 - **`vibe-killer`**: apply Primer foundations while retaining the application's required structural and behavioral CSS. Upstream's zero-bespoke-CSS target assumes a component library; record this scope adjustment in the receipt rather than treating all app CSS as debt.
-- **`product-to-storybook`**: use when the target project has Storybook or the user requests adding it. This repository currently uses Astro/Starlight specimens; do not add Storybook solely to satisfy the imported workflow.
 
 ## Produce evidence the user can act on
 

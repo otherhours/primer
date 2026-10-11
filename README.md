@@ -77,7 +77,7 @@ The build copies `docs/*.md` into ignored Starlight guide pages and rewrites gui
 
 ## Design skills and reviews
 
-The repository includes [Brad Frost's seven design skills](https://github.com/bradfrost/skills) and a local `primer-design` skill for Primer's token-and-type scope. Use them for design-system and product inspections, token architecture, adoption plans, ASCII wireframes, page conversion, and Storybook backfills where applicable. Complete supporting references and the upstream MIT notice are retained in `skills/`; `.agents/skills/` links make the skills discoverable in project sessions.
+The repository includes [Brad Frost's six design skills](https://github.com/bradfrost/skills) and a local `primer-design` skill for Primer's token-and-type scope. Use them for design-system and product inspections, token architecture, adoption plans, ASCII wireframes, and page conversion. Complete supporting references and the upstream MIT notice are retained in `skills/`; `.agents/skills/` links make the skills discoverable in project sessions.
 
 See [design skills and example prompts](docs/design-skills.md) and [design review conventions](docs/design-review.md). Run `npm run skills:check` to verify the imported copies and discovery links.
 
