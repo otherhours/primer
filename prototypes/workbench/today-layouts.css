@@ -1,0 +1,63 @@
+/* Today studies share the Sunsama shell and task components. */
+.workspace.layout-study { grid-template-columns: 190px minmax(0, 1fr) 44px; }
+.workspace.layout-study.collapsed { grid-template-columns: 12px minmax(0, 1fr) 44px; }
+.layout-study .right-panel { display: none; }
+.layout-study .tool-rail { grid-column: 3; }
+.layout-study.mobile-right .right-panel { display: flex; position: fixed; z-index: 20; top: 9px; bottom: 9px; right: 44px; width: min(330px, calc(100% - 55px)); box-shadow: -5px 0 25px #0001; }
+.today-layout { max-width: 1440px; margin: 0 auto; padding: 10px 12px 24px; }
+.layout-overview { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 12px 0 25px; }
+.layout-overview h1 { font-size: 24px; margin: 6px 0; font-weight: 500; }
+.layout-overview p, .layout-panel-heading p, .layout-ribbon p, .layout-reflection p { color: var(--muted); font-size: 11px; line-height: 1.7; }
+.layout-metrics { display: flex; gap: 24px; flex-shrink: 0; }
+.layout-metrics strong { font-weight: 500; font-size: 21px; }
+.layout-metrics small { display: block; font-weight: 400; font-size: 10px; color: var(--muted); margin-top: 6px; }
+.layout-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 20px; }
+.layout-columns.wide-board { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+.layout-columns.task-led { grid-template-columns: minmax(0, 1fr) minmax(230px, .38fr); }
+.layout-panel { min-width: 0; margin-bottom: 20px; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: 5px; }
+.layout-panel-heading { display: flex; justify-content: space-between; gap: 12px; align-items: start; margin-bottom: 16px; }
+.layout-panel h2, .layout-ribbon h2 { font-size: 15px; font-weight: 500; }
+.layout-panel-heading > span { color: var(--muted); font-size: 11px; background: var(--center); padding: 4px 7px; border-radius: 4px; }
+.layout-panel .task-card:last-child { margin-bottom: 0; }
+.layout-session, .layout-appointment { display: block; width: 100%; padding: 12px; background: #f2eefc; border-left: 3px solid var(--purple); border-radius: 3px; text-align: left; margin-bottom: 10px; }
+.layout-session strong, .layout-appointment strong { display: block; font-weight: 500; line-height: 1.5; }
+.layout-session small, .layout-appointment small { display: block; color: #817891; font-size: 10px; margin-bottom: 6px; }
+.layout-session span { display: block; margin-top: 8px; font-size: 10px; color: var(--muted); }
+.layout-appointment { background: #f8f2e4; border-color: var(--orange); }
+.layout-note { color: var(--muted); font-size: 10px; line-height: 1.6; margin-top: 14px; }
+.layout-timeline { overflow: hidden; }
+.layout-timeline .calendar-grid { min-height: 780px; }
+.layout-flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.layout-flow + .layout-schedule { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.layout-flow + .layout-schedule .layout-panel-heading, .layout-flow + .layout-schedule .layout-note { grid-column: 1 / -1; }
+.layout-stage-controls { display: flex; gap: 6px; margin: 10px 0; }
+.layout-stage-controls button { padding: 4px 7px; border: 1px solid var(--line); color: var(--muted); font-size: 10px; text-transform: capitalize; }
+.layout-ribbon { display: flex; gap: 12px; overflow-x: auto; padding: 16px; background: #efeee9; margin-bottom: 20px; border-radius: 5px; }
+.layout-ribbon > * { flex: 1; min-width: 180px; }
+.layout-ribbon button { background: white; border-top: 3px solid var(--purple); padding: 12px; text-align: left; }
+.layout-ribbon small { display: block; color: var(--muted); margin-bottom: 8px; }
+.layout-ribbon strong { font-weight: 500; line-height: 1.6; }
+.layout-reflection p { margin-top: 8px; }
+.layout-reflection label { display: block; margin: 16px 0 6px; color: var(--muted); font-size: 11px; }
+.layout-reflection textarea { width: 100%; resize: vertical; border: 1px solid var(--line-strong); border-radius: 3px; background: var(--center); padding: 10px; }
+.layout-reflection > small { display: block; color: var(--muted); font-size: 10px; margin-top: 8px; }
+[data-layout="split-focus-v2"] .layout-overview h1, [data-layout="day-cockpit-v2"] .layout-overview h1 { font-size: 28px; font-weight: 400; }
+[data-layout="day-cockpit"] .layout-overview { background: #eeece5; border-radius: 5px; padding: 24px; margin-bottom: 20px; }
+[data-layout="day-cockpit-v2"] .layout-metrics { display: none; }
+@media (max-width: 1100px) {
+  .workspace.layout-study { grid-template-columns: 165px minmax(0, 1fr) 40px; }
+  .layout-metrics { gap: 14px; }
+  .layout-columns.task-led { grid-template-columns: minmax(0, 1fr) minmax(210px, .5fr); }
+}
+@media (max-width: 900px) {
+  .layout-overview { flex-direction: column; align-items: start; gap: 16px; }
+  .layout-columns, .layout-columns.wide-board, .layout-columns.task-led, .layout-flow { grid-template-columns: 1fr; }
+  .layout-flow + .layout-schedule { display: block; }
+  .today-layout { padding-inline: 0; }
+}
+@media (max-width: 760px) {
+  .workspace.layout-study, .workspace.layout-study.collapsed { grid-template-columns: 12px minmax(280px, 1fr) 40px; }
+  .layout-study .tool-rail { grid-column: 3; }
+  .layout-panel { padding: 14px; }
+  .layout-metrics strong { font-size: 18px; }
+}

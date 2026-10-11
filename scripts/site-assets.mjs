@@ -12,7 +12,7 @@ for (const item of ['dist','styles/type.css','assets/fonts','assets/brand/primer
 }
 await cp(path.join(root,'assets/brand/favicon.svg'), path.join(target,'favicon.svg'));
 await mkdir(path.join(target,'examples'), {recursive:true});
-const example = (await readFile(path.join(root,'examples/basic-app.html'),'utf8')).replaceAll('href="/', `href="${base}`).replaceAll('src="/', `src="${base}`);
+const example = (await readFile(path.join(root,'examples/basic-app.html'),'utf8')).replace('href="../index.html"', `href="${base}"`);
 await writeFile(path.join(target,'examples/basic-app.html'),example);
 const guides = path.join(root,'catalog/src/content/docs/guides');
 await mkdir(guides,{recursive:true});

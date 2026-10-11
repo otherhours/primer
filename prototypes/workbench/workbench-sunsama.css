@@ -662,34 +662,6 @@ kbd {
   background: #fbf0ec;
 }
 
-.deadline-ribbon {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 10px;
-  overflow-x: auto;
-  padding: 7px 8px;
-  border: 1px solid #eadbd5;
-  border-radius: 3px;
-  background: #fbf5f2;
-}
-
-.deadline-ribbon > span {
-  flex: 0 0 auto;
-  color: #987064;
-  font-size: 9px;
-  font-weight: 600;
-}
-
-.deadline-ribbon button {
-  flex: 0 0 auto;
-  padding: 4px 6px;
-  border: 1px solid #ead4cc;
-  color: #7f594e;
-  background: #fff;
-  font-size: 9px;
-}
-
 .right-panel {
   display: flex;
   min-width: 0;
@@ -998,85 +970,6 @@ kbd {
 
 .workspace.collapsed .expand-nav {
   display: block;
-}
-
-/* Feature 03: dense task table inside Sunsama's center panel */
-
-.command-view {
-  min-width: 720px;
-}
-
-.command-tabs {
-  display: flex;
-  gap: 4px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid var(--line);
-}
-
-.command-tabs button {
-  padding: 8px 9px;
-  border-bottom: 2px solid transparent;
-  color: #888;
-  font-size: 10px;
-}
-
-.command-tabs button.active {
-  border-color: var(--purple);
-  color: #555;
-}
-
-.command-table {
-  overflow: hidden;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: #fff;
-}
-
-.command-row {
-  display: grid;
-  min-height: 39px;
-  grid-template-columns: 25px minmax(220px, 1.7fr) 90px 90px 80px 82px 55px;
-  align-items: center;
-  border-bottom: 1px solid #efefef;
-  font-size: 10px;
-}
-
-.command-row:last-child {
-  border-bottom: 0;
-}
-
-.command-row > * {
-  min-width: 0;
-  padding: 0 7px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.command-row.header {
-  min-height: 27px;
-  color: #999;
-  background: #fafafa;
-  font-size: 8px;
-  text-transform: uppercase;
-}
-
-.command-row button {
-  padding: 0 7px;
-  text-align: left;
-}
-
-.command-status {
-  justify-self: start;
-  padding: 3px 5px !important;
-  border-radius: 8px;
-  background: #f1f0ed;
-  font-size: 9px;
-}
-
-.command-status.blocked {
-  color: #8b5144;
-  background: #f7e8e3;
 }
 
 /* Feature 04: WIP in familiar board */

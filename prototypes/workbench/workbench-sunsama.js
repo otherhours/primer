@@ -12,20 +12,6 @@ const features = [
     defaultPanel: "calendar"
   },
   {
-    id: "calendar",
-    name: "Calendar Fusion",
-    context: "Deadlines stay distinct from working sessions",
-    defaultView: "calendar",
-    defaultPanel: "daylist"
-  },
-  {
-    id: "table",
-    name: "Command Table",
-    context: "A scalable all-work view inside Sunsama",
-    defaultView: "table",
-    defaultPanel: "calendar"
-  },
-  {
     id: "pull",
     name: "Pull System",
     context: "WIP limits added to the familiar daily board",
@@ -73,6 +59,70 @@ const features = [
     context: "Quiet risk signals where decisions happen",
     defaultView: "today",
     defaultPanel: "radar"
+  },
+  {
+    id: "board-current-board-wide",
+    name: "Wider Board",
+    context: "The task list and timeline share the available width.",
+    layout: "current-board-wide",
+    defaultView: "today",
+    defaultPanel: "backlog"
+  },
+  {
+    id: "board-task-led-board",
+    name: "Task-led Board",
+    context: "Tasks lead while appointments stay in a compact rail.",
+    layout: "task-led-board",
+    defaultView: "today",
+    defaultPanel: "backlog"
+  },
+  {
+    id: "board-split-focus-v2",
+    name: "Quiet Split",
+    context: "Choose a few intentions and protect their working sessions.",
+    layout: "split-focus-v2",
+    defaultView: "today",
+    defaultPanel: "backlog"
+  },
+  {
+    id: "board-day-cockpit-v2",
+    name: "Quiet Cockpit",
+    context: "Chosen work, a gentle rhythm, and room to leave things alone.",
+    layout: "day-cockpit-v2",
+    defaultView: "today",
+    defaultPanel: "backlog"
+  },
+  {
+    id: "board-split-focus",
+    name: "Split Focus",
+    context: "Tasks and a daily timeline sit side by side.",
+    layout: "split-focus",
+    defaultView: "today",
+    defaultPanel: "backlog"
+  },
+  {
+    id: "board-flow-lanes",
+    name: "Flow Lanes",
+    context: "Work moves through Now, Next, and Later.",
+    layout: "flow-lanes",
+    defaultView: "today",
+    defaultPanel: "backlog"
+  },
+  {
+    id: "board-agenda-ribbon",
+    name: "Agenda Ribbon",
+    context: "A schedule ribbon above the task list and daily intention.",
+    layout: "agenda-ribbon",
+    defaultView: "today",
+    defaultPanel: "backlog"
+  },
+  {
+    id: "board-day-cockpit",
+    name: "Day Cockpit",
+    context: "A daily overview above tasks and the schedule.",
+    layout: "day-cockpit",
+    defaultView: "today",
+    defaultPanel: "backlog"
   }
 ];
 
@@ -368,7 +418,6 @@ let dialogMode = null;
 let draggingTaskId = null;
 let playlistElapsed = 74 * 60 + 22;
 let playlistTimer = null;
-let selectedCommandTasks = new Set();
 
 function escapeHtml(value) {
   return String(value ?? "").replace(
@@ -524,6 +573,7 @@ function renderTaskCard(task, index = 0, options = {}) {
         </label>
       `).join("") : ""}
       ${featureTaskAdornment(task, index)}
+      ${activeFeature().layout === "flow-lanes" ? `<div class="layout-stage-controls" aria-label="Move through the day">${["now", "next", "later"].map(stage => `<button type="button" data-action="layout-stage" data-task-id="${task.id}" data-stage="${stage}">${stage}</button>`).join("")}</div>` : ""}
       <div class="task-foot">
         <button
           class="complete ${task.done ? "checked" : ""}"
@@ -552,26 +602,6 @@ function agendaBanner(tasksForDay) {
       <strong>${blockedCount ? `${blockedCount} blocked task needs a decision` : "Today’s order is workable"}</strong>
       <span>${deadlineCount} deadline${deadlineCount === 1 ? "" : "s"} within 48h</span>
       <button type="button" data-action="agenda-sort">Sort by attention</button>
-    </div>
-  `;
-}
-
-function deadlineRibbon() {
-  if (activeFeature().id !== "calendar") {
-    return "";
-  }
-  const deadlineTasks = state.tasks
-    .filter((task) => task.deadline && !task.done)
-    .sort((first, second) => first.deadline.localeCompare(second.deadline))
-    .slice(0, 4);
-  return `
-    <div class="deadline-ribbon">
-      <span>Hard deadlines</span>
-      ${deadlineTasks.map((task) => `
-        <button type="button" data-action="open-task" data-task-id="${task.id}">
-          ${escapeHtml(deadlineText(task.deadline))} · ${escapeHtml(task.title)}
-        </button>
-      `).join("")}
     </div>
   `;
 }
@@ -650,7 +680,6 @@ function dayColumn(day) {
         <div class="workload-note"><span>${formatDuration(totalMinutes)} planned</span><span>8:00 capacity</span></div>
       </header>
       ${day === selectedDate ? agendaBanner(tasksForDay) : ""}
-      ${day === selectedDate ? deadlineRibbon() : ""}
       ${day === selectedDate ? playlistNow(tasksForDay) : ""}
       ${day === selectedDate ? radarSummary(tasksForDay) : ""}
       <div class="add-row">
@@ -665,6 +694,65 @@ function dayColumn(day) {
       })).join("") || `<p class="empty">No tasks planned</p>`}
     </section>
   `;
+}
+
+function renderTodayLayout(layout) {
+  const tasks = visibleTasks(state.tasks.filter(task => task.day === selectedDate));
+  const remaining = tasks.filter(task => !task.done);
+  const chosen = remaining.filter(task => task.status === "active").slice(0, 3);
+  for (const task of remaining) {
+    if (chosen.length >= 3) break;
+    if (!chosen.includes(task) && task.status !== "blocked") chosen.push(task);
+  }
+  const rest = tasks.filter(task => !chosen.includes(task));
+  const planned = remaining.reduce((sum, task) => sum + task.minutes, 0);
+  const cards = (items, compact = false) => items.map((task, index) => renderTaskCard(task, index, {
+    showSubtasks: !compact, showDescription: !compact
+  })).join("") || '<p class="empty">Nothing here. Leave some room.</p>';
+  const list = (title, items, compact = false, description = "", destination = selectedDate, stage = "") => `
+    <section class="layout-panel" data-drop-day="${destination}" ${stage ? `data-drop-stage="${stage}"` : ""}>
+      <header class="layout-panel-heading"><div><h2>${escapeHtml(title)}</h2>${description ? `<p>${escapeHtml(description)}</p>` : ""}</div><span>${items.length}</span></header>
+      <div class="add-row"><button type="button" data-action="add-task" data-day="${destination}">＋ Add task</button></div>
+      ${cards(items, compact)}
+    </section>`;
+  const sessions = tasks.flatMap(task => task.sessions.filter(session => session.day === selectedDate).map(session => ({...session, task})))
+    .sort((a, b) => a.start.localeCompare(b.start));
+  const schedule = (title = "Today’s schedule") => `
+    <section class="layout-panel layout-schedule"><header class="layout-panel-heading"><div><h2>${escapeHtml(title)}</h2><p>Appointments and reserved attention</p></div></header>
+      ${sessions.map(session => `<button class="layout-session" type="button" data-action="schedule-task" data-task-id="${session.task.id}"><small>${escapeHtml(session.start)}–${escapeHtml(session.end)}</small><strong>${escapeHtml(session.task.title)}</strong><span>Edit working session →</span></button>`).join("") || '<p class="empty">No working sessions reserved.</p>'}
+      <div class="layout-appointment"><small>10:00–11:30 · Appointment</small><strong>Product demo with Jenn</strong></div>
+      <div class="layout-appointment"><small>12:00–13:00 · Break</small><strong>Lunch</strong></div>
+      <p class="layout-note">Appointments are illustrative. Click a working session to edit it.</p>
+    </section>`;
+  const timeline = `<section class="layout-panel layout-timeline"><header class="layout-panel-heading"><div><h2>Attention map</h2><p>Working sessions can move.</p></div></header>${renderCalendarGrid(true)}</section>`;
+  const summary = `<header class="layout-overview"><div><p>${escapeHtml(dateLabel(selectedDate, {weekday: "long", month: "long", day: "numeric"}))}</p><h1>${escapeHtml(activeFeature().name)}</h1><p>${escapeHtml(activeFeature().context)}</p></div><div class="layout-metrics"><strong>${remaining.length}<small>tasks remaining</small></strong><strong>${formatDuration(planned)}<small>planned attention</small></strong><strong>${tasks.filter(task => task.done).length}<small>completed</small></strong></div></header>`;
+  const note = `<section class="layout-panel layout-reflection"><h2>A note for tomorrow</h2><p>What is worth carrying forward?</p><label for="layout-reflection">Reflection</label><textarea id="layout-reflection" data-layout-note rows="4" placeholder="Leave the work at a good edge…">${escapeHtml(state.layoutNotes?.[selectedDate] || "")}</textarea><small>Saved in this browser as you type.</small></section>`;
+  let body;
+  if (layout === "flow-lanes") {
+    const stages = [
+      ["now", "Now", "Work receiving your attention."],
+      ["next", "Next", "Ready when space opens."],
+      ["later", "Later", "Blocked, finished, or deliberately set aside."]
+    ];
+    body = `<div class="layout-flow">${stages.map(([stage, title, description]) => {
+      const items = tasks.filter(task => (task.done ? "later" : task.layoutStage || (task.status === "blocked" ? "later" : task.status === "active" ? "now" : "next")) === stage);
+      return list(title, items, true, description, selectedDate, stage);
+    }).join("")}</div>${schedule()}`;
+  } else if (layout === "agenda-ribbon") {
+    body = `<section class="layout-ribbon" aria-label="Working session ribbon"><header><h2>Today’s rhythm</h2><p>Reserved attention</p></header>${sessions.map(session => `<button type="button" data-action="schedule-task" data-task-id="${session.task.id}"><small>${escapeHtml(session.start)}–${escapeHtml(session.end)}</small><strong>${escapeHtml(session.task.title)}</strong></button>`).join("") || '<p class="empty">No sessions planned.</p>'}</section><div class="layout-columns">${list("Today’s work", tasks)}${note}</div>`;
+  } else if (layout === "split-focus-v2") {
+    body = `<div class="layout-columns"><div>${list("Chosen for today", chosen, false, "A few things deserve care.")}${list("Other work", rest, true)}</div>${timeline}</div>`;
+  } else if (layout === "day-cockpit-v2") {
+    const backlog = visibleTasks(state.tasks.filter(task => task.day === "backlog" && !task.done));
+    body = `<div class="layout-columns"><div>${list("Work worth tending", chosen, false, "Protect the work, leave some margin.")}${list("Safe to leave alone", [...rest, ...backlog], true, "Other work and the holding tank.", "backlog")}</div><div>${schedule("Protected, not packed")}${note}</div></div>`;
+  } else if (layout === "task-led-board") {
+    body = `<div class="layout-columns task-led">${list("Today’s work", tasks)}${schedule("Commitments")}</div>`;
+  } else if (layout === "day-cockpit") {
+    body = `<div class="layout-columns">${list("Today’s work", tasks)}<div>${schedule()}${note}</div></div>`;
+  } else {
+    body = `<div class="layout-columns ${layout === "current-board-wide" ? "wide-board" : ""}">${list("Today’s work", tasks)}${timeline}</div>`;
+  }
+  return `<div class="today-layout">${summary}${body}</div>`;
 }
 
 function renderTodayOrBoard() {
@@ -721,50 +809,7 @@ function renderCalendarGrid(full = false) {
 function renderFullCalendar() {
   return `
     <section class="full-calendar-view">
-      ${deadlineRibbon()}
       ${renderCalendarGrid(true)}
-    </section>
-  `;
-}
-
-function renderCommandTable() {
-  const query = searchQuery.trim().toLowerCase();
-  const tasks = visibleTasks(state.tasks).filter((task) => (
-    !query
-    || task.title.toLowerCase().includes(query)
-    || task.project.toLowerCase().includes(query)
-  ));
-  return `
-    <section class="command-view">
-      <div class="command-tabs">
-        <button class="active" type="button">My work</button>
-        <button type="button" data-action="table-filter">Deadline risk</button>
-        <button type="button" data-action="table-filter">Unscheduled</button>
-        <button type="button" data-action="table-filter">Blocked</button>
-        <button type="button" data-action="bulk-complete">Complete selected</button>
-      </div>
-      <label class="feature-banner">
-        <span>⌕</span>
-        <input class="panel-search" data-command-search value="${escapeHtml(searchQuery)}" placeholder="Search tasks and projects">
-        <strong>${tasks.length} tasks</strong>
-      </label>
-      <div class="command-table">
-        <div class="command-row header"><span></span><span>Task</span><span>Status</span><span>Project</span><span>Deadline</span><span>Attention</span><span>Estimate</span></div>
-        ${tasks.map((task) => {
-          const session = sessionForDay(task);
-          return `
-            <div class="command-row">
-              <label><input type="checkbox" data-command-select="${task.id}" ${selectedCommandTasks.has(task.id) ? "checked" : ""}></label>
-              <button type="button" data-action="open-task" data-task-id="${task.id}">${escapeHtml(task.title)}</button>
-              <span class="command-status ${escapeHtml(task.status)}">${escapeHtml(task.status)}</span>
-              <span>${escapeHtml(task.project)}</span>
-              <span>${escapeHtml(deadlineText(task.deadline))}</span>
-              <span>${session ? `${session.start}–${session.end}` : "Unscheduled"}</span>
-              <span>${formatEstimate(task.minutes)}</span>
-            </div>
-          `;
-        }).join("")}
-      </div>
     </section>
   `;
 }
@@ -790,11 +835,17 @@ function renderFocus() {
 
 function renderCenter() {
   const taskCanvas = $("#task-canvas");
+  const layout = activeFeature().layout;
+  const layoutActive = Boolean(layout && view === "today");
   taskCanvas.classList.toggle("today-mode", view === "today" || view === "focus");
+  $("#workspace").classList.toggle("layout-study", layoutActive);
+  taskCanvas.dataset.layout = layoutActive ? layout : "";
+  if (layoutActive) {
+    taskCanvas.innerHTML = renderTodayLayout(layout);
+    return;
+  }
   if (view === "calendar") {
     taskCanvas.innerHTML = renderFullCalendar();
-  } else if (view === "table") {
-    taskCanvas.innerHTML = renderCommandTable();
   } else if (view === "focus") {
     taskCanvas.innerHTML = renderFocus();
   } else {
@@ -1096,12 +1147,11 @@ function renderToolbar() {
     today: "Daily task list",
     board: "Board",
     calendar: "Calendar",
-    table: "All work",
     focus: "Focus"
   };
   $("#layout-toggle span").textContent = layoutLabels[view] || "View";
   $$(".main-nav [data-view]").forEach((button) => {
-    const isActive = button.dataset.view === view || (button.dataset.view === "today" && ["calendar", "table"].includes(view));
+    const isActive = button.dataset.view === view || (button.dataset.view === "today" && view === "calendar");
     button.classList.toggle("active", isActive);
   });
 }
@@ -1110,7 +1160,7 @@ function renderFeatureSwitcher() {
   const select = $("#feature-select");
   if (!select.options.length) {
     select.innerHTML = features.map((feature, index) => (
-      `<option value="${feature.id}">${String(index + 1).padStart(2, "0")} · ${escapeHtml(feature.name)}</option>`
+      `<option value="${feature.id}">${feature.layout ? "Today layout" : "Feature"} · ${escapeHtml(feature.name)}</option>`
     )).join("");
   }
   select.value = activeFeature().id;
@@ -1118,6 +1168,7 @@ function renderFeatureSwitcher() {
 }
 
 function render() {
+  document.title = `Tally · ${activeFeature().name}`;
   renderFeatureSwitcher();
   renderToolbar();
   renderCenter();
@@ -1134,7 +1185,6 @@ function switchFeature(index) {
   panel = feature.defaultPanel;
   channelFilter = "";
   $("#channel-filter").value = "";
-  selectedCommandTasks.clear();
   save(false);
   render();
 }
@@ -1394,6 +1444,7 @@ document.addEventListener("click", (event) => {
   }
   if (button.dataset.panelLink) {
     panel = button.dataset.panelLink;
+    $("#workspace").classList.add("mobile-right");
     render();
     return;
   }
@@ -1423,6 +1474,9 @@ document.addEventListener("click", (event) => {
     panel = view === "calendar" ? "daylist" : "calendar";
     $("#workspace").classList.remove("mobile-right");
     render();
+  } else if (action === "layout-stage") {
+    taskById(button.dataset.taskId).layoutStage = button.dataset.stage;
+    save();
   } else if (action === "add-task") {
     openTaskDialog("add", null, button.dataset.day || (panel === "backlog" ? "backlog" : selectedDate));
   } else if (action === "open-task") {
@@ -1471,6 +1525,7 @@ document.addEventListener("click", (event) => {
     const freshState = seedState();
     state.tasks = freshState.tasks;
     state.triage = freshState.triage;
+    state.layoutNotes = {};
     save();
     showToast("Demo restored.");
   } else if (action === "filter-project") {
@@ -1478,18 +1533,6 @@ document.addEventListener("click", (event) => {
     searchQuery = project;
     panel = "search";
     render();
-  } else if (action === "table-filter") {
-    searchQuery = button.textContent.includes("Blocked") ? "blocked" : "";
-    showToast(`${button.textContent.trim()} view selected.`);
-  } else if (action === "bulk-complete") {
-    state.tasks.forEach((task) => {
-      if (selectedCommandTasks.has(task.id)) {
-        task.done = true;
-      }
-    });
-    selectedCommandTasks.clear();
-    save();
-    showToast("Selected tasks completed.");
   } else if (action === "task-field" || action === "day-menu") {
     showToast("Field controls are represented in this prototype.");
   } else if (action && [
@@ -1597,28 +1640,18 @@ document.addEventListener("change", (event) => {
     }
     save();
   }
-  if (event.target.dataset.commandSelect) {
-    const taskId = Number(event.target.dataset.commandSelect);
-    if (event.target.checked) {
-      selectedCommandTasks.add(taskId);
-    } else {
-      selectedCommandTasks.delete(taskId);
-    }
-  }
 });
 
 document.addEventListener("input", (event) => {
+  if (event.target.matches("[data-layout-note]")) {
+    state.layoutNotes ||= {};
+    state.layoutNotes[selectedDate] = event.target.value;
+    save(false);
+  }
   if (event.target.matches("[data-search-input]")) {
     searchQuery = event.target.value;
     renderRightPanel();
     const input = $("[data-search-input]");
-    input.focus();
-    input.setSelectionRange(searchQuery.length, searchQuery.length);
-  }
-  if (event.target.matches("[data-command-search]")) {
-    searchQuery = event.target.value;
-    renderCenter();
-    const input = $("[data-command-search]");
     input.focus();
     input.setSelectionRange(searchQuery.length, searchQuery.length);
   }
@@ -1684,7 +1717,9 @@ document.addEventListener("drop", (event) => {
     showToast("Working session added at 4:00 PM. Deadline unchanged.");
     save();
   } else {
-    moveTask(task, target.dataset.dropDay);
+    if (target.dataset.dropStage) task.layoutStage = target.dataset.dropStage;
+    if (target.dataset.dropStage && task.day === target.dataset.dropDay) save();
+    else moveTask(task, target.dataset.dropDay);
   }
   draggingTaskId = null;
   $$(".drag-over").forEach((element) => element.classList.remove("drag-over"));

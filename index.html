@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="All Primer and Tally prototypes in one place. Open this file directly in your browser.">
+  <title>Primer · Prototype library</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color-scheme: light; font-family: system-ui, sans-serif; color: #253b34; background: #f5f3ed; }
+    body { margin: 0; }
+    button, input, select { font: inherit; }
+    button, a, input, select { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 3px solid #a56d3d; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .shell { display: grid; grid-template-columns: 300px minmax(0, 1fr); height: 100dvh; }
+    .library { display: flex; flex-direction: column; border-right: 1px solid #dedfd6; min-height: 0; background: #fbfaf6; }
+    .intro { padding: 26px 22px 18px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 19px; }
+    .brand img { width: 29px; height: 29px; }
+    .intro p { font-size: 13px; line-height: 1.6; color: #64736b; margin: 12px 0 0; }
+    .filters { display: grid; gap: 10px; padding: 0 22px 18px; }
+    .filters label { font-size: 12px; font-weight: 600; display: grid; gap: 6px; }
+    input, select { width: 100%; border: 1px solid #d6dad0; border-radius: 7px; background: white; color: inherit; padding: 9px 10px; min-width: 0; }
+    #result-count { font-size: 12px; color: #64736b; margin: 0; }
+    .catalog { overflow: auto; flex: 1; padding: 0 12px 24px; }
+    .group-title { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; margin: 23px 10px 8px; color: #64736b; }
+    .study { display: block; padding: 11px 10px; border: 1px solid transparent; border-radius: 7px; text-decoration: none; margin: 3px 0; }
+    .study:hover { background: #f0eee6; }
+    .study[aria-current="page"] { background: #e9eddf; border-color: #ced8be; }
+    .study strong { display: block; font-size: 13px; font-weight: 600; }
+    .study small { display: block; font-size: 11px; line-height: 1.45; color: #64736b; margin-top: 4px; }
+    .empty { padding: 24px 10px; font-size: 13px; color: #64736b; }
+    .viewer { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px 24px; border-bottom: 1px solid #dedfd6; background: #fbfaf6; }
+    .heading { min-width: 0; }
+    .heading p { margin: 0 0 5px; font-size: 11px; color: #64736b; }
+    h1 { font-size: 17px; margin: 0; font-weight: 650; }
+    .actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .action { border: 1px solid #d6dad0; background: #fffefa; color: inherit; border-radius: 6px; padding: 8px 10px; text-decoration: none; font-size: 12px; white-space: nowrap; }
+    .action.primary { color: #fffefa; background: #253b34; border-color: #253b34; }
+    .preview { flex: 1; min-height: 0; overflow: auto; display: flex; justify-content: center; background: #e9e7e0; padding: 0; }
+    iframe { width: 100%; height: 100%; border: 0; background: white; flex-shrink: 0; }
+    .preview.narrow { padding: 20px; }
+    .preview.narrow iframe { width: 390px; max-width: 100%; border-radius: 10px; box-shadow: 0 8px 32px #253b3420; }
+    .footnote { margin: 0; padding: 9px 24px; font-size: 11px; color: #64736b; border-top: 1px solid #dedfd6; }
+    .skip { position: absolute; top: -100px; left: 12px; z-index: 1; padding: 10px; background: white; }
+    .skip:focus { top: 12px; }
+    noscript p { margin: 24px; }
+    @media (max-width: 800px) {
+      .shell { grid-template-columns: 240px minmax(0, 1fr); }
+      .toolbar { align-items: flex-start; flex-direction: column; padding: 15px; gap: 12px; }
+      .intro, .filters { padding-left: 16px; padding-right: 16px; }
+    }
+    @media (max-width: 600px) {
+      .shell { display: flex; flex-direction: column; height: auto; min-height: 100dvh; }
+      .library { border-right: 0; border-bottom: 1px solid #dedfd6; }
+      .intro { padding: 18px 16px 10px; }
+      .intro p { margin-top: 6px; }
+      .filters { grid-template-columns: 1fr 1fr; padding-bottom: 12px; }
+      #result-count { grid-column: 1 / -1; }
+      .catalog { max-height: 220px; flex: auto; padding-bottom: 12px; }
+      .group-title { margin-top: 12px; }
+      .viewer { height: 85dvh; min-height: 500px; }
+      .footnote { padding: 9px 15px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#preview-heading">Skip to preview</a>
+  <noscript><p>Enable JavaScript for the library, or open the <a href="prototypes/concept/index.html">Tally concept</a>, <a href="prototypes/index.html">Today board gallery</a>, and <a href="prototypes/commitments/index.html">commitment studies</a> directly.</p></noscript>
+  <div class="shell" hidden id="shell">
+    <aside class="library" aria-label="Prototype library">
+      <header class="intro">
+        <div class="brand"><img src="assets/brand/primer-mark.svg" alt="">Primer <span style="font-weight:400;color:#64736b">/ Studies</span></div>
+        <p>Every direction, one place.<br>Choose a study and try it here.</p>
+      </header>
+      <div class="filters">
+        <label>Find a prototype<input type="search" id="search" placeholder="Search name or idea…"></label>
+        <label>Collection<select id="collection"><option value="">All collections</option></select></label>
+        <p id="result-count" role="status" aria-live="polite"></p>
+      </div>
+      <nav class="catalog" id="catalog" aria-label="Studies"></nav>
+    </aside>
+    <main class="viewer">
+      <header class="toolbar">
+        <div class="heading"><p id="preview-collection"></p><h1 id="preview-heading" tabindex="-1">Choose a prototype</h1></div>
+        <div class="actions">
+          <button class="action" type="button" id="viewport" aria-pressed="false">Narrow view</button>
+          <button class="action" type="button" id="reload">Reload</button>
+          <a class="action primary" id="open" target="_blank" rel="noopener">Open full page ↗</a>
+        </div>
+      </header>
+      <div class="preview" id="preview"><iframe id="frame" title="Selected prototype"></iframe></div>
+      <p class="footnote">Local HTML · No server required · Open full page for the most room.</p>
+    </main>
+  </div>
+  <script>
+    const studies = [
+      { id: 'concept', group: 'Tally concept', name: 'Slow productivity', note: 'Today, weekly rhythm, craft, holding tank, and focus.', url: 'prototypes/concept/index.html' },
+      ...[
+        ['agenda', 'Agenda OS', 'A curated daily order.'],
+        ['pull', 'Pull System', 'A board with work-in-progress limits.'],
+        ['portfolio', 'Project Console', 'Daily work connected to project health.'],
+        ['horizons', 'Time Horizons', 'Now, next, and later.'],
+        ['triage', 'Triage Desk', 'Decide what incoming work deserves.'],
+        ['dependencies', 'Blocker Map', 'Organize around what can move.'],
+        ['playlist', 'Daily Playlist', 'A flexible sequence for the day.'],
+        ['radar', 'Commitment Radar', 'Surface overload and deadline risk.']
+      ].map(([id, name, note]) => (
+        { id: 'sunsama-' + id, group: 'Daily workbench · Sunsama', name, note, url: 'prototypes/workbench/workbench-sunsama.html?feature=' + id }
+      )),
+      ...[
+        ['current-board-wide', 'Wider Board', 'Round 3 · Give the current board more room.'],
+        ['task-led-board', 'Task-led Board', 'Round 3 · Tasks lead; calendar supports.'],
+        ['split-focus-v2', 'Quiet Split', 'Round 2 · Intentions and protected moments.'],
+        ['day-cockpit-v2', 'Quiet Cockpit', 'Round 2 · A slower daily rhythm.'],
+        ['split-focus', 'Split Focus', 'Round 1 · Tasks and time side by side.'],
+        ['flow-lanes', 'Flow Lanes', 'Round 1 · Organize work by its flow.'],
+        ['agenda-ribbon', 'Agenda Ribbon', 'Round 1 · A continuous timeline.'],
+        ['day-cockpit', 'Day Cockpit', 'Round 1 · The day at a glance.'],
+        ['index', 'Today board gallery', 'The original overview of all eight layouts.']
+      ].map(([id, name, note]) => ({ id: 'board-' + id, group: 'Today board layouts', name, note, url: 'prototypes/' + id + '.html' })),
+      ...[
+        ['inline', 'Inline history', 'History travels with each task.'],
+        ['traces', 'Day traces', 'A record stays in the original day.'],
+        ['ledger', 'Daily ledger', 'Each day retains its commitments.']
+      ].flatMap(([id, name, note]) => [
+        { id: 'history-' + id, group: 'Commitment history · Sunsama', name, note, url: 'prototypes/commitments/index.html?design=' + id },
+        { id: 'history-original-' + id, group: 'Commitment history · Original', name, note, url: 'prototypes/commitments/original.html?design=' + id }
+      ]),
+      { id: 'history-reference', group: 'Commitment history · Sunsama', name: 'Sunsama UI reference', note: 'The fourth study with independent demo data.', url: 'prototypes/commitments/sunsama.html' },
+      { id: 'brand-studies', group: 'Primer · Visual studies', name: 'Logo studies', note: 'Printing-block and textile explorations.', url: 'assets/brand/primer-studies/index.html' },
+      { id: 'brand-assets', group: 'Primer · Visual studies', name: 'Shared brand assets', note: 'Primer, Tally, Wick, and Hyugin marks.', url: 'packages/brand/index.html' },
+      { id: 'type-example', group: 'Primer · Visual studies', name: 'Type specimen', note: 'Standalone typography in light and dark.', url: 'examples/basic-app.html' }
+    ];
+    const $ = (id) => document.getElementById(id);
+    const groups = [...new Set(studies.map(study => study.group))];
+    let selected;
+    for (const group of groups) $('collection').add(new Option(group, group));
+    function renderCatalog() {
+      const query = $('search').value.trim().toLowerCase();
+      const matches = studies.filter(study => (!$('collection').value || study.group === $('collection').value) &&
+        [study.name, study.note, study.group].join(' ').toLowerCase().includes(query));
+      $('catalog').replaceChildren();
+      for (const group of groups) {
+        const entries = matches.filter(study => study.group === group);
+        if (!entries.length) continue;
+        const section = document.createElement('section');
+        const heading = document.createElement('h2');
+        heading.className = 'group-title';
+        heading.textContent = group;
+        section.append(heading);
+        for (const study of entries) {
+          const link = document.createElement('a');
+          link.className = 'study';
+          link.href = study.url;
+          link.dataset.study = study.id;
+          if (study.id === selected?.id) link.setAttribute('aria-current', 'page');
+          const title = document.createElement('strong');
+          title.textContent = study.name;
+          const note = document.createElement('small');
+          note.textContent = study.note;
+          link.append(title, note);
+          section.append(link);
+        }
+        $('catalog').append(section);
+      }
+      if (!matches.length) {
+        const empty = document.createElement('p');
+        empty.className = 'empty';
+        empty.textContent = 'No studies match. Try another search or collection.';
+        $('catalog').append(empty);
+      }
+      $('result-count').textContent = `${matches.length} of ${studies.length} studies`;
+    }
+    function selectStudy(study) {
+      selected = study;
+      $('preview-heading').textContent = study.name;
+      $('preview-collection').textContent = study.group;
+      $('open').href = study.url;
+      $('frame').title = `${study.name} · ${study.group}`;
+      $('frame').src = study.url;
+      document.title = `${study.name} · Primer studies`;
+      renderCatalog();
+    }
+    function fromHash() {
+      selectStudy(studies.find(study => '#' + study.id === location.hash) || studies[0]);
+    }
+    $('catalog').addEventListener('click', event => {
+      const link = event.target.closest('[data-study]');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+      event.preventDefault();
+      if (location.hash === '#' + link.dataset.study) selectStudy(studies.find(study => study.id === link.dataset.study));
+      else location.hash = link.dataset.study;
+    });
+    $('search').addEventListener('input', renderCatalog);
+    $('collection').addEventListener('change', renderCatalog);
+    $('reload').addEventListener('click', () => { $('frame').src = selected.url; });
+    $('viewport').addEventListener('click', () => {
+      const narrow = $('preview').classList.toggle('narrow');
+      $('viewport').setAttribute('aria-pressed', String(narrow));
+      $('viewport').textContent = narrow ? 'Wide view' : 'Narrow view';
+    });
+    window.addEventListener('hashchange', fromHash);
+    $('shell').hidden = false;
+    fromHash();
+  </script>
+</body>
+</html>

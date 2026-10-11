@@ -8,6 +8,16 @@ The documentation site uses **Astro + Starlight**: search, navigation, theme sel
 
 
 
+## Browse prototypes without a server
+
+Open [`index.html`](index.html) directly in your browser (double-click it in Finder). The prototype library collects all Tally concepts, the eight Sunsama workbench directions, all eight Today board layouts adapted to the same shell, both versions of the commitment-history studies, and Primer’s visual studies.
+
+Search or filter the list, preview a study on the same page, switch to a 390px narrow preview, or choose **Open full page**. Each selection has a bookmarkable hash, such as `index.html#sunsama-calendar`. The existing HTML, CSS, JavaScript, and assets stay in their original folders; keep the repository together when copying it. No installation, build, or server is needed for these prototypes. Some studies use optional Google Fonts; their fallback fonts work without a network connection. Demo persistence depends on the browser’s local-file storage support.
+
+All Tally prototypes live under `prototypes/`: `concept/` contains the original concept app, `workbench/` contains the shared Sunsama workspace and Today layout implementation, and `commitments/` contains the commitment-history studies. The Today gallery and layout entry pages sit directly in `prototypes/`.
+
+The Astro documentation site below still uses its own development server.
+
 ## Run locally
 
 Use Node **22.12+** (CI uses Node 24) and npm. From this repository:
@@ -170,3 +180,9 @@ The package is private at version 0.1.0. Before publishing a package, choose its
 | Generated files are stale | Run `npm run build` and commit the outputs. |
 | A guide edit disappears | Edit canonical `docs/*.md`, not generated guide copies. |
 | Terminal has no color | Check redirected output, `NO_COLOR`, and terminal capabilities. |
+
+## Today layout studies
+
+The eight Today board studies now use the shared Sunsama workspace in `prototypes/workbench/workbench-sunsama.html`. Existing `prototypes/*.html` study links open the matching layout automatically. Choose **Today layout** entries in the shell’s study selector to compare them against the feature studies. Tasks, completion, working sessions, channels, dates, and the backlog share the same persistent demo data. **Today** shows the selected layout; **Home**, **Focus**, and the calendar view remain available from the shell.
+
+Wider Board and Split Focus place tasks beside a full timeline; Task-led Board uses a compact schedule; Quiet Split separates chosen work from other tasks; Flow Lanes groups active, ready, and later work; Agenda Ribbon puts sessions across the top; Day Cockpit adds a daily overview; Quiet Cockpit combines chosen work, rhythm, backlog, and a reflection note. Reflection notes save locally per day. Calendar appointments are illustrative; task working sessions are editable.
