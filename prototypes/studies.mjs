@@ -46,7 +46,9 @@ const questions = {
 };
 for (const study of studies) {
   study.question = questions[study.group].question;
-  study.stage = study.id.includes('original') ? 'Original' : study.id === 'history-reference' ? 'Reference' : study.id.startsWith('brand-') || study.id === 'type-example' ? 'Visual study' : 'Exploration';
+  const stage = study.id.includes('original') ? 'Original' : study.id === 'history-reference' ? 'Reference' : study.id.startsWith('brand-') || study.id === 'type-example' ? 'Visual study' : 'Exploration';
+  study.lifecycle = study.lifecycle || (stage === 'Exploration' ? 'active' : 'reference');
+  study.stage = study.lifecycle === 'archived' ? 'Archived' : stage;
 }
 
 export {studies, questions};

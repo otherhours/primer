@@ -4,6 +4,7 @@ import {readFile, readdir, stat} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import vm from 'node:vm';
+import {catalogPath, catalogSource} from '../scripts/prototypes.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const {studies} = await import('../prototypes/studies.mjs');
@@ -83,8 +84,18 @@ test('all library pages and their local resources resolve from file URLs', async
   }
 });
 
-test('every Fractal alternative carries review context', () => {
+test('browser catalog matches the study registry', async () => {
+  assert.equal(await readFile(catalogPath, 'utf8'), catalogSource());
+  const shell = await readFile(path.join(root, 'index.html'), 'utf8');
+  for (const resource of ['dist/tokens.css', 'styles/type.css', 'prototypes/library.css', 'prototypes/catalog.js', 'prototypes/library.js']) {
+    assert.ok(shell.includes(`"${resource}"`), `Missing shell resource: ${resource}`);
+    assert.ok((await stat(path.join(root, resource))).isFile());
+  }
+});
+
+test('every study carries review and lifecycle context', () => {
   for (const study of studies) {
-    assert.ok(study.question && study.stage, `Missing review context: ${study.id}`);
+    assert.ok(study.question && study.stage && study.lifecycle, `Missing review context: ${study.id}`);
+    assert.ok(['active', 'reference', 'archived'].includes(study.lifecycle), `Invalid lifecycle: ${study.id}`);
   }
 });

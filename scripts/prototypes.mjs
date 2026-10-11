@@ -1,10 +1,22 @@
-import {buildLibrary, createLibrary, prepareLibrary} from './fractal-library.mjs';
+import {writeFile} from 'node:fs/promises';
+import {fileURLToPath, pathToFileURL} from 'node:url';
+import path from 'node:path';
+import {studies, questions} from '../prototypes/studies.mjs';
 
-if (process.argv.includes('--build')) {
-  console.log(`Built Fractal library: ${await buildLibrary()}`);
-} else {
-  await prepareLibrary();
-  const server = createLibrary({live: true}).web.server({port: Number(process.env.PROTOTYPES_PORT || 3000), host: '127.0.0.1', sync: false});
-  await server.start();
-  console.log('Fractal prototype library: http://127.0.0.1:' + server.port);
+const root = fileURLToPath(new URL('../', import.meta.url));
+export const catalogPath = path.join(root, 'prototypes/catalog.js');
+
+export function catalogSource() {
+  return `globalThis.primerPrototypeLibrary = ${JSON.stringify({studies, questions}, null, 2)};\n`;
+}
+
+export async function buildPrototypeCatalog() {
+  await writeFile(catalogPath, catalogSource());
+  return catalogPath;
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  await buildPrototypeCatalog();
+  console.log(`Updated prototype catalog: ${catalogPath}`);
+  console.log(`Open: ${path.join(root, 'index.html')}`);
 }

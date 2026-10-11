@@ -1,8 +1,78 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Primer · Prototype library</title></head>
-<body><p><a id="library" href="work/fractal/site/index.html">Open the Fractal prototype library</a></p><script>
-const target = new URL('work/fractal/site/index.html', location.href);
-target.hash = location.hash;
-document.getElementById('library').href = target.href;
-location.replace(target.href);
-</script></body></html>
+<html lang="en" data-primer-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse Primer and Tally prototypes, references, and visual studies.">
+  <title>Primer · Prototype library</title>
+  <link rel="stylesheet" href="dist/tokens.css">
+  <link rel="stylesheet" href="styles/type.css">
+  <link rel="stylesheet" href="prototypes/library.css">
+</head>
+<body class="primer">
+  <a class="skip-link" href="#preview-title">Skip to preview</a>
+  <noscript>
+    <p class="noscript">Enable JavaScript to use the library, or open the <a href="prototypes/index.html">prototype index</a>.</p>
+  </noscript>
+  <div class="shell" id="shell" hidden>
+    <aside class="library" aria-label="Prototype library">
+      <header class="library-intro">
+        <div class="brand">
+          <img src="assets/brand/primer-mark.svg" alt="">
+          <span>Primer <span class="primer-muted">/ Studies</span></span>
+        </div>
+        <p class="primer-small primer-muted">Working explorations, preserved decisions, and visual references.</p>
+      </header>
+      <div class="filters">
+        <label>
+          <span>Find a prototype</span>
+          <input type="search" id="search" placeholder="Search name or idea…">
+        </label>
+        <label>
+          <span>Collection</span>
+          <select id="collection"><option value="">All collections</option></select>
+        </label>
+        <label>
+          <span>Lifecycle</span>
+          <select id="lifecycle">
+            <option value="current">Current and reference</option>
+            <option value="active">Active explorations</option>
+            <option value="reference">References</option>
+            <option value="archived">Archive</option>
+            <option value="">Everything</option>
+          </select>
+        </label>
+        <p class="primer-small primer-muted" id="result-count" role="status" aria-live="polite"></p>
+      </div>
+      <nav class="catalog" id="catalog" aria-label="Studies"></nav>
+    </aside>
+    <main class="viewer">
+      <header class="toolbar">
+        <div class="heading">
+          <p class="eyebrow primer-small primer-muted" id="preview-collection"></p>
+          <h1 class="primer-title" id="preview-title" tabindex="-1">Choose a prototype</h1>
+          <p class="primer-small primer-muted" id="preview-note"></p>
+        </div>
+        <div class="actions">
+          <button class="action" type="button" id="viewport" aria-pressed="false">Narrow view</button>
+          <button class="action" type="button" id="reload">Reload</button>
+          <a class="action action-primary" id="open" target="_blank" rel="noopener">Open full page ↗</a>
+        </div>
+      </header>
+      <details class="review">
+        <summary>Review guide</summary>
+        <div class="review-content">
+          <div><strong>Question</strong><p id="review-question"></p></div>
+          <div><strong>Try this</strong><p id="review-try"></p></div>
+          <div><strong>Scope</strong><p id="review-limit"></p></div>
+        </div>
+      </details>
+      <div class="preview" id="preview">
+        <iframe id="frame" title="Selected prototype"></iframe>
+      </div>
+    </main>
+  </div>
+  <script src="prototypes/catalog.js"></script>
+  <script src="prototypes/library.js"></script>
+</body>
+</html>
