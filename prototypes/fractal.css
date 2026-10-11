@@ -1,0 +1,12 @@
+/* Presentation-only Fractal view. Retain native navigation and preview resizing. */
+.Pen-info,
+.Pen-handle--browser {
+  display: none;
+}
+.Pen-preview {
+  flex: 1 1 auto;
+  height: auto !important;
+  max-height: none;
+  min-height: 0;
+  margin-bottom: 12px;
+}

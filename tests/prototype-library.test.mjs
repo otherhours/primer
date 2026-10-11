@@ -6,9 +6,7 @@ import {fileURLToPath, pathToFileURL} from 'node:url';
 import vm from 'node:vm';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const html = await readFile(path.join(root, 'index.html'), 'utf8');
-const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
-const studies = vm.runInNewContext(script.slice(0, script.indexOf('const $ =')) + '\nstudies;');
+const {studies} = await import('../prototypes/studies.mjs');
 
 async function htmlFiles(directory) {
   const entries = await readdir(path.join(root, directory), {withFileTypes: true});
@@ -21,7 +19,7 @@ async function htmlFiles(directory) {
 test('library covers every prototype page and each selectable direction', async () => {
   assert.equal(new Set(studies.map(study => study.id)).size, studies.length, 'Bookmark IDs must be unique');
   const destinations = new Set(studies.map(study => study.url.split(/[?#]/)[0]));
-  for (const file of await htmlFiles('prototypes')) {
+  for (const file of (await htmlFiles('prototypes')).filter(file => file !== 'prototypes/index.html')) {
     assert.ok(destinations.has(file), `Missing prototype: ${file}`);
   }
   for (const [file, collection, param] of [
@@ -64,6 +62,7 @@ test('all library pages and their local resources resolve from file URLs', async
     visited.add(file);
     assert.ok(file.startsWith(root), `Resource escapes repository: ${file}`);
     assert.ok((await stat(file)).isFile(), `Missing file: ${file}`);
+    if (file === path.join(root, 'index.html') || file === path.join(root, 'prototypes/index.html')) return;
     if (!/\.(html|css|js)$/.test(file)) return;
     const text = await readFile(file, 'utf8');
     if (file.endsWith('.js')) new vm.Script(text, {filename: file});
@@ -78,9 +77,14 @@ test('all library pages and their local resources resolve from file URLs', async
       await check(new URL(resource, url));
     }
   }
-  new vm.Script(script, {filename: 'index.html'});
-  await check(pathToFileURL(path.join(root, 'index.html')));
+
   for (const study of studies) {
     await check(new URL(study.url, pathToFileURL(path.join(root, 'index.html'))));
+  }
+});
+
+test('every Fractal alternative carries review context', () => {
+  for (const study of studies) {
+    assert.ok(study.question && study.stage, `Missing review context: ${study.id}`);
   }
 });

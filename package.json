@@ -25,13 +25,18 @@
     "demo:terminal": "node examples/terminal.mjs",
     "supernova:sync": "node scripts/supernova.mjs",
     "docs:build": "npm run build && node scripts/site-assets.mjs && astro build --root catalog && node scripts/check-site.mjs",
-    "docs:preview": "astro preview --ignore-lock --root catalog --host 127.0.0.1"
+    "docs:preview": "astro preview --ignore-lock --root catalog --host 127.0.0.1",
+    "prototypes": "node scripts/prototypes.mjs",
+    "prototypes:build": "node scripts/prototypes.mjs --build"
   },
   "devDependencies": {
     "@astrojs/starlight": "^0.42.5",
+    "@frctl/fractal": "^1.5.15",
+    "@frctl/mandelbrot": "^1.10.3",
     "astro": "^7.3.6"
   },
   "overrides": {
-    "postcss-selector-parser": "^7.1.6"
+    "postcss-selector-parser": "^7.1.6",
+    "lodash": "^4.18.1"
   }
 }
