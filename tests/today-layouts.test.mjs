@@ -2,6 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import vm from 'node:vm';
+import {renderTemplate} from '../scripts/prototype-templates.mjs';
+
+const sharedTaskMarkup = await renderTemplate('pieces/tally/task-card.html');
+const sharedAddMarkup = await renderTemplate('pieces/tally/add-task.html');
 
 const source = await readFile(new URL('../prototypes/workbench/workbench-sunsama.js', import.meta.url), 'utf8');
 const renderSource = source.slice(0, source.indexOf('document.addEventListener("click"'));
@@ -13,6 +17,7 @@ function demo() {
     localStorage: {getItem: key => saved.get(key) || null, setItem: (key, value) => saved.set(key, value)}
   });
   vm.runInContext(renderSource, context);
+  vm.runInContext(`taskCardTemplate = ${JSON.stringify(sharedTaskMarkup.trim())}; addTaskTemplate = ${JSON.stringify(sharedAddMarkup.trim())};`, context);
   return {context, saved, run: code => vm.runInContext(code, context)};
 }
 
@@ -48,6 +53,21 @@ test('Today layouts respect date and channel filters, including empty days', () 
     run("selectedDate = '2030-01-01'; channelFilter = '';");
     assert.ok(run(`renderTodayLayout(${JSON.stringify(layout)})`).includes('Nothing here. Leave some room.'));
   }
+});
+
+test('shared cards bind sessions and serialized native-template attributes correctly', () => {
+  const {run} = demo();
+  // Browsers serialize empty data and boolean attributes with ="".
+  const serialized = sharedTaskMarkup.trim().replace(/(data-[\w-]+|hidden)(?=[ >])/g, '$1=""');
+  run(`taskCardTemplate = ${JSON.stringify(serialized)};`);
+  run('featureIndex = features.findIndex(feature => feature.layout === "current-board-wide");');
+  const markup = run('renderTaskCard(state.tasks.find(task => task.sessions.length), 0, {showSubtasks: true})');
+  assert.match(markup, /data-action="schedule-task"/);
+  assert.ok(!markup.includes('9:00 am'), 'No placeholder session time remains');
+  assert.match(markup, /data-subtask=/);
+  assert.ok(!markup.includes('data-task-id="1" =""'), 'Native attributes remain valid');
+  run('searchQuery = "semantic";');
+  assert.ok(run('visibleTasks(state.tasks).every(task => `${task.title} ${task.description || ""}`.toLowerCase().includes("semantic"))'));
 });
 
 test('layout changes retain completion, moves, working sessions, and reflection notes', () => {

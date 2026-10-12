@@ -12,7 +12,7 @@ Use the demo’s own Reset demo control to restore its saved tasks. Some alterna
 
 ## Run and share
 
-Run `npm run prototypes` after changing the study registry. This refreshes the committed browser catalog, then prints the local path to `index.html`. `npm run prototypes:build` is an equivalent command for CI and deployment workflows.
+Run `npm run prototypes` after changing the study registry or HTML templates. This rebuilds the template workshop pages and refreshes the committed browser catalog, then prints the local path to `index.html`. `npm run prototypes:build` is an equivalent command for CI and deployment workflows.
 
 The shell and prototypes use relative paths, so they work when opened from the filesystem or hosted with the repository assets under a subdirectory. Study bookmarks use stable hashes such as `#sunsama-agenda`.
 
@@ -24,7 +24,77 @@ Keep authored HTML, CSS, and JavaScript in `prototypes/`. Register the page in `
 
 Run `npm run verify`, `npm run prototypes:build`, and `npm run docs:build` after changing the integration. Check search, filters, notes, selection, preview resizing, full-page links, and demo interactions in a browser.
 
+## Reuse settled HTML pieces
+
+The template workshop is a repo-local prototyping layer, separate from Primer's exported tokens and type rules. It uses build-time HTML includes rather than web components or a browser framework. Generated pages contain ordinary HTML and work directly from the filesystem.
+
+Start with **Tally board · Empty day** or **Tally board · With tasks** in the library. They use shared Tally markup with different sample data.
+
+| Source | Purpose |
+| --- | --- |
+| `prototypes/_templates/pieces/tally/*.html` | Reusable markup held steady across pages |
+| `prototypes/_templates/pages/*.html` | Authored pages, including experimental sections |
+| `prototypes/workshop/tally.css` | Shared Tally reference styling |
+| `prototypes/workshop/tally.js` | Small, shared demo interactions |
+| `prototypes/workshop/*.html` | Generated pages; commit them, but edit their templates |
+
+Insert a piece with an HTML comment:
+
+```html
+<!-- include: ../pieces/tally/calendar.html -->
+```
+
+Include paths resolve relative to the template containing the comment. Includes may contain other includes. Asset and link URLs resolve relative to the **generated page** in `prototypes/workshop/`, so use `../../dist/tokens.css` for the foundation stylesheet. Missing files, circular includes, malformed directives, and paths outside the template directory fail the build. Templates are trusted repository source, not user input.
+
+This deliberately small include mechanism has no parameters, loops, or expression language. Put variable content in the authored page, or use a separate piece when it represents a distinct design. If passing data into repeated markup becomes a regular need, adopt an established template engine rather than extending the comment syntax into a language.
+
+### Iterate on one piece
+
+1. Copy a page template in `prototypes/_templates/pages/` to create a variation. Keep includes for the pieces you consider settled.
+2. Edit the experimental section as ordinary HTML. Keep CSS for the variation scoped to a dedicated class or the page's `data-variation` attribute.
+3. Run `npm run prototypes:watch` to rebuild templates when they change. Open `prototypes/workshop/tally-board.html` and refresh after edits. CSS and JavaScript edits need only a refresh. Restart the watcher after changing the registry or build scripts.
+4. Add a study entry and review context in `prototypes/studies.mjs` for each new page, then run `npm run prototypes:build` to update the catalog.
+5. When a section settles, move its markup to a named file in `pieces/` and replace the inline section with an include. Changes to that piece now reach every page using it. Keep the earlier baseline if the comparison remains useful; version a piece separately when a historical baseline must stay frozen.
+
+Use `npm run prototypes:build` followed by `npm run verify` before committing, and `npm run docs:build` for guide changes. Existing standalone prototypes remain authored directly; adopt includes only when they help the current question.
+
+### Prototype from the actual Tally board
+
+Open **Tally board · Empty day** or **Tally board · With tasks** in the library. Their source is `prototypes/_templates/pages/tally-board.html`, with reusable pieces in `prototypes/_templates/pieces/tally/`. Copy that page template for a new exploration and replace only the include for the region you want to change. For example, leave the rail, header, and day columns in place while replacing the calendar include with experimental HTML.
+
+| Piece | Inspected Tally source |
+| --- | --- |
+| `navigation.html` | `AppSidebar` |
+| `header.html` | `Header` and the static demo banner |
+| `board-toolbar.html` | `KanbanBoardToolbar` |
+| `day-column.html` | `DayColumn` |
+| `add-task.html` | `AddTaskInline` |
+| `task-card.html` | `TaskCardContent` |
+| `calendar.html` | `KanbanCalendarPanel` |
+
+This is a reference of the local Tally Board view inspected on October 11, 2026, not production code or a redesign. The empty example follows the visible current-day state. The populated example adapts fictional demo task titles into a fixed October 11–13 fixture. It does not copy the browser's storage or change the running application.
+
+`tally.css` preserves Tally's compact geometry, Geist font, and application-owned light/dark surface roles from its `DESIGN.md`. These are application-owned reference styles; they do not change Primer tokens or exports. Geist loads from Google Fonts, with a system fallback offline. The existing repo Tally mark is used in light mode; `tally-mark-dark.png` is the unmodified dark mark from Tally's public assets. Icon paths follow Lucide with the accompanying license in `prototypes/workshop/tally-icons.LICENSE.txt`.
+
+Day columns and task cards also appear inside native HTML `<template>` elements. `tally.js` clones those pieces and fills text fields for dates and fictional tasks; these are ordinary HTML templates, not custom elements. Editing the included markup changes every instance. Preserve the `data-*` hooks used by that script when changing structure, or update the script alongside the markup.
+
+The reference supports local add, completion/reopening, subtasks, search, title sorting, date navigation, Today/Board, calendar collapse, theme switching, and fixture reset. These interactions exist to support prototyping. Application routing, drag-and-drop, user menus, live calendars, settings, persisted data, and release-policy enforcement are outside this reference; inactive rail controls are disabled. Reloading restores the chosen example. The narrow layout preserves a horizontally scrollable board and hides the calendar; it is not a reproduction of Tally's separate mobile application view.
+
+### Slow productivity on the same pieces
+
+The **Slow productivity** study now uses the shared Tally navigation rail, header, icons, task-card template, and calendar frame. Today and Natural pace use the shared day-column template. Today, the weekly rhythm, Holding tank, and the Craft list use the same compact task-card template; the quality document and focus flow remain concept-specific. Unique layouts stay in `prototypes/concept/styles.css`; they use the shared Tally surface and typography contracts rather than the old concept palette and serif fonts.
+
+Edit `prototypes/_templates/pages/slow-productivity.html` for this composition. The template builder writes it to the study's existing URL, `prototypes/concept/index.html`. This is generated HTML; edit the template, then rebuild. `prototypes/concept/app.js` fills the shared cards with concept-specific content and adapts the shared calendar frame to the illustrative attention map. Editing the shared card include or `tally.css` affects both studies.
+
+Concept interactions remain illustrative: capture and reflection show confirmations, holding-tank pulls show guidance, and focus measures elapsed session time without completing the task. Completion is explicit and local. Search filters the Today cards and holding-tank items; theme switching applies to every view. Finishing a session does not finish its task. This visual migration does not implement production commitment policies or persistence.
+
+### Today board layouts on the same pieces
+
+The eight Today board layouts share `prototypes/_templates/pages/daily-workbench.html` and its generated workbench renderer. The Daily workbench · Sunsama feature studies have been removed from the library and selector. The retained layout links, shared Tally pieces, task actions, and browser storage remain available.
+
 ## Retain, archive, or delete
+
+The Inline history, Day traces, and Daily ledger studies also use the shared Tally rail, header, task-card and add-task includes. Edit `prototypes/_templates/pages/commitment-history.html`; the builder writes `prototypes/commitments/index.html`. Their existing query-string links and shared browser-storage key remain stable. Historical traces are read-only records, while current cards retain completion, move menus, and task-history dialogs.
 
 Keep an active prototype while it supports an open design question. Preserve it as a reference when it records a consequential decision, a rejected direction worth remembering, or a useful interaction case study. Set `lifecycle: 'archived'` on preserved studies that should leave the default catalog without losing their stable links.
 

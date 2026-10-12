@@ -3,63 +3,10 @@ const STORAGE_KEY = "tally-sunsama-feature-studies-v1";
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
 
+let taskCardTemplate = "";
+let addTaskTemplate = "";
+
 const features = [
-  {
-    id: "agenda",
-    name: "Agenda OS",
-    context: "Exceptions and a trustworthy daily order",
-    defaultView: "today",
-    defaultPanel: "calendar"
-  },
-  {
-    id: "pull",
-    name: "Pull System",
-    context: "WIP limits added to the familiar daily board",
-    defaultView: "board",
-    defaultPanel: "backlog"
-  },
-  {
-    id: "portfolio",
-    name: "Project Console",
-    context: "Project health in the secondary panel",
-    defaultView: "today",
-    defaultPanel: "projects"
-  },
-  {
-    id: "horizons",
-    name: "Time Horizons",
-    context: "Now, Next, and Later inside the backlog",
-    defaultView: "today",
-    defaultPanel: "horizons"
-  },
-  {
-    id: "triage",
-    name: "Triage Desk",
-    context: "Accept, snooze, or decline incoming work",
-    defaultView: "today",
-    defaultPanel: "triage"
-  },
-  {
-    id: "dependencies",
-    name: "Blocker Map",
-    context: "Dependencies surfaced in task cards and lists",
-    defaultView: "today",
-    defaultPanel: "blockers"
-  },
-  {
-    id: "playlist",
-    name: "Daily Playlist",
-    context: "A flexible sequence for today’s work",
-    defaultView: "today",
-    defaultPanel: "calendar"
-  },
-  {
-    id: "radar",
-    name: "Commitment Radar",
-    context: "Quiet risk signals where decisions happen",
-    defaultView: "today",
-    defaultPanel: "radar"
-  },
   {
     id: "board-current-board-wide",
     name: "Wider Board",
@@ -468,7 +415,8 @@ function activeFeature() {
 }
 
 function visibleTasks(tasks) {
-  return tasks.filter((task) => !channelFilter || task.channel === channelFilter);
+  const query = searchQuery.trim().toLowerCase();
+  return tasks.filter(task => (!channelFilter || task.channel === channelFilter) && (!query || `${task.title} ${task.description || ''}`.toLowerCase().includes(query)));
 }
 
 function save(renderAfter = true) {
@@ -541,53 +489,39 @@ function featureTaskAdornment(task, index) {
   return "";
 }
 
+// Fill the shared HTML's named data hooks while keeping the workbench's
+// existing string renderer, delegated actions, and drag targets.
+function sharedCardField(markup, field, content) {
+  const expression = new RegExp(`(<span[^>]*data-${field}(?=[\\s=>])[^>]*>)[\\s\\S]*?(</span>)`);
+  return markup.replace(expression, (_, start, end) => start + content + end);
+}
+
+function renderSharedAddTask(day) {
+  return addTaskTemplate.split('<form')[0]
+    .replace(/data-add-task(?:="")?/, `data-action="add-task" data-day="${escapeHtml(day)}"`);
+}
+
 function renderTaskCard(task, index = 0, options = {}) {
   const session = sessionForDay(task, options.day || selectedDate);
   const checked = task.checked || [];
-  const showSequence = activeFeature().id === "playlist" && !options.compact;
-  const taskClasses = [
-    "task-card",
-    task.done ? "completed" : "",
-    task.status === "blocked" ? "blocked" : "",
-    activeFeature().id === "radar" && isDeadlineNear(task) ? "at-risk" : ""
-  ].filter(Boolean).join(" ");
-
-  return `
-    <article class="${taskClasses}" data-task-id="${task.id}" draggable="${!task.done}">
-      ${session ? `<button class="task-time" type="button" data-action="schedule-task" data-task-id="${task.id}">${escapeHtml(session.start)}–${escapeHtml(session.end)}</button>` : ""}
-      ${task.deadline ? `<button class="task-time deadline" type="button" data-action="open-task" data-task-id="${task.id}">Due ${escapeHtml(deadlineText(task.deadline))}</button>` : ""}
-      <div class="task-line">
-        ${showSequence ? `<span class="sequence-number">${String(index + 1).padStart(2, "0")}</span>` : ""}
-        <button class="task-name" type="button" data-action="open-task" data-task-id="${task.id}">${escapeHtml(task.title)}</button>
-        <span class="estimate">${formatDuration(task.minutes)}</span>
-      </div>
-      ${options.showDescription ? `<p class="task-description">${escapeHtml(task.description)}</p>` : ""}
-      ${options.showSubtasks !== false ? task.subtasks.map((subtask, subtaskIndex) => `
-        <label class="subtask">
-          <input
-            type="checkbox"
-            data-subtask="${task.id}:${subtaskIndex}"
-            ${checked.includes(subtaskIndex) ? "checked" : ""}
-          >
-          ${escapeHtml(subtask)}
-        </label>
-      `).join("") : ""}
-      ${featureTaskAdornment(task, index)}
-      ${activeFeature().layout === "flow-lanes" ? `<div class="layout-stage-controls" aria-label="Move through the day">${["now", "next", "later"].map(stage => `<button type="button" data-action="layout-stage" data-task-id="${task.id}" data-stage="${stage}">${stage}</button>`).join("")}</div>` : ""}
-      <div class="task-foot">
-        <button
-          class="complete ${task.done ? "checked" : ""}"
-          type="button"
-          data-action="complete-task"
-          data-task-id="${task.id}"
-          aria-label="${task.done ? "Reopen" : "Complete"} ${escapeHtml(task.title)}"
-        >✓</button>
-        <span class="source">${task.source === "GitHub" ? "◇" : task.source === "Linear" ? "L" : task.source === "Notion" ? "N" : "◈"}</span>
-        <span class="channel ${escapeHtml(task.channel)}"><span class="hash">#</span> ${escapeHtml(task.channel)}</span>
-        <button class="task-menu" type="button" data-action="task-menu" data-task-id="${task.id}" aria-label="Actions for ${escapeHtml(task.title)}">⋯</button>
-      </div>
-    </article>
-  `;
+  const taskClasses = ['tally-task-card', 'task-card', task.done ? 'completed' : '', task.status === 'blocked' ? 'blocked' : '', activeFeature().id === 'radar' && isDeadlineNear(task) ? 'at-risk' : ''].filter(Boolean).join(' ');
+  let markup = taskCardTemplate
+    .replace('<li class="tally-task-card">', `<article class="${taskClasses}" data-task-id="${task.id}" draggable="${!task.done}">`)
+    .replace(/<\/li>$/, '</article>')
+    .replace(/data-complete(?:="")?/, `data-complete data-action="complete-task" data-task-id="${task.id}" ${task.done ? 'checked' : ''}`);
+  markup = sharedCardField(markup, 'complete-label', `${task.done ? 'Reopen' : 'Complete'} ${escapeHtml(task.title)}`);
+  const sequence = activeFeature().id === 'playlist' && !options.compact ? `<span class="sequence-number">${String(index + 1).padStart(2, '0')}</span>` : '';
+  markup = sharedCardField(markup, 'task-title', `${sequence}<button class="task-name" type="button" data-action="open-task" data-task-id="${task.id}">${escapeHtml(task.title)}</button>`);
+  markup = sharedCardField(markup, 'estimate', formatEstimate(task.minutes));
+  markup = sharedCardField(markup, 'session', session ? `<button class="task-time" type="button" data-action="schedule-task" data-task-id="${task.id}">${escapeHtml(session.start)}–${escapeHtml(session.end)}</button>` : '');
+  if (!session) markup = markup.replace(/data-session(?:="")?>/, 'data-session hidden>');
+  const subtasks = options.showSubtasks !== false ? task.subtasks.map((title, subtaskIndex) => `<li><label><input type="checkbox" data-subtask="${task.id}:${subtaskIndex}" ${checked.includes(subtaskIndex) ? 'checked' : ''}>${escapeHtml(title)}</label></li>`).join('') : '';
+  markup = markup.replace(/<ul class="tally-subtasks"[^>]*>[\s\S]*?<\/ul>/, `<ul class="tally-subtasks" ${subtasks ? '' : 'hidden'}>${subtasks}</ul>`);
+  const description = options.showDescription ? `<p class="task-description">${escapeHtml(task.description)}</p>` : '';
+  const deadline = task.deadline ? `<button class="task-time deadline" type="button" data-action="open-task" data-task-id="${task.id}">Due ${escapeHtml(deadlineText(task.deadline))}</button>` : '';
+  const stages = activeFeature().layout === 'flow-lanes' ? `<div class="layout-stage-controls" aria-label="Move through the day">${['now', 'next', 'later'].map(stage => `<button type="button" data-action="layout-stage" data-task-id="${task.id}" data-stage="${stage}">${stage}</button>`).join('')}</div>` : '';
+  const footer = `<div class="task-foot"><span class="source">${task.source === 'GitHub' ? '◇' : task.source === 'Linear' ? 'L' : task.source === 'Notion' ? 'N' : '◈'}</span><span class="channel ${escapeHtml(task.channel)}"><span class="hash">#</span> ${escapeHtml(task.channel)}</span><button class="task-menu" type="button" data-action="task-menu" data-task-id="${task.id}" aria-label="Actions for ${escapeHtml(task.title)}">⋯</button></div>`;
+  return markup.replace('</article>', `${deadline}${description}${featureTaskAdornment(task, index)}${stages}${footer}</article>`);
 }
 
 function agendaBanner(tasksForDay) {
@@ -683,7 +617,7 @@ function dayColumn(day) {
       ${day === selectedDate ? playlistNow(tasksForDay) : ""}
       ${day === selectedDate ? radarSummary(tasksForDay) : ""}
       <div class="add-row">
-        <button type="button" data-action="add-task" data-day="${day}">＋ Add task</button>
+        ${renderSharedAddTask(day)}
         <span class="estimate">${formatDuration(totalMinutes)}</span>
       </div>
       ${featureId === "pull" && activeCount < wipLimit ? `<button class="pull-button" type="button" data-panel-link="backlog">＋ Pull from backlog</button>` : ""}
@@ -712,7 +646,7 @@ function renderTodayLayout(layout) {
   const list = (title, items, compact = false, description = "", destination = selectedDate, stage = "") => `
     <section class="layout-panel" data-drop-day="${destination}" ${stage ? `data-drop-stage="${stage}"` : ""}>
       <header class="layout-panel-heading"><div><h2>${escapeHtml(title)}</h2>${description ? `<p>${escapeHtml(description)}</p>` : ""}</div><span>${items.length}</span></header>
-      <div class="add-row"><button type="button" data-action="add-task" data-day="${destination}">＋ Add task</button></div>
+      <div class="add-row">${renderSharedAddTask(destination)}</div>
       ${cards(items, compact)}
     </section>`;
   const sessions = tasks.flatMap(task => task.sessions.filter(session => session.day === selectedDate).map(session => ({...session, task})))
@@ -1133,9 +1067,6 @@ function renderRightPanel() {
   rightTitle.textContent = title;
   rightLabel.textContent = panel === "calendar" ? "" : activeFeature().name;
   content.innerHTML = html;
-  $$(".tool-rail [data-panel]").forEach((button) => {
-    button.classList.toggle("selected", button.dataset.panel === panel);
-  });
 }
 
 function renderToolbar() {
@@ -1150,9 +1081,10 @@ function renderToolbar() {
     focus: "Focus"
   };
   $("#layout-toggle span").textContent = layoutLabels[view] || "View";
-  $$(".main-nav [data-view]").forEach((button) => {
+  $$(".tally-rail [data-view]").forEach((button) => {
     const isActive = button.dataset.view === view || (button.dataset.view === "today" && view === "calendar");
-    button.classList.toggle("active", isActive);
+    button.classList.toggle("selected", isActive);
+    button.setAttribute("aria-pressed", String(isActive));
   });
 }
 
@@ -1422,7 +1354,7 @@ function handleFeatureAction(action, target) {
 }
 
 document.addEventListener("click", (event) => {
-  const button = event.target.closest("button");
+  const button = event.target.closest("button, input[data-action]");
   if (!button) {
     return;
   }
@@ -1451,10 +1383,7 @@ document.addEventListener("click", (event) => {
 
   if (action === "previous-feature" || action === "next-feature") {
     switchFeature(featureIndex + (action === "next-feature" ? 1 : -1));
-  } else if (action === "collapse-nav") {
-    $("#workspace").classList.add("collapsed");
-  } else if (action === "expand-nav") {
-    $("#workspace").classList.remove("collapsed");
+
   } else if (action === "previous-day" || action === "next-day") {
     selectedDate = shiftDate(selectedDate, action === "next-day" ? 1 : -1);
     render();
@@ -1674,7 +1603,7 @@ document.addEventListener("keydown", (event) => {
   } else if (event.key.toLowerCase() === "a") {
     openTaskDialog("add", null, selectedDate);
   } else if (event.key === "<") {
-    $("#workspace").classList.toggle("collapsed");
+    $(".workbench-study-controls").hidden = !$(".workbench-study-controls").hidden;
   }
 });
 
@@ -1732,8 +1661,47 @@ document.addEventListener("dragend", () => {
   });
 });
 
-if (window.matchMedia("(max-width: 760px)").matches) {
-  $("#workspace").classList.add("collapsed");
+// Adapt the shared shell to this study's existing controls and panel renderer.
+taskCardTemplate = $('#workbench-task-template').innerHTML.trim();
+addTaskTemplate = $('#workbench-add-template').innerHTML.trim();
+$('.tally-demo-bar > span').textContent = 'Today board layouts · Shared Tally pieces · Persistent demo';
+$('.demo-tools label').remove();
+$('.demo-tools a').href = '../../index.html#board-current-board-wide';
+$('[data-tally-reset]').dataset.action = 'reset';
+$('button[data-tally-theme]').addEventListener('click', event => {
+  const dark = document.documentElement.dataset.tallyTheme !== 'dark';
+  document.documentElement.dataset.tallyTheme = dark ? 'dark' : 'light';
+  event.currentTarget.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
+});
+$('[data-board-view="board"]').dataset.view = 'board';
+for (const [label, property, value] of [['Tasks', 'view', 'today'], ['Focus', 'view', 'focus'], ['Daily planning', 'action', 'planning'], ['Daily shutdown', 'action', 'shutdown']]) {
+  const button = $(`.tally-rail [aria-label="${label}"]`);
+  button.disabled = false;
+  button.dataset[property] = value;
+  if (label === 'Tasks') { button.setAttribute('aria-label', 'Today'); button.title = 'Today'; }
 }
-
+const calendar = $('.workbench-right-frame .tally-calendar');
+calendar.classList.add('right-panel');
+calendar.querySelector('header').classList.add('right-toolbar');
+const panelTitle = document.createElement('button');
+panelTitle.type = 'button';
+panelTitle.id = 'right-title';
+panelTitle.dataset.action = 'calendar-menu';
+calendar.querySelector('[data-calendar-date]').replaceChildren(panelTitle);
+calendar.querySelector('[data-calendar-weekday]').id = 'right-label';
+calendar.querySelector('.calendar-note').remove();
+calendar.querySelector('.calendar-hours').id = 'right-content';
+$$('[data-calendar-toggle]').forEach(button => button.addEventListener('click', () => {
+  const frame = $('.workbench-right-frame');
+  const visible = !frame.hidden;
+  frame.hidden = visible;
+  $('#workspace').classList.toggle('right-hidden', visible);
+  $$('[data-calendar-toggle]').forEach(control => control.setAttribute('aria-expanded', String(!visible)));
+}));
+$('input[type="search"]').addEventListener('input', event => { searchQuery = event.target.value; render(); });
+document.addEventListener('keydown', event => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault(); $('input[type="search"]').focus();
+  }
+});
 render();

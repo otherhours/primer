@@ -11,7 +11,7 @@ const {studies} = await import('../prototypes/studies.mjs');
 
 async function htmlFiles(directory) {
   const entries = await readdir(path.join(root, directory), {withFileTypes: true});
-  const files = await Promise.all(entries.map(entry => entry.isDirectory()
+  const files = await Promise.all(entries.filter(entry => entry.name !== '_templates').map(entry => entry.isDirectory()
     ? htmlFiles(path.join(directory, entry.name))
     : entry.name.endsWith('.html') ? [path.join(directory, entry.name)] : []));
   return files.flat();
@@ -20,7 +20,7 @@ async function htmlFiles(directory) {
 test('library covers every prototype page and each selectable direction', async () => {
   assert.equal(new Set(studies.map(study => study.id)).size, studies.length, 'Bookmark IDs must be unique');
   const destinations = new Set(studies.map(study => study.url.split(/[?#]/)[0]));
-  for (const file of (await htmlFiles('prototypes')).filter(file => file !== 'prototypes/index.html')) {
+  for (const file of (await htmlFiles('prototypes')).filter(file => file !== 'prototypes/index.html' && file !== 'prototypes/workbench/workbench-sunsama.html')) {
     assert.ok(destinations.has(file), `Missing prototype: ${file}`);
   }
   for (const [file, collection, param] of [
@@ -29,15 +29,7 @@ test('library covers every prototype page and each selectable direction', async 
     const source = await readFile(path.join(root, file), 'utf8');
     const declaration = source.match(/const (?:directions|features) = (\[[\s\S]*?\n\]);/)[1];
     const allDirections = vm.runInNewContext(declaration);
-    const directions = allDirections.filter(direction => !direction.layout);
-    const entries = studies.filter(study => study.group === collection);
-    assert.equal(entries.length, directions.length);
-    for (const direction of directions) {
-      assert.ok(entries.some(study => {
-        const url = new URL(study.url, pathToFileURL(path.join(root, 'index.html')));
-        return (param ? url.searchParams.get(param) : url.hash.slice(1)) === direction.id;
-      }), `Missing direction: ${file} / ${direction.id}`);
-    }
+    assert.ok(allDirections.every(direction => direction.layout), 'Only Today layouts remain selectable');
     for (const direction of allDirections.filter(direction => direction.layout)) {
       const entry = studies.find(study => study.url === `prototypes/${direction.layout}.html`);
       assert.ok(entry, `Missing Today layout: ${direction.layout}`);
@@ -46,7 +38,7 @@ test('library covers every prototype page and each selectable direction', async 
     }
     assert.ok(!allDirections.some(direction => ['calendar', 'table'].includes(direction.id)), 'Removed features must not be selectable');
   }
-  for (const page of ['index', 'original']) {
+  for (const page of ['index']) {
     for (const design of ['inline', 'traces', 'ledger']) {
       assert.ok(studies.some(study => study.url === `prototypes/commitments/${page}.html?design=${design}`));
     }

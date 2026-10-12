@@ -1,5 +1,6 @@
+<!-- Generated from prototypes/_templates/pages/slow-productivity.html; edit the template. -->
 <!doctype html>
-<html lang="en">
+<html lang="en" data-tally-theme="light">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,64 +9,67 @@
       content="Tally concept prototype — a calm planner for fewer, better things."
     >
     <title>Tally — concept studies</title>
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="../workshop/tally.css">
+    <link rel="stylesheet" href="styles.css?v=shared-compositions">
   </head>
-  <body>
-    <div class="app-shell">
-      <aside class="sidebar" aria-label="Tally navigation">
-        <a class="brand" href="#today" aria-label="Tally home">
-          <img src="../../packages/brand/src/reference/tally.svg" alt="">
-          <span>Tally</span>
-        </a>
+  <body class="tally-prototype concept-prototype">
+    <!-- Lucide icon paths, ISC license: prototypes/workshop/tally-icons.LICENSE.txt. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-definitions" aria-hidden="true">
+  <symbol id="tally-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="tally-list" viewBox="0 0 24 24"><path d="M3 6h.01M3 12h.01M3 18h.01M8 6h13M8 12h13M8 18h13"/></symbol>
+  <symbol id="tally-calendar" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/></symbol>
+  <symbol id="tally-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3"/></symbol>
+  <symbol id="tally-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M12 7v5l4 2"/></symbol>
+  <symbol id="tally-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v1M12 20v1M3 12h1M20 12h1m-1.636-6.364-.707.707M6.343 17.657l-.707.707M5.636 5.636l.707.707m11.314 11.314.707.707"/></symbol>
+  <symbol id="tally-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="tally-focus" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="tally-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="tally-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="tally-chevron" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="tally-columns" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/></symbol>
+  <symbol id="tally-square" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></symbol>
+  <symbol id="tally-sort" viewBox="0 0 24 24"><path d="M8 3v18m-4-4 4 4 4-4M16 21V3m-4 4 4-4 4 4"/></symbol>
+</svg>
 
-        <nav class="primary-nav">
-          <p class="nav-label">Workspace</p>
-          <a class="nav-item active" href="#today" data-screen-link="today">
-            <span class="nav-icon">⌁</span>
-            Today
-            <kbd>T</kbd>
-          </a>
-          <a class="nav-item" href="#week" data-screen-link="week">
-            <span class="nav-icon">▦</span>
-            Natural pace
-            <kbd>W</kbd>
-          </a>
-          <a class="nav-item" href="#craft" data-screen-link="craft">
-            <span class="nav-icon">✦</span>
-            Craft
-            <kbd>C</kbd>
-          </a>
-          <a class="nav-item" href="#holding" data-screen-link="holding">
-            <span class="nav-icon">◌</span>
-            Holding tank
-            <span class="nav-count">8</span>
-          </a>
-          <a class="nav-item" href="../workbench/workbench-sunsama.html">
-            <span class="nav-icon">⌘</span>
-            8 Sunsama directions
-            <span class="nav-count">↗</span>
-          </a>
-        </nav>
+    <nav class="tally-rail" aria-label="Main">
+  <a class="tally-brand" href="../../index.html" aria-label="Prototype library"><img class="brand-light" src="../../packages/brand/assets/tally/mark.svg" alt="Tally"><img class="brand-dark" src="../workshop/tally-mark-dark.png" alt="Tally"></a>
+  <button class="rail-button selected" type="button" aria-label="Board" title="Board" data-board-view="board" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#tally-grid"/></svg></button>
+  <button class="rail-button" type="button" aria-label="Tasks" title="Tasks" disabled><svg class="icon" aria-hidden="true"><use href="#tally-list"/></svg></button>
+  <button class="rail-button" type="button" aria-label="Calendar" title="Calendar" data-calendar-toggle aria-expanded="true"><svg class="icon" aria-hidden="true"><use href="#tally-calendar"/></svg></button>
+  <button class="rail-button" type="button" aria-label="Analytics" title="Analytics" disabled><svg class="icon" aria-hidden="true"><use href="#tally-chart"/></svg></button>
+  <button class="rail-button" type="button" aria-label="History" title="History" disabled><svg class="icon" aria-hidden="true"><use href="#tally-history"/></svg></button>
+  <hr>
+  <button class="rail-button" type="button" aria-label="Daily planning" title="Daily planning" disabled><svg class="icon" aria-hidden="true"><use href="#tally-sun"/></svg></button>
+  <button class="rail-button" type="button" aria-label="Daily shutdown" title="Daily shutdown" disabled><svg class="icon" aria-hidden="true"><use href="#tally-moon"/></svg></button>
+  <button class="rail-button" type="button" aria-label="Focus" title="Focus" disabled><svg class="icon" aria-hidden="true"><use href="#tally-focus"/></svg></button>
+  <button class="rail-button theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme" data-tally-theme><svg class="icon" aria-hidden="true"><use href="#tally-moon"/></svg></button>
+</nav>
 
-        <div class="commitment-meter">
-          <div class="meter-heading">
-            <span>Active commitments</span>
-            <strong>2 of 3</strong>
-          </div>
-          <div class="meter-track" aria-label="Two of three commitment slots filled">
-            <span></span><span></span><i></i>
-          </div>
-          <p>One open slot. Starting less makes room to finish well.</p>
-        </div>
+    <div class="tally-app concept-app">
+      <div class="tally-demo-bar">
+  <span>HTML prototype · Changes stay in this page</span>
+  <div class="demo-tools">
+    <label>Example <select data-example><option value="empty">Empty day</option><option value="populated">With tasks</option></select></label>
+    <a href="../../index.html#tally-html-board">Library</a>
+    <button type="button" data-tally-reset>Reset demo</button>
+  </div>
+</div>
+<header class="tally-header">
+  <span class="header-spacer"></span>
+  <span class="workspace-label"># All <kbd>⇧ F</kbd></span>
+  <label class="tally-search"><svg class="icon" aria-hidden="true"><use href="#tally-search"/></svg><input type="search" placeholder="Search" aria-label="Search tasks"><kbd>⌘ K</kbd></label>
+  <span class="avatar" aria-label="Demo workspace">DW</span>
+</header>
 
-        <button class="profile" type="button">
-          <span class="avatar">HG</span>
-          <span><strong>Hugo</strong><small>Quiet season</small></span>
-          <span aria-hidden="true">•••</span>
-        </button>
-      </aside>
-
-      <main>
+      <nav class="concept-nav" aria-label="Concept views">
+        <a href="#today" data-screen-link="today">Today <kbd>T</kbd></a>
+        <a href="#week" data-screen-link="week">Natural pace <kbd>W</kbd></a>
+        <a href="#craft" data-screen-link="craft">Craft <kbd>C</kbd></a>
+        <a href="#holding" data-screen-link="holding">Holding tank</a>
+        <span class="concept-capacity">2 of 3 commitments</span>
+      </nav>
+      <main class="concept-content">
         <section class="screen active" id="today" data-screen="today">
           <header class="topbar">
             <div>
@@ -91,46 +95,19 @@
 
           <div class="today-layout">
             <section class="attention-column" aria-labelledby="attention-title">
-              <div class="section-heading">
-                <div>
-                  <p class="eyebrow">Today’s attention</p>
-                  <h2 id="attention-title">Two things are enough</h2>
-                </div>
-                <span class="soft-badge">3h 15m planned</span>
-              </div>
+              <p class="eyebrow">Today’s attention · Two things are enough</p>
+              <section class="tally-day">
+  <header class="tally-day-heading"><h2><span data-day-name>Today</span><span data-open-count class="open-count" hidden></span></h2><p data-day-date>October 11</p></header>
+  <div class="day-meter-space" aria-hidden="true"></div>
+  <button class="tally-add-task" type="button" data-add-task><svg class="icon" aria-hidden="true"><use href="#tally-plus"/></svg><span data-add-label>Add task</span></button>
+<form class="tally-add-form" hidden>
+  <label><span class="sr-only">Task title</span><input name="title" placeholder="What would you like to do?" required autocomplete="off" maxlength="240"></label>
+  <div><button type="submit">Add task</button><button type="button" data-cancel-add>Cancel</button></div>
+</form>
 
-              <article class="task-card hero-task" data-focus-task="Shape the Tally planning prototype">
-                <div class="task-topline">
-                  <span class="project-dot apricot"></span>
-                  <span>Primer / Tally</span>
-                  <button class="more-button" type="button" aria-label="Task options">•••</button>
-                </div>
-                <h3>Shape the Tally planning prototype</h3>
-                <p>Find the interaction that makes “fewer, better things” feel natural—not restrictive.</p>
-                <div class="quality-note">
-                  <span>✦</span>
-                  <p><strong>Good looks like</strong>A clear point of view, explored through several real screens.</p>
-                </div>
-                <div class="task-meta">
-                  <span>~ 2h</span>
-                  <span>Deep work</span>
-                  <button type="button" data-action="focus">Enter focus →</button>
-                </div>
-              </article>
-
-              <article class="task-card compact-task" data-focus-task="Review the token naming">
-                <button class="task-check" type="button" aria-label="Mark complete"></button>
-                <div>
-                  <h3>Review the token naming</h3>
-                  <p>Primer system · <span>~ 45m</span></p>
-                </div>
-                <span class="attention-chip">11:30</span>
-              </article>
-
-              <button class="open-slot" type="button" data-action="open-add">
-                <span>＋</span>
-                <span><strong>One slot is open</strong><small>Pull from the holding tank only if it helps.</small></span>
-              </button>
+  <ul class="tally-task-list" aria-label="Open tasks"></ul>
+  <details class="tally-completed" hidden><summary>Completed (<span data-completed-count>0</span>)</summary><ul class="tally-completed-list" aria-label="Completed tasks"></ul></details>
+</section>
 
               <div class="pace-message">
                 <span class="weather-glyph">◒</span>
@@ -138,18 +115,16 @@
               </div>
             </section>
 
-            <section class="calendar-panel" aria-labelledby="calendar-title">
-              <div class="calendar-heading">
-                <div>
-                  <p class="eyebrow">Attention map</p>
-                  <h2 id="calendar-title">Saturday</h2>
-                </div>
-                <div class="calendar-controls">
-                  <button type="button" aria-label="Previous day">‹</button>
-                  <button type="button">Today</button>
-                  <button type="button" aria-label="Next day">›</button>
-                </div>
-              </div>
+            <div class="concept-calendar-frame">
+              <aside class="tally-calendar" aria-label="Board calendar">
+  <header><div><span class="calendar-weekday" data-calendar-weekday>SUN</span><h2 data-calendar-date>Oct 11</h2></div><button class="icon-button" type="button" aria-label="Minimize calendar" data-calendar-toggle aria-expanded="true"><svg class="icon flip" aria-hidden="true"><use href="#tally-chevron"/></svg></button></header>
+  <p class="calendar-note">Synced calendars need a server. This demo has none.</p>
+  <div class="calendar-hours" tabindex="0" aria-label="Hourly calendar, scroll to explore">
+    <ol data-calendar-hours></ol>
+  </div>
+</aside>
+
+              <template id="concept-attention-template">
               <div class="day-calendar">
                 <div class="time-labels" aria-hidden="true">
                   <span>8 AM</span><span>9</span><span>10</span><span>11</span>
@@ -177,7 +152,8 @@
                 <span>↔</span>
                 <p><strong>Sessions can move.</strong> Estimates protect your attention; they don’t grade your output.</p>
               </footer>
-            </section>
+              </template>
+            </div>
           </div>
         </section>
 
@@ -370,6 +346,34 @@
     </dialog>
 
     <div class="toast" role="status" aria-live="polite"></div>
+    <template id="concept-day-template"><section class="tally-day">
+  <header class="tally-day-heading"><h2><span data-day-name>Today</span><span data-open-count class="open-count" hidden></span></h2><p data-day-date>October 11</p></header>
+  <div class="day-meter-space" aria-hidden="true"></div>
+  <button class="tally-add-task" type="button" data-add-task><svg class="icon" aria-hidden="true"><use href="#tally-plus"/></svg><span data-add-label>Add task</span></button>
+<form class="tally-add-form" hidden>
+  <label><span class="sr-only">Task title</span><input name="title" placeholder="What would you like to do?" required autocomplete="off" maxlength="240"></label>
+  <div><button type="submit">Add task</button><button type="button" data-cancel-add>Cancel</button></div>
+</form>
+
+  <ul class="tally-task-list" aria-label="Open tasks"></ul>
+  <details class="tally-completed" hidden><summary>Completed (<span data-completed-count>0</span>)</summary><ul class="tally-completed-list" aria-label="Completed tasks"></ul></details>
+</section>
+</template>
+    <template id="concept-task-template"><li class="tally-task-card">
+  <div class="task-card-main">
+    <label class="task-check"><input type="checkbox" data-complete><span class="sr-only" data-complete-label>Complete task</span></label>
+    <span class="task-title"><span data-task-title>Plan the product launch</span><span class="task-session-split" data-session-split hidden></span></span>
+    <span class="task-effort" data-estimate aria-label="Estimated effort">about 1 hour</span>
+  </div>
+  <div class="task-card-meta"><span data-session>9:00 am</span></div>
+  <ul class="tally-subtasks" hidden></ul>
+</li>
+</template>
+    <template id="concept-quality-template">
+      <p class="concept-task-description">Find the interaction that makes “fewer, better things” feel natural—not restrictive.</p>
+      <div class="quality-note"><span>✦</span><p><strong>Good looks like</strong>A clear point of view, explored through several real screens.</p></div>
+      <div class="task-meta"><span>Deep work</span><button type="button" data-action="focus">Enter focus →</button></div>
+    </template>
     <script src="app.js"></script>
   </body>
 </html>
