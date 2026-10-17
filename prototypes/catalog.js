@@ -1,6 +1,16 @@
 globalThis.primerPrototypeLibrary = {
   "studies": [
     {
+      "id": "notes-app-study",
+      "group": "Notes app · Product exploration",
+      "name": "Commonplace · Daily pages",
+      "note": "Daily writing, predefined buckets, contextual previews, and app influence markers. Preserved for evaluation; product value remains unproven.",
+      "url": "prototypes/notes-app-study/index.html",
+      "question": "Does this remove enough capture and retrieval friction to justify building another notes app?",
+      "lifecycle": "active",
+      "stage": "Exploration"
+    },
+    {
       "id": "reading-room",
       "group": "Commonplace · Reading Room",
       "name": "Commonplace · Reading Room",
@@ -172,6 +182,11 @@ globalThis.primerPrototypeLibrary = {
     }
   ],
   "questions": {
+    "Notes app · Product exploration": {
+      "question": "Does this remove enough capture and retrieval friction to justify building another notes app?",
+      "try": "Create a meeting and find it in Meetings. Save source text with its URL. Write, search, preview a linked item, and complete the same task from a note and its project. Click a colored dot to inspect its influence.",
+      "limit": "Design exploration with fictional sample content, not an approved build direction. Preview edits persist in this browser when storage is available. No production editor, device sync, real web clipper, or attachment store. Product value is still unproven."
+    },
     "Commonplace · Reading Room": {
       "question": "Can object-based knowledge feel as comfortable to read as a well-made page?",
       "try": "Write in the page, use Aa to adjust text and width, try Focus, open the object browser, follow a book or person, edit properties, and create or connect an object. Command/Ctrl K searches the library.",
