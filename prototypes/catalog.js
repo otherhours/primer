@@ -1,6 +1,16 @@
 globalThis.primerPrototypeLibrary = {
   "studies": [
     {
+      "id": "reading-room",
+      "group": "Commonplace · Reading Room",
+      "name": "Commonplace · Reading Room",
+      "note": "The selected reading-first direction: editable pages, a collapsible browser, connected objects, and a quiet context margin.",
+      "url": "prototypes/reading-room/index.html",
+      "question": "Can object-based knowledge feel as comfortable to read as a well-made page?",
+      "lifecycle": "active",
+      "stage": "Exploration"
+    },
+    {
       "id": "tally-html-board",
       "group": "Tally · HTML reference",
       "name": "Tally board · Empty day",
@@ -162,6 +172,11 @@ globalThis.primerPrototypeLibrary = {
     }
   ],
   "questions": {
+    "Commonplace · Reading Room": {
+      "question": "Can object-based knowledge feel as comfortable to read as a well-made page?",
+      "try": "Write in the page, use Aa to adjust text and width, try Focus, open the object browser, follow a book or person, edit properties, and create or connect an object. Command/Ctrl K searches the library.",
+      "limit": "Interactive local design prototype with fictional personal content. Objects, properties, relationships, preferences, and writing persist in this browser. No account, cloud sync, collaborative editor, or Capacities import. Export preserves the current object as HTML; cross-object links remain prototype links."
+    },
     "Tally · HTML reference": {
       "question": "Which part of the current Tally board should we iterate on?",
       "try": "Switch examples, add and complete tasks, search, change sorting, switch Today/Board, collapse the calendar, and change theme from the rail.",
