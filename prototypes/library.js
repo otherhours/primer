@@ -1,11 +1,13 @@
 const {studies, questions} = globalThis.primerPrototypeLibrary;
 const element = id => document.getElementById(id);
 const groups = [...new Set(studies.map(study => study.group))];
+const projects = [...new Set(studies.map(study => study.project).filter(Boolean))].sort();
+const filterIds = ['search', 'project', 'kind', 'collection', 'lifecycle'];
+const kindNames = {prototype: 'Prototype', mockup: 'Mockup', reference: 'Reference'};
 let selectedStudy;
 
-for (const group of groups) {
-  element('collection').add(new Option(group, group));
-}
+for (const project of projects) element('project').add(new Option(project, project));
+for (const group of groups) element('collection').add(new Option(group, group));
 
 function matchesLifecycle(study, lifecycle) {
   if (!lifecycle) return true;
@@ -13,16 +15,27 @@ function matchesLifecycle(study, lifecycle) {
   return study.lifecycle === lifecycle;
 }
 
-function renderCatalog() {
-  const query = element('search').value.trim().toLowerCase();
+function matchesQuery(study, query) {
+  const words = query.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const text = [study.name, study.note, study.group, study.project, study.kind, study.stage, study.source, ...(study.tags || [])].join(' ').toLocaleLowerCase();
+  return words.every(word => text.includes(word));
+}
+
+function matchingStudies() {
+  const query = element('search').value;
+  const project = element('project').value;
+  const kind = element('kind').value;
   const collection = element('collection').value;
   const lifecycle = element('lifecycle').value;
-  const matches = studies.filter(study =>
-    (!collection || study.group === collection) &&
-    matchesLifecycle(study, lifecycle) &&
-    [study.name, study.note, study.group, study.stage].join(' ').toLowerCase().includes(query)
+  return studies.filter(study =>
+    (!project || study.project === project) && (!kind || study.kind === kind) &&
+      (!collection || study.group === collection) && matchesLifecycle(study, lifecycle) &&
+      matchesQuery(study, query)
   );
+}
 
+function renderCatalog() {
+  const matches = matchingStudies();
   element('catalog').replaceChildren();
   for (const group of groups) {
     const groupStudies = matches.filter(study => study.group === group);
@@ -44,10 +57,11 @@ function renderCatalog() {
       const title = document.createElement('strong');
       title.textContent = study.name;
       const note = document.createElement('small');
+      note.className = 'study-note';
       note.textContent = study.note;
       const stage = document.createElement('small');
       stage.className = 'study-stage';
-      stage.textContent = study.stage;
+      stage.textContent = [kindNames[study.kind] || study.stage, study.lifecycle === 'archived' ? 'Archived' : study.project].filter(Boolean).join(' · ');
       link.append(title, note, stage);
       section.append(link);
     }
@@ -57,21 +71,43 @@ function renderCatalog() {
   if (!matches.length) {
     const empty = document.createElement('p');
     empty.className = 'empty primer-small';
-    empty.textContent = 'No studies match these filters.';
+    empty.textContent = 'No studies match. Try a project name or clear the filters.';
     element('catalog').append(empty);
   }
   element('result-count').textContent = `${matches.length} of ${studies.length} studies`;
+  element('clear-filters').hidden = !filterIds.some(id => element(id).value !== (id === 'lifecycle' ? 'current' : ''));
+}
+
+function setBrowseOpen(open) {
+  element('shell').classList.toggle('library-collapsed', !open);
+  element('browse').setAttribute('aria-expanded', String(open));
+  element('browse').textContent = open ? 'Hide studies' : 'Browse studies';
 }
 
 function selectStudy(study) {
+  if (!study) return;
   selectedStudy = study;
   const review = questions[study.group];
+  const image = /\.(?:png|jpe?g|webp|gif|svg)(?:[?#]|$)/i.test(study.url);
   element('preview-title').textContent = study.name;
   element('preview-collection').textContent = `${study.group} · ${study.stage}`;
   element('preview-note').textContent = study.note;
+  element('source').value = study.source || study.url.split(/[?#]/)[0];
+  element('copy-status').textContent = '';
+  element('copy-source').textContent = 'Copy path';
   element('open').href = study.url;
-  element('frame').title = `${study.name} · ${study.group}`;
-  element('frame').src = study.url;
+  element('open').textContent = image ? 'Open image ↗' : 'Open full page ↗';
+  element('frame').hidden = image;
+  element('mockup').hidden = !image;
+  if (image) {
+    element('frame').removeAttribute('src');
+    element('mockup').src = study.url;
+    element('mockup').alt = study.name;
+  } else {
+    element('mockup').removeAttribute('src');
+    element('frame').title = `${study.name} · ${study.group}`;
+    element('frame').src = study.url;
+  }
   element('review-question').textContent = review.question;
   element('review-try').textContent = review.try;
   element('review-limit').textContent = review.limit;
@@ -80,9 +116,26 @@ function selectStudy(study) {
 }
 
 function selectFromHash() {
-  const id = decodeURIComponent(location.hash.slice(1).split('&')[0]);
-  selectStudy(studies.find(study => study.id === id) || studies[0]);
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1).split('&')[0]); } catch { id = ''; }
+  const study = studies.find(study => study.id === id) || studies.find(study => study.lifecycle !== 'archived') || studies[0];
+  if (!study) return;
+  // Bookmarks and browser history reveal their study while retaining compatible filters.
+  for (const [filter, value] of [['project', study.project], ['kind', study.kind], ['collection', study.group]]) {
+    if (element(filter).value && element(filter).value !== value) element(filter).value = '';
+  }
+  if (!matchesLifecycle(study, element('lifecycle').value)) {
+    element('lifecycle').value = study.lifecycle === 'archived' ? 'archived' : 'current';
+  }
+  if (!matchesQuery(study, element('search').value)) element('search').value = '';
+  selectStudy(study);
 }
+
+element('skip-preview').addEventListener('click', event => {
+  event.preventDefault();
+  element('preview-title').focus();
+  element('preview-title').scrollIntoView({block: 'start'});
+});
 
 element('catalog').addEventListener('click', event => {
   const link = event.target.closest('[data-study]');
@@ -93,20 +146,60 @@ element('catalog').addEventListener('click', event => {
   } else {
     location.hash = link.dataset.study;
   }
+  if (window.matchMedia('(max-width: 600px)').matches) {
+    setBrowseOpen(false);
+    element('preview-title').focus({preventScroll: true});
+  }
 });
 
-element('search').addEventListener('input', renderCatalog);
-element('collection').addEventListener('change', renderCatalog);
-element('lifecycle').addEventListener('change', renderCatalog);
-element('reload').addEventListener('click', () => {
-  element('frame').src = selectedStudy.url;
+for (const id of filterIds) element(id).addEventListener(id === 'search' ? 'input' : 'change', renderCatalog);
+element('clear-filters').addEventListener('click', () => {
+  for (const id of filterIds) element(id).value = id === 'lifecycle' ? 'current' : '';
+  renderCatalog();
+  element('search').focus();
 });
+element('browse').addEventListener('click', () => {
+  const open = element('browse').getAttribute('aria-expanded') !== 'true';
+  setBrowseOpen(open);
+  if (open) element('search').focus();
+});
+element('reload').addEventListener('click', () => selectStudy(selectedStudy));
 element('viewport').addEventListener('click', () => {
   const narrow = element('preview').classList.toggle('narrow');
   element('viewport').setAttribute('aria-pressed', String(narrow));
   element('viewport').textContent = narrow ? 'Wide view' : 'Narrow view';
 });
+element('copy-source').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(element('source').value);
+    element('copy-status').textContent = 'Source path copied.';
+    element('copy-source').textContent = 'Copied';
+  } catch {
+    element('source').focus();
+    element('source').select();
+    element('copy-status').textContent = 'Path selected. Press Command C or Control C to copy.';
+  }
+});
+
+function setTheme(theme) {
+  document.documentElement.dataset.primerTheme = theme;
+  element('theme').textContent = theme === 'dark' ? 'Light theme' : 'Dark theme';
+  element('theme').setAttribute('aria-label', `Switch library to ${theme === 'dark' ? 'light' : 'dark'} theme`);
+}
+let theme = 'dark';
+try { theme = localStorage.getItem('primer-study-theme') === 'light' ? 'light' : 'dark'; } catch { /* Local-file storage is optional. */ }
+setTheme(theme);
+element('theme').addEventListener('click', () => {
+  const next = document.documentElement.dataset.primerTheme === 'dark' ? 'light' : 'dark';
+  setTheme(next);
+  try { localStorage.setItem('primer-study-theme', next); } catch { /* Keep the current session usable. */ }
+});
+if (location.protocol !== 'file:') {
+  element('docs').href = '../';
+  element('docs').hidden = false;
+}
 window.addEventListener('hashchange', selectFromHash);
 
 element('shell').hidden = false;
+setBrowseOpen(!window.matchMedia('(max-width: 600px)').matches);
 selectFromHash();

@@ -1,33 +1,73 @@
-# GitLab Pages deployment
+# Vercel deployment
 
-`.gitlab-ci.yml` publishes the documentation after a push to the default branch, or a manual **Build > Pipelines > New pipeline** run on that branch. The `pages` job runs only after `checks` succeeds.
+Primer is a static Astro/Starlight site hosted by the **Primer** project in the **Hyugin** Vercel account:
 
-## One-time setup
+- [Documentation](https://primer-opal.vercel.app/)
+- [Prototypes and mockups](https://primer-opal.vercel.app/studies/)
 
-1. Enable the existing unlocked project runner for `hyugin/primer` under **Settings > CI/CD > Runners**, and give it the `macos` tag. This is the same shell runner used by `hyugin/tally`. Turn off instance runners for this project if all jobs should stay on your Mac.
-2. Install `mise` on that Mac: `brew install mise`. CI trusts this checkout's `mise.toml` and installs Node 24 and Python 3.12 with `mise install node python`.
-3. In **Deploy > Pages**, turn off **Use unique domain** so the site is served at `https://hyugin.gitlab.io/primer/`, matching the configured `/primer/` base. If Pages settings only appear after the first successful pipeline, change this setting then. Repository files cannot change this project setting.
-4. Protect the default branch and require **Pipelines must succeed** before merging if you want that gate. Repository files cannot configure those project settings.
+The documentation lives at `/`; the study library lives at `/studies/`. Existing prototype filenames, query-string alternatives, and bookmark IDs are preserved inside the library. No server adapter, database, or deployment secret is needed by the application.
 
-The runner uploads the `site/` artifact using its built-in job credentials, and GitLab publishes it through `pages.publish: site`. No personal token or deployment secret is required.
+## Project configuration
 
-## Build and deployment flow
+`vercel.json` is the checked-in hosting configuration. Keep the Vercel project's Root Directory at the repository root, even though the Astro source is in `catalog/`.
 
-Both jobs install lockfile dependencies with `npm ci` through `mise exec node python`. `checks` runs token freshness, Node and Python adapters, the documentation build, and the terminal example. `pages` repeats those checks, builds Astro/Starlight with `PRIMER_SITE_URL=https://hyugin.gitlab.io` and `PRIMER_SITE_BASE=/primer/`, verifies local links and asset paths, and publishes `site/` directly.
+| Setting | Value |
+| --- | --- |
+| Framework | Astro |
+| Install command | `npm ci` |
+| Build command | `npm run site:build` |
+| Output directory | `site` |
+| Node | 24.x |
+| Hosting base | `/` |
+| HTML extensions | Preserved for standalone prototype links |
 
-GitLab Pages serves that artifact at `https://hyugin.gitlab.io/primer/`. An in-flight `pages` job is not interruptible. Tag pushes do not launch this CI.
+The complete build generates tokens, rebuilds prototype templates and the browser catalog, copies canonical guides, packages study runtime assets and registered mockups, builds Astro and Pagefind, and checks local links. Authoring templates, private configuration, and the rest of the checkout are excluded from the published study directory. The hosted fallback index at `/studies/browse.html` lists previews without JavaScript; source links point back to GitLab.
 
-For a unique domain or custom domain served at `/`, set the Pages job's `PRIMER_SITE_URL` to that domain's origin and `PRIMER_SITE_BASE` to `/` instead.
+`PRIMER_SITE_URL` overrides the canonical origin. On Vercel, the build otherwise uses `VERCEL_PROJECT_PRODUCTION_URL` for production or `VERCEL_URL` for previews. Local builds default to the existing production origin, `https://primer-opal.vercel.app`, so CLI deployments generate correct canonical links. Keep `PRIMER_SITE_BASE=/` for this deployment; subdirectory builds remain available for other static hosts.
 
-For local validation:
+## Deploy with your local Vercel CLI
+
+The local CLI is the selected deployment workflow. From the repository root:
+
+```sh
+npm run site:deploy
+```
+
+This builds and verifies the complete site, packages `site/` as Vercel Build Output API v3 static files, and deploys to the existing `hyugin1/primer` project. Only the verified site files are uploaded. Application source, uncommitted repository material outside the build, and environment files stay outside the deployment package. The command updates the production URL when Vercel reports the deployment ready.
+
+The Vercel CLI is a separate installed tool, not a runtime dependency of Primer. It uses the local authenticated account and the explicit `--scope hyugin1 --project primer` target. No Vercel plugin, Git repository connection, GitLab browser sign-in, or production environment download is required to publish the site.
+
+On a new machine, authenticate the CLI and link the existing project before deploying:
+
+```sh
+vercel login
+vercel link --project primer --scope hyugin1 --yes
+npm run site:deploy
+```
+
+Local `.vercel/` linkage and environment files are ignored. `scripts/vercel-output.mjs` replaces the previous deployment package only after the complete static build has been copied successfully. It writes no credentials.
+
+## Optional automatic deployments
+
+A Git connection is optional. To use it later, first commit and push the complete migration, including the registry modules and required prototype/mockup assets. Then explicitly authorize connecting Vercel to `hyugin/primer`, with `main` as the production branch. Branches and merge requests can create preview deployments.
+
+## GitLab's role
+
+`.gitlab-ci.yml` retains the `checks` job for pushes and merge requests on the existing personal `macos` runner. It installs the lockfile dependencies with Node 24 and Python 3.12 through `mise.toml`, checks generated tokens and Node/Python adapters, builds the complete site, and runs the terminal example.
+
+The GitLab Pages deployment job, `/primer/` hosting defaults, and Pages-specific script have been removed. Push those changes to stop the old pipeline publishing Pages. A previously published Pages deployment is separate remote state: remove it in **Deploy > Pages** after verifying the Vercel URL. The repository's GitLab origin and validation pipeline remain useful independently of hosting.
+
+If automatic Git deployments are enabled later, they run independently of GitLab's checks; the Git connection alone does not make a production deployment wait for GitLab CI. Protect `main` and require successful pipelines before merging if that gate is desired.
+
+## Validate locally
 
 ```sh
 npm run verify
 python3 -m unittest discover -s tests -p 'test_*.py'
-PRIMER_SITE_URL=https://hyugin.gitlab.io PRIMER_SITE_BASE=/primer/ npm run pages
-PRIMER_SITE_BASE=/primer/ npm run docs:preview
+PRIMER_SITE_URL=https://primer-opal.vercel.app npm run site:build
+npm run site:preview
 ```
 
-A local build does not deploy anything.
+Review the documentation, `/studies/`, a prototype with query-string alternatives, an image mockup, mobile navigation, and both library themes. Check Pagefind against the production build. A local build or preview does not publish anything.
 
-[GitLab Pages](https://docs.gitlab.com/user/project/pages/)
+See [Vercel's Astro guide](https://vercel.com/docs/frameworks/frontend/astro), [project configuration](https://vercel.com/docs/project-configuration/vercel-json), and [GitLab integration](https://vercel.com/docs/git/vercel-for-gitlab).

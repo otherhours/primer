@@ -8,15 +8,23 @@ The documentation site uses **Astro + Starlight**: search, navigation, theme sel
 
 
 
-## Browse prototypes without a server
+## Find your work
 
-Open [`index.html`](index.html) directly in your browser (double-click it in Finder). The prototype library collects all Tally concepts, the eight Sunsama workbench directions, all eight Today board layouts adapted to the same shell, both versions of the commitment-history studies, and Primer’s visual studies.
+Open the [hosted study library](https://primer-opal.vercel.app/studies/) or [`index.html`](index.html) directly in a browser. The library brings together **36 studies across Notami, Commonplace, Tally, Daybook, Duet, and Primer**, including interactive apps, layout alternatives, image mockups, and brand references.
 
-Search or filter the list, preview a study on the same page, switch to a 390px narrow preview, or choose **Open full page**. Each selection has a bookmarkable hash, such as `index.html#sunsama-agenda`. The existing HTML, CSS, JavaScript, and assets stay in their original folders; keep the repository together when copying it. No installation, build, or server is needed for these prototypes. Some studies use optional Google Fonts; their fallback fonts work without a network connection. Demo persistence depends on the browser’s local-file storage support.
+Search by name, idea, tag, or source path. Filter by project, type, collection, and lifecycle; preview a study, switch to a narrow view, or open it full page. Each selection has a stable bookmark, such as `index.html#reading-room`. The source field tells you where to edit and lets you copy the path. The standalone library needs no installation, build, or server; keep the repository together when copying it.
 
-All Tally prototypes live under `prototypes/`: `concept/` contains the original concept app, `workbench/` contains the shared Sunsama workspace and Today layout implementation, and `commitments/` contains the commitment-history studies. Run `npm run prototypes` after editing `prototypes/studies.mjs`; the launcher at `prototypes/index.html` forwards to the library, and layout entry pages also sit directly in `prototypes/`.
+| I want to… | Go here |
+| --- | --- |
+| Browse or compare prototypes and mockups | [Study library](index.html) |
+| Find a project's files in my editor | [Project and source index](prototypes/README.md) |
+| Understand the repository layout | [Repository map](docs/repository.md) |
+| Add a prototype, mockup, or layout alternative | [Prototype guide](docs/prototypes.md) |
+| Change tokens or typography | `tokens/source.json` and `styles/type.css` |
+| Work on brand masters | [Brand package](packages/brand/README.md) |
+| Configure hosting | [Vercel deployment](docs/deployment.md) |
 
-The Astro documentation site below still uses its own development server.
+Library metadata lives in `prototypes/collections/<project>.mjs`. Run `npm run prototypes` after editing it to refresh the browser catalog and project index. Product implementation stays in each prototype's folder; shared Tally HTML source lives in `prototypes/_templates/`. See the repository map for authored versus generated files.
 
 ## Run locally
 
@@ -42,24 +50,15 @@ Open **http://localhost:4321/examples/basic-app.html** for the standalone type e
 ## Build and deploy the site
 
 ```sh
-npm run docs:build
-npm run docs:preview
+npm run site:build
+npm run site:preview
 ```
 
-This builds a root-hosted site into `site/`. For GitLab Pages:
+This builds the documentation at `/` and the complete study library at `/studies/` into `site/`, including registered mockups and prototype runtime assets. The homepage and sidebar link directly to the library.
 
-```sh
-npm run pages
-PRIMER_SITE_BASE=/primer/ npm run docs:preview
-```
+Vercel hosts the site. Run `npm run site:deploy` with your authenticated local Vercel CLI to build, check, and publish only the static site to `hyugin1/primer`. The command uses the project's existing production origin; set `PRIMER_SITE_URL` when deploying to a different domain. [`vercel.json`](vercel.json) also records the Astro build and `site/` output. The site defaults to root hosting.
 
-Open the printed preview URL with `/primer/` appended. `npm run pages` defaults to the `/primer/` base. Override `PRIMER_SITE_BASE` for a different project path. Set `PRIMER_SITE_URL` to the production origin when using another domain.
-
-[The GitLab pipeline](.gitlab-ci.yml) runs on branch pushes, merge requests, and **Build > Pipelines > New pipeline**. It installs lockfile dependencies with Node 24 from `mise.toml`, checks token freshness and Node/Python adapters, and builds the site. On the default branch, the `pages` job publishes `site/` directly with `pages.publish` to GitLab Pages at `https://hyugin.gitlab.io/primer/`.
-
-Enable the `macos` shell runner for this project. In **Deploy > Pages**, turn off **Use unique domain** so the deployment uses the configured `/primer/` project path. A local build does not publish the site.
-
-See the [deployment setup](docs/deployment.md).
+[GitLab CI](.gitlab-ci.yml) continues to validate branch pushes and merge requests using the `macos` runner, Node 24, and Python 3.12. Its Pages publishing job and the Pages-specific build script have been removed. See [deployment setup](docs/deployment.md) for the Vercel project, Git connection, preview deployments, and retiring the former host.
 
 ## Edit documentation
 
@@ -148,7 +147,7 @@ The Python adapter lives in `src/primer.py` and reads the adjacent `dist/` direc
 ```sh
 npm run verify
 python3 -m unittest discover -s tests -p 'test_*.py'
-npm run pages
+npm run site:build
 ```
 
 Core checks cover generated output freshness, aliases, contrast, terminal color modes, Unicode widths, and narrow layouts. The static site build also produces Pagefind search. Review desktop/mobile, both themes, token search and copy, site search, and the real terminal demo when changing visual foundations.
@@ -181,7 +180,7 @@ The package is private at version 0.1.0. Before publishing a package, choose its
 | Site cannot start | Check Node 22.12+ and run `npm ci`. |
 | Port is occupied | Use `PORT=4322 npm run dev`; open the printed URL. |
 | Search unavailable in dev | Build and run the production preview. |
-| Pages preview is missing assets | Set `PRIMER_SITE_BASE=/primer/` for both build and preview. |
+| A hosted study is missing | Register it in `prototypes/collections/`, rebuild, and redeploy. |
 | Token changes fail checks | Fix invalid aliases or contrast, then rebuild. |
 | Generated files are stale | Run `npm run build` and commit the outputs. |
 | A guide edit disappears | Edit canonical `docs/*.md`, not generated guide copies. |

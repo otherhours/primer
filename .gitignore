@@ -8,6 +8,7 @@ __pycache__/
 *.pyc
 work/
 site/
+.vercel/
 
 catalog/.astro/
 catalog/public/

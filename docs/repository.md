@@ -1,0 +1,46 @@
+# Find your way around Primer
+
+Start with the **Prototypes & mockups** link on the site, or open the repository's `index.html` directly. The same library works offline and under `/studies/` on the hosted site. Search by project, idea, tag, or source path. Every entry identifies the file to edit.
+
+## Where work lives
+
+| Area | Purpose | Start here |
+| --- | --- | --- |
+| `prototypes/` | Interactive product explorations and layout studies | `prototypes/README.md` is the generated project inventory |
+| `prototypes/collections/` | Library entries grouped by project | Add a study to its project's collection |
+| `output/imagegen/` | Visual concept mockups and generation notes | Registered images appear in the library's Mockups filter |
+| `assets/brand/explorations/` | Preserved identity directions | Registered comparison images appear alongside product studies |
+| `packages/brand/` | Shared brand masters, generators, and downloadable assets | `packages/brand/README.md` |
+| `tokens/`, `styles/`, `src/` | Primer's exported foundations and terminal adapters | `tokens/source.json`, `styles/type.css`, `src/terminal.mjs`, `src/primer.py` |
+| `docs/` | Canonical guides | Edit these Markdown files |
+| `catalog/src/` | Astro documentation shell and visual specimens | `components/`, `content/docs/`, and `styles/` |
+| `scripts/` | Token, prototype, documentation, and integration tooling | The commands below are the supported entrypoints |
+| `tests/` | Foundation, adapter, and prototype behavior checks | `npm run verify` |
+| `product-inspection/` | Product review reports and work orders | Evidence about prototypes, separate from their implementation |
+| `skills/` | Design workflows and their upstream references | `skills/primer-design/SKILL.md` |
+
+## Authored source and generated files
+
+| Edit | Rebuilds |
+| --- | --- |
+| `tokens/source.json` | `dist/` via `npm run build` |
+| `prototypes/collections/*.mjs` and `prototypes/studies.mjs` | `prototypes/catalog.js` and `prototypes/README.md` via `npm run prototypes` |
+| `prototypes/_templates/` | Workshop, concept, commitments, and workbench HTML via `npm run prototypes` |
+| `docs/*.md` | Ignored `catalog/src/content/docs/guides/` via the site build |
+| Repository library and registered study assets | Ignored `catalog/public/studies/` and `site/studies/` via the site build |
+
+The Duet folder contains a preserved standalone build; its original application source is not in this repository. Its inventory entry identifies that distinction. Existing prototype paths remain stable so saved bookmarks, relative assets, and local-file behavior continue to work.
+
+## Everyday commands
+
+| Command | Use |
+| --- | --- |
+| `npm run dev` | Run the docs and library locally; sync source changes |
+| `npm run prototypes` | Refresh the offline library and project inventory |
+| `npm run prototypes:watch` | Rebuild reusable HTML while prototyping offline |
+| `npm run site:build` | Build the complete docs and library site into `site/` |
+| `npm run site:preview` | Serve the production build locally |
+| `npm run site:deploy` | Build, verify, and publish static files through the local Vercel CLI |
+| `npm run verify` | Check generated token output and run Node tests |
+
+Primer continues to own tokens, typography, and terminal adapters. Prototype components and layouts remain application-owned. See [prototype authoring](prototypes.md), [contributing](contributing.md), and [deployment](deployment.md).

@@ -19,6 +19,7 @@ const base = import.meta.env.BASE_URL;
   <div class="palette-strip primer-palette-copy" aria-label="Primer sand and brown palette">{['palette.sand.950','palette.sand.800','palette.sand.500','palette.sand.300','palette.sand.100','palette.brown.600','palette.brown.300'].map(key=><span style={`background:${themes.dark[key]}`} title={key}></span>)}</div>
   <div class="palette-strip candidate-palette-strip" aria-label="Selected candidate palette preview">{['canvas','raised','border','muted','text','accent-fill','accent'].map(role => <span style={`background:var(--primer-color-${role})`} title={`Palette preview: ${role}`}></span>)}</div>
   <div class="route-list">
+    <a href={`${base}studies/`}><span>Browse prototypes & mockups</span><span>Projects, layouts & visual explorations ↗</span></a>
     <a href={`${base}tokens/explorer/`}><span>01 / Explore the tokens</span><span>Names, aliases, values & CSS ↗</span></a>
     <a href={`${base}guides/web/`}><span>02 / Build for the web</span><span>Custom properties & type rules ↗</span></a>
     <a href={`${base}guides/terminal/`}><span>03 / Bring it to the terminal</span><span>Semantic roles & cell spacing ↗</span></a>

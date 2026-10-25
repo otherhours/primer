@@ -4,10 +4,10 @@ import {readFile, readdir, stat} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import vm from 'node:vm';
-import {catalogPath, catalogSource} from '../scripts/prototypes.mjs';
+import {catalogPath, catalogSource, inventoryPath, inventorySource} from '../scripts/prototypes.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const {studies} = await import('../prototypes/studies.mjs');
+const {studies, questions, collections} = await import('../prototypes/studies.mjs');
 
 async function htmlFiles(directory) {
   const entries = await readdir(path.join(root, directory), {withFileTypes: true});
@@ -78,6 +78,7 @@ test('all library pages and their local resources resolve from file URLs', async
 
 test('browser catalog matches the study registry', async () => {
   assert.equal(await readFile(catalogPath, 'utf8'), catalogSource());
+  assert.equal(await readFile(inventoryPath, 'utf8'), inventorySource(), 'Rebuild the project index with npm run prototypes');
   const shell = await readFile(path.join(root, 'index.html'), 'utf8');
   for (const resource of ['dist/tokens.css', 'styles/type.css', 'prototypes/library.css', 'prototypes/catalog.js', 'prototypes/library.js']) {
     assert.ok(shell.includes(`"${resource}"`), `Missing shell resource: ${resource}`);
@@ -85,9 +86,29 @@ test('browser catalog matches the study registry', async () => {
   }
 });
 
-test('every study carries review and lifecycle context', () => {
+test('every study carries discoverable project, source, type, and review context', async () => {
+  assert.equal(new Set(collections.map(collection => collection.project)).size, collections.length, 'Keep one collection module per project');
   for (const study of studies) {
     assert.ok(study.question && study.stage && study.lifecycle, `Missing review context: ${study.id}`);
     assert.ok(['active', 'reference', 'archived'].includes(study.lifecycle), `Invalid lifecycle: ${study.id}`);
+    assert.ok(['prototype', 'mockup', 'reference'].includes(study.kind), `Invalid kind: ${study.id}`);
+    assert.ok(collections.some(collection => collection.project === study.project), `Unknown project: ${study.id}`);
+    assert.ok(study.tags.length > 0 && study.tags.every(tag => typeof tag === 'string' && tag.trim()), `Missing search tags: ${study.id}`);
+    assert.equal(new Set(study.tags).size, study.tags.length, `Duplicate tags: ${study.id}`);
+    assert.ok(study.source && !path.isAbsolute(study.source) && !study.source.split('/').includes('..'), `Invalid source path: ${study.id}`);
+    const source = await stat(path.join(root, study.source));
+    assert.ok(source.isFile() || source.isDirectory(), `Missing editable source: ${study.id}`);
+    assert.ok(questions[study.group].try && questions[study.group].limit, `Incomplete review guide: ${study.id}`);
+  }
+});
+
+test('mockups are static images and the retained Duet build is discoverable', () => {
+  assert.ok(studies.some(study => study.id === 'duet' && study.url === 'prototypes/duet/dist/index.html'));
+  assert.ok(studies.some(study => study.kind === 'mockup' && study.project === 'Commonplace'));
+  for (const study of studies.filter(study => study.kind === 'mockup')) {
+    assert.match(study.url, /\.(?:png|jpe?g|webp|svg)$/i, `Mockup should point to its original image: ${study.id}`);
+  }
+  for (const id of ['object-notes-quiet', 'object-notes-daily']) {
+    assert.equal(studies.find(study => study.id === id)?.lifecycle, 'archived', `Preserve retired route: ${id}`);
   }
 });

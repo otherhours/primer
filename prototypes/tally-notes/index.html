@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-tally-theme="light">
+<head>
+  <title>Tally · Notes alongside the work</title>
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../packages/brand/assets/tally/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../workshop/tally.css">
+<script defer src="board.js"></script>
+
+<link rel="stylesheet" href="notes.css"><script defer src="notes.js"></script></head>
+<body class="tally-prototype">
+  <!-- Lucide icon paths, ISC license: prototypes/workshop/tally-icons.LICENSE.txt. -->
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-definitions" aria-hidden="true">
+  <symbol id="tally-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="tally-list" viewBox="0 0 24 24"><path d="M3 6h.01M3 12h.01M3 18h.01M8 6h13M8 12h13M8 18h13"/></symbol>
+  <symbol id="tally-calendar" viewBox="0 0 24 24"><path d="M8 2v4M16 2v4M3 10h18"/><rect x="3" y="4" width="18" height="18" rx="2"/></symbol>
+  <symbol id="tally-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3"/></symbol>
+  <symbol id="tally-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M12 7v5l4 2"/></symbol>
+  <symbol id="tally-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v1M12 20v1M3 12h1M20 12h1m-1.636-6.364-.707.707M6.343 17.657l-.707.707M5.636 5.636l.707.707m11.314 11.314.707.707"/></symbol>
+  <symbol id="tally-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="tally-focus" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="tally-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="tally-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="tally-chevron" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="tally-columns" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M15 3v18"/></symbol>
+  <symbol id="tally-square" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/></symbol>
+  <symbol id="tally-sort" viewBox="0 0 24 24"><path d="M8 3v18m-4-4 4 4 4-4M16 21V3m-4 4 4-4 4 4"/></symbol>
+</svg>
+
+  <nav class="tally-rail" aria-label="Main">
+  <a class="tally-brand" href="../../index.html" aria-label="Prototype library"><img class="brand-light" src="../../packages/brand/assets/tally/mark.svg" alt="Tally"><img class="brand-dark" src="../workshop/tally-mark-dark.png" alt="Tally"></a>
+  <button class="rail-button selected" type="button" aria-label="Board" title="Board" data-board-view="board" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#tally-grid"/></svg></button>
+  <button class="rail-button" type="button" aria-label="Tasks" title="Tasks" disabled><svg class="icon" aria-hidden="true"><use href="#tally-list"/></svg></button>
+  <button class="rail-button" type="button" aria-label="Calendar" title="Calendar" data-calendar-toggle aria-expanded="true"><svg class="icon" aria-hidden="true"><use href="#tally-calendar"/></svg></button>
+  <button class="rail-button" type="button" aria-label="Analytics" title="Analytics" disabled><svg class="icon" aria-hidden="true"><use href="#tally-chart"/></svg></button>
+  <button class="rail-button" type="button" aria-label="History" title="History" disabled><svg class="icon" aria-hidden="true"><use href="#tally-history"/></svg></button>
+  <hr>
+  <button class="rail-button" type="button" aria-label="Daily planning" title="Daily planning" disabled><svg class="icon" aria-hidden="true"><use href="#tally-sun"/></svg></button>
+  <button class="rail-button" type="button" aria-label="Daily shutdown" title="Daily shutdown" disabled><svg class="icon" aria-hidden="true"><use href="#tally-moon"/></svg></button>
+  <button class="rail-button" type="button" aria-label="Focus" title="Focus" disabled><svg class="icon" aria-hidden="true"><use href="#tally-focus"/></svg></button>
+  <button class="rail-button theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme" data-tally-theme><svg class="icon" aria-hidden="true"><use href="#tally-moon"/></svg></button>
+</nav>
+
+  <div class="tally-app">
+    <div class="tally-demo-bar">
+  <span>Tally + Notes · Separate concept · Local changes only</span>
+  <div class="demo-tools">
+    <label>Example <select data-example><option value="empty">Empty day</option><option value="populated">With tasks</option></select></label>
+    <a href="../../index.html#tally-notes">Library</a>
+    <button type="button" data-tally-reset>Reset demo</button>
+  </div>
+</div>
+<header class="tally-header">
+  <span class="header-spacer"></span>
+  <span class="workspace-label"># All channels</span><button class="notes-header-button" data-open-notes="daily">Daily note</button><button class="notes-header-button" data-open-notes="library">Notes & references</button>
+  <label class="tally-search"><svg class="icon" aria-hidden="true"><use href="#tally-search"/></svg><input type="search" placeholder="Search" aria-label="Search tasks"><kbd>⌘ K</kbd></label>
+  <span class="avatar" aria-label="Demo workspace">DW</span>
+</header>
+
+    <main class="tally-workspace">
+      <div class="tally-planner">
+        <div class="tally-board-toolbar">
+  <div class="date-navigation">
+    <button class="icon-button" type="button" aria-label="Previous day" data-step="-1"><svg class="icon" aria-hidden="true"><use href="#tally-chevron"/></svg></button>
+    <button class="today-button" type="button" data-today><svg class="icon" aria-hidden="true"><use href="#tally-calendar"/></svg><span data-date-label>Today</span></button>
+    <button class="icon-button" type="button" aria-label="Next day" data-step="1"><svg class="icon flip" aria-hidden="true"><use href="#tally-chevron"/></svg></button>
+  </div>
+  <div class="board-options">
+    <div class="view-switch" role="group" aria-label="View">
+      <button type="button" data-board-view="day" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#tally-square"/></svg>Today</button>
+      <button type="button" data-board-view="board" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#tally-columns"/></svg>Board</button>
+    </div>
+    <span class="workspace-label"># All</span>
+    <label class="sort-label"><svg class="icon" aria-hidden="true"><use href="#tally-sort"/></svg><select aria-label="Sort tasks"><option value="manual">Manual</option><option value="title">Title</option></select></label>
+  </div>
+</div>
+
+        <div class="tally-days" data-days tabindex="0" aria-label="Day columns, scroll to explore"></div>
+      </div>
+      <!-- Replace this include with inline HTML to experiment on the calendar. -->
+      <aside class="tally-calendar" aria-label="Board calendar">
+  <header><div><span class="calendar-weekday" data-calendar-weekday>SUN</span><h2 data-calendar-date>Oct 11</h2></div><button class="icon-button" type="button" aria-label="Minimize calendar" data-calendar-toggle aria-expanded="true"><svg class="icon flip" aria-hidden="true"><use href="#tally-chevron"/></svg></button></header>
+  <p class="calendar-note">October 11 · Illustrative calendar</p>
+  <div class="calendar-hours" tabindex="0" aria-label="Hourly calendar, scroll to explore">
+    <ol data-calendar-hours></ol>
+  </div>
+</aside>
+
+  <aside class="notes-drawer" aria-label="Notes alongside your plan" hidden><header><div><small>ALONGSIDE YOUR WORK</small><h2 data-notes-title>Daily note</h2></div><button data-close-notes aria-label="Close notes">×</button></header><div class="notes-tabs"><button data-open-notes="daily">Daily note</button><button data-open-notes="task">Task notes</button><button data-open-notes="library">References</button></div><div class="notes-content"></div><footer><span data-note-status>Private · Saved on this device</span><button data-open-notes="library">All notes ↗</button></footer></aside>
+    </main>
+  </div>
+  <template id="tally-day-template"><section class="tally-day">
+  <header class="tally-day-heading"><h2><span data-day-name>Today</span><span data-open-count class="open-count" hidden></span></h2><p data-day-date>October 11</p></header>
+  <div class="day-meter-space" aria-hidden="true"></div>
+  <button class="tally-add-task" type="button" data-add-task><svg class="icon" aria-hidden="true"><use href="#tally-plus"/></svg><span data-add-label>Add task</span></button>
+<form class="tally-add-form" hidden>
+  <label><span class="sr-only">Task title</span><input name="title" placeholder="What would you like to do?" required autocomplete="off" maxlength="240"></label>
+  <div><button type="submit">Add task</button><button type="button" data-cancel-add>Cancel</button></div>
+</form>
+
+  <ul class="tally-task-list" aria-label="Open tasks"></ul>
+  <details class="tally-completed" hidden><summary>Completed (<span data-completed-count>0</span>)</summary><ul class="tally-completed-list" aria-label="Completed tasks"></ul></details>
+</section>
+</template>
+  <template id="tally-task-template"><li class="tally-task-card">
+  <div class="task-card-main">
+    <label class="task-check"><input type="checkbox" data-complete><span class="sr-only" data-complete-label>Complete task</span></label>
+    <span class="task-title"><span data-task-title>Plan the product launch</span><span class="task-session-split" data-session-split hidden></span></span>
+    <span class="task-effort" data-estimate aria-label="Estimated effort">about 1 hour</span>
+  </div>
+  <div class="task-card-meta"><span data-session>9:00 am</span></div>
+  <ul class="tally-subtasks" hidden></ul>
+</li>
+</template>
+  <p class="sr-only" role="status" data-tally-status></p>
+</body>
+</html>

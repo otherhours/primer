@@ -1,26 +1,44 @@
-# Prototype review library
+# Prototypes and mockups
 
-The repository includes a small static shell for browsing standalone HTML prototypes. Open `index.html`, browse or filter the studies, and use the review guide for the design question, suggested actions, and limitations.
+Open the repository's `index.html` to browse prototypes, mockups, and references in one library. Search by name, idea, source path, or tag; use the project and type filters to narrow the work. The generated `prototypes/README.md` project index lists every registered study and its editable source so the work is also easy to find in an editor.
 
-The shell embeds each demo without changing its application code. It has no runtime dependencies and does not turn prototypes into exported Primer components.
+The library includes Notami, Commonplace, Tally, Daybook, Duet, and Primer visual studies. Interactive HTML prototypes and static image mockups are labeled separately. The shell previews the original files without changing application code. It has no runtime dependencies and does not turn prototypes into exported Primer components.
+
+## Find the source
+
+| Location | Maintain here |
+| --- | --- |
+| `prototypes/collections/<project>.mjs` | Names, projects, types, tags, review context, and source locations |
+| `prototypes/studies.mjs` | Collection imports and the normalized metadata contract |
+| `prototypes/<project>/` | Application-owned HTML, CSS, JavaScript, and local assets |
+| `prototypes/_templates/` | Shared Tally markup and authored page templates |
+| `output/imagegen/` | Original UI concept images and prompts |
+| `assets/brand/` | Brand artwork, identity studies, and export packages |
+| `product-inspection/` | Review reports, captured evidence, and work orders |
+
+The generated `prototypes/catalog.js` drives the browser; `prototypes/README.md` is the matching editor index. Edit the collection modules, then rebuild both. Keep original app and asset paths stable: existing bookmarks, relative links, and browser demo storage depend on them. The retained Duet files are a standalone build in `prototypes/duet/dist/`; an upstream project source is not included.
 
 ## Review a study
 
-Use the narrow-view control to inspect a phone-sized viewport. Exploration, Original, Reference, and Visual study describe the material; none indicates approval. Rounds in layout notes indicate chronology.
+Use the narrow-view control to inspect a phone-sized viewport. Exploration, Mockup, Reference, and Archived describe the material; none indicates approval. Rounds in layout notes indicate chronology. A static mockup shows the original image; its pictured controls are not interactive.
 
 Use the demo’s own Reset demo control to restore its saved tasks. Some alternatives share browser storage; reload a preview after editing tasks in another alternative. Open alternatives in separate browser tabs when comparing.
 
 ## Run and share
 
-Run `npm run prototypes` after changing the study registry or HTML templates. This rebuilds the template workshop pages and refreshes the committed browser catalog, then prints the local path to `index.html`. `npm run prototypes:build` is an equivalent command for CI and deployment workflows.
+Run `npm run prototypes` after changing a collection or HTML template. This rebuilds the template workshop pages and refreshes the committed browser catalog and project index, then prints the local path to `index.html`. `npm run prototypes:build` is an equivalent command for CI and deployment workflows.
 
-The shell and prototypes use relative paths, so they work when opened from the filesystem or hosted with the repository assets under a subdirectory. Study bookmarks use stable hashes such as `#sunsama-agenda`.
+The shell and prototypes use relative paths, so they work when opened from the filesystem or hosted with the repository assets under a subdirectory. Study bookmarks use stable hashes such as `#reading-room`, `#duet`, and `#board-agenda-ribbon`.
 
-## Add an HTML page
+## Add a prototype or mockup
 
-Keep authored HTML, CSS, and JavaScript in `prototypes/`. Register the page in `prototypes/studies.mjs` with a stable ID, name, family, note, and relative URL. Query strings can select alternatives within the same HTML page. Add review context to `questions` when introducing a family.
+Keep authored HTML, CSS, and JavaScript in `prototypes/`. Add the study to the matching module in `prototypes/collections/`; create a module and import it from `prototypes/studies.mjs` when adding a project. Each collection supplies its project name, default source location, default tags, studies, and group-level review questions.
 
-`scripts/prototypes.mjs` serializes the registry to `prototypes/catalog.js` for the browser shell. Edit the registry rather than the generated catalog. Primer still owns foundations, while the shell and demos own their components and layouts.
+Give each study a stable `id`, `name`, `group`, `note`, and repository-relative `url`. Set `kind` to `prototype`, `mockup`, or `reference`; prototypes are active by default, while mockups and references default to the reference lifecycle. Override `source` and add `tags` when the collection defaults are too broad. An explicit `lifecycle: 'archived'` preserves a route outside the default view. Query strings can select alternatives within the same HTML page. Add review context to `questions` for a new group.
+
+For example, a static mockup can use `url: 'output/imagegen/my-project/concept.png'`, `kind: 'mockup'`, and a source path pointing to its image or prompts. Treat generated images and captured screenshots as static references, not evidence that the pictured interaction exists.
+
+`scripts/prototypes.mjs` serializes the normalized registry to `prototypes/catalog.js` and generates `prototypes/README.md`. Edit the collection rather than either generated file. Primer still owns foundations, while the shell and demos own their components and layouts.
 
 Run `npm run verify`, `npm run prototypes:build`, and `npm run docs:build` after changing the integration. Check search, filters, notes, selection, preview resizing, full-page links, and demo interactions in a browser.
 
@@ -53,7 +71,7 @@ This deliberately small include mechanism has no parameters, loops, or expressio
 1. Copy a page template in `prototypes/_templates/pages/` to create a variation. Keep includes for the pieces you consider settled.
 2. Edit the experimental section as ordinary HTML. Keep CSS for the variation scoped to a dedicated class or the page's `data-variation` attribute.
 3. Run `npm run prototypes:watch` to rebuild templates when they change. Open `prototypes/workshop/tally-board.html` and refresh after edits. CSS and JavaScript edits need only a refresh. Restart the watcher after changing the registry or build scripts.
-4. Add a study entry and review context in `prototypes/studies.mjs` for each new page, then run `npm run prototypes:build` to update the catalog.
+4. Add a study entry and review context in `prototypes/collections/<project>.mjs` for each new page, then run `npm run prototypes:build` to update the catalog and project index.
 5. When a section settles, move its markup to a named file in `pieces/` and replace the inline section with an include. Changes to that piece now reach every page using it. Keep the earlier baseline if the comparison remains useful; version a piece separately when a historical baseline must stay frozen.
 
 Use `npm run prototypes:build` followed by `npm run verify` before committing, and `npm run docs:build` for guide changes. Existing standalone prototypes remain authored directly; adopt includes only when they help the current question.

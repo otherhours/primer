@@ -1,56 +1,79 @@
 <!doctype html>
-<html lang="en" data-primer-theme="light">
+<html lang="en" data-primer-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browse Primer and Tally prototypes, references, and visual studies.">
-  <title>Primer · Prototype library</title>
+  <meta name="description" content="Find prototypes, mockups, and visual references by project, with previews and source locations.">
+  <title>Primer · Study library</title>
   <link rel="stylesheet" href="dist/tokens.css">
   <link rel="stylesheet" href="styles/type.css">
   <link rel="stylesheet" href="prototypes/library.css">
 </head>
 <body class="primer">
-  <a class="skip-link" href="#preview-title">Skip to preview</a>
+  <a class="skip-link" id="skip-preview" href="#preview-title">Skip to preview</a>
   <noscript>
-    <p class="noscript">Enable JavaScript to use the library, or open the <a href="prototypes/index.html">prototype index</a>.</p>
+    <p class="noscript">Enable JavaScript to browse previews, or use the <a href="prototypes/README.md">project and source index</a>.</p>
   </noscript>
   <div class="shell" id="shell" hidden>
-    <aside class="library" aria-label="Prototype library">
+    <aside class="library" aria-label="Study library">
       <header class="library-intro">
         <div class="brand">
           <img src="assets/brand/primer-mark.svg" alt="">
           <span>Primer <span class="primer-muted">/ Studies</span></span>
         </div>
-        <p class="primer-small primer-muted">Working explorations, preserved decisions, and visual references.</p>
+        <p class="primer-small primer-muted intro-note">Prototypes, mockups, and references. Find the work and its source.</p>
+        <nav class="library-actions" aria-label="Library controls">
+          <button class="action browse-toggle" type="button" id="browse" aria-controls="browse-panel" aria-expanded="true">Browse studies</button>
+          <a class="action" id="docs" href="#" hidden>Primer docs ↗</a>
+          <button class="action" type="button" id="theme">Light theme</button>
+        </nav>
       </header>
-      <div class="filters">
-        <label>
-          <span>Find a prototype</span>
-          <input type="search" id="search" placeholder="Search name or idea…">
-        </label>
-        <label>
-          <span>Collection</span>
-          <select id="collection"><option value="">All collections</option></select>
-        </label>
-        <label>
-          <span>Lifecycle</span>
-          <select id="lifecycle">
-            <option value="current">Current and reference</option>
-            <option value="active">Active explorations</option>
-            <option value="reference">References</option>
-            <option value="archived">Archive</option>
-            <option value="">Everything</option>
-          </select>
-        </label>
-        <p class="primer-small primer-muted" id="result-count" role="status" aria-live="polite"></p>
+      <div class="library-body" id="browse-panel">
+        <div class="filters">
+          <label class="search-filter">
+            <span>Find anything</span>
+            <input type="search" id="search" placeholder="Name, idea, tag, or source…" autocomplete="off">
+          </label>
+          <label>
+            <span>Project</span>
+            <select id="project"><option value="">All projects</option></select>
+          </label>
+          <label>
+            <span>Type</span>
+            <select id="kind">
+              <option value="">All types</option>
+              <option value="prototype">Prototypes</option>
+              <option value="mockup">Mockups</option>
+              <option value="reference">References</option>
+            </select>
+          </label>
+          <label>
+            <span>Collection</span>
+            <select id="collection"><option value="">All collections</option></select>
+          </label>
+          <label>
+            <span>Lifecycle</span>
+            <select id="lifecycle">
+              <option value="current">Current and reference</option>
+              <option value="active">Active explorations</option>
+              <option value="reference">References</option>
+              <option value="archived">Archive</option>
+              <option value="">Everything</option>
+            </select>
+          </label>
+          <div class="filter-summary">
+            <p class="primer-small primer-muted" id="result-count" role="status" aria-live="polite"></p>
+            <button class="text-action" type="button" id="clear-filters" hidden>Clear filters</button>
+          </div>
+        </div>
+        <nav class="catalog" id="catalog" aria-label="Studies"></nav>
       </div>
-      <nav class="catalog" id="catalog" aria-label="Studies"></nav>
     </aside>
     <main class="viewer">
       <header class="toolbar">
         <div class="heading">
           <p class="eyebrow primer-small primer-muted" id="preview-collection"></p>
-          <h1 class="primer-title" id="preview-title" tabindex="-1">Choose a prototype</h1>
+          <h1 class="primer-title" id="preview-title" tabindex="-1">Choose a study</h1>
           <p class="primer-small primer-muted" id="preview-note"></p>
         </div>
         <div class="actions">
@@ -59,6 +82,12 @@
           <a class="action action-primary" id="open" target="_blank" rel="noopener">Open full page ↗</a>
         </div>
       </header>
+      <div class="source-row">
+        <label for="source">Source</label>
+        <input id="source" class="primer-mono" readonly spellcheck="false" aria-label="Source location in the repository">
+        <button class="text-action" type="button" id="copy-source">Copy path</button>
+        <span class="sr-only" id="copy-status" role="status" aria-live="polite"></span>
+      </div>
       <details class="review">
         <summary>Review guide</summary>
         <div class="review-content">
@@ -68,7 +97,8 @@
         </div>
       </details>
       <div class="preview" id="preview">
-        <iframe id="frame" title="Selected prototype"></iframe>
+        <iframe id="frame" title="Selected study"></iframe>
+        <img id="mockup" alt="" hidden>
       </div>
     </main>
   </div>

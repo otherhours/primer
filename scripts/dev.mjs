@@ -3,7 +3,7 @@ import {readdir, stat} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 function sync() {
-  for (const script of ['build.mjs','site-assets.mjs']) {
+  for (const script of ['build.mjs','prototypes.mjs','site-assets.mjs']) {
     const result = spawnSync(process.execPath, [`scripts/${script}`], {cwd:root, stdio:'inherit'});
     if (result.status !== 0) return false;
   }
@@ -12,12 +12,15 @@ function sync() {
 if (!sync()) process.exit(1);
 // Poll canonical inputs: avoids consuming OS watcher limits and works on mounted repos.
 async function signature() {
-  const files = ['tokens/source.json','styles/type.css'];
-  for (const dir of ['docs','assets/brand']) {
-    for (const name of await readdir(new URL(`../${dir}/`,import.meta.url))) {
-      if (/\.(md|svg)$/.test(name)) files.push(`${dir}/${name}`);
+  const files = ['tokens/source.json','styles/type.css','index.html'];
+  async function collect(dir) {
+    for (const entry of await readdir(new URL(`../${dir}/`,import.meta.url), {withFileTypes:true})) {
+      const name = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) await collect(name);
+      else if (/\.(md|mjs|html|css|js|svg|png|jpe?g|webp|woff2)$/.test(entry.name)) files.push(name);
     }
   }
+  for (const dir of ['docs','assets/brand','prototypes','packages/brand','output/imagegen']) await collect(dir);
   return Promise.all(files.map(async file => `${file}:${(await stat(new URL(`../${file}`,import.meta.url))).mtimeMs}`)).then(values=>values.join('|'));
 }
 let previous = await signature();
@@ -25,7 +28,7 @@ let checking = false;
 const timer = setInterval(async()=>{
   if (checking) return;
   checking=true;
-  try {const next=await signature(); if(next!==previous){previous=next;sync();}}
+  try {const next=await signature(); if(next!==previous){sync();previous=await signature();}}
   catch(error){console.error(error.message);}
   finally{checking=false;}
 },1000);

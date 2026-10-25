@@ -10,7 +10,6 @@ workflow:
 
 stages:
   - test
-  - deploy
 
 variables:
   npm_config_cache: "$CI_PROJECT_DIR/.npm"
@@ -40,28 +39,6 @@ checks:
   timeout: 20 minutes
   script:
     - mise exec node python -- npm run verify
-    - mise exec node python -- npm run pages
+    - mise exec node python -- npm run site:build
     - mise exec node python -- python3 -m unittest discover -s tests -p 'test_*.py'
     - mise exec node python -- npm run demo:terminal
-
-pages:
-  stage: deploy
-  needs:
-    - checks
-  interruptible: false
-  timeout: 20 minutes
-  rules:
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"'
-    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "web"'
-  variables:
-    PRIMER_SITE_URL: "https://hyugin.gitlab.io"
-    PRIMER_SITE_BASE: "/primer/"
-  script:
-    - mise exec node python -- npm run verify
-    - mise exec node python -- python3 -m unittest discover -s tests -p 'test_*.py'
-    - mise exec node python -- npm run pages
-  pages:
-    publish: site
-  artifacts:
-    paths:
-      - site/
