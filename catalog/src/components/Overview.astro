@@ -20,6 +20,8 @@ const base = import.meta.env.BASE_URL;
   <div class="palette-strip candidate-palette-strip" aria-label="Selected candidate palette preview">{['canvas','raised','border','muted','text','accent-fill','accent'].map(role => <span style={`background:var(--primer-color-${role})`} title={`Palette preview: ${role}`}></span>)}</div>
   <div class="route-list">
     <a href={`${base}studies/`}><span>Browse prototypes & mockups</span><span>Projects, layouts & visual explorations ↗</span></a>
+    <a href="https://hyugin.com/manifestos/tasks/"><span>Read the Task Manifesto</span><span>Capture now. Plan calmly. ↗</span></a>
+    <a href="https://hyugin.com/manifestos/notes/"><span>Read the Notes Manifesto</span><span>A place for thoughts, context & connections ↗</span></a>
     <a href={`${base}tokens/explorer/`}><span>01 / Explore the tokens</span><span>Names, aliases, values & CSS ↗</span></a>
     <a href={`${base}guides/web/`}><span>02 / Build for the web</span><span>Custom properties & type rules ↗</span></a>
     <a href={`${base}guides/terminal/`}><span>03 / Bring it to the terminal</span><span>Semantic roles & cell spacing ↗</span></a>

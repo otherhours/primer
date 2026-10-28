@@ -4,5 +4,10 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run site:build",
   "outputDirectory": "site",
-  "cleanUrls": false
+  "cleanUrls": false,
+  "redirects": [
+    {"source": "/tally-manifesto/", "destination": "https://hyugin.com/manifestos/tasks/", "statusCode": 301},
+    {"source": "/task-manifesto/", "destination": "https://hyugin.com/manifestos/tasks/", "statusCode": 301},
+    {"source": "/notes-manifesto/", "destination": "https://hyugin.com/manifestos/notes/", "statusCode": 301}
+  ]
 }
