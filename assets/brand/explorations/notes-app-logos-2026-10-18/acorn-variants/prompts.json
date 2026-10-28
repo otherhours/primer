@@ -1,0 +1,107 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-10-18",
+  "round": 3,
+  "direction": "Acorn identity",
+  "format": "PNG concept artwork on warm paper",
+  "common_prompt": "Use case: logo-brand.\nAsset type: a standalone original ACORN logo concept for a personal notes and connected-knowledge app.\nInput image 1 is a STYLE REFERENCE ONLY: the user's Tally, Wick and Primer logo family. Borrow the warm, compact, quietly clever character, solid shape weight and evergreen/apricot colors. Do not reproduce any reference subject, word, layout or panel.\nPrimary rule: this must read as a real ACORN at first glance, with a cap, a seed/kernel and a short stalk. The user chose the acorn as the central identity. Render the particular concept below as a new standalone design, not as a grid.\nStyle: exceptionally clean flat vector-like graphic with a memorable, compact silhouette, generous negative space, smooth curves and a few intentional corners. Use only solid evergreen #193F37 and solid apricot #F1BC75 on a perfectly uniform warm paper #F6F3E9 background. Crisp smooth edges. All colored regions are fully flat; no lighting, gradient, shading, grain, texture, embossing, gloss or 3D.\nComposition: one centered mark filling around 65% of a square canvas, generous margin. No text, letters, labels, numbers, color chips, border, badge, mockup, extra objects, decorative sparkle, face or eyes. A professional vector-friendly logo exploration, not a detailed illustration. Every meaningful detail must belong to the cap/kernel/stalk geometry itself.",
+  "concepts": [
+    {
+      "key": "a01-kept-seed",
+      "name": "Kept seed",
+      "idea": "The simplest acorn: a strong shape that lets the seed-of-an-idea metaphor stand on its own.",
+      "prompt": "Design a particularly memorable PURE ACORN with no hidden secondary symbol. A low broad evergreen cup/cap, a short gently bent stalk, and one warm apricot rounded kernel tapering to a tiny soft point. The cap embraces the top fifth of the kernel, with a single graceful edge. A pleasing squat proportion, subtly asymmetric cap and very calm organic shape. Two or three substantial shapes only. The acorn itself is enough: absolutely no interior holes, slots, pen detail, quotation, folds or leaf.",
+      "filename": "a01-kept-seed.png",
+      "source": "/Users/hgo/.codex/generated_images/01a151b8-4817-73c3-b40b-053d223a945b/exec-e70c84ca-7600-4931-a229-21ab153b9bc5.png"
+    },
+    {
+      "key": "a02-oak-gesture",
+      "name": "Oak gesture",
+      "idea": "A slightly leaning acorn with a single oak-leaf gesture for a more organic identity.",
+      "prompt": "A small ACORN leaning gently about 15 degrees, with a firm simple evergreen cap and plump apricot kernel. The stalk sweeps into ONE small stylized oak leaf with just two broad lobes, joined to the cap. Keep the oak leaf tiny relative to the acorn so the whole logo is a compact unified silhouette. Slightly more natural and asymmetric than the pure acorn, with the warm character of a carved woodcut reduced to 3 flat shapes. No hatch pattern on the cap, no veins, no interior pen slit.",
+      "filename": "a02-oak-gesture.png",
+      "source": "/Users/hgo/.codex/generated_images/01a151b8-4817-73c3-b40b-053d223a945b/exec-96a07c60-2bd8-49a9-8965-3d8993ace2bd.png"
+    },
+    {
+      "key": "a03-folio-kernel",
+      "name": "Folio kernel",
+      "idea": "The acorn's two seed halves quietly become facing pages.",
+      "prompt": "A compact ACORN with a low evergreen cap and short bent stalk. Form the apricot kernel from two gently curved seed halves that also read as two facing pages: one narrow paper-colored central crease, and a subtle outward page curl at their upper inner edges just below the cap. The outer contour remains an acorn with rounded shoulders and tapered base. The pages are the kernel itself, never a separate book placed on the acorn. First impression acorn, a little open folio only on second glance. Minimal cuts, no brackets, no spine extending below the acorn.",
+      "filename": "a03-folio-kernel.png",
+      "source": "/Users/hgo/.codex/generated_images/01a151b8-4817-73c3-b40b-053d223a945b/exec-7491ddc4-f12b-481f-956a-d3793bf3a610.png"
+    },
+    {
+      "key": "a04-folded-thought",
+      "name": "Folded thought",
+      "idea": "A small folded corner is part of the kernel's outline.",
+      "prompt": "A crisp slightly angular ACORN whose apricot kernel doubles as a folded note. The kernel remains mostly rounded and seed-shaped, but ONE upper corner just below the low evergreen cap turns inward into a small triangular paper fold. The fold is created by one transparent-paper triangular gap and a single evergreen return edge, structural to the kernel rather than an icon printed on it. Broad evergreen cap, short curved stalk, apricot body with soft pointed bottom. Quiet geometry, one convincing dog-ear fold, only 3 or 4 major shapes. No page lines, pen slit or separate rectangle.",
+      "filename": "a04-folded-thought.png",
+      "source": "/Users/hgo/.codex/generated_images/01a151b8-4817-73c3-b40b-053d223a945b/exec-1a081a55-4386-4943-aca3-42c2587d2520.png"
+    },
+    {
+      "key": "a05-quoted-cap",
+      "name": "Quoted cap",
+      "idea": "The underside of the cap hides a pair of quotation marks.",
+      "prompt": "A plump friendly ACORN with one apricot oval kernel tapering gently at its base. Make the broad evergreen cap hide a pair of quotation marks in its lower edge: two small quote-shaped PAPER-COLORED NOTCHES open directly out of the cap's underside, with the main cap staying one connected dome. These are not eyes and not floating punctuation drawn on a nut: two matching curved seed-scale edge cuts that only reveal the quote motif on second inspection. Short sturdy stalk, confident flat silhouette, no interior details on the kernel and no face-like arrangement.",
+      "filename": "a05-quoted-cap.png",
+      "source": "/Users/hgo/.codex/generated_images/01a151b8-4817-73c3-b40b-053d223a945b/exec-2bbd5706-a118-4961-b71a-60d356f15e10.png",
+      "review_note": "The quote notches currently read a little like eyes."
+    },
+    {
+      "key": "a06-linked-kernel",
+      "name": "Linked kernel",
+      "idea": "Contrasting kernel halves and a flowing seam suggest ideas meeting.",
+      "prompt": "An ACORN whose kernel is formed by two chunky interlocking seed halves, one apricot and one evergreen, joined through a single broad curved paper-colored channel like two linked thoughts. Above them keep a recognizable low evergreen acorn cap and short bent stalk. The link is the structure of the seed, not a chain icon placed inside it. Keep one acorn outline with rounded shoulders and a small bottom point, no open chain ends protruding outside. Avoid infinity symbols, knots, floating rings, separate dots, padlock shapes or circular keyholes.",
+      "filename": "a06-linked-kernel.png",
+      "source": "/Users/hgo/.codex/generated_images/01a151b8-4817-73c3-b40b-053d223a945b/exec-a0b09dff-7f7e-4ac4-ae0c-3c8c1c6be63f.png"
+    },
+    {
+      "key": "a07-writing-seed",
+      "name": "Writing seed",
+      "idea": "A restrained nib shape sits beneath a natural acorn cap.",
+      "prompt": "An ACORN and a fountain-pen nib boiled into one economical symbol. Low natural evergreen cap with a short thick curved stalk. The apricot kernel has a classic nib's broad upper shoulders and gently angled edges tapering to ONE sharp split writing tip. The slit is short and fine but visible at logo size, with one tiny diamond-shaped breather near the upper third and two very short shoulder incisions. The kernel itself IS the nib, no separate pen, no nib icon printed on a nut. Make the acorn rounder and less long than a literal pen nib. Avoid round keyholes, long lock-like slots, decorative engraving, leaf sprout.",
+      "filename": "a07-writing-seed.png",
+      "source": "/Users/hgo/.codex/generated_images/01a151b8-4817-73c3-b40b-053d223a945b/exec-3bf5b447-8dea-4011-a629-6a78b76700e0.png"
+    },
+    {
+      "key": "a08-growing-seam",
+      "name": "Growing seam",
+      "idea": "The kernel's seam becomes a tiny sprout: a thought taking root.",
+      "prompt": "A warm compact ACORN with a low evergreen cap, short stalk and apricot kernel. A SINGLE graceful paper-colored seam begins at the bottom point of the kernel and grows upward to end in TWO very small leaf-shaped openings near the cap, like a sprout hidden inside the seed. The tiny sprout is formed solely by negative space between the two kernel halves; do not draw a plant over the surface or a tree outside the acorn. Cap stays whole and broad; no hole above the seam, no keyhole, no branching tree illustration. The outer acorn silhouette is bold and highly readable.",
+      "filename": "a08-growing-seam.png",
+      "source": "/Users/hgo/.codex/generated_images/01a151b8-4817-73c3-b40b-053d223a945b/exec-cffa95ca-688c-4025-a42f-d1abee8716be.png"
+    },
+    {
+      "key": "a09-one-stroke",
+      "name": "One stroke",
+      "idea": "An open, flowing stroke turns the acorn into a writing gesture.",
+      "prompt": "A SINGLE-COLOR evergreen ACORN built from one confident broad near-continuous stroke, with a uniform substantial weight and gently rounded ends. The stroke traces the broad cap, short bent stalk and rounded tapering seed, leaving one intentional narrow paper-colored opening at the lower side like a flowing handwritten gesture. The inside is paper colored. Elegant path economy and distinct acorn proportions. This is a sturdy logo, not a fine outline icon: generous stroke weight and only one simple cap-separation line. No apricot fill for this concept. No pen illustration, no circles at stroke ends, no letterforms.",
+      "filename": "a09-one-stroke.png",
+      "source": "/Users/hgo/.codex/generated_images/01a151b8-4817-73c3-b40b-053d223a945b/exec-a48ba29c-8e85-40d9-bcf0-06464f4e1d1e.png"
+    },
+    {
+      "key": "a10-carved-acorn",
+      "name": "Carved acorn",
+      "idea": "A bold single-color silhouette with one carved separation between cap and seed.",
+      "prompt": "A SINGLE-COLOR evergreen ACORN with a distinctive solid squat silhouette, short bent stalk and rounded kernel tapering to a blunt point. Create just ONE elegant paper-colored curved cut to distinguish the cap from the kernel, entering from one outer edge and stopping before the other edge so it feels carved into a single solid shape. No interior pictogram or pen detail. Deliberate slightly irregular optical curves like a refined carved maker's mark, but perfectly clean edges and absolutely no distressing. No circle or square around it. No apricot fill. Aim for instant recognizability at small app sizes.",
+      "filename": "a10-carved-acorn.png",
+      "source": "/Users/hgo/.codex/generated_images/01a151b8-4817-73c3-b40b-053d223a945b/exec-9fe2190c-426e-4b54-91ac-b9902b508295.png"
+    },
+    {
+      "key": "a11-gathered-pages",
+      "name": "Gathered pages",
+      "idea": "Three overlapping page edges form the acorn's cap.",
+      "prompt": "A simple upright ACORN with a smooth apricot kernel and short evergreen bent stalk. Build its low broad evergreen cap from THREE overlapping thick gently curved page-like bands, with only two thin paper-colored gaps at their lower edges. The bands are slightly offset like a small stack of notes but collectively form ONE rounded acorn cap silhouette. The acorn must be primary, and gathered pages a quiet detail in the cap. Kernel plain and rounded with small soft tip, no vertical slit, nib, hole, book or separate sheets floating outside. Keep the bands thick enough for a logo, not fine hatching.",
+      "filename": "a11-gathered-pages.png",
+      "source": "/Users/hgo/.codex/generated_images/01a151b8-4817-73c3-b40b-053d223a945b/exec-2aabe8b6-971c-4aee-b031-eb45a649d3a8.png"
+    },
+    {
+      "key": "a12-tucked-seed",
+      "name": "Tucked seed",
+      "idea": "A side-view acorn with a protective cap, using the colors in reverse.",
+      "prompt": "A subtly SIDE-VIEW ACORN, compact and slightly tilted, with colors REVERSED: warm apricot cap and one deep evergreen plump kernel tucked into it. The cap hugs one side of the kernel with an asymmetrical lip like a protective cup; one short apricot curved stalk points back over the cap. The evergreen kernel remains a smooth single seed shape ending in a small soft point. Only 3 flat shapes and one paper-colored crescent gap at the overlap, no interior symbol. Emphasize the sense of keeping a small thought safe through the enveloping cap shape. A recognizable natural acorn, not a bell, person, helmet, mushroom, or letter.",
+      "filename": "a12-tucked-seed.png",
+      "source": "/Users/hgo/.codex/generated_images/01a151b8-4817-73c3-b40b-053d223a945b/exec-3370a20e-033b-45a0-a5f3-3f7b0109d2dc.png"
+    }
+  ]
+}

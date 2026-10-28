@@ -2,7 +2,7 @@
 
 ![Tally, Wick and Primer brand family](preview.png)
 
-Primer uses the selected **printing-block A** logo, traced against the original A’s contours and flattened into evergreen and apricot, with a lighter green facet seam. Its carved braces represent shared CSS/DTCG definitions, with one token inside. Tally’s sun/cloud and Wick’s terminal lantern are copied from their actual repository masters in `src/reference/`. Hyugin’s separate export is an earlier raven study, not the authoritative avatar.
+Primer uses the selected **front-facing printing plate** logo: an apricot square with the original carved braces and center token in evergreen. The original carving is straightened into the plate; the mark has no perspective, side walls, grip notch, or facet seam. Its braces represent shared CSS/DTCG definitions, with one token inside. Tally’s sun/cloud and Wick’s terminal lantern are copied from their actual repository masters in `src/reference/`. Hyugin’s separate export is an earlier raven study, not the authoritative avatar.
 
 Edit `src/printing-block.mjs` for Primer’s mark, then regenerate the assets. Its public product key is `primer`.
 
@@ -74,7 +74,7 @@ Node builds all SVGs and the preview with no runtime dependencies. Sharp is a bu
 
 ## Visual rules
 
-- Preserve Primer’s angled printing face, grip notch, carved braces, and center token and facet seam.
+- Preserve Primer’s front-facing square plate, carved braces, and center token. Keep its flat treatment and original evergreen/apricot colors.
 - Give the printing block at least one brace-stroke width of clear space.
 - Use full marks at 48px or larger; below 48px use the micro mark.
 - Keep square icons square; do not stretch or crop the mark.

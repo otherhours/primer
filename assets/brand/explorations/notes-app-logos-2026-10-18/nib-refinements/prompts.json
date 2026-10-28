@@ -1,0 +1,43 @@
+{
+  "tool": "built-in image_gen",
+  "date": "2026-10-18",
+  "direction": "Acorn and pen nib, reworked from user-selected references",
+  "format": "PNG concept artwork on warm paper",
+  "common_prompt": "Use case: logo-brand.\nAsset: refined original ACORN / FOUNTAIN-PEN NIB logo for a personal notes app.\nBoth inputs are VISUAL REFERENCES selected by the user. Rework this specific type of mark, keeping its warm evergreen and apricot character, compact acorn cap, and pointed nib-like seed. The user wants a simple logo, with the two ideas fused into one object.\nThe important improvement: the small nib breather opening MUST CONNECT DIRECTLY to the slit and the slit MUST OPEN OUT AT THE EXACT BOTTOM TIP. It is ONE CONTINUOUS PAPER-COLORED NEGATIVE-SPACE CUT through the apricot body. No floating diamond, detached dot, short disconnected line, or icon printed on the kernel. Outer body geometry must help it read as a nib: broad upper shoulders and a steady taper to one precise split writing point.\nUse exactly two flat solid artwork colors: evergreen #193F37 cap/stalk, apricot #F1BC75 nib/kernel. Perfectly uniform warm paper #F6F3E9 background, including inside every cutout. No texture, gradients, shading, paper grain, shadows, gloss or rough edges. Smooth crisp vector-like shapes.\nOne centered logo with generous margin, square canvas. No text, labels, board, extra marks, mockup, outlines, engraving, ornamental wings, books, pages, graphite patch, pencil wood facets, quotation marks, key, padlock, separate pen or sparkle.\nKeep the design economical: one cap/stalk shape, one kernel/nib shape divided only by the connected breather-and-slit cut. Tiny optical refinements to the shoulder contour are enough; do not add decorative nib incisions.",
+  "references": [
+    {
+      "source": "/var/folders/ng/njytfz0x5t3brk994wr8xsnc0000gq/T/codex-clipboard-58a485c6-a6be-4934-b9d7-d3b45bc2e487.png",
+      "filename": "references/selected-01.png"
+    },
+    {
+      "source": "/var/folders/ng/njytfz0x5t3brk994wr8xsnc0000gq/T/codex-clipboard-60ee0a0b-8f7c-489f-a5e8-1726c9782c1e.png",
+      "filename": "references/selected-02.png"
+    }
+  ],
+  "concepts": [
+    {
+      "key": "n01-connected-diamond",
+      "name": "Connected diamond",
+      "idea": "A small diamond vent flows directly into a slit that opens at the writing point.",
+      "prompt": "Use the second reference's compact no-leaf cap and nib-shaped apricot body as the main starting point. Refine the cap into a slightly lower smooth dome with a short curled stalk. Smooth away the abrupt little shoulder nicks: make each shoulder one clean slightly angular transition into a tapering side. Use a SMALL DIAMOND BREATHER near the upper third of the body, about 8% of body width, with its bottom point flowing continuously into a thin vertical paper-colored slit, about 2% of body width. The slit stays precisely centered and exits between two sharply defined tines at the bottom. Body should still have acorn volume in its upper half. Keep the cap-to-body clearance narrow and even. The diamond is cut out to the PAPER background, never drawn in green.",
+      "filename": "n01-connected-diamond.png",
+      "source": "/Users/hgo/.codex/generated_images/01a151b8-4817-73c3-b40b-053d223a945b/exec-45863653-b94f-4f9b-b46c-e8abf415746c.png"
+    },
+    {
+      "key": "n02-classic-breather",
+      "name": "Classic breather",
+      "idea": "A restrained round vent and a sharper nib outline make the writing tool more explicit.",
+      "prompt": "Rework the first reference's circular-vent idea into a convincing classic nib while preserving the acorn. Use a VERY SMALL ROUND BREATHER, about 6% of kernel width, positioned HIGH just below the shoulders, directly connected to a slender centered slit running all the way through the bottom tip. The hole should be much smaller and higher than in the first input. The body has subtle nib shoulders and two nearly straight tapering lower sides, so the breather reads as pen construction rather than a keyhole on a round nut. Keep a low evergreen acorn cap with a short softly bent stalk, no leaf. Apricot kernel broad at the top, substantial and not elongated. No extra engraved lines. The whole logo should feel warm and simple at small sizes.",
+      "filename": "n02-classic-breather.png",
+      "source": "/Users/hgo/.codex/generated_images/01a151b8-4817-73c3-b40b-053d223a945b/exec-becaaada-4cf9-46b4-9e66-19788372c7c7.png"
+    },
+    {
+      "key": "n03-leaf-stem-nib",
+      "name": "Leaf stem",
+      "idea": "The original leaf-shaped stalk returns above a cleaner connected nib cut.",
+      "prompt": "Preserve the first reference's lively leaf-shaped stalk as the distinctive personality, but shorten it by about one third and merge it into the acorn cap as one smooth compact evergreen silhouette. Refine the apricot kernel below into a plump acorn-shaped fountain-pen nib with broad rounded shoulders and two cleaner angled lower edges. Use a very small vertically elongated LOZENGE / DIAMOND breather near the upper third of the kernel; the lozenge's bottom point must join a thin paper-colored slit with no interruption, and the slit must exit cleanly at the writing tip. This is the most organic acorn-forward version, with the vent/slit as its ONLY internal detail. Cap touches the kernel cleanly at its shoulders, no decorative pale cap stripe, no other linework. The two nib tines at the bottom are precise and symmetric.",
+      "filename": "n03-leaf-stem-nib.png",
+      "source": "/Users/hgo/.codex/generated_images/01a151b8-4817-73c3-b40b-053d223a945b/exec-48d00de8-b7fc-4501-b212-34aa5f660318.png"
+    }
+  ]
+}

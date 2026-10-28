@@ -1,0 +1,25 @@
+{
+  "tool": "built-in image_gen",
+  "status": "Concept explorations; raster artwork for review before vector refinement.",
+  "date": "2026-10-18",
+  "reference": "packages/brand/preview.png",
+  "common_prompt": "Use case: logo-brand.\nAsset type: original symbol-only logo exploration for a personal notes and connected-knowledge app.\nReference image: /Users/hgo/repos/primer/packages/brand/preview.png is a STYLE REFERENCE ONLY, showing the user's existing Tally sun/cloud, Wick terminal lantern, and Primer printing plate. Do not reproduce those subjects, words, or the presentation sheet.\nBrand character: warm, intelligent, tactile, compact and quietly clever. A familiar physical object with an app-related idea fused into its geometry or hidden in its negative space. The user's raven has a key as its eye; their lantern embeds a terminal chevron. Seek that level of economical double meaning.\nStyle/medium: refined flat vector-like logo artwork, 2 solid colors, confident thick shapes, gently softened handmade geometry, optical balance. Restrained evergreen #193F37 and warm apricot #F1BC75. Pale gaps must be real transparent negative space. Strong standalone silhouette suitable for later SVG redrawing and small app sizes. No gradients, shadows, lighting, texture, hairlines, 3D, outlined badge, decorative stars, generic AI sparkle, or mockup.\nComposition: exactly ONE centered finished logo symbol on a genuinely transparent square canvas, filling about 65 percent of the canvas with generous clear margin. No text, letters, numbers, wordmark, caption, labels, border, color chips, or extra variants.\n",
+  "concepts": [
+    {
+      "key": "01-linked-folio",
+      "prompt": "Primary request: a compact open book whose facing page shapes secretly form a pair of square backlink brackets, [[ ]], through the cuts and folds at the book's inner edges. First read is a welcoming physical book; second read is linked notes. The bracket meaning must be part of the pages themselves, never symbols printed on a book. Evergreen outer cover/page silhouette with two simple apricot page planes, a generous transparent center gutter, and squared inner returns that reveal the link-bracket rhythm. Simplify ruthlessly; a single coherent emblem, 5 or fewer substantial shapes. Avoid ruled text lines, calendar, sun, and tiny page details."
+    },
+    {
+      "key": "02-linked-inkwell",
+      "prompt": "Primary request: a small old-fashioned inkwell, distilled to its broad shoulder, short neck and rounded base. The ink reservoir is cleverly shaped as two chunky interlocking links: one evergreen form and one apricot form, meeting through a single clean diagonal transparent channel. First read is an inkwell for capturing thoughts; second read is a connection between notes. Make the links STRUCTURAL to the bottle's body rather than placing a chain icon on its surface. Neck and shoulder must keep the whole thing unmistakably an inkwell. A balanced stout silhouette, 4 or fewer substantial shapes, no feather or separate pen, no stopper floating above, no decorative dots."
+    },
+    {
+      "key": "03-common-thread",
+      "prompt": "Primary request: one broad ribbon bookmark folded back through itself to become a compact interlocking link. The outer silhouette must retain the recognizable bookmark's single V-notched tail, while one generous transparent aperture and one over-under fold reveal the hidden connection. The idea is keeping a thought AND linking it to another. Evergreen ribbon with one apricot fold face; no shading. Make a distinctive tactile emblem with soft corners and an economical asymmetrical fold, not a generic infinity sign or ordinary chain link, not an origami animal. Only 2 or 3 substantial shapes; clean negative-space opening, no loose lines."
+    },
+    {
+      "key": "04-seed-nib",
+      "prompt": "Primary request: a single plump seed or small acorn whose body doubles as a fountain-pen nib. The evergreen cap/shoulder and apricot pointed body form one compact tactile seed silhouette; a broad transparent central slit ending in one round breather hole quietly reveals the nib. A tiny single evergreen sprout can grow directly from the cap only if it stays part of the unified silhouette. First read is a kept seed of an idea; second read is a writing instrument. Economical, grounded, gently organic geometry, visually related in weight to the reference lantern. Avoid literal brain, tree, leaf wreath, detached plant, generic pin marker, bulb, sparkles, detailed acorn texture. 4 or fewer substantial shapes."
+    }
+  ]
+}

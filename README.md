@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/brand/primer-mark-dark.svg" alt="Primer printing block" height="120"></p>
+<p align="center"><img src="assets/brand/primer-mark-dark.svg" alt="Primer printing plate" height="120"></p>
 
 # Primer
 
@@ -154,7 +154,7 @@ Core checks cover generated output freshness, aliases, contrast, terminal color 
 
 ## Screenshots
 
-The documentation captures were refreshed October 7, 2026, before restoring the selected printing-block logo. They are manual snapshots and still show the previous mark:
+The documentation captures were refreshed October 7, 2026. They are manual snapshots and still show an earlier mark:
 
 | Capture | Viewport |
 | --- | --- |
@@ -167,7 +167,7 @@ To refresh, run the site, select a theme, set your browser's responsive viewport
 
 ## Identity and optional integrations
 
-Primer uses the selected **printing-block A** logo: carved braces and a token inside a printing block. The [SVG master](assets/brand/primer-mark.svg) preserves its original evergreen and apricot colors. The authoritative geometry and shared Tally/Wick assets live in `packages/brand/`; edit `packages/brand/src/printing-block.mjs` to change the mark.
+Primer uses a **front-facing printing plate** logo: the original carved braces and center token, straightened into a flat square. The [SVG master](assets/brand/primer-mark.svg) preserves its evergreen and apricot colors. The authoritative geometry and shared Tally/Wick assets live in `packages/brand/`; edit `packages/brand/src/printing-block.mjs` to change the mark.
 
 Supernova exports remain optional. Follow the [integration guide](docs/supernova.md) to configure credentials, mapping, and the dry run. The documentation site does not require Supernova or zeroheight.
 

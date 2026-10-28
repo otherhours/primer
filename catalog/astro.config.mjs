@@ -6,7 +6,7 @@ export default defineConfig({
   base, outDir: '../site',
   vite: {server: {watch: {usePolling:true, interval:500}}},
   integrations: [starlight({title: 'Primer', description: 'One visual vocabulary for web and terminal.',
-    logo: {light: './src/assets/primer-mark-light.svg', dark: './src/assets/primer-mark-dark.svg', alt: 'Primer printing block'},
+    logo: {light: './src/assets/primer-mark-light.svg', dark: './src/assets/primer-mark-dark.svg', alt: 'Primer printing plate'},
     customCss: ['./src/styles/custom.css'],
     components: {Head: './src/components/PaletteHead.astro', ThemeSelect: './src/components/PaletteSelect.astro'},
     sidebar: [

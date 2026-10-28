@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes app · Acorn and pen nib</title>
+<style>
+* { box-sizing:border-box; }
+body { margin:0; padding:48px 24px; background:#131b1d; color:#f6f3e9; font:16px/1.5 system-ui,sans-serif; }
+main { max-width:1240px; margin:auto; }
+header { margin-bottom:32px; }
+.eyebrow { color:#f1bc75; font-size:13px; letter-spacing:.12em; text-transform:uppercase; }
+h1 { font-size:clamp(32px,5vw,48px); line-height:1.1; letter-spacing:-.035em; margin:12px 0 16px; }
+header p { max-width:680px; color:#aab5b3; }
+a { color:inherit; }
+.links { display:flex; gap:20px; flex-wrap:wrap; font-size:14px; }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+article { background:#f6f3e9; color:#202a2c; border-radius:14px; overflow:hidden; display:flex; flex-direction:column; }
+.mark { display:block; width:100%; aspect-ratio:1; object-fit:contain; }
+.copy { padding:0 24px 24px; flex:1; }
+h2 { font-size:21px; letter-spacing:-.02em; margin:0 0 8px; line-height:1.25; }
+.number { display:block; margin-bottom:6px; color:#596565; font-size:12px; letter-spacing:.09em; font-weight:500; }
+.copy p { color:#596565; margin:0; font-size:14px; }
+.samples { border-top:1px solid #deddd4; padding:12px 24px; display:flex; align-items:center; gap:14px; color:#596565; font-size:12px; }
+.samples img { object-fit:contain; }
+.references { display:flex; flex-wrap:wrap; gap:24px; margin-top:20px; }
+.references a { display:flex; align-items:center; gap:12px; text-decoration:none; }
+.references img { width:96px; height:96px; object-fit:contain; background:#f6f3e9; border-radius:8px; }
+footer { margin:32px 0 0; color:#aab5b3; font-size:14px; }
+a:focus-visible { outline:3px solid #b65e41; outline-offset:4px; }
+@media(max-width:900px) { .grid { grid-template-columns:1fr; max-width:560px; margin:auto; } }
+@media(max-width:600px) { body { padding:32px 16px; } }
+</style>
+<main>
+<header>
+<div class="eyebrow">Notes app · Acorn / pen nib</div>
+<h1>A cleaner cut.</h1>
+<p>Three close refinements of your selected direction. The opening connects directly to the split writing point, with fewer interruptions in the shape.</p>
+<div class="links"><a href="../../notes-app-acorn-nib-refinements-2026-10-18.zip">Download artwork and references</a><a href="prompts.json">Prompts</a></div>
+</header>
+<div class="grid">
+<article id="n01-connected-diamond"><a href="n01-connected-diamond.png" aria-label="Open N01 Connected diamond full size"><img class="mark" src="n01-connected-diamond.png" alt="Connected diamond acorn and pen nib concept"></a><div class="copy"><h2><span class="number">N01</span>Connected diamond</h2><p>A small diamond vent flows directly into a slit that opens at the writing point.</p></div><div class="samples"><img src="n01-connected-diamond.png" width="64" height="64" alt=""><img src="n01-connected-diamond.png" width="32" height="32" alt=""><span>64 and 32 px</span></div></article>
+<article id="n02-classic-breather"><a href="n02-classic-breather.png" aria-label="Open N02 Classic breather full size"><img class="mark" src="n02-classic-breather.png" alt="Classic breather acorn and pen nib concept"></a><div class="copy"><h2><span class="number">N02</span>Classic breather</h2><p>A restrained round vent and a sharper nib outline make the writing tool more explicit.</p></div><div class="samples"><img src="n02-classic-breather.png" width="64" height="64" alt=""><img src="n02-classic-breather.png" width="32" height="32" alt=""><span>64 and 32 px</span></div></article>
+<article id="n03-leaf-stem-nib"><a href="n03-leaf-stem-nib.png" aria-label="Open N03 Leaf stem full size"><img class="mark" src="n03-leaf-stem-nib.png" alt="Leaf stem acorn and pen nib concept"></a><div class="copy"><h2><span class="number">N03</span>Leaf stem</h2><p>The original leaf-shaped stalk returns above a cleaner connected nib cut.</p></div><div class="samples"><img src="n03-leaf-stem-nib.png" width="64" height="64" alt=""><img src="n03-leaf-stem-nib.png" width="32" height="32" alt=""><span>64 and 32 px</span></div></article>
+</div>
+<footer>
+<details><summary>Selected references</summary><div class="references"><a href="references/selected-01.png"><img src="references/selected-01.png" alt="Selected original acorn with circular nib opening"><span>Reference 1</span></a><a href="references/selected-02.png"><img src="references/selected-02.png" alt="Selected acorn with diamond opening and disconnected slit"><span>Reference 2</span></a></div></details>
+<p>PNG studies on warm paper, generated with built-in imagegen. Full prompts included.</p>
+</footer>
+</main>
+</html>

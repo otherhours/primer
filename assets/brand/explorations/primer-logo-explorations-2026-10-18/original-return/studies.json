@@ -1,0 +1,69 @@
+{
+  "source": "assets/brand/explorations/2026-10-18/original-source.mjs",
+  "originalSource": "packages/brand/src/printing-block.mjs",
+  "method": "Direct SVG derivatives of the original artwork; no image generation or raster tracing.",
+  "geometry": "A–D and F preserve all path geometry. E modifies only backing silhouette and seam; original printing face and carving are unchanged.",
+  "productionAssetsChanged": false,
+  "studies": [
+    {
+      "id": "a-original",
+      "label": "A / ORIGINAL",
+      "note": "Original colors and original depth",
+      "body": "#193f37",
+      "seam": "#276154",
+      "face": "#f2bf79",
+      "carving": "#193f37",
+      "depth": 1
+    },
+    {
+      "id": "b-paper-face",
+      "label": "B / PAPER FACE",
+      "note": "Evergreen retained; apricot becomes warm paper",
+      "body": "#193f37",
+      "seam": "#276154",
+      "face": "#e5ddcd",
+      "carving": "#193f37",
+      "depth": 1
+    },
+    {
+      "id": "c-charcoal-ink",
+      "label": "C / CHARCOAL INK",
+      "note": "Apricot retained; evergreen becomes charcoal",
+      "body": "#292724",
+      "seam": "#49443b",
+      "face": "#f2bf79",
+      "carving": "#292724",
+      "depth": 1
+    },
+    {
+      "id": "d-sand-charcoal",
+      "label": "D / SAND + CHARCOAL",
+      "note": "Original drawing in a neutral palette",
+      "body": "#292724",
+      "seam": "#49443b",
+      "face": "#e5ddcd",
+      "carving": "#292724",
+      "depth": 1
+    },
+    {
+      "id": "e-thinner-body",
+      "label": "E / THINNER BODY",
+      "note": "Original face, carving, and colors; reduced side depth",
+      "body": "#193f37",
+      "seam": "#276154",
+      "face": "#f2bf79",
+      "carving": "#193f37",
+      "depth": 0.55
+    },
+    {
+      "id": "f-dark-face",
+      "label": "F / DARK FACE",
+      "note": "Charcoal face, warm brown body, paper carving",
+      "body": "#7c654f",
+      "seam": "#a1896c",
+      "face": "#292724",
+      "carving": "#f2ebdd",
+      "depth": 1
+    }
+  ]
+}

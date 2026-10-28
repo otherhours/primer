@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes app · Acorn pencil tips</title>
+<style>
+* { box-sizing:border-box; }
+body { margin:0; padding:48px 24px; background:#131b1d; color:#f6f3e9; font:16px/1.5 system-ui,sans-serif; }
+main { max-width:1240px; margin:auto; }
+header { margin-bottom:32px; }
+.eyebrow { color:#f1bc75; font-size:13px; letter-spacing:.12em; text-transform:uppercase; }
+h1 { font-size:clamp(32px,5vw,52px); line-height:1.1; letter-spacing:-.035em; margin:12px 0 16px; }
+header p { max-width:680px; color:#aab5b3; }
+a { color:inherit; }
+.links { display:flex; gap:20px; flex-wrap:wrap; font-size:14px; }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+article { background:#f6f3e9; color:#202a2c; border-radius:14px; overflow:hidden; display:flex; flex-direction:column; scroll-margin-top:24px; }
+.mark { display:block; width:100%; aspect-ratio:1; object-fit:contain; }
+.copy { padding:0 24px 24px; flex:1; }
+h2 { font-size:21px; letter-spacing:-.02em; margin:0 0 8px; line-height:1.25; }
+.number { display:block; margin-bottom:6px; color:#596565; font-size:12px; letter-spacing:.09em; font-weight:500; }
+.copy p { color:#596565; margin:0; font-size:14px; }
+.samples { border-top:1px solid #deddd4; padding:12px 24px; display:flex; align-items:center; gap:14px; color:#596565; font-size:12px; }
+.samples img { object-fit:contain; }
+.reference { display:flex; flex-wrap:wrap; gap:24px; margin-top:24px; }
+.reference a { display:flex; align-items:center; gap:12px; text-decoration:none; }
+.reference img { width:80px; height:80px; object-fit:contain; border-radius:8px; }
+footer { margin:32px 0 0; color:#aab5b3; font-size:14px; max-width:780px; }
+a:focus-visible { outline:3px solid #b65e41; outline-offset:4px; }
+@media(max-width:1000px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { body { padding:32px 16px; } .grid { grid-template-columns:1fr; gap:16px; } }
+</style>
+<main>
+<header>
+<div class="eyebrow">Notes app · Acorn + pencil</div>
+<h1>The seed becomes the point.</h1>
+<p>The acorn's cap becomes painted casing, its kernel becomes exposed wood, and its point becomes graphite. The latest revision reduces the mark to three shapes.</p>
+<div class="links"><a href="../../notes-app-acorn-pencil-variants-2026-10-18.zip">Download earlier six</a><a href="prompts.json">Prompts</a><a href="../acorn-variants/index.html">Earlier acorns</a></div>
+</header>
+<article id="p07-simple-acorn" style="max-width:560px;margin:0 auto 40px"><a href="p07-simple-acorn.png"><img class="mark" src="p07-simple-acorn.png" alt="Simplified acorn pencil made from a smooth green cap, apricot body, and green graphite tip"></a><div class="copy"><h2><span class="number">P07 · Simplified</span>Cap. Wood. Graphite.</h2><p>A smaller stem and three solid shapes. <a href="p07-simple-acorn-prompt.json">Generation prompt</a>.</p></div></article>
+<details><summary style="margin-bottom:24px;cursor:pointer">Earlier pencil studies</summary>
+<div class="grid">
+<article id="p01-sharpened-seed"><a href="p01-sharpened-seed.png" aria-label="Open P01 Sharpened seed full size"><img class="mark" src="p01-sharpened-seed.png" alt="Sharpened seed acorn and pencil logo concept"></a><div class="copy"><h2><span class="number">P01</span>Sharpened seed</h2><p>A simple acorn kernel becomes exposed pencil wood with a solid graphite point.</p></div><div class="samples"><img src="p01-sharpened-seed.png" width="64" height="64" alt=""><img src="p01-sharpened-seed.png" width="32" height="32" alt=""><span>64 and 32 px</span></div></article>
+<article id="p02-split-wood"><a href="p02-split-wood.png" aria-label="Open P02 Split wood full size"><img class="mark" src="p02-split-wood.png" alt="Split wood acorn and pencil logo concept"></a><div class="copy"><h2><span class="number">P02</span>Split wood</h2><p>A3's facing halves become two exposed wood facets meeting at the graphite.</p></div><div class="samples"><img src="p02-split-wood.png" width="64" height="64" alt=""><img src="p02-split-wood.png" width="32" height="32" alt=""><span>64 and 32 px</span></div></article>
+<article id="p03-folded-collar"><a href="p03-folded-collar.png" aria-label="Open P03 Folded collar full size"><img class="mark" src="p03-folded-collar.png" alt="Folded collar acorn and pencil logo concept"></a><div class="copy"><h2><span class="number">P03</span>Folded collar</h2><p>A4's folded corner paired with a graphite writing tip.</p></div><div class="samples"><img src="p03-folded-collar.png" width="64" height="64" alt=""><img src="p03-folded-collar.png" width="32" height="32" alt=""><span>64 and 32 px</span></div></article>
+<article id="p04-quoted-point"><a href="p04-quoted-point.png" aria-label="Open P04 Quoted point full size"><img class="mark" src="p04-quoted-point.png" alt="Quoted point acorn and pencil logo concept"></a><div class="copy"><h2><span class="number">P04</span>Quoted point</h2><p>A5's playful quotation cutouts sit above a kernel sharpened into a pencil point.</p></div><div class="samples"><img src="p04-quoted-point.png" width="64" height="64" alt=""><img src="p04-quoted-point.png" width="32" height="32" alt=""><span>64 and 32 px</span></div></article>
+<article id="p05-leaning-pencil"><a href="p05-leaning-pencil.png" aria-label="Open P05 Leaning pencil full size"><img class="mark" src="p05-leaning-pencil.png" alt="Leaning pencil acorn and pencil logo concept"></a><div class="copy"><h2><span class="number">P05</span>Leaning pencil</h2><p>A slight writing angle and clearer wood facets emphasize the pencil reading.</p></div><div class="samples"><img src="p05-leaning-pencil.png" width="64" height="64" alt=""><img src="p05-leaning-pencil.png" width="32" height="32" alt=""><span>64 and 32 px</span></div></article>
+<article id="p06-soft-point"><a href="p06-soft-point.png" aria-label="Open P06 Soft point full size"><img class="mark" src="p06-soft-point.png" alt="Soft point acorn and pencil logo concept"></a><div class="copy"><h2><span class="number">P06</span>Soft point</h2><p>A rounded, friendly acorn with just enough graphite to reveal the writing tool.</p></div><div class="samples"><img src="p06-soft-point.png" width="64" height="64" alt=""><img src="p06-soft-point.png" width="32" height="32" alt=""><span>64 and 32 px</span></div></article>
+</div>
+</details>
+<footer>
+<p>Earlier picks for comparison:</p>
+<div class="reference">
+<a href="../acorn-variants/a03-folio-kernel.png"><img src="../acorn-variants/a03-folio-kernel.png" alt="A03 previous acorn study"><span>A03</span></a>
+<a href="../acorn-variants/a04-folded-thought.png"><img src="../acorn-variants/a04-folded-thought.png" alt="A04 previous acorn study"><span>A04</span></a>
+<a href="../acorn-variants/a05-quoted-cap.png"><img src="../acorn-variants/a05-quoted-cap.png" alt="A05 previous acorn study"><span>A05</span></a>
+</div>
+<p>Generated with built-in imagegen. Raster concept studies on warm paper; the full prompts are included with the artwork.</p>
+</footer>
+</main>
+</html>
+

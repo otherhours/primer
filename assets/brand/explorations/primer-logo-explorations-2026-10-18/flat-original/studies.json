@@ -1,0 +1,33 @@
+{
+  "source": "assets/brand/explorations/2026-10-18/original-source.mjs",
+  "originalSource": "packages/brand/src/printing-block.mjs",
+  "method": "Direct SVG derivatives of the canonical printing-block artwork.",
+  "productionAssetsChanged": false,
+  "palette": {
+    "face": "#f2bf79",
+    "ink": "#193f37",
+    "paper": "#f6f3e9"
+  },
+  "studies": [
+    {
+      "id": "a-face-only",
+      "label": "A / FACE ONLY",
+      "note": "Original angle and carving; side walls removed"
+    },
+    {
+      "id": "b-front-facing",
+      "label": "B / FRONT FACING",
+      "note": "Original carving straightened into a flat plate"
+    },
+    {
+      "id": "c-flat-silhouette",
+      "label": "C / ONE SOLID PIECE",
+      "note": "Original contour and grip notch; one-color impression"
+    }
+  ],
+  "geometry": {
+    "a": "Original front-face path and all carving paths unchanged; rear silhouette and facet seam omitted.",
+    "b": "Original carving transformed with the inverse affine basis of the front face; square plate replaces perspective face.",
+    "c": "Canonical monochrome silhouette with original carved shapes as transparent cutouts, shifted 24 source units left and 26 down to center them within the flattened silhouette."
+  }
+}

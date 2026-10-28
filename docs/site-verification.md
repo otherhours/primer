@@ -1,6 +1,6 @@
 # Documentation site verification
 
-Astro/Starlight replaces the bespoke static catalog. The current printing block identity, sand/brown palette, and Outfit font are retained. Canonical Markdown guides are copied into ignored build inputs; token tables read source metadata and resolved themes directly.
+Astro/Starlight replaces the bespoke static catalog. The front-facing printing plate identity, sand/brown palette, and Outfit font are retained. Canonical Markdown guides are copied into ignored build inputs; token tables read source metadata and resolved themes directly.
 
 Verified October 25, 2026:
 
