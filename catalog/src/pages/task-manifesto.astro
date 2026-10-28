@@ -1,22 +1,26 @@
 ---
 import ManifestoLayout from '../layouts/ManifestoLayout.astro';
 import ManifestoMark from '../components/ManifestoMark.astro';
+import '../styles/task-manifesto.css';
+// Editorial basis: Capacities “Tally — Product Direction”, updated October 14, 2026.
+// These are product principles; current delivery evidence belongs in Tally's PLAN.md.
 const base = import.meta.env.BASE_URL;
 const principles = [
-  ['01', 'A day has edges.', 'a-bounded-day'],
-  ['02', 'Attention takes time.', 'attention'],
-  ['03', 'Care has a definition.', 'quality'],
-  ['04', 'Progress has texture.', 'progress'],
-  ['05', 'You can begin again.', 'begin-again'],
+  ['01', 'Capture before committing.', 'capture-before-committing'],
+  ['02', 'A day has edges.', 'a-bounded-day'],
+  ['03', 'Attention takes time.', 'attention'],
+  ['04', 'Care has a definition.', 'quality'],
+  ['05', 'Progress has texture.', 'progress'],
+  ['06', 'You can begin again.', 'begin-again'],
 ];
 ---
 
-<ManifestoLayout subject="Task" title="Task Manifesto · Give the good work room." description="A philosophy for calm, bounded work. Choose what matters, protect your attention, and finish with care." footer="A philosophy for calm, bounded work.">
+<ManifestoLayout subject="Task" title="Task Manifesto · Capture now. Plan calmly." description="Capture without committing. Plan when it helps, protect real obligations, and give meaningful work room. A philosophy for calm, bounded work." footer="Capture now. Plan calmly.">
       <section class="hero page-width" aria-labelledby="manifesto-title">
         <div class="hero-copy">
           <p class="eyebrow"><span class="little-sun" aria-hidden="true">✳</span> A philosophy for a more human day</p>
-          <h1 id="manifesto-title">Give the<br />good work<br /><span>room.</span></h1>
-          <p class="hero-intro">Choose what matters.<br />Give it your attention.<br />Finish it with care.</p>
+          <h1 id="manifesto-title">Capture now.<br /><span>Plan calmly.</span></h1>
+          <p class="hero-intro">Remember what matters.<br />Choose what deserves your attention.<br />Give the good work room.</p>
           <a class="text-link hero-link" href="#principles">This is what we believe <span aria-hidden="true">↓</span></a>
         </div>
         <figure class="day-orbit">
@@ -29,30 +33,48 @@ const principles = [
               <circle class="orbit-point" cx="240" cy="26" r="5" />
               <circle class="orbit-point secondary-point" cx="425.3" cy="347" r="4" />
             </svg>
-            <span class="orbit-label orbit-label-top">A LITTLE INTENTION</span>
+            <span class="orbit-label orbit-label-top">ROOM TO REMEMBER</span>
             <span class="orbit-label orbit-label-bottom">A LITTLE SPACE TO BREATHE</span>
-            <div class="orbit-center"><span class="orbit-center-mark"><ManifestoMark subject="Task" /></span><span>A day, with edges.</span></div>
-            <div class="orbit-note note-one"><span class="note-checkbox"></span><span>One meaningful thing</span><span class="note-number">01</span></div>
-            <div class="orbit-note note-two"><span class="note-checkbox"></span><span>Time to give it care</span><span class="note-number">02</span></div>
-            <div class="orbit-note note-three"><span class="note-checkbox"></span><span>Room for being human</span><span class="note-number">03</span></div>
+            <div class="orbit-center"><span class="orbit-center-mark"><ManifestoMark subject="Task" /></span><span>Remember. Choose. Begin.</span></div>
+            <div class="orbit-note note-one"><span class="note-checkbox"></span><span>Capture the thought</span><span class="note-number">01</span></div>
+            <div class="orbit-note note-two"><span class="note-checkbox"></span><span>Choose a small commitment</span><span class="note-number">02</span></div>
+            <div class="orbit-note note-three"><span class="note-checkbox"></span><span>Give it your attention</span><span class="note-number">03</span></div>
           </div>
-          <figcaption>Your attention is finite.<br /><span>Your plan can respect that.</span></figcaption>
+          <figcaption>A thought can be worth keeping.<br /><span>You can choose what to do with it later.</span></figcaption>
         </figure>
-        <div class="hero-foot"><span class="eyebrow">Less pressure. More purpose.</span><span class="edition">Task Manifesto · 01—05</span></div>
+        <div class="hero-foot"><span class="eyebrow">Less pressure. More purpose.</span><span class="edition">Task Manifesto · 01—06</span></div>
       </section>
 
       <div class="opening page-width" id="principles">
         <p class="eyebrow">The starting point</p>
-        <p class="opening-statement">There will always be more to do.<br /><span>A good day begins with choosing<br class="desktop-break" /> what deserves your attention.</span></p>
-        <div class="opening-bottom"><p>Meaningful work needs boundaries, breathing room, and a clear idea of what good looks like. A task manager should help you make those choices, then leave room to get on with the work.</p><span class="opening-asterisk" aria-hidden="true">✳</span></div>
+        <p class="opening-statement">Something can be worth remembering<br class="desktop-break" /><span> before you’re ready to commit to it.</span></p>
+        <div class="opening-bottom"><p>Capture a thought while it’s fresh. Choose a manageable amount of work when you’re ready to engage. A task manager should help you remember what matters without asking you to schedule, score, or organize everything first.</p><span class="opening-asterisk" aria-hidden="true">✳</span></div>
         <nav class="principle-index" aria-label="Manifesto principles">
           {principles.map(([number, title, id]) => <a href={`#${id}`}><span>{number}</span>{title}<span class="index-arrow" aria-hidden="true">↗</span></a>)}
         </nav>
       </div>
 
+      <section class="chapter capture-chapter page-width" id="capture-before-committing" aria-labelledby="capture-title">
+        <div class="chapter-copy">
+          <p class="eyebrow"><span class="chapter-number">01</span> Make remembering easy</p>
+          <h2 id="capture-title">Keep the thought.<br />Choose later.</h2>
+          <p>An idea can arrive before its timing, scope, or importance is clear. A title should be enough to keep it.</p>
+          <p>Dates, estimates, categories, and outcomes can stay optional. Save the possibility without quietly assigning it a place in today’s work. Add detail when it helps you take the next step.</p>
+          <p class="chapter-aside">Remembering something doesn’t make it a commitment.</p>
+        </div>
+        <figure class="capture-specimen specimen">
+          <span class="eyebrow">An example capture</span>
+          <h3>A title is enough.</h3>
+          <div class="captured-thought"><span aria-hidden="true">＋</span><p>Explore a quieter onboarding</p></div>
+          <div class="possibility-note"><span aria-hidden="true">↳</span><span>Kept as a possibility.<br />Ready when you choose it.</span></div>
+          <details class="capture-details"><summary>Add detail when it helps <span aria-hidden="true">+</span></summary><dl><div><dt>Date</dt><dd>Optional</dd></div><div><dt>Estimated effort</dt><dd>Optional</dd></div><div><dt>Category or outcome</dt><dd>Optional</dd></div></dl><p>These details can clarify the work when you’re ready to plan it.</p></details>
+          <figcaption>Capture → choose → give attention → finish deliberately.<br />You don’t have to make every decision at the first step.</figcaption>
+        </figure>
+      </section>
+
       <section class="chapter page-width" id="a-bounded-day" aria-labelledby="bounded-title">
         <div class="chapter-copy">
-          <p class="eyebrow"><span class="chapter-number">01</span> Choose with intention</p>
+          <p class="eyebrow"><span class="chapter-number">02</span> Choose with intention</p>
           <h2 id="bounded-title">A day<br />has edges.</h2>
           <p>A list can hold everything you might do. A day can hold only so much.</p>
           <p>Choose a small number of commitments and let the rest wait somewhere safe. Empty space belongs in the plan. Finishing one thing doesn’t have to invite another.</p>
@@ -74,7 +96,8 @@ const principles = [
 
       <section class="attention-section" id="attention" aria-labelledby="attention-title">
         <div class="page-width">
-          <div class="attention-heading"><p class="eyebrow"><span class="chapter-number">02</span> Protect attention</p><h2 id="attention-title">Give work time.<br /><span>Let done mean done.</span></h2><p>The calendar determines when work gets attention.<br />It does not determine when the work must be finished.</p></div>
+          <div class="attention-heading"><p class="eyebrow"><span class="chapter-number">03</span> Protect attention</p><h2 id="attention-title">Give work time.<br /><span>Let done mean done.</span></h2><p>Use the calendar when reserving attention helps.<br />A session gives work time. You decide when it is finished.</p></div>
+          <dl class="time-meanings"><div><dt>Appointment</dt><dd>A commitment to be there.</dd></div><div><dt>Deadline</dt><dd>A genuine finish-by constraint.</dd></div><div><dt>Work session</dt><dd>Attention reserved for the work.</dd></div></dl>
           <div class="session-example" data-session-demo>
             <div class="work-object">
               <div class="specimen-heading"><span class="eyebrow">The work</span><span class="work-state" data-work-state>Open</span></div>
@@ -98,11 +121,12 @@ const principles = [
             <div class="session-insight"><span class="insight-symbol" aria-hidden="true">↳</span><p data-session-message role="status">A session can end while the work stays open. Another session can carry it forward.</p><button class="reset-button" type="button" data-reset-demo hidden>Reset example <span aria-hidden="true">↺</span></button></div>
           </div>
           <p class="demo-label"><span class="demo-interactive" hidden>Try it above.</span> An illustration of the principle: time reserved, effort estimated, and work finished are three different things.</p>
+          <p class="obligations-note"><strong>Calm still keeps its promises.</strong> Real appointments, deadlines, and recurring responsibilities need dependable visibility, even when something else feels more interesting.</p>
         </div>
       </section>
 
       <section class="chapter quality-chapter page-width" id="quality" aria-labelledby="quality-title">
-        <div class="chapter-copy"><p class="eyebrow"><span class="chapter-number">03</span> Finish with care</p><h2 id="quality-title">Define better<br />before doing more.</h2><p>For meaningful work, ask what a good outcome looks like before getting lost in the doing.</p><p>“Done when” gives the work an edge. An estimate gives you context. Work sessions give it attention. You decide when it meets the bar.</p><p class="chapter-aside">Quality is something you can name.</p></div>
+        <div class="chapter-copy"><p class="eyebrow"><span class="chapter-number">04</span> Finish with care</p><h2 id="quality-title">Define better<br />before doing more.</h2><p>For meaningful work, ask what a good outcome looks like before getting lost in the doing.</p><p>“Done when” gives the work an edge. An estimate gives you context. Work sessions give it attention. You decide when it meets the bar.</p><p class="chapter-aside">Quality is something you can name.</p></div>
         <figure class="quality-specimen specimen">
           <span class="eyebrow">A little clarity goes a long way</span>
           <h3>Publish the field guide</h3>
@@ -117,17 +141,17 @@ const principles = [
       </section>
 
       <section class="chapter progress-chapter page-width" id="progress" aria-labelledby="progress-title">
-        <div class="chapter-copy"><p class="eyebrow"><span class="chapter-number">04</span> Reflect without a score</p><h2 id="progress-title">Progress<br />has texture.</h2><p>Some days you finish. Some days you untangle the hard part. Both can move something worthwhile forward.</p><p>A useful review remembers what changed, what you learned, and what deserves protection next. Counting checkboxes can’t tell that whole story.</p><p class="chapter-aside">Give the week a little perspective.</p></div>
+        <div class="chapter-copy"><p class="eyebrow"><span class="chapter-number">05</span> Reflect without a score</p><h2 id="progress-title">Progress<br />has texture.</h2><p>Some days you finish. Some days you untangle the hard part. Both can move something worthwhile forward.</p><p>A useful review remembers what changed, what you learned, and what deserves protection next. Counting checkboxes can’t tell that whole story.</p><p class="chapter-aside">Give the week a little perspective.</p></div>
         <figure class="reflection-specimen specimen"><div class="specimen-heading"><span class="eyebrow">A review worth having</span><span class="reflection-mark" aria-hidden="true">◒</span></div><h3>What’s worth<br />carrying forward?</h3><dl><div><dt>Finished with care</dt><dd>The field guide is out in the world.</dd></div><div><dt>Moved something forward</dt><dd>The first draft has found its shape.</dd></div><div><dt>Protect next week</dt><dd>Two quiet mornings to keep going.</dd></div></dl><figcaption>Reflection can be a few honest sentences.</figcaption></figure>
       </section>
 
       <section class="return-section page-width" id="begin-again" aria-labelledby="return-title">
-        <div class="return-copy"><p class="eyebrow"><span class="chapter-number">05</span> Leave room for life</p><h2 id="return-title">You can<br /><span>begin again.</span></h2><p>Plans move. Energy changes. Life happens.</p><p>A tool should help you return with a clear view of where things stand. Keep an honest history. Make the next choice deliberately. Leave the guilt out of it.</p></div>
-        <figure class="return-visual"><div class="return-sun" aria-hidden="true"><svg viewBox="0 0 320 230" fill="none"><path class="return-ray" d="M160 15v19M67 48l14 14M28 135h20M253 48l-14 14m53 73h-20"/><path class="return-dawn" d="M65 155a95 95 0 0 1 190 0"/><path class="return-horizon" d="M12 155h296M48 174h224M94 193h132"/></svg></div><figcaption>A fresh start doesn’t erase the story.</figcaption></figure>
+        <div class="return-copy"><p class="eyebrow"><span class="chapter-number">06</span> Make returning easy</p><h2 id="return-title">You can<br /><span>begin again.</span></h2><p>Plans move. Energy changes. Life happens.</p><p>After a few days away, you should be able to see where you left off and take the next useful step. Keep the details and source links that make returning easier. Keep an honest history. Leave the guilt out of it.</p><p>The system should need little maintenance. Add structure when repeated use reveals a concrete need, and let it remain a tool you can return to.</p></div>
+        <figure class="return-visual"><div class="return-sun" aria-hidden="true"><svg viewBox="0 0 320 230" fill="none"><path class="return-ray" d="M160 15v19M67 48l14 14M28 135h20M253 48l-14 14m53 73h-20"/><path class="return-dawn" d="M65 155a95 95 0 0 1 190 0"/><path class="return-horizon" d="M12 155h296M48 174h224M94 193h132"/></svg></div><div class="resume-note"><span class="eyebrow">Where I left off</span><p>The first screen is drafted.<br /><span>Next: try it with someone new.</span></p></div><figcaption>Enough context to take the next step.</figcaption></figure>
         <div class="beliefs-row"><p><span aria-hidden="true">↻</span>Routines you can trust.</p><p><span aria-hidden="true">≋</span>History that stays honest.</p><p><span aria-hidden="true">○</span>Space to change the plan.</p></div>
       </section>
 
-      <section class="closing" aria-labelledby="closing-title"><div class="page-width"><p class="eyebrow">A quieter ambition</p><h2 id="closing-title">Do what matters.<br />Know what’s enough.<br /><span>Have a life around it.</span></h2><div class="closing-bottom"><p>A few commitments.<br />A little more room to be human.</p><a class="text-link" href={`${base}notes-manifesto/`}>Read the Notes Manifesto <span aria-hidden="true">↗</span></a></div></div></section>
+      <section class="closing" aria-labelledby="closing-title"><div class="page-width"><p class="eyebrow">A quieter ambition</p><h2 id="closing-title">Capture now.<br />Plan calmly.<br /><span>Have a life around it.</span></h2><div class="closing-bottom"><p>A few commitments.<br />A little more room to be human.</p><a class="text-link" href={`${base}notes-manifesto/`}>Read the Notes Manifesto <span aria-hidden="true">↗</span></a></div></div></section>
 
     <script>
       const demo = document.querySelector<HTMLElement>('[data-session-demo]');
