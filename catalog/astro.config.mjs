@@ -10,7 +10,7 @@ export default defineConfig({
     customCss: ['./src/styles/custom.css'],
     components: {Head: './src/components/PaletteHead.astro', ThemeSelect: './src/components/PaletteSelect.astro'},
     sidebar: [
-      {label: 'Start here', items: [{label:'Overview', slug:''}, {label:'Prototypes & mockups ↗', link:`${base}studies/`}, 'guides/prototypes', 'guides/design-principles']},
+      {label: 'Start here', items: [{label:'Overview', slug:''}, {label:'Prototypes & mockups ↗', link:`${base}studies/`}, {label:'Tally Manifesto', link:`${base}tally-manifesto/`}, 'guides/prototypes', 'guides/design-principles']},
       {label: 'Foundations', items: ['foundations/color','foundations/type','foundations/space','foundations/terminal','tokens/explorer']},
       {label: 'Use Primer', items: ['guides/web','guides/terminal','guides/tokens','guides/accessibility','guides/design-review','guides/design-skills','dashboards']},
       {label: 'Project', items: ['guides/repository','brand/assets','guides/contributing','guides/deployment','guides/supernova','project/inspiration']}

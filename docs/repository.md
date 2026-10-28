@@ -2,6 +2,8 @@
 
 Start with the **Prototypes & mockups** link on the site, or open the repository's `index.html` directly. The same library works offline and under `/studies/` on the hosted site. Search by project, idea, tag, or source path. Every entry identifies the file to edit.
 
+The **[Tally Manifesto](../../tally-manifesto/)** is a standalone editorial page about calm, bounded work. Its authored source is `catalog/src/pages/tally-manifesto.astro`; open it from the site overview or the Start here navigation.
+
 ## Where work lives
 
 | Area | Purpose | Start here |
