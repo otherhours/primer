@@ -23,6 +23,7 @@
 .manifesto .masthead-links { display: flex; align-items: center; gap: var(--primer-space-6); font-size: 13px; color: var(--primer-color-muted); }
 .manifesto .masthead-links a:hover { color: var(--primer-color-text); }
 .manifesto .primer-link span { margin-left: var(--primer-space-2); color: var(--primer-color-accent); }
+.manifesto .companion-link span { margin-left: var(--primer-space-2); color: var(--primer-color-accent); }
 .manifesto .theme-switch { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--primer-color-border-subtle); border-radius: 50%; background: transparent; color: var(--primer-color-muted); }
 .manifesto .theme-switch:hover { border-color: var(--primer-color-border); color: var(--primer-color-text); }
 .manifesto .theme-moon { display: none; }
@@ -207,6 +208,7 @@
   .manifesto .masthead { min-height: 88px; }
   .manifesto .masthead-links { gap: var(--primer-space-4); }
   .manifesto .principles-link { display: none; }
+  .manifesto .primer-link { display: none; }
   .manifesto .wordmark-divider { margin-inline: var(--primer-space-3); }
   .manifesto .hero { grid-template-columns: 1fr; padding-top: var(--primer-space-7); }
   .manifesto .hero h1 { font-size: clamp(72px, 13vw, 100px); }

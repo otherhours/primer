@@ -2,7 +2,7 @@
 
 Start with the **Prototypes & mockups** link on the site, or open the repository's `index.html` directly. The same library works offline and under `/studies/` on the hosted site. Search by project, idea, tag, or source path. Every entry identifies the file to edit.
 
-The **[Tally Manifesto](../../tally-manifesto/)** is a standalone editorial page about calm, bounded work. Its authored source is `catalog/src/pages/tally-manifesto.astro`; open it from the site overview or the Start here navigation.
+The **[Task Manifesto](../../task-manifesto/)** and **[Notes Manifesto](../../notes-manifesto/)** are companion editorial pages about calm, bounded work and thoughtful note-taking. Their authored sources are `catalog/src/pages/task-manifesto.astro` and `catalog/src/pages/notes-manifesto.astro`, with a shared site-owned layout and stylesheet. Open either from the overview or the Start here navigation. The former `/tally-manifesto/` address redirects to the Task Manifesto. Both pages remain within Primer.
 
 ## Where work lives
 

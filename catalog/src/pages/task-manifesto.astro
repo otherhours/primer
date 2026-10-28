@@ -1,7 +1,6 @@
 ---
-import tallyMark from '../../../packages/brand/assets/tally/mark-mono.svg?raw';
-import '../styles/tally-manifesto.css';
-
+import ManifestoLayout from '../layouts/ManifestoLayout.astro';
+import ManifestoMark from '../components/ManifestoMark.astro';
 const base = import.meta.env.BASE_URL;
 const principles = [
   ['01', 'A day has edges.', 'a-bounded-day'],
@@ -12,42 +11,7 @@ const principles = [
 ];
 ---
 
-<!doctype html>
-<html lang="en" data-primer-theme="dark">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tally Manifesto · Give the good work room.</title>
-    <meta name="description" content="A philosophy for calm, bounded work. Choose what matters, protect your attention, and finish with care. The Tally Manifesto." />
-    <meta name="theme-color" content="#111110" />
-    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
-    <link rel="stylesheet" href={`${base}dist/tokens.css`} />
-    <link rel="stylesheet" href={`${base}styles/type.css`} />
-    <script is:inline>
-      try {
-        const theme = localStorage.getItem('starlight-theme');
-        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.primerTheme = theme;
-      } catch {}
-    </script>
-  </head>
-  <body class="primer manifesto">
-    <a class="skip-link" href="#main">Skip to the manifesto</a>
-    <header class="masthead page-width">
-      <a class="wordmark" href="#" aria-label="Tally Manifesto, back to top">
-        <span class="brand-mark" aria-hidden="true" set:html={tallyMark} />
-        <span>Tally<span class="wordmark-divider">/</span><span class="wordmark-caption">Manifesto</span></span>
-      </a>
-      <nav class="masthead-links" aria-label="Main navigation">
-        <a class="principles-link" href="#principles">The principles</a>
-        <a class="primer-link" href={base}>Primer <span aria-hidden="true">↗</span></a>
-        <button class="theme-switch" type="button" aria-label="Switch to light theme" hidden>
-          <svg class="theme-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-          <svg class="theme-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5Z"/></svg>
-        </button>
-      </nav>
-    </header>
-
-    <main id="main">
+<ManifestoLayout subject="Task" title="Task Manifesto · Give the good work room." description="A philosophy for calm, bounded work. Choose what matters, protect your attention, and finish with care." footer="A philosophy for calm, bounded work.">
       <section class="hero page-width" aria-labelledby="manifesto-title">
         <div class="hero-copy">
           <p class="eyebrow"><span class="little-sun" aria-hidden="true">✳</span> A philosophy for a more human day</p>
@@ -67,20 +31,20 @@ const principles = [
             </svg>
             <span class="orbit-label orbit-label-top">A LITTLE INTENTION</span>
             <span class="orbit-label orbit-label-bottom">A LITTLE SPACE TO BREATHE</span>
-            <div class="orbit-center"><span class="orbit-center-mark" set:html={tallyMark} /><span>A day, with edges.</span></div>
+            <div class="orbit-center"><span class="orbit-center-mark"><ManifestoMark subject="Task" /></span><span>A day, with edges.</span></div>
             <div class="orbit-note note-one"><span class="note-checkbox"></span><span>One meaningful thing</span><span class="note-number">01</span></div>
             <div class="orbit-note note-two"><span class="note-checkbox"></span><span>Time to give it care</span><span class="note-number">02</span></div>
             <div class="orbit-note note-three"><span class="note-checkbox"></span><span>Room for being human</span><span class="note-number">03</span></div>
           </div>
           <figcaption>Your attention is finite.<br /><span>Your plan can respect that.</span></figcaption>
         </figure>
-        <div class="hero-foot"><span class="eyebrow">Less pressure. More purpose.</span><span class="edition">The Tally Manifesto · 01—05</span></div>
+        <div class="hero-foot"><span class="eyebrow">Less pressure. More purpose.</span><span class="edition">Task Manifesto · 01—05</span></div>
       </section>
 
       <div class="opening page-width" id="principles">
         <p class="eyebrow">The starting point</p>
         <p class="opening-statement">There will always be more to do.<br /><span>A good day begins with choosing<br class="desktop-break" /> what deserves your attention.</span></p>
-        <div class="opening-bottom"><p>Tally is built around a simple belief: meaningful work needs boundaries, breathing room, and a clear idea of what good looks like. These are the principles shaping the Tally we’re building.</p><span class="opening-asterisk" aria-hidden="true">✳</span></div>
+        <div class="opening-bottom"><p>Meaningful work needs boundaries, breathing room, and a clear idea of what good looks like. A task manager should help you make those choices, then leave room to get on with the work.</p><span class="opening-asterisk" aria-hidden="true">✳</span></div>
         <nav class="principle-index" aria-label="Manifesto principles">
           {principles.map(([number, title, id]) => <a href={`#${id}`}><span>{number}</span>{title}<span class="index-arrow" aria-hidden="true">↗</span></a>)}
         </nav>
@@ -148,7 +112,7 @@ const principles = [
           <ul class="quality-list"><li><span aria-hidden="true">✓</span>The central idea is clear.</li><li><span aria-hidden="true">✓</span>The examples work in practice.</li><li><span aria-hidden="true">✓</span>Someone has read it with fresh eyes.</li></ul>
           <figcaption>A quality bar, expressed in plain language.</figcaption>
         </figure>
-        <ol class="work-path" aria-label="Tally’s model for meaningful work"><li><span>01</span>Scope</li><li><span>02</span>Define done</li><li><span>03</span>Estimate</li><li><span>04</span>Give it attention</li><li><span>05</span>Finish with care</li></ol>
+        <ol class="work-path" aria-label="A model for meaningful work"><li><span>01</span>Scope</li><li><span>02</span>Define done</li><li><span>03</span>Estimate</li><li><span>04</span>Give it attention</li><li><span>05</span>Finish with care</li></ol>
         <div class="small-work"><div><h3>And small things can stay small.</h3><p>A title and a checkbox can be enough. Clarity should help the work, without becoming more work.</p></div><span class="simple-task"><span class="drawn-checkbox" aria-hidden="true"></span>Take out the trash</span></div>
       </section>
 
@@ -163,27 +127,9 @@ const principles = [
         <div class="beliefs-row"><p><span aria-hidden="true">↻</span>Routines you can trust.</p><p><span aria-hidden="true">≋</span>History that stays honest.</p><p><span aria-hidden="true">○</span>Space to change the plan.</p></div>
       </section>
 
-      <section class="closing" aria-labelledby="closing-title"><div class="page-width"><p class="eyebrow">A quieter ambition</p><h2 id="closing-title">Do what matters.<br />Know what’s enough.<br /><span>Have a life around it.</span></h2><div class="closing-bottom"><p>That’s the Tally we believe in.<br />That’s the Tally we’re building.</p><a class="text-link" href={`${base}studies/prototypes/concept/index.html`}>Explore the design study <span aria-hidden="true">↗</span></a></div></div></section>
-    </main>
-    <footer class="page-footer page-width"><a class="wordmark footer-wordmark" href="#"><span class="brand-mark" aria-hidden="true" set:html={tallyMark} /><span>Tally</span></a><p>A statement of intent.<br />Built on calm, bounded work.</p><a class="text-link" href={base}>Made with Primer <span aria-hidden="true">↗</span></a></footer>
+      <section class="closing" aria-labelledby="closing-title"><div class="page-width"><p class="eyebrow">A quieter ambition</p><h2 id="closing-title">Do what matters.<br />Know what’s enough.<br /><span>Have a life around it.</span></h2><div class="closing-bottom"><p>A few commitments.<br />A little more room to be human.</p><a class="text-link" href={`${base}notes-manifesto/`}>Read the Notes Manifesto <span aria-hidden="true">↗</span></a></div></div></section>
 
     <script>
-      const themeButton = document.querySelector<HTMLButtonElement>('.theme-switch');
-      function syncThemeButton() {
-        const isDark = document.documentElement.dataset.primerTheme !== 'light';
-        themeButton?.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} theme`);
-      }
-      if (themeButton) {
-        themeButton.hidden = false;
-        syncThemeButton();
-        themeButton.addEventListener('click', () => {
-          const theme = document.documentElement.dataset.primerTheme === 'light' ? 'dark' : 'light';
-          document.documentElement.dataset.primerTheme = theme;
-          try { localStorage.setItem('starlight-theme', theme); } catch {}
-          syncThemeButton();
-        });
-      }
-
       const demo = document.querySelector<HTMLElement>('[data-session-demo]');
       if (demo) {
         const endButton = demo.querySelector<HTMLButtonElement>('[data-end-session]')!;
@@ -226,5 +172,4 @@ const principles = [
         });
       }
     </script>
-  </body>
-</html>
+</ManifestoLayout>
