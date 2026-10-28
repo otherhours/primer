@@ -47,6 +47,8 @@ npm run site:deploy
 
 Local `.vercel/` linkage and environment files are ignored. `scripts/vercel-output.mjs` replaces the previous deployment package only after the complete static build has been copied successfully. It writes no credentials.
 
+The former manifesto addresses are permanent redirects to their new home on `hyugin.com`. The exact-path redirects in `vercel.json` also generate Astro's static redirect pages and the prebuilt package's HTTP routing rules, so both deployment workflows preserve old bookmarks.
+
 ## Optional automatic deployments
 
 A Git connection is optional. To use it later, first commit and push the complete migration, including the registry modules and required prototype/mockup assets. Then explicitly authorize connecting Vercel to `hyugin/primer`, with `main` as the production branch. Branches and merge requests can create preview deployments.

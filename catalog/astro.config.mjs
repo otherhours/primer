@@ -1,17 +1,19 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
+import {readFileSync} from 'node:fs';
+const {redirects} = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
 const base = (process.env.PRIMER_SITE_BASE || '/').replace(/\/$/, '') + '/';
 export default defineConfig({
   site: process.env.PRIMER_SITE_URL || (process.env.VERCEL_ENV === 'production' && process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://primer-opal.vercel.app'),
   base, outDir: '../site',
-  redirects: { '/tally-manifesto/': `${base}task-manifesto/` },
+  redirects: Object.fromEntries(redirects.map(({source, destination, statusCode}) => [source, {destination, status: statusCode}])),
   vite: {server: {watch: {usePolling:true, interval:500}}},
   integrations: [starlight({title: 'Primer', description: 'One visual vocabulary for web and terminal.',
     logo: {light: './src/assets/primer-mark-light.svg', dark: './src/assets/primer-mark-dark.svg', alt: 'Primer printing plate'},
     customCss: ['./src/styles/custom.css'],
     components: {Head: './src/components/PaletteHead.astro', ThemeSelect: './src/components/PaletteSelect.astro'},
     sidebar: [
-      {label: 'Start here', items: [{label:'Overview', slug:''}, {label:'Prototypes & mockups ↗', link:'/studies/'}, {label:'Task Manifesto', link:'/task-manifesto/'}, {label:'Notes Manifesto', link:'/notes-manifesto/'}, 'guides/prototypes', 'guides/design-principles']},
+      {label: 'Start here', items: [{label:'Overview', slug:''}, {label:'Prototypes & mockups ↗', link:'/studies/'}, {label:'Task Manifesto ↗', link:'https://hyugin.com/manifestos/tasks/'}, {label:'Notes Manifesto ↗', link:'https://hyugin.com/manifestos/notes/'}, 'guides/prototypes', 'guides/design-principles']},
       {label: 'Foundations', items: ['foundations/color','foundations/type','foundations/space','foundations/terminal','tokens/explorer']},
       {label: 'Use Primer', items: ['guides/web','guides/terminal','guides/tokens','guides/accessibility','guides/design-review','guides/design-skills','dashboards']},
       {label: 'Project', items: ['guides/repository','brand/assets','guides/contributing','guides/deployment','guides/supernova','project/inspiration']}

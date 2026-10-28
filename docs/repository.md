@@ -2,7 +2,7 @@
 
 Start with the **Prototypes & mockups** link on the site, or open the repository's `index.html` directly. The same library works offline and under `/studies/` on the hosted site. Search by project, idea, tag, or source path. Every entry identifies the file to edit.
 
-The **[Task Manifesto](../../task-manifesto/)** and **[Notes Manifesto](../../notes-manifesto/)** are companion editorial pages about calm, bounded work and thoughtful note-taking. Their authored sources are `catalog/src/pages/task-manifesto.astro` and `catalog/src/pages/notes-manifesto.astro`, with a shared site-owned layout and stylesheet. Open either from the overview or the Start here navigation. The former `/tally-manifesto/` address redirects to the Task Manifesto. Both pages remain within Primer.
+The **[Task Manifesto](https://hyugin.com/manifestos/tasks/)** and **[Notes Manifesto](https://hyugin.com/manifestos/notes/)** now live on the personal site, with their authored pages, shared layout, and styles maintained in the [`site` repository](https://gitlab.com/hyugin/hyugin.com). Primer's overview and Start here navigation link directly to their new home. The former `/tally-manifesto/`, `/task-manifesto/`, and `/notes-manifesto/` addresses remain as permanent redirects; `vercel.json` supplies the shared redirect definitions for the Astro build and prebuilt Vercel package. The notes study remains in Primer's prototype library.
 
 ## Where work lives
 
