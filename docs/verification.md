@@ -4,7 +4,7 @@ Checked locally on October 5, 2026.
 
 | Requirement | Evidence |
 | --- | --- |
-| Shared editable foundations | Sand/brown product tokens in `tokens/source.json` (89 resolved values per theme, including fill and hairline roles); deterministic compilation to CSS, resolved JSON, Tokens Studio and DTCG |
+| Shared editable foundations | Sand/brown product tokens in `tokens/*.yaml`; deterministic compilation to CSS, resolved JSON, the public contract, and a DTCG exchange file |
 | Theme/custom palette propagation | Node tests modify a primitive and assert updated semantic values and exports |
 | Readable light/dark palettes | Both themes pass 4.5:1 text/button and 3:1 boundary/focus checks |
 | Type rules | `styles/type.css` sets the Outfit scale and text colors. Primer does not ship components. |
@@ -14,8 +14,7 @@ Checked locally on October 5, 2026.
 | Python script adapter | 4 unittest checks pass; example runs with shared theme values |
 | Artifact freshness | `npm run check` passes |
 | Local consumption | npm package dry-run contains required exports; JS and Python examples run |
-| Supernova local compatibility | Official CLI 2.3.3 help confirms flags; its loader accepts the payload and two mappings with dryRun enabled |
-| Supernova remote operation | Not verified: no account API key/design-system ID supplied |
+| Contract checks | `npm run tokens:check`, `npm run tokens:diff`, and `npm run release:check` |
 
 ## Repeat the checks
 

@@ -1,5 +1,7 @@
 import themes from '../dist/themes.json' with {type:'json'};
 const roles = ['text','muted','subtle','accent','success','warning','error','info'];
+const tokenRoles = {text:'color.text.base',muted:'color.text.subdued',subtle:'color.text.subtle',accent:'color.accent.base',success:'color.success.base',warning:'color.warning.base',error:'color.critical.base',info:'color.info.base'};
+const symbolNames = {success:'success',warning:'warning',error:'critical',info:'info'};
 const ansi16 = {text:37,muted:37,subtle:37,accent:35,success:32,warning:33,error:31,info:34};
 /** Strip terminal controls from user-provided content (including OSC hyperlinks). */
 export const plain = value => String(value).replace(/\x1b\][^\x07]*?(?:\x07|\x1b\\)/g,'').replace(/\x1b\[[0-?]*[ -/]*[@-~]/g,'').replace(/[\x00-\x1f\x7f-\x9f]/g,'');
@@ -31,7 +33,7 @@ export function createTerminal({theme = 'dark',color = detectColor(),unicode = /
   if (!['none','16','256','truecolor'].includes(color)) throw new RangeError(`Unknown color mode: ${color}`);
   if (!Number.isInteger(columns) || columns < 8) throw new RangeError('Terminal columns must be at least 8.');
   const tokens = themes[theme];const marker = unicode ? '…' : '~';
-  const rgb = role => tokens[`color.${role}`].slice(1).match(/../g).map(v=>parseInt(v,16));
+  const rgb = role => tokens[tokenRoles[role]].slice(1).match(/../g).map(v=>parseInt(v,16));
   function style(value, role = 'text', {bold = false} = {}) {
     if (!roles.includes(role)) throw new RangeError(`Unknown role: ${role}`);
     const text = plain(value);if (color === 'none') return text;
@@ -47,7 +49,7 @@ export function createTerminal({theme = 'dark',color = detectColor(),unicode = /
   }
   function status(message, tone = 'info') {
     if (!['success','warning','error','info'].includes(tone)) throw new RangeError(`Unknown status: ${tone}`);
-    const symbol = unicode ? tokens[`terminal.symbols.${tone}`] : {success:'+',warning:'!',error:'x',info:'i'}[tone];
+    const symbol = unicode ? tokens[`terminal.symbols.${symbolNames[tone]}`] : {success:'+',warning:'!',error:'x',info:'i'}[tone];
     return style(truncate(`${symbol} ${tone.toUpperCase()}  ${plain(message)}`,columns,marker),tone);
   }
   function panel(title, lines = []) {
@@ -57,7 +59,7 @@ export function createTerminal({theme = 'dark',color = detectColor(),unicode = /
   }
   function table(headers, rows) {
     if (!headers.length || rows.some(row=>row.length!==headers.length)) throw new Error('Table rows must match nonempty headers.');
-    const gap = tokens['terminal.space.medium'];const available = columns-gap*(headers.length-1);
+    const gap = tokens['terminal.space.base'];const available = columns-gap*(headers.length-1);
     if (available < headers.length) throw new RangeError('Too many table columns for terminal width.');
     const sizes = headers.map((h,i)=>Math.max(1,...[h,...rows.map(r=>r[i])].map(width)));
     while (sizes.reduce((a,b)=>a+b,0) > available) {const largest = Math.max(...sizes);sizes[sizes.indexOf(largest)]--;}

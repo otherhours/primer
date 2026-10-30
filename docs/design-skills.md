@@ -1,20 +1,22 @@
 # Design skills
 
-Primer includes six design and development skills from [Brad Frost's skills repository](https://github.com/bradfrost/skills), with their supporting checklists, intake guides, templates, examples, and tools. A local `primer-design` skill applies them to Primer's foundation-only scope.
+Primer includes six design and development skills from [Brad Frost's skills repository](https://github.com/bradfrost/skills), with their supporting checklists, intake guides, templates, examples, and tools. Three local skills apply them to Primer: `primer-design` for Primer itself, and `primer-tally` and `primer-notami` for the two apps.
 
 ## Choose a workflow
 
 | Skill | Use it for | Primer context |
 | --- | --- | --- |
 | `primer-design` | Design decisions, reviews, and foundation adoption | Start here for local sources and ownership rules |
-| `ds-inspection` | Review the design system across ten stations | Inspect foundations; apps own components |
-| `ds-token-architecture` | Review token tiers, aliases, themes, and consumption | `global` → semantic theme roles → optional app aliases |
+| `primer-tally` | Mapping and reviewing Tally against Primer | Reference only; Tally keeps its theme until its owner asks |
+| `primer-notami` | Mapping and reviewing Notami against Primer | Reference only; Notami's design gate is open |
+| `ds-inspection` | Review the design system across ten stations | Inspect foundations and specs; apps own components |
+| `ds-token-architecture` | Review token tiers, aliases, themes, and consumption | Palette and scales → public roles → component specs |
 | `product-inspection` | Review a running product across ten stations | Name the app or prototype and its core user jobs |
 | `ds-adoption-plan` | Inventory drift and plan a phased migration | Map foundations and verified app components separately |
 | `ds-ascii` | Draw a text wireframe with an anatomy legend | Mark app regions without a verified component as unmapped |
 | `vibe-killer` | Rebuild one page using the chosen system | Primer still requires app-owned layout and behavior CSS |
 
-The upstream component workflows assume a broader system than Primer supplies. Lack of exported buttons, cards, or layouts is intentional here. See [design principles](design-principles.md), [token architecture](tokens.md#architecture-and-consumption), and [design review](design-review.md).
+The upstream component workflows assume a broader system than Primer supplies. Primer specifies components but does not export buttons, cards, or layouts; that is intentional. See [design principles](design-principles.md), [the token contract](tokens.md), and [design review](design-review.md).
 
 ## Use in this repository
 
@@ -23,7 +25,7 @@ Canonical skills live in `skills/<name>/`. Project discovery links live in `.age
 Example requests:
 
 ```text
-Use $primer-design and $ds-token-architecture to review tokens/source.json.
+Use $primer-design and $ds-token-architecture to review tokens/*.yaml.
 Keep the public token names stable and give me a prioritized work order.
 ```
 
@@ -37,7 +39,17 @@ Use $primer-design and $ds-ascii to sketch a daily task view.
 Verify component names from the app, and label unmapped regions honestly.
 ```
 
-Agents that do not support project skill discovery can read `skills/primer-design/SKILL.md` and the selected `skills/<name>/SKILL.md` directly. These are repository-local skills; they are not installed globally.
+```text
+Use $primer-tally to compare Tally's button with specs/button.yaml.
+Read Tally only; do not change its theme.
+```
+
+```text
+Use $primer-notami and $ds-adoption-plan to list what Notami would need
+before adopting Primer. Keep the design gate open.
+```
+
+Agents that do not support project skill discovery can read `skills/primer-design/SKILL.md` and the selected `skills/<name>/SKILL.md` directly. These are repository-local skills; they are not installed globally, and they are not copied into Tally or Notami.
 
 ## Source and maintenance
 
@@ -45,4 +57,4 @@ Imported October 11, 2026 from commit [`edd87805c9ca330e16d6caa961eee763a15e484d
 
 All imported files match upstream byte for byte. Mental-health, judgment, setup, and Storybook skills are outside this design library.
 
-Run `npm run skills:check` to verify imported file integrity, entrypoint names, and discovery links. To update, review the upstream diff, copy complete skill folders with their references, refresh the commit and file digests, and retain the license. Keep Primer-specific changes in `primer-design` and canonical docs so upstream updates do not overwrite them. A digest verifies the imported copy against its recorded bytes; it is not a security review or a behavioral test of the skill.
+Run `npm run skills:check` to verify imported file integrity, entrypoint names, and discovery links. To update, review the upstream diff, copy complete skill folders with their references, refresh the commit and file digests, and retain the license. Keep Primer-specific changes in the local `primer-*` skills and canonical docs so upstream updates do not overwrite them. A digest verifies the imported copy against its recorded bytes; it is not a security review or a behavioral test of the skill.

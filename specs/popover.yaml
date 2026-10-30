@@ -1,0 +1,17 @@
+name: popover
+summary: A non-modal panel anchored to a control.
+element: div
+keyboard: Escape closes. Focus can move into the panel.
+sizes:
+  - base
+states:
+  - open
+  - closed
+variants:
+  default:
+    parts:
+      panel:
+        background: color.background.base
+        color: color.text.base
+        border: color.border.subdued
+        radius: radius.base

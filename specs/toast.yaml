@@ -1,0 +1,21 @@
+name: toast
+summary: A temporary status message.
+element: div
+keyboard: A toast with an action can be focused. Status is text, not color alone.
+sizes:
+  - base
+states:
+  - open
+  - closed
+variants:
+  default:
+    parts:
+      root:
+        background: color.background.base
+        color: color.text.base
+        border: color.border.base
+  critical:
+    parts:
+      root:
+        background: color.background.base
+        color: color.critical.base

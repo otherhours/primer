@@ -62,10 +62,10 @@ export const palettePreviews = {
   icor: {roles:previewRoles, chrome:starlightColors},
   vue: {roles:vuePreviewRoles, chrome:vueStarlightColors},
 };
-const kebab = key => key.replace(/[A-Z]/g, char => `-${char.toLowerCase()}`);
+const cssRoles = {canvas:'background-subdued',surface:'background-base',raised:'background-strong',text:'text-base',muted:'text-subdued',subtle:'text-subtle',border:'border-base',borderSubtle:'border-subdued',accent:'accent-base',accentStrong:'accent-strong',accentFill:'accent-fill',accentFillHover:'accent-fill-hover',onAccent:'accent-on-fill',focus:'focus',success:'success-base',warning:'warning-base',error:'critical-base',dangerFill:'critical-fill',info:'info-base'};
 export const palettePreviewCss = Object.entries(palettePreviews).flatMap(([palette, preview]) => ['dark', 'light'].map(mode => {
   const variables = [
-    ...Object.entries(preview.roles[mode]).map(([key, hex]) => `--primer-color-${kebab(key)}:${hex}`),
+    ...Object.entries(preview.roles[mode]).map(([key, hex]) => `--primer-color-${cssRoles[key]}:${hex}`),
     ...Object.entries(preview.chrome[mode]).map(([key, hex]) => `--sl-color-${key}:${hex}`),
   ];
   return `:root[data-palette="${palette}"][data-theme="${mode}"]{${variables.join(';')}}`;

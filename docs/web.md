@@ -3,8 +3,8 @@
 Primer supplies custom properties and type rules. Your application owns components, layout, and behavior.
 
 ```js
-import '@primer/design-system/tokens.css';
-import '@primer/design-system/type.css';
+import '@hyugin/primer/tokens.css';
+import '@hyugin/primer/type.css';
 document.documentElement.dataset.primerTheme = 'dark';
 ```
 
@@ -12,17 +12,17 @@ Add `.primer` to your application root. Use semantic color roles in your own CSS
 
 ```css
 .app-panel {
-  background: var(--primer-color-raised);
-  color: var(--primer-color-text);
-  padding: var(--primer-space-4);
-  border: 1px solid var(--primer-color-border-subtle);
-  border-radius: var(--primer-radius-medium);
+  background: var(--primer-color-background-strong);
+  color: var(--primer-color-text-base);
+  padding: var(--primer-space-base);
+  border: 1px solid var(--primer-color-border-subdued);
+  border-radius: var(--primer-radius-base);
 }
 ```
 
 ## Theme and type
 
-Set `data-primer-theme="light"` or `"dark"` on `<html>`. Keep filled controls paired with `color.onAccent` and `color.accentFill`. Use `color.accent` for text emphasis. See [type rules](type.md) and [accessibility](accessibility.md).
+Set `data-primer-theme="light"` or `"dark"` on `<html>`. To change the accent, set `data-primer-accent` to `green`, `amber`, or `blue` on the same element; brown is the default. Red is reserved for critical actions. Keep filled controls paired with `color.accent.on-fill` and `color.accent.fill`. Use `color.accent.base` for text emphasis. See [type rules](type.md) and [accessibility](accessibility.md).
 
 ## Plain HTML
 

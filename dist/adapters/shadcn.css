@@ -1,0 +1,93 @@
+/* Generated from tokens/*.yaml. Reference only: Tally does not import this file.
+   Accent is brown unless data-primer-accent is set. Chrome, glow, gradient, shadow, and
+   --tray (hsl(var(--muted))) stay in Tally. The font picker classes override --font-family. */
+
+:root {
+  --background: 45 20% 96.1%;
+  --foreground: 60 3% 6.5%;
+  --card: 0 0% 100%;
+  --card-foreground: 60 3% 6.5%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 60 3% 6.5%;
+  --primary: 27 32.5% 44.7%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 51 17.1% 92%;
+  --secondary-foreground: 60 3% 6.5%;
+  --muted: 51 17.1% 92%;
+  --muted-foreground: 45 4.5% 34.5%;
+  --accent: 51 17.1% 92%;
+  --accent-foreground: 60 3% 6.5%;
+  --destructive: 0 38% 39.2%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 47 14.3% 87.6%;
+  --input: 52 3.9% 40%;
+  --ring: 25 36.3% 30.8%;
+  --canvas: 45 20% 96.1%;
+  --surface: 0 0% 100%;
+  --surface-hover: 51 17.1% 92%;
+  --radius: 6px;
+  --font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
+}
+
+.dark {
+  --background: 60 3% 6.5%;
+  --foreground: 60 5.6% 92.9%;
+  --card: 60 3% 6.5%;
+  --card-foreground: 60 5.6% 92.9%;
+  --popover: 60 3% 6.5%;
+  --popover-foreground: 60 5.6% 92.9%;
+  --primary: 27 32.5% 44.7%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 40 5.7% 10.4%;
+  --secondary-foreground: 60 5.6% 92.9%;
+  --muted: 40 5.7% 10.4%;
+  --muted-foreground: 45 5.1% 69.4%;
+  --accent: 40 5.7% 10.4%;
+  --accent-foreground: 60 5.6% 92.9%;
+  --destructive: 0 38% 39.2%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 60 2.4% 16.1%;
+  --input: 52 3.9% 40%;
+  --ring: 28 49.7% 72%;
+  --canvas: 60 3% 6.5%;
+  --surface: 60 3% 6.5%;
+  --surface-hover: 40 5.7% 10.4%;
+  --radius: 6px;
+  --font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
+}
+
+:root[data-primer-accent="green"] {
+  --primary: 148 55.4% 23.7%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 148 55.4% 23.7%;
+}
+
+.dark[data-primer-accent="green"] {
+  --primary: 148 55.4% 23.7%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 132 21.6% 52%;
+}
+
+:root[data-primer-accent="amber"] {
+  --primary: 40 76.8% 27.1%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 40 76.8% 27.1%;
+}
+
+.dark[data-primer-accent="amber"] {
+  --primary: 40 76.8% 27.1%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 42 50.8% 47.8%;
+}
+
+:root[data-primer-accent="blue"] {
+  --primary: 186 57.4% 23.9%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 186 57.4% 23.9%;
+}
+
+.dark[data-primer-accent="blue"] {
+  --primary: 186 57.4% 23.9%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 184 27.3% 50.4%;
+}

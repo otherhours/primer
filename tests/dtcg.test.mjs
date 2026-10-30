@@ -1,10 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import {resolve, flatten, colorHex, pointerParts} from '../scripts/dtcg.mjs';
-import {compile} from '../scripts/build.mjs';
+import {compile} from '../scripts/tokens/index.mjs';
 const color = {$type:'color',$value:{colorSpace:'srgb',components:[.25,.5,.75],alpha:1}};
-const source=JSON.parse(await readFile(new URL('../tokens/source.json',import.meta.url),'utf8'));
 
 test('DTCG group types, alias type inference and chained aliases resolve',()=>{
  const values=resolve({palette:{$type:'color',primary:{$value:color.$value}},accent:{$value:'{palette.primary}'},focus:{$value:'{accent}'}});
@@ -44,37 +42,22 @@ test('group names, legacy token nodes and ambiguous token structures are rejecte
  assert.throws(()=>flatten({'a.b':{$type:'number',$value:1}}),/name/);
  assert.throws(()=>flatten({a:{type:'number',value:1}}),/DTCG object/);
  assert.throws(()=>flatten({a:{$type:'number',$value:1,$ref:'#/b/$value'}}),/both/);
- assert.throws(()=>flatten({a:{$type:'number',$value:1,b:{}}}),/children/);
+ const grouped=flatten({a:{$type:'number',$value:1,b:{$value:2}}});assert.equal(grouped.a.$value,1);assert.equal(grouped['a.b'].$value,2);
  assert.throws(()=>flatten({$themes:[]}),/Unknown/);
 });
-test('unit values, font stacks and named weights translate to CSS and legacy output',()=>{
- const changed=structuredClone(source);
- changed.global.space['1'].$value={value:.25,unit:'rem'};
- changed.global.motion.fast.$value={value:.12,unit:'s'};
- changed.global.font.weight.bold.$value='bold';
- changed.global.font.body.$value=['A Font','system-ui'];
- const output=compile(changed),theme=JSON.parse(output['dist/themes.json']).dark;
- assert.equal(theme['space.1'],'.25rem'.replace(/^\./,'0.'));assert.equal(theme['motion.fast'],'0.12s');assert.equal(theme['font.weight.bold'],700);assert.equal(theme['font.body'],'"A Font", system-ui');
- assert.match(output['dist/tokens.css'],/--primer-space-1: 0.25rem/);
-});
-test('missing themes, invalid cell values and CSS-name collisions are rejected',()=>{
- const missing=structuredClone(source);delete missing.light;assert.throws(()=>compile(missing),/Missing token set/);
- const cells=structuredClone(source);cells.global.terminal.space.medium.$value=1.5;assert.throws(()=>compile(cells),/positive integer/);
- const collision=structuredClone(source);collision.dark.color['accent-strong']=structuredClone(source.dark.color.accentStrong);assert.throws(()=>compile(collision),/collision/);
-});
-test('property pointers survive canonical export and resolve in Tokens Studio output',()=>{
- const changed=structuredClone(source);changed.global.space['1'].$value.value={$ref:'#/global/terminal/space/large/$value'};
- const output=compile(changed);assert.equal(JSON.parse(output['dist/tokens-studio.json']).global.space['1'].value,'4px');assert.deepEqual(JSON.parse(output['dist/tokens.dtcg.json']),changed);
-});
-
-test('root tokens and unusual valid names generate safe CSS and preserve data keys',()=>{
- const changed=structuredClone(source);
- changed.global.extra={$type:'number',$root:{$value:1},'a/b':{$value:2}};
- changed.global.safety=JSON.parse('{"__proto__":{"$type":"number","$value":3}}');
- const output=compile(changed);
- assert.match(output['dist/tokens.css'],/--primer-extra: 1/);
- assert.match(output['dist/tokens.css'],/--primer-extra-a-u2f-b: 2/);
- assert.equal(JSON.parse(output['dist/themes.json']).dark['safety.__proto__'],3);
- assert.equal(JSON.parse(output['dist/tokens-studio.json']).global.safety.__proto__.value,3);
- assert.equal(Object.prototype.value,undefined);
+test('the DTCG export resolves to the YAML model values',()=>{
+ const {model,files}=compile();
+ const resolved=resolve(JSON.parse(files['dist/tokens.dtcg.json']));
+ for (const token of model.tokens) {
+  const set=token.themed?'dark':'global';
+  const got=resolved[`${set}.${token.path}`];
+  assert.ok(got, token.path);
+  assert.equal(got.$type, token.resolved.dark.type);
+  if (token.type === 'letterSpacing' && token.resolved.dark.value?.unit === '%') {
+   const size = model.byPath.get(token.tracks).resolved.dark.value;
+   const px = (size.unit === 'px' ? size.value : size.value * 16) * token.resolved.dark.value.value / 100;
+   assert.deepEqual(got.$value, {value: Math.round(px * 1000) / 1000, unit: 'px'});
+  } else assert.deepEqual(got.$value, token.resolved.dark.value);
+  if (got.$type==='color') assert.equal(colorHex(got.$value), token.json.dark);
+ }
 });

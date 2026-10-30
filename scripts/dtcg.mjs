@@ -19,8 +19,15 @@ export function flatten(document, prefix = '', result = Object.create(null), inh
   if (own(document, '$value') || own(document, '$ref')) {
     if (own(document, '$value') && own(document, '$ref')) throw new Error(`Token has both $value and $ref: ${prefix}`);
     if (!prefix) throw new Error('The document root must be a group.');
-    if (Object.keys(document).some(key => !key.startsWith('$'))) throw new Error(`Token also contains group children: ${prefix}`);
-    result[prefix] = {...document, ...(type ? {$type: type} : {})};
+    const token = Object.create(null);
+    for (const [key, value] of Object.entries(document)) if (key.startsWith('$')) token[key] = value;
+    if (type) token.$type = type;
+    result[prefix] = token;
+    for (const [key, value] of Object.entries(document)) {
+      if (key.startsWith('$')) continue;
+      if (/[{}.]/.test(key) || !key) throw new Error(`Invalid DTCG name: ${key}`);
+      flatten(value, `${prefix}.${key}`, result, type);
+    }
     return result;
   }
   for (const [key, value] of Object.entries(document)) {

@@ -1,0 +1,44 @@
+name: button
+summary: Starts an action.
+element: button
+keyboard: Enter and Space activate. A disabled button does not.
+sizes:
+  - small-100
+  - base
+  - large-100
+states:
+  - rest
+  - hover
+  - focus
+  - disabled
+variants:
+  default:
+    parts:
+      root:
+        background: color.accent.fill
+        color: color.accent.on-fill
+        radius: radius.base
+  destructive:
+    parts:
+      root:
+        background: color.critical.fill
+        color: color.critical.on-fill
+  outline:
+    parts:
+      root:
+        background: color.background.base
+        color: color.text.base
+        border: color.border.base
+  secondary:
+    parts:
+      root:
+        background: color.background.strong
+        color: color.text.base
+  ghost:
+    parts:
+      root:
+        color: color.text.base
+  link:
+    parts:
+      root:
+        color: color.accent.base

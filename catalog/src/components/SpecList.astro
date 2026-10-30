@@ -1,0 +1,21 @@
+---
+import contract from '../../../dist/contract.json';
+const specs = contract.specs ?? [];
+const roles = parts => Object.entries(parts).flatMap(([part, values]) => Object.entries(values).map(([property, role]) => ({part, property, role})));
+---
+<p>Each spec names variants, sizes, states, keyboard behavior, and the public roles each part uses. Tally and Notami keep their React components; these specs are what a review compares them against. Source: <code>specs/*.yaml</code>.</p>
+{specs.map(spec => (
+  <section>
+    <h2 id={spec.name}>{spec.name}</h2>
+    <p>{spec.summary} {spec.keyboard}</p>
+    <p>Sizes: {spec.sizes.join(', ')}. States: {spec.states.join(', ')}.</p>
+    <table>
+      <thead><tr><th>Variant</th><th>Part</th><th>Property</th><th>Role</th></tr></thead>
+      <tbody>
+        {Object.entries(spec.variants).flatMap(([variant, definition]) => roles(definition.parts).map(row => (
+          <tr><td>{variant}</td><td>{row.part}</td><td>{row.property}</td><td><code>{row.role}</code></td></tr>
+        )))}
+      </tbody>
+    </table>
+  </section>
+))}

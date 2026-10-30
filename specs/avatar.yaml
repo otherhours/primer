@@ -1,0 +1,17 @@
+name: avatar
+summary: A person or account mark.
+element: span
+keyboard: The image has a text alternative.
+sizes:
+  - small-100
+  - base
+  - large-100
+states:
+  - rest
+variants:
+  default:
+    parts:
+      root:
+        background: color.background.strong
+        color: color.text.base
+        radius: radius.full

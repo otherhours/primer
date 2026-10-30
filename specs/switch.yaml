@@ -1,0 +1,20 @@
+name: switch
+summary: Turns a setting on or off.
+element: button
+keyboard: Space toggles. The state is announced.
+sizes:
+  - base
+states:
+  - on
+  - off
+  - focus
+  - disabled
+variants:
+  default:
+    parts:
+      track:
+        background: color.background.strong
+      on:
+        background: color.accent.fill
+      thumb:
+        background: color.accent.on-fill

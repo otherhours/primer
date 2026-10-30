@@ -9,10 +9,10 @@
 }
 
 .primer {
-  color: var(--primer-color-text);
-  background: var(--primer-color-canvas);
+  color: var(--primer-color-text-base);
+  background: var(--primer-color-background-subdued);
   font-family: var(--primer-font-body);
-  font-size: var(--primer-font-size-body);
+  font-size: var(--primer-font-size-base);
   font-weight: var(--primer-font-weight-regular);
   line-height: var(--primer-font-line-height-body);
   font-variant-numeric: tabular-nums;
@@ -21,34 +21,34 @@
 .primer h1,
 .primer-display {
   font-family: var(--primer-font-body);
-  font-size: var(--primer-font-size-display);
+  font-size: var(--primer-font-size-large-300);
   font-weight: var(--primer-font-weight-display);
-  line-height: 1;
-  letter-spacing: -0.03em;
+  line-height: var(--primer-font-line-height-display);
+  letter-spacing: var(--primer-font-letter-spacing-display);
   margin: 0;
 }
 
 .primer h2,
 .primer-heading {
-  font-size: var(--primer-font-size-heading);
+  font-size: var(--primer-font-size-large-200);
   font-weight: var(--primer-font-weight-display);
   line-height: var(--primer-font-line-height-heading);
-  letter-spacing: -0.03em;
+  letter-spacing: var(--primer-font-letter-spacing-heading);
   margin: 0;
 }
 
 .primer h3,
 .primer-title {
-  font-size: var(--primer-font-size-large);
+  font-size: var(--primer-font-size-large-100);
   font-weight: var(--primer-font-weight-bold);
   line-height: var(--primer-font-line-height-heading);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--primer-font-letter-spacing-title);
   margin: 0;
 }
 
 .primer p,
 .primer-body {
-  font-size: var(--primer-font-size-body);
+  font-size: var(--primer-font-size-base);
   font-weight: var(--primer-font-weight-regular);
   line-height: var(--primer-font-line-height-body);
   margin: 0;
@@ -56,23 +56,25 @@
 
 .primer small,
 .primer-small {
-  font-size: var(--primer-font-size-small);
-  line-height: 1.4;
+  font-size: var(--primer-font-size-small-100);
+  line-height: var(--primer-font-line-height-small);
 }
 
-.primer-muted { color: var(--primer-color-muted); }
-.primer-subtle { color: var(--primer-color-subtle); }
-.primer-accent { color: var(--primer-color-accent); }
-.primer-success { color: var(--primer-color-success); }
-.primer-warning { color: var(--primer-color-warning); }
-.primer-error { color: var(--primer-color-error); }
-.primer-info { color: var(--primer-color-info); }
+.primer-muted,
+.primer-subdued { color: var(--primer-color-text-subdued); }
+.primer-subtle { color: var(--primer-color-text-subtle); }
+.primer-accent { color: var(--primer-color-accent-base); }
+.primer-success { color: var(--primer-color-success-base); }
+.primer-warning { color: var(--primer-color-warning-base); }
+.primer-error,
+.primer-critical { color: var(--primer-color-critical-base); }
+.primer-info { color: var(--primer-color-info-base); }
 
 .primer code,
 .primer kbd,
 .primer-mono {
   font-family: var(--primer-font-mono);
-  font-size: var(--primer-font-size-small);
+  font-size: var(--primer-font-size-small-100);
   font-weight: var(--primer-font-weight-regular);
 }
 

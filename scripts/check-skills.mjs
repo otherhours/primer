@@ -19,16 +19,17 @@ for (const file of manifest.files) {
 }
 assert(recorded.has('LICENSE.bradfrost'), 'The upstream license must be retained.');
 
+const local = new Set(['primer-design', 'primer-tally', 'primer-notami']);
 const names = (await readdir(library, {withFileTypes: true}))
   .filter(entry => entry.isDirectory()).map(entry => entry.name).sort();
-assert.equal(names.length, 7, 'Expected six imported skills and primer-design.');
+assert.equal(names.length, 6 + local.size, `Expected six imported skills and ${[...local].join(', ')}.`);
 for (const name of names) {
   const entrypoint = await readFile(path.join(library, name, 'SKILL.md'), 'utf8');
   const frontmatter = entrypoint.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/)?.[1];
   assert(frontmatter, `Missing frontmatter: ${name}`);
   assert.equal(frontmatter.match(/^name:\s*(.+)$/m)?.[1], name, `Skill name mismatch: ${name}`);
   assert.match(frontmatter, /^description:\s*\S/m, `Missing description: ${name}`);
-  if (name !== 'primer-design') assert(recorded.has(`${name}/SKILL.md`), `Unrecorded import: ${name}`);
+  if (!local.has(name)) assert(recorded.has(`${name}/SKILL.md`), `Unrecorded import: ${name}`);
   const discovered = await realpath(path.join(root, '.agents/skills', name));
   assert.equal(discovered, await realpath(path.join(library, name)), `Discovery link mismatch: ${name}`);
 }

@@ -18,14 +18,16 @@ const example = (await readFile(path.join(root,'examples/basic-app.html'),'utf8'
 await writeFile(path.join(target,'examples/basic-app.html'),example);
 const guides = path.join(root,'catalog/src/content/docs/guides');
 await mkdir(guides,{recursive:true});
+// Starlight drops dots from slugs, so migrating-to-1.0.md is published as guides/migrating-to-1-0/.
+const slugOf = name => name.replace(/\.md$/, '').replace(/\./g, '-');
 const documents = (await readdir(path.join(root,'docs'))).filter(name=>name.endsWith('.md'));
-for (const name of await readdir(guides)) if (!documents.includes(name)) await rm(path.join(guides,name));
+const published = documents.map(name => `${slugOf(name)}.md`);
+for (const name of await readdir(guides)) if (!published.includes(name)) await rm(path.join(guides,name));
 for (const name of documents) {
-  if (!name.endsWith('.md')) continue;
   const text = await readFile(path.join(root,'docs',name),'utf8');
   const title = text.match(/^# (.+)/)?.[1] || name;
-  const body = text.replace(/^# .+\n/, '').replace(/\]\((?:\.\/)?([\w-]+)\.md(#[^)]*)?\)/g, (_,slug,anchor='') => `](${base}guides/${slug}/${anchor})`);
-  await writeFile(path.join(guides,name), `---\ntitle: ${JSON.stringify(title)}\neditUrl: https://gitlab.com/hyugin/primer/-/edit/main/docs/${name}\n---\n${body}`);
+  const body = text.replace(/^# .+\n/, '').replace(/\]\((?:\.\/)?([\w.-]+?)\.md(#[^)]*)?\)/g, (_,slug,anchor='') => `](${base}guides/${slugOf(slug)}/${anchor})`);
+  await writeFile(path.join(guides,`${slugOf(name)}.md`), `---\ntitle: ${JSON.stringify(title)}\neditUrl: https://gitlab.com/hyugin/primer/-/edit/main/docs/${name}\n---\n${body}`);
 }
 const studyAssets = await buildStudyAssets();
 console.log(`Synced canonical guides, site assets, and ${studyAssets} study files.`);

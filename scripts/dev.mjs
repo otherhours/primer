@@ -12,15 +12,15 @@ function sync() {
 if (!sync()) process.exit(1);
 // Poll canonical inputs: avoids consuming OS watcher limits and works on mounted repos.
 async function signature() {
-  const files = ['tokens/source.json','styles/type.css','index.html'];
+  const files = ['styles/type.css','index.html'];
   async function collect(dir) {
     for (const entry of await readdir(new URL(`../${dir}/`,import.meta.url), {withFileTypes:true})) {
       const name = `${dir}/${entry.name}`;
       if (entry.isDirectory()) await collect(name);
-      else if (/\.(md|mjs|html|css|js|svg|png|jpe?g|webp|woff2)$/.test(entry.name)) files.push(name);
+      else if (/\.(md|mjs|html|css|js|svg|png|jpe?g|webp|woff2|yaml|yml)$/.test(entry.name)) files.push(name);
     }
   }
-  for (const dir of ['docs','assets/brand','prototypes','packages/brand','output/imagegen']) await collect(dir);
+  for (const dir of ['tokens','docs','assets/brand','prototypes','packages/brand','output/imagegen']) await collect(dir);
   return Promise.all(files.map(async file => `${file}:${(await stat(new URL(`../${file}`,import.meta.url))).mtimeMs}`)).then(values=>values.join('|'));
 }
 let previous = await signature();

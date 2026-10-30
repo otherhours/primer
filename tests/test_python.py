@@ -23,7 +23,7 @@ class ScriptAdapterTests(unittest.TestCase):
                 result = ui.status('Done', 'success')
                 self.assertIn('✓ SUCCESS', result)
                 self.assertTrue(result.endswith('\x1b[0m'))
-                self.assertTrue(ui.tokens['color.accent'].startswith('#'))
+                self.assertTrue(ui.tokens['color.accent.base'].startswith('#'))
 
     def test_invalid_options(self):
         with self.assertRaises(ValueError): Terminal(theme='bad')

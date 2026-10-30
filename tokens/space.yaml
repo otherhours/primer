@@ -1,0 +1,18 @@
+# Spacing and corner radii. 16px is base.
+space:
+  type: space
+  none: 0px
+  small-300: 4px
+  small-200: 8px
+  small-100: 12px
+  base: 16px
+  large-100: 24px
+  large-200: 32px
+  large-300: 48px
+  large-400: 64px
+radius:
+  type: radius
+  small-100: 4px
+  base: 6px
+  large-100: 12px
+  full: 999px

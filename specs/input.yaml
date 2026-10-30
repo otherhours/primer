@@ -1,0 +1,19 @@
+name: input
+summary: A single-line text field.
+element: input
+keyboard: The field is in the tab order. The label is visible or named.
+sizes:
+  - base
+states:
+  - rest
+  - focus
+  - disabled
+  - invalid
+variants:
+  default:
+    parts:
+      root:
+        background: color.background.base
+        color: color.text.base
+        border: color.border.base
+        focus: color.focus

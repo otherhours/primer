@@ -1,0 +1,6 @@
+# Page regions.
+layout:
+  type: dimension
+  content: 1120px
+  sidebar: 240px
+  rail: 320px

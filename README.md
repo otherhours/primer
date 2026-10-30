@@ -20,7 +20,8 @@ Search by name, idea, tag, or source path. Filter by project, type, collection, 
 | Find a project's files in my editor | [Project and source index](prototypes/README.md) |
 | Understand the repository layout | [Repository map](docs/repository.md) |
 | Add a prototype, mockup, or layout alternative | [Prototype guide](docs/prototypes.md) |
-| Change tokens or typography | `tokens/source.json` and `styles/type.css` |
+| Change tokens or typography | `tokens/*.yaml` and `styles/type.css` |
+| Map Primer onto Tally or Notami | [Tally reference](docs/tally.md) and [Notami reference](docs/notami.md) |
 | Work on brand masters | [Brand package](packages/brand/README.md) |
 | Configure hosting | [Vercel deployment](docs/deployment.md) |
 
@@ -69,10 +70,10 @@ Vercel hosts the site. Run `npm run site:deploy` with your authenticated local V
 | `catalog/src/components/` | Documentation specimens and token explorer |
 | `catalog/src/styles/custom.css` | Primer's Starlight appearance |
 | `catalog/astro.config.mjs` | Navigation, site origin, and hosting base |
-| `tokens/source.json` | Canonical DTCG token decisions |
+| `tokens/*.yaml` | Canonical token decisions |
 | `styles/type.css` | Application type rules |
 
-The build copies `docs/*.md` into ignored Starlight guide pages and rewrites guide links. Edit the originals in `docs/`, not generated `catalog/src/content/docs/guides/` or `catalog/public/`. Specimens read the generated themes and DTCG source directly; there is no second token list to update.
+The build copies `docs/*.md` into ignored Starlight guide pages and rewrites guide links. Edit the originals in `docs/`, not generated `catalog/src/content/docs/guides/` or `catalog/public/`. Specimens read the generated themes. There is no second token list to update.
 
 ## Design skills and reviews
 
@@ -87,13 +88,12 @@ npm run build
 npm run verify
 ```
 
-Edit `tokens/source.json`, then rebuild; commit source and generated `dist/` outputs together. Dark and light semantic roles alias the shared palette. Dimensions use structured DTCG values; terminal spacing uses cells. See [token authoring](docs/tokens.md).
+Edit the YAML in `tokens/`, then rebuild; commit source and generated `dist/` outputs together. Dark and light roles alias the shared palette. Terminal spacing uses cells. See [token authoring](docs/tokens.md).
 
-```json
-"accent": {
-  "$type": "color",
-  "$value": "{global.palette.brown.300}"
-}
+```yaml
+color:
+  accent:
+    base: palette.brown.300
 ```
 
 Review related foreground/background roles and both themes. CSS-only overrides do not update terminal or integration exports.
@@ -105,8 +105,8 @@ npm install "$HOME/repos/primer"
 ```
 
 ```js
-import '@primer/design-system/tokens.css';
-import '@primer/design-system/type.css';
+import '@hyugin/primer/tokens.css';
+import '@hyugin/primer/type.css';
 document.documentElement.dataset.primerTheme = 'dark';
 ```
 
@@ -114,9 +114,9 @@ Add `.primer` to your app root. Use variables in application-owned CSS:
 
 ```css
 .app-panel {
-  background: var(--primer-color-raised);
-  color: var(--primer-color-text);
-  padding: var(--primer-space-4);
+  background: var(--primer-color-background-strong);
+  color: var(--primer-color-text-base);
+  padding: var(--primer-space-base);
 }
 ```
 
@@ -132,13 +132,13 @@ python3 examples/script.py
 ```
 
 ```js
-import { createTerminal } from '@primer/design-system/terminal';
+import { createTerminal } from '@hyugin/primer/terminal';
 const ui = createTerminal({theme: 'dark', columns: process.stdout.columns || 80});
 console.log(ui.status('Build complete.', 'success'));
 console.log(ui.table(['PROJECT', 'STATE'], [['Primer', 'Ready']]));
 ```
 
-The Node adapter returns strings. It respects terminal capabilities and `NO_COLOR`, with ASCII fallbacks. A TUI framework owns interaction and redraws. Other languages can read `dist/themes.json` using keys such as `color.text` and `terminal.space.medium`.
+The Node adapter returns strings. It respects terminal capabilities and `NO_COLOR`, with ASCII fallbacks. A TUI framework owns interaction and redraws. Other languages can read `dist/themes.json` using keys such as `color.text.base` and `terminal.space.base`. The role arguments `muted` and `error` still work.
 
 The Python adapter lives in `src/primer.py` and reads the adjacent `dist/` directory; it is not a pip package. See [terminal usage and limitations](docs/terminal.md).
 
@@ -169,9 +169,9 @@ To refresh, run the site, select a theme, set your browser's responsive viewport
 
 Primer uses a **front-facing printing plate** logo: the original carved braces and center token, straightened into a flat square. The [SVG master](assets/brand/primer-mark.svg) preserves its evergreen and apricot colors. The authoritative geometry and shared Tally/Wick assets live in `packages/brand/`; edit `packages/brand/src/printing-block.mjs` to change the mark.
 
-Supernova exports remain optional. Follow the [integration guide](docs/supernova.md) to configure credentials, mapping, and the dry run. The documentation site does not require Supernova or zeroheight.
+Tally and Notami have not adopted Primer. `dist/adapters/` holds generated reference adapters, and the [Tally](docs/tally.md) and [Notami](docs/notami.md) guides describe each mapping. When an app does adopt Primer, `npm run deliver -- <app>` copies a checksummed bundle from a release tag into that app; there is no registry install. The documentation site does not require Supernova, Figma, or zeroheight.
 
-The package is private at version 0.1.0. Before publishing a package, choose its registry identity, license, and release policy. Updating Primer does not automatically install it into other apps.
+The package is private. Its npm name is `@hyugin/primer` so it does not use the `@primer` scope. No license was selected.
 
 ## Troubleshooting
 

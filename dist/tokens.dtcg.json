@@ -10,7 +10,7 @@
     "io.primer.terminalSymbols": {
       "terminal.symbols.success": "✓",
       "terminal.symbols.warning": "!",
-      "terminal.symbols.error": "×",
+      "terminal.symbols.critical": "×",
       "terminal.symbols.info": "i",
       "terminal.symbols.progress": "━",
       "terminal.symbols.empty": "─"
@@ -29,6 +29,11 @@
               0.9254901960784314
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "50": {
@@ -41,6 +46,11 @@
               0.9529411764705882
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "100": {
@@ -53,6 +63,11 @@
               0.9058823529411765
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "200": {
@@ -65,6 +80,11 @@
               0.8588235294117647
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "300": {
@@ -77,6 +97,11 @@
               0.6784313725490196
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "400": {
@@ -89,6 +114,11 @@
               0.49019607843137253
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "500": {
@@ -101,6 +131,11 @@
               0.3843137254901961
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "600": {
@@ -113,6 +148,11 @@
               0.32941176470588235
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "800": {
@@ -125,6 +165,11 @@
               0.09803921568627451
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "850": {
@@ -137,6 +182,11 @@
               0.1568627450980392
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "950": {
@@ -149,6 +199,11 @@
               0.06274509803921569
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         }
       },
@@ -163,6 +218,11 @@
               0.5803921568627451
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "400": {
@@ -175,6 +235,11 @@
               0.7137254901960784
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "600": {
@@ -187,6 +252,11 @@
               0.30196078431372547
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "700": {
@@ -199,6 +269,11 @@
               0.25098039215686274
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "800": {
@@ -211,6 +286,11 @@
               0.19607843137254902
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "900": {
@@ -223,6 +303,11 @@
               0.15294117647058825
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         }
       },
@@ -237,6 +322,11 @@
               0.4588235294117647
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "700": {
@@ -249,6 +339,11 @@
               0.22745098039215686
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         }
       },
@@ -263,6 +358,11 @@
               0.23529411764705882
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "700": {
@@ -275,6 +375,11 @@
               0.06274509803921569
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         }
       },
@@ -289,6 +394,11 @@
               0.6392156862745098
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "700": {
@@ -301,6 +411,11 @@
               0.18823529411764706
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "800": {
@@ -313,6 +428,11 @@
               0.24313725490196078
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         }
       },
@@ -327,6 +447,11 @@
               0.6392156862745098
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         },
         "700": {
@@ -339,6 +464,11 @@
               0.3764705882352941
             ],
             "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
           }
         }
       },
@@ -352,67 +482,162 @@
             1
           ],
           "alpha": 1
+        },
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Internal from 1.0.0. Use a color role."
+          }
         }
       }
     },
     "space": {
       "0": {
         "$type": "dimension",
+        "$value": "{global.space.none}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use space.none.",
+            "replacedBy": "space.none"
+          }
+        }
+      },
+      "1": {
+        "$type": "dimension",
+        "$value": "{global.space.small-300}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use space.small-300.",
+            "replacedBy": "space.small-300"
+          }
+        }
+      },
+      "2": {
+        "$type": "dimension",
+        "$value": "{global.space.small-200}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use space.small-200.",
+            "replacedBy": "space.small-200"
+          }
+        }
+      },
+      "3": {
+        "$type": "dimension",
+        "$value": "{global.space.small-100}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use space.small-100.",
+            "replacedBy": "space.small-100"
+          }
+        }
+      },
+      "4": {
+        "$type": "dimension",
+        "$value": "{global.space.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use space.base.",
+            "replacedBy": "space.base"
+          }
+        }
+      },
+      "5": {
+        "$type": "dimension",
+        "$value": "{global.space.large-100}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use space.large-100.",
+            "replacedBy": "space.large-100"
+          }
+        }
+      },
+      "6": {
+        "$type": "dimension",
+        "$value": "{global.space.large-200}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use space.large-200.",
+            "replacedBy": "space.large-200"
+          }
+        }
+      },
+      "7": {
+        "$type": "dimension",
+        "$value": "{global.space.large-300}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use space.large-300.",
+            "replacedBy": "space.large-300"
+          }
+        }
+      },
+      "8": {
+        "$type": "dimension",
+        "$value": "{global.space.large-400}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use space.large-400.",
+            "replacedBy": "space.large-400"
+          }
+        }
+      },
+      "none": {
+        "$type": "dimension",
         "$value": {
           "value": 0,
           "unit": "px"
         }
       },
-      "1": {
+      "small-300": {
         "$type": "dimension",
         "$value": {
           "value": 4,
           "unit": "px"
         }
       },
-      "2": {
+      "small-200": {
         "$type": "dimension",
         "$value": {
           "value": 8,
           "unit": "px"
         }
       },
-      "3": {
+      "small-100": {
         "$type": "dimension",
         "$value": {
           "value": 12,
           "unit": "px"
         }
       },
-      "4": {
+      "base": {
         "$type": "dimension",
         "$value": {
           "value": 16,
           "unit": "px"
         }
       },
-      "5": {
+      "large-100": {
         "$type": "dimension",
         "$value": {
           "value": 24,
           "unit": "px"
         }
       },
-      "6": {
+      "large-200": {
         "$type": "dimension",
         "$value": {
           "value": 32,
           "unit": "px"
         }
       },
-      "7": {
+      "large-300": {
         "$type": "dimension",
         "$value": {
           "value": 48,
           "unit": "px"
         }
       },
-      "8": {
+      "large-400": {
         "$type": "dimension",
         "$value": {
           "value": 64,
@@ -421,32 +646,72 @@
       }
     },
     "radius": {
-      "small": {
+      "small-100": {
         "$type": "dimension",
         "$value": {
           "value": 4,
           "unit": "px"
         }
       },
-      "medium": {
+      "base": {
         "$type": "dimension",
         "$value": {
           "value": 6,
           "unit": "px"
         }
       },
-      "large": {
+      "large-100": {
         "$type": "dimension",
         "$value": {
           "value": 12,
           "unit": "px"
         }
       },
-      "pill": {
+      "full": {
         "$type": "dimension",
         "$value": {
           "value": 999,
           "unit": "px"
+        }
+      },
+      "small": {
+        "$type": "dimension",
+        "$value": "{global.radius.small-100}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use radius.small-100.",
+            "replacedBy": "radius.small-100"
+          }
+        }
+      },
+      "medium": {
+        "$type": "dimension",
+        "$value": "{global.radius.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use radius.base.",
+            "replacedBy": "radius.base"
+          }
+        }
+      },
+      "large": {
+        "$type": "dimension",
+        "$value": "{global.radius.large-100}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use radius.large-100.",
+            "replacedBy": "radius.large-100"
+          }
+        }
+      },
+      "pill": {
+        "$type": "dimension",
+        "$value": "{global.radius.full}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use radius.full.",
+            "replacedBy": "radius.full"
+          }
         }
       }
     },
@@ -472,39 +737,89 @@
         ]
       },
       "size": {
-        "small": {
+        "small-100": {
           "$type": "dimension",
           "$value": {
             "value": 13,
             "unit": "px"
           }
         },
-        "body": {
+        "base": {
           "$type": "dimension",
           "$value": {
             "value": 16,
             "unit": "px"
           }
         },
-        "large": {
+        "large-100": {
           "$type": "dimension",
           "$value": {
             "value": 18,
             "unit": "px"
           }
         },
-        "heading": {
+        "large-200": {
           "$type": "dimension",
           "$value": {
             "value": 24,
             "unit": "px"
           }
         },
-        "display": {
+        "large-300": {
           "$type": "dimension",
           "$value": {
             "value": 60,
             "unit": "px"
+          }
+        },
+        "small": {
+          "$type": "dimension",
+          "$value": "{global.font.size.small-100}",
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Use font.size.small-100.",
+              "replacedBy": "font.size.small-100"
+            }
+          }
+        },
+        "body": {
+          "$type": "dimension",
+          "$value": "{global.font.size.base}",
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Use font.size.base.",
+              "replacedBy": "font.size.base"
+            }
+          }
+        },
+        "large": {
+          "$type": "dimension",
+          "$value": "{global.font.size.large-100}",
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Use font.size.large-100.",
+              "replacedBy": "font.size.large-100"
+            }
+          }
+        },
+        "heading": {
+          "$type": "dimension",
+          "$value": "{global.font.size.large-200}",
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Use font.size.large-200.",
+              "replacedBy": "font.size.large-200"
+            }
+          }
+        },
+        "display": {
+          "$type": "dimension",
+          "$value": "{global.font.size.large-300}",
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Use font.size.large-300.",
+              "replacedBy": "font.size.large-300"
+            }
           }
         }
       },
@@ -527,39 +842,107 @@
         }
       },
       "lineHeight": {
-        "body": {
+        "display": {
           "$type": "number",
-          "$value": 1.5
+          "$value": 1
         },
         "heading": {
           "$type": "number",
           "$value": 1.15
+        },
+        "body": {
+          "$type": "number",
+          "$value": 1.5
+        },
+        "small": {
+          "$type": "number",
+          "$value": 1.4
+        }
+      },
+      "letterSpacing": {
+        "display": {
+          "$type": "dimension",
+          "$value": {
+            "value": -1.8,
+            "unit": "px"
+          },
+          "$description": "Display tracking."
+        },
+        "heading": {
+          "$type": "dimension",
+          "$value": {
+            "value": -0.72,
+            "unit": "px"
+          },
+          "$description": "Heading tracking."
+        },
+        "title": {
+          "$type": "dimension",
+          "$value": {
+            "value": -0.36,
+            "unit": "px"
+          },
+          "$description": "Title tracking."
         }
       }
     },
     "motion": {
+      "duration": {
+        "small-100": {
+          "$type": "duration",
+          "$value": {
+            "value": 120,
+            "unit": "ms"
+          }
+        },
+        "base": {
+          "$type": "duration",
+          "$value": {
+            "value": 160,
+            "unit": "ms"
+          }
+        }
+      },
+      "easing": {
+        "base": {
+          "$type": "cubicBezier",
+          "$value": [
+            0.2,
+            0,
+            0,
+            1
+          ]
+        }
+      },
       "fast": {
         "$type": "duration",
-        "$value": {
-          "value": 120,
-          "unit": "ms"
+        "$value": "{global.motion.duration.small-100}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use motion.duration.small-100.",
+            "replacedBy": "motion.duration.small-100"
+          }
         }
       },
       "normal": {
         "$type": "duration",
-        "$value": {
-          "value": 160,
-          "unit": "ms"
+        "$value": "{global.motion.duration.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use motion.duration.base.",
+            "replacedBy": "motion.duration.base"
+          }
         }
       },
       "ease": {
         "$type": "cubicBezier",
-        "$value": [
-          0.2,
-          0,
-          0,
-          1
-        ]
+        "$value": "{global.motion.easing.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use motion.easing.base.",
+            "replacedBy": "motion.easing.base"
+          }
+        }
       }
     },
     "layout": {
@@ -587,17 +970,47 @@
     },
     "terminal": {
       "space": {
-        "small": {
+        "small-100": {
           "$type": "number",
           "$value": 1
         },
-        "medium": {
+        "base": {
           "$type": "number",
           "$value": 2
         },
-        "large": {
+        "large-100": {
           "$type": "number",
           "$value": 4
+        },
+        "small": {
+          "$type": "number",
+          "$value": "{global.terminal.space.small-100}",
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Use terminal.space.small-100.",
+              "replacedBy": "terminal.space.small-100"
+            }
+          }
+        },
+        "medium": {
+          "$type": "number",
+          "$value": "{global.terminal.space.base}",
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Use terminal.space.base.",
+              "replacedBy": "terminal.space.base"
+            }
+          }
+        },
+        "large": {
+          "$type": "number",
+          "$value": "{global.terminal.space.large-100}",
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Use terminal.space.large-100.",
+              "replacedBy": "terminal.space.large-100"
+            }
+          }
         }
       },
       "width": {
@@ -614,64 +1027,102 @@
   },
   "dark": {
     "color": {
-      "canvas": {
-        "$type": "color",
-        "$value": "{global.palette.sand.950}"
-      },
-      "surface": {
-        "$type": "color",
-        "$value": "{global.palette.sand.950}",
-        "$description": "Cards and panels. Same tier as the canvas; a hairline border separates them."
-      },
-      "raised": {
-        "$type": "color",
-        "$value": "{global.palette.sand.800}",
-        "$description": "Hover fills and raised rows."
+      "background": {
+        "subdued": {
+          "$type": "color",
+          "$value": "{global.palette.sand.950}",
+          "$description": "The page behind cards."
+        },
+        "base": {
+          "$type": "color",
+          "$value": "{global.palette.sand.950}",
+          "$description": "Cards and panels. Same tier as the canvas; a hairline border separates them."
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{global.palette.sand.800}",
+          "$description": "Hover fills and raised rows."
+        }
       },
       "text": {
+        "base": {
+          "$type": "color",
+          "$value": "{global.palette.sand.25}",
+          "$description": "Primary reading text."
+        },
+        "subdued": {
+          "$type": "color",
+          "$value": "{global.palette.sand.300}",
+          "$description": "Secondary readable text, never disabled text."
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{global.palette.sand.400}",
+          "$description": "Tertiary text. Quieter than subdued, still readable."
+        },
         "$type": "color",
-        "$value": "{global.palette.sand.25}"
-      },
-      "muted": {
-        "$type": "color",
-        "$value": "{global.palette.sand.300}",
-        "$description": "Secondary readable text, never disabled text."
-      },
-      "subtle": {
-        "$type": "color",
-        "$value": "{global.palette.sand.400}"
+        "$value": "{dark.color.text.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.text.base.",
+            "replacedBy": "color.text.base"
+          }
+        }
       },
       "border": {
+        "base": {
+          "$type": "color",
+          "$value": "{global.palette.sand.500}",
+          "$description": "Control boundaries. Must clear 3:1 on every surface."
+        },
+        "subdued": {
+          "$type": "color",
+          "$value": "{global.palette.sand.850}",
+          "$description": "Hairline separators. Not a control boundary."
+        },
         "$type": "color",
-        "$value": "{global.palette.sand.500}",
-        "$description": "Control boundaries. Must clear 3:1 on every surface."
-      },
-      "borderSubtle": {
-        "$type": "color",
-        "$value": "{global.palette.sand.850}",
-        "$description": "Hairline separators. Not a control boundary."
+        "$value": "{dark.color.border.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.border.base.",
+            "replacedBy": "color.border.base"
+          }
+        }
       },
       "accent": {
+        "base": {
+          "$type": "color",
+          "$value": "{global.palette.brown.300}",
+          "$description": "Accent-toned text on dark fills. Rare: selection and quiet actions."
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{global.palette.brown.400}",
+          "$description": "Stronger accent text for emphasis."
+        },
+        "fill": {
+          "$type": "color",
+          "$value": "{global.palette.brown.600}",
+          "$description": "Primary action fill. White text. Darkened from brown.900 so labels clear 4.5:1."
+        },
+        "fill-hover": {
+          "$type": "color",
+          "$value": "{global.palette.brown.700}",
+          "$description": "Accent fill while the pointer is over it."
+        },
+        "on-fill": {
+          "$type": "color",
+          "$value": "{global.palette.white}",
+          "$description": "Text on accent fills."
+        },
         "$type": "color",
-        "$value": "{global.palette.brown.300}",
-        "$description": "Accent-toned text on dark fills. Rare: selection and quiet actions."
-      },
-      "accentStrong": {
-        "$type": "color",
-        "$value": "{global.palette.brown.400}"
-      },
-      "accentFill": {
-        "$type": "color",
-        "$value": "{global.palette.brown.600}",
-        "$description": "Primary action fill. White text. Darkened from brown.9 so labels clear 4.5:1."
-      },
-      "accentFillHover": {
-        "$type": "color",
-        "$value": "{global.palette.brown.700}"
-      },
-      "onAccent": {
-        "$type": "color",
-        "$value": "{global.palette.white}"
+        "$value": "{dark.color.accent.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.accent.base.",
+            "replacedBy": "color.accent.base"
+          }
+        }
       },
       "focus": {
         "$type": "color",
@@ -679,86 +1130,304 @@
         "$description": "Keyboard focus indicator."
       },
       "success": {
+        "base": {
+          "$type": "color",
+          "$value": "{global.palette.green.300}",
+          "$description": "Success text."
+        },
         "$type": "color",
-        "$value": "{global.palette.green.300}"
+        "$value": "{dark.color.success.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.success.base.",
+            "replacedBy": "color.success.base"
+          }
+        }
       },
       "warning": {
+        "base": {
+          "$type": "color",
+          "$value": "{global.palette.amber.300}",
+          "$description": "Warning text."
+        },
         "$type": "color",
-        "$value": "{global.palette.amber.300}"
+        "$value": "{dark.color.warning.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.warning.base.",
+            "replacedBy": "color.warning.base"
+          }
+        }
+      },
+      "critical": {
+        "base": {
+          "$type": "color",
+          "$value": "{global.palette.red.300}",
+          "$description": "Critical text."
+        },
+        "fill": {
+          "$type": "color",
+          "$value": "{global.palette.red.800}",
+          "$description": "Destructive action fill. White text."
+        },
+        "on-fill": {
+          "$type": "color",
+          "$value": "{global.palette.white}",
+          "$description": "Text on critical fills."
+        }
+      },
+      "info": {
+        "base": {
+          "$type": "color",
+          "$value": "{global.palette.blue.300}",
+          "$description": "Informational text."
+        },
+        "$type": "color",
+        "$value": "{dark.color.info.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.info.base.",
+            "replacedBy": "color.info.base"
+          }
+        }
+      },
+      "chart": {
+        "series-1": {
+          "$type": "color",
+          "$value": "{dark.color.accent.base}",
+          "$description": "First chart series. Follows the accent."
+        },
+        "series-2": {
+          "$type": "color",
+          "$value": "{global.palette.sand.300}",
+          "$description": "Second chart series."
+        },
+        "series-3": {
+          "$type": "color",
+          "$value": "{global.palette.sand.500}",
+          "$description": "Third chart series."
+        }
+      },
+      "canvas": {
+        "$type": "color",
+        "$value": "{dark.color.background.subdued}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.background.subdued.",
+            "replacedBy": "color.background.subdued"
+          }
+        }
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{dark.color.background.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.background.base.",
+            "replacedBy": "color.background.base"
+          }
+        }
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{dark.color.background.strong}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.background.strong.",
+            "replacedBy": "color.background.strong"
+          }
+        }
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{dark.color.text.subdued}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.text.subdued.",
+            "replacedBy": "color.text.subdued"
+          }
+        }
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{dark.color.text.subtle}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.text.subtle.",
+            "replacedBy": "color.text.subtle"
+          }
+        }
+      },
+      "borderSubtle": {
+        "$type": "color",
+        "$value": "{dark.color.border.subdued}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.border.subdued.",
+            "replacedBy": "color.border.subdued"
+          }
+        }
+      },
+      "accentStrong": {
+        "$type": "color",
+        "$value": "{dark.color.accent.strong}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.accent.strong.",
+            "replacedBy": "color.accent.strong"
+          }
+        }
+      },
+      "accentFill": {
+        "$type": "color",
+        "$value": "{dark.color.accent.fill}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.accent.fill.",
+            "replacedBy": "color.accent.fill"
+          }
+        }
+      },
+      "accentFillHover": {
+        "$type": "color",
+        "$value": "{dark.color.accent.fill-hover}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.accent.fill-hover.",
+            "replacedBy": "color.accent.fill-hover"
+          }
+        }
+      },
+      "onAccent": {
+        "$type": "color",
+        "$value": "{dark.color.accent.on-fill}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.accent.on-fill.",
+            "replacedBy": "color.accent.on-fill"
+          }
+        }
       },
       "error": {
         "$type": "color",
-        "$value": "{global.palette.red.300}"
+        "$value": "{dark.color.critical.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.critical.base.",
+            "replacedBy": "color.critical.base"
+          }
+        }
       },
       "dangerFill": {
         "$type": "color",
-        "$value": "{global.palette.red.800}",
-        "$description": "Destructive action fill. White text."
-      },
-      "info": {
-        "$type": "color",
-        "$value": "{global.palette.blue.300}"
+        "$value": "{dark.color.critical.fill}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.critical.fill.",
+            "replacedBy": "color.critical.fill"
+          }
+        }
       }
     }
   },
   "light": {
     "color": {
-      "canvas": {
-        "$type": "color",
-        "$value": "{global.palette.sand.50}"
-      },
-      "surface": {
-        "$type": "color",
-        "$value": "{global.palette.white}"
-      },
-      "raised": {
-        "$type": "color",
-        "$value": "{global.palette.sand.100}"
+      "background": {
+        "subdued": {
+          "$type": "color",
+          "$value": "{global.palette.sand.50}",
+          "$description": "The page behind cards."
+        },
+        "base": {
+          "$type": "color",
+          "$value": "{global.palette.white}",
+          "$description": "Cards and panels. Same tier as the canvas; a hairline border separates them."
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{global.palette.sand.100}",
+          "$description": "Hover fills and raised rows."
+        }
       },
       "text": {
+        "base": {
+          "$type": "color",
+          "$value": "{global.palette.sand.950}",
+          "$description": "Primary reading text."
+        },
+        "subdued": {
+          "$type": "color",
+          "$value": "{global.palette.sand.600}",
+          "$description": "Secondary readable text, never disabled text."
+        },
+        "subtle": {
+          "$type": "color",
+          "$value": "{global.palette.sand.600}",
+          "$description": "Tertiary text. Quieter than subdued, still readable."
+        },
         "$type": "color",
-        "$value": "{global.palette.sand.950}"
-      },
-      "muted": {
-        "$type": "color",
-        "$value": "{global.palette.sand.600}",
-        "$description": "Secondary readable text, never disabled text."
-      },
-      "subtle": {
-        "$type": "color",
-        "$value": "{global.palette.sand.600}"
+        "$value": "{light.color.text.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.text.base.",
+            "replacedBy": "color.text.base"
+          }
+        }
       },
       "border": {
+        "base": {
+          "$type": "color",
+          "$value": "{global.palette.sand.500}",
+          "$description": "Control boundaries. Must clear 3:1 on every surface."
+        },
+        "subdued": {
+          "$type": "color",
+          "$value": "{global.palette.sand.200}",
+          "$description": "Hairline separators. Not a control boundary."
+        },
         "$type": "color",
-        "$value": "{global.palette.sand.500}",
-        "$description": "Control boundaries. Must clear 3:1 on every surface."
-      },
-      "borderSubtle": {
-        "$type": "color",
-        "$value": "{global.palette.sand.200}",
-        "$description": "Hairline separators. Not a control boundary."
+        "$value": "{light.color.border.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.border.base.",
+            "replacedBy": "color.border.base"
+          }
+        }
       },
       "accent": {
+        "base": {
+          "$type": "color",
+          "$value": "{global.palette.brown.800}",
+          "$description": "Accent-toned text on light fills."
+        },
+        "strong": {
+          "$type": "color",
+          "$value": "{global.palette.brown.900}",
+          "$description": "Stronger accent text for emphasis."
+        },
+        "fill": {
+          "$type": "color",
+          "$value": "{global.palette.brown.600}",
+          "$description": "Primary action fill. White text."
+        },
+        "fill-hover": {
+          "$type": "color",
+          "$value": "{global.palette.brown.700}",
+          "$description": "Accent fill while the pointer is over it."
+        },
+        "on-fill": {
+          "$type": "color",
+          "$value": "{global.palette.white}",
+          "$description": "Text on accent fills."
+        },
         "$type": "color",
-        "$value": "{global.palette.brown.800}",
-        "$description": "Accent-toned text on light fills."
-      },
-      "accentStrong": {
-        "$type": "color",
-        "$value": "{global.palette.brown.900}"
-      },
-      "accentFill": {
-        "$type": "color",
-        "$value": "{global.palette.brown.600}",
-        "$description": "Primary action fill. White text."
-      },
-      "accentFillHover": {
-        "$type": "color",
-        "$value": "{global.palette.brown.700}"
-      },
-      "onAccent": {
-        "$type": "color",
-        "$value": "{global.palette.white}"
+        "$value": "{light.color.accent.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.accent.base.",
+            "replacedBy": "color.accent.base"
+          }
+        }
       },
       "focus": {
         "$type": "color",
@@ -766,25 +1435,203 @@
         "$description": "Keyboard focus indicator."
       },
       "success": {
+        "base": {
+          "$type": "color",
+          "$value": "{global.palette.green.700}",
+          "$description": "Success text."
+        },
         "$type": "color",
-        "$value": "{global.palette.green.700}"
+        "$value": "{light.color.success.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.success.base.",
+            "replacedBy": "color.success.base"
+          }
+        }
       },
       "warning": {
+        "base": {
+          "$type": "color",
+          "$value": "{global.palette.amber.700}",
+          "$description": "Warning text."
+        },
         "$type": "color",
-        "$value": "{global.palette.amber.700}"
+        "$value": "{light.color.warning.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.warning.base.",
+            "replacedBy": "color.warning.base"
+          }
+        }
+      },
+      "critical": {
+        "base": {
+          "$type": "color",
+          "$value": "{global.palette.red.700}",
+          "$description": "Critical text."
+        },
+        "fill": {
+          "$type": "color",
+          "$value": "{global.palette.red.800}",
+          "$description": "Destructive action fill. White text."
+        },
+        "on-fill": {
+          "$type": "color",
+          "$value": "{global.palette.white}",
+          "$description": "Text on critical fills."
+        }
+      },
+      "info": {
+        "base": {
+          "$type": "color",
+          "$value": "{global.palette.blue.700}",
+          "$description": "Informational text."
+        },
+        "$type": "color",
+        "$value": "{light.color.info.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.info.base.",
+            "replacedBy": "color.info.base"
+          }
+        }
+      },
+      "chart": {
+        "series-1": {
+          "$type": "color",
+          "$value": "{light.color.accent.base}",
+          "$description": "First chart series. Follows the accent."
+        },
+        "series-2": {
+          "$type": "color",
+          "$value": "{global.palette.sand.500}",
+          "$description": "Second chart series."
+        },
+        "series-3": {
+          "$type": "color",
+          "$value": "{global.palette.sand.800}",
+          "$description": "Third chart series."
+        }
+      },
+      "canvas": {
+        "$type": "color",
+        "$value": "{light.color.background.subdued}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.background.subdued.",
+            "replacedBy": "color.background.subdued"
+          }
+        }
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{light.color.background.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.background.base.",
+            "replacedBy": "color.background.base"
+          }
+        }
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{light.color.background.strong}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.background.strong.",
+            "replacedBy": "color.background.strong"
+          }
+        }
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{light.color.text.subdued}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.text.subdued.",
+            "replacedBy": "color.text.subdued"
+          }
+        }
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{light.color.text.subtle}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.text.subtle.",
+            "replacedBy": "color.text.subtle"
+          }
+        }
+      },
+      "borderSubtle": {
+        "$type": "color",
+        "$value": "{light.color.border.subdued}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.border.subdued.",
+            "replacedBy": "color.border.subdued"
+          }
+        }
+      },
+      "accentStrong": {
+        "$type": "color",
+        "$value": "{light.color.accent.strong}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.accent.strong.",
+            "replacedBy": "color.accent.strong"
+          }
+        }
+      },
+      "accentFill": {
+        "$type": "color",
+        "$value": "{light.color.accent.fill}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.accent.fill.",
+            "replacedBy": "color.accent.fill"
+          }
+        }
+      },
+      "accentFillHover": {
+        "$type": "color",
+        "$value": "{light.color.accent.fill-hover}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.accent.fill-hover.",
+            "replacedBy": "color.accent.fill-hover"
+          }
+        }
+      },
+      "onAccent": {
+        "$type": "color",
+        "$value": "{light.color.accent.on-fill}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.accent.on-fill.",
+            "replacedBy": "color.accent.on-fill"
+          }
+        }
       },
       "error": {
         "$type": "color",
-        "$value": "{global.palette.red.700}"
+        "$value": "{light.color.critical.base}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.critical.base.",
+            "replacedBy": "color.critical.base"
+          }
+        }
       },
       "dangerFill": {
         "$type": "color",
-        "$value": "{global.palette.red.800}",
-        "$description": "Destructive action fill. White text."
-      },
-      "info": {
-        "$type": "color",
-        "$value": "{global.palette.blue.700}"
+        "$value": "{light.color.critical.fill}",
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Use color.critical.fill.",
+            "replacedBy": "color.critical.fill"
+          }
+        }
       }
     }
   }
