@@ -11,19 +11,21 @@ Start with the **Prototypes & mockups** link on the site, or open the repository
 | `output/imagegen/` | Visual concept mockups and generation notes | Registered images appear in the library's Mockups filter |
 | `assets/brand/explorations/` | Preserved identity directions | Registered comparison images appear alongside product studies |
 | `packages/brand/` | Shared brand masters, generators, and downloadable assets | `packages/brand/README.md` |
-| `tokens/`, `styles/`, `src/` | Primer's exported foundations and terminal adapters | `tokens/source.json`, `styles/type.css`, `src/terminal.mjs`, `src/primer.py` |
+| `tokens/`, `styles/`, `src/` | Primer's exported foundations and terminal adapters | `tokens/primer.yaml`, `styles/type.css`, `src/terminal.mjs`, `src/primer.py` |
+| `specs/` | Component specs: variants, sizes, states, and roles | One YAML file per component |
 | `docs/` | Canonical guides | Edit these Markdown files |
 | `catalog/src/` | Astro documentation shell and visual specimens | `components/`, `content/docs/`, and `styles/` |
 | `scripts/` | Token, prototype, documentation, and integration tooling | The commands below are the supported entrypoints |
 | `tests/` | Foundation, adapter, and prototype behavior checks | `npm run verify` |
 | `product-inspection/` | Product review reports and work orders | Evidence about prototypes, separate from their implementation |
-| `skills/` | Design workflows and their upstream references | `skills/primer-design/SKILL.md` |
+| `skills/` | Design workflows and their upstream references | `skills/primer-design/SKILL.md`, then `primer-tally` or `primer-notami` |
 
 ## Authored source and generated files
 
 | Edit | Rebuilds |
 | --- | --- |
-| `tokens/source.json` | `dist/` via `npm run build` |
+| `tokens/*.yaml` | `dist/`, including the reference adapters in `dist/adapters/`, via `npm run build` |
+| `specs/*.yaml` | The `specs` list in `dist/contract.json` via `npm run build` |
 | `prototypes/collections/*.mjs` and `prototypes/studies.mjs` | `prototypes/catalog.js` and `prototypes/README.md` via `npm run prototypes` |
 | `prototypes/_templates/` | Workshop, concept, commitments, and workbench HTML via `npm run prototypes` |
 | `docs/*.md` | Ignored `catalog/src/content/docs/guides/` via the site build |

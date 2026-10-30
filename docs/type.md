@@ -11,7 +11,7 @@ Import both stylesheets. Put the theme on `<html>` so it covers the page.
   <body class="primer">
     <h1>Companies</h1>
     <p>Body copy stays in Outfit at 16px.</p>
-    <p class="primer-small primer-muted">Metadata uses the small size and muted color.</p>
+    <p class="primer-small primer-subdued">Metadata uses the small size and subdued color.</p>
     <p class="primer-mono">CT600 · 2025</p>
   </body>
 </html>
@@ -20,8 +20,8 @@ Import both stylesheets. Put the theme on `<html>` so it covers the page.
 From a bundler:
 
 ```js
-import '@primer/design-system/tokens.css';
-import '@primer/design-system/type.css';
+import '@hyugin/primer/tokens.css';
+import '@hyugin/primer/type.css';
 ```
 
 ## Rules
@@ -34,9 +34,11 @@ import '@primer/design-system/type.css';
 | `h3`, `.primer-title` | Large size, weight 600 |
 | `p`, `.primer-body` | Body size and line height |
 | `small`, `.primer-small` | Small size |
-| `.primer-muted`, `.primer-subtle` | Secondary and hint color |
+| `.primer-subdued`, `.primer-subtle` | Secondary and hint color |
 | `.primer-accent` | Accent-colored text. Not a fill. |
-| `.primer-success`, `.primer-warning`, `.primer-error`, `.primer-info` | Status color on text |
+| `.primer-success`, `.primer-warning`, `.primer-critical`, `.primer-info` | Status color on text |
 | `code`, `kbd`, `.primer-mono` | Mono stack at the small size |
 
-Color, space, radius, and motion stay as custom properties (`--primer-color-canvas`, `--primer-space-4`, and the rest). Use them in the app's own CSS. Do not expect a button, list, dialog, or shell class.
+`.primer-muted` and `.primer-error` still work until 1.0.0. Tracking and line heights come from `font.letterSpacing.*` and `font.lineHeight.*`.
+
+Color, space, radius, and motion stay as custom properties (`--primer-color-background-subdued`, `--primer-space-base`, and the rest). Use them in the app's own CSS. Do not expect a button, list, dialog, or shell class; `specs/` describes those components for apps to build.

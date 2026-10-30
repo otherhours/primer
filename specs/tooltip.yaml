@@ -1,0 +1,16 @@
+name: tooltip
+summary: A short label for a control that already has a name.
+element: div
+keyboard: Shown on focus as well as hover. It is not the only name.
+sizes:
+  - small-100
+states:
+  - open
+  - closed
+variants:
+  default:
+    parts:
+      root:
+        background: color.background.strong
+        color: color.text.base
+        radius: radius.small-100

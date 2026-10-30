@@ -1,0 +1,147 @@
+/* Generated from tokens/*.yaml. Reference only: Notami does not import this file.
+   Core AFFiNE v1 and v2 names. Load after @toeverything/theme/style.css; the selectors tie on specificity.
+   Modal scrims and inverted tooltips stay AFFiNE's. No Craft fidelity is claimed; Notami's design gate is open. */
+
+:root, [data-theme="light"] {
+  --affine-background-primary-color: rgb(255, 255, 255);
+  --affine-background-secondary-color: rgb(247, 246, 243);
+  --affine-background-tertiary-color: rgb(238, 237, 231);
+  --affine-background-overlay-panel-color: rgb(255, 255, 255);
+  --affine-text-primary-color: rgb(17, 17, 16);
+  --affine-text-secondary-color: rgb(92, 90, 84);
+  --affine-text-disable-color: rgb(92, 90, 84);
+  --affine-text-emphasis-color: rgb(107, 74, 50);
+  --affine-placeholder-color: rgb(92, 90, 84);
+  --affine-icon-color: rgb(92, 90, 84);
+  --affine-border-color: rgb(228, 226, 219);
+  --affine-divider-color: rgb(228, 226, 219);
+  --affine-primary-color: rgb(151, 110, 77);
+  --affine-link-color: rgb(107, 74, 50);
+  --affine-error-color: rgb(138, 48, 48);
+  --affine-warning-color: rgb(122, 86, 16);
+  --affine-success-color: rgb(27, 94, 58);
+  --affine-v2-layer-background-primary: rgb(255, 255, 255);
+  --affine-v2-layer-background-secondary: rgb(247, 246, 243);
+  --affine-v2-layer-background-tertiary: rgb(238, 237, 231);
+  --affine-v2-text-primary: rgb(17, 17, 16);
+  --affine-v2-text-secondary: rgb(92, 90, 84);
+  --affine-v2-text-tertiary: rgb(92, 90, 84);
+  --affine-v2-text-emphasis: rgb(107, 74, 50);
+  --affine-v2-text-link: rgb(107, 74, 50);
+  --affine-v2-text-placeholder: rgb(92, 90, 84);
+  --affine-v2-text-disable: rgb(92, 90, 84);
+  --affine-v2-icon-primary: rgb(17, 17, 16);
+  --affine-v2-icon-secondary: rgb(92, 90, 84);
+  --affine-v2-icon-tertiary: rgb(92, 90, 84);
+  --affine-v2-button-primary: rgb(151, 110, 77);
+  --affine-v2-button-secondary: rgb(238, 237, 231);
+  --affine-v2-button-error: rgb(138, 62, 62);
+  --affine-v2-status-error: rgb(138, 48, 48);
+  --affine-v2-status-success: rgb(27, 94, 58);
+  --affine-v2-input-background: rgb(255, 255, 255);
+  --affine-v2-input-border-default: rgb(106, 105, 98);
+  --affine-v2-input-border-active: rgb(107, 74, 50);
+  --affine-v2-input-border-error: rgb(138, 48, 48);
+  --affine-v2-selfhost-layer-background-primary: rgb(255, 255, 255);
+  --affine-v2-selfhost-layer-background-secondary: rgb(247, 246, 243);
+  --affine-font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-theme="dark"] {
+  --affine-background-primary-color: rgb(17, 17, 16);
+  --affine-background-secondary-color: rgb(17, 17, 16);
+  --affine-background-tertiary-color: rgb(28, 27, 25);
+  --affine-background-overlay-panel-color: rgb(17, 17, 16);
+  --affine-text-primary-color: rgb(238, 238, 236);
+  --affine-text-secondary-color: rgb(181, 179, 173);
+  --affine-text-disable-color: rgb(134, 133, 125);
+  --affine-text-emphasis-color: rgb(219, 181, 148);
+  --affine-placeholder-color: rgb(134, 133, 125);
+  --affine-icon-color: rgb(181, 179, 173);
+  --affine-border-color: rgb(42, 42, 40);
+  --affine-divider-color: rgb(42, 42, 40);
+  --affine-primary-color: rgb(151, 110, 77);
+  --affine-link-color: rgb(219, 181, 148);
+  --affine-error-color: rgb(231, 163, 163);
+  --affine-warning-color: rgb(184, 147, 60);
+  --affine-success-color: rgb(106, 159, 117);
+  --affine-v2-layer-background-primary: rgb(17, 17, 16);
+  --affine-v2-layer-background-secondary: rgb(17, 17, 16);
+  --affine-v2-layer-background-tertiary: rgb(28, 27, 25);
+  --affine-v2-text-primary: rgb(238, 238, 236);
+  --affine-v2-text-secondary: rgb(181, 179, 173);
+  --affine-v2-text-tertiary: rgb(134, 133, 125);
+  --affine-v2-text-emphasis: rgb(219, 181, 148);
+  --affine-v2-text-link: rgb(219, 181, 148);
+  --affine-v2-text-placeholder: rgb(134, 133, 125);
+  --affine-v2-text-disable: rgb(134, 133, 125);
+  --affine-v2-icon-primary: rgb(238, 238, 236);
+  --affine-v2-icon-secondary: rgb(181, 179, 173);
+  --affine-v2-icon-tertiary: rgb(134, 133, 125);
+  --affine-v2-button-primary: rgb(151, 110, 77);
+  --affine-v2-button-secondary: rgb(28, 27, 25);
+  --affine-v2-button-error: rgb(138, 62, 62);
+  --affine-v2-status-error: rgb(231, 163, 163);
+  --affine-v2-status-success: rgb(106, 159, 117);
+  --affine-v2-input-background: rgb(17, 17, 16);
+  --affine-v2-input-border-default: rgb(106, 105, 98);
+  --affine-v2-input-border-active: rgb(219, 181, 148);
+  --affine-v2-input-border-error: rgb(231, 163, 163);
+  --affine-v2-selfhost-layer-background-primary: rgb(17, 17, 16);
+  --affine-v2-selfhost-layer-background-secondary: rgb(17, 17, 16);
+  --affine-font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
+}
+
+[data-theme="light"][data-primer-accent="green"] {
+  --affine-primary-color: rgb(27, 94, 58);
+  --affine-text-emphasis-color: rgb(27, 94, 58);
+  --affine-link-color: rgb(27, 94, 58);
+  --affine-v2-text-emphasis: rgb(27, 94, 58);
+  --affine-v2-text-link: rgb(27, 94, 58);
+  --affine-v2-button-primary: rgb(27, 94, 58);
+}
+
+[data-theme="dark"][data-primer-accent="green"] {
+  --affine-primary-color: rgb(27, 94, 58);
+  --affine-text-emphasis-color: rgb(106, 159, 117);
+  --affine-link-color: rgb(106, 159, 117);
+  --affine-v2-text-emphasis: rgb(106, 159, 117);
+  --affine-v2-text-link: rgb(106, 159, 117);
+  --affine-v2-button-primary: rgb(27, 94, 58);
+}
+
+[data-theme="light"][data-primer-accent="amber"] {
+  --affine-primary-color: rgb(122, 86, 16);
+  --affine-text-emphasis-color: rgb(122, 86, 16);
+  --affine-link-color: rgb(122, 86, 16);
+  --affine-v2-text-emphasis: rgb(122, 86, 16);
+  --affine-v2-text-link: rgb(122, 86, 16);
+  --affine-v2-button-primary: rgb(122, 86, 16);
+}
+
+[data-theme="dark"][data-primer-accent="amber"] {
+  --affine-primary-color: rgb(122, 86, 16);
+  --affine-text-emphasis-color: rgb(184, 147, 60);
+  --affine-link-color: rgb(184, 147, 60);
+  --affine-v2-text-emphasis: rgb(184, 147, 60);
+  --affine-v2-text-link: rgb(184, 147, 60);
+  --affine-v2-button-primary: rgb(122, 86, 16);
+}
+
+[data-theme="light"][data-primer-accent="blue"] {
+  --affine-primary-color: rgb(26, 89, 96);
+  --affine-text-emphasis-color: rgb(26, 89, 96);
+  --affine-link-color: rgb(26, 89, 96);
+  --affine-v2-text-emphasis: rgb(26, 89, 96);
+  --affine-v2-text-link: rgb(26, 89, 96);
+  --affine-v2-button-primary: rgb(26, 89, 96);
+}
+
+[data-theme="dark"][data-primer-accent="blue"] {
+  --affine-primary-color: rgb(26, 89, 96);
+  --affine-text-emphasis-color: rgb(94, 158, 163);
+  --affine-link-color: rgb(94, 158, 163);
+  --affine-v2-text-emphasis: rgb(94, 158, 163);
+  --affine-v2-text-link: rgb(94, 158, 163);
+  --affine-v2-button-primary: rgb(26, 89, 96);
+}

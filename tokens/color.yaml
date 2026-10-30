@@ -1,0 +1,144 @@
+# Color foundation. Palette ramps are raw material. Color roles are the public API.
+palette:
+  type: color
+  deprecated: Internal from 1.0.0. Use a color role.
+  sand:
+    "25": "#eeeeec"
+    "50": "#f7f6f3"
+    "100": "#eeede7"
+    "200": "#e4e2db"
+    "300": "#b5b3ad"
+    "400": "#86857d"
+    "500": "#6a6962"
+    "600": "#5c5a54"
+    "800": "#1c1b19"
+    "850": "#2a2a28"
+    "950": "#111110"
+  brown:
+    "300": "#dbb594"
+    "400": "#e7cdb6"
+    "600": "#976e4d"
+    "700": "#815c40"
+    "800": "#6b4a32"
+    "900": "#543a27"
+  green:
+    "300": "#6a9f75"
+    "700": "#1b5e3a"
+  amber:
+    "300": "#b8933c"
+    "700": "#7a5610"
+  red:
+    "300": "#e7a3a3"
+    "700": "#8a3030"
+    "800": "#8a3e3e"
+  blue:
+    "300": "#5e9ea3"
+    "700": "#1a5960"
+  white: "#ffffff"
+color:
+  type: color
+  background:
+    subdued:
+      dark: palette.sand.950
+      light: palette.sand.50
+      use: "The page behind cards."
+    base:
+      dark: palette.sand.950
+      light: palette.white
+      use: "Cards and panels. Same tier as the canvas; a hairline border separates them."
+    strong:
+      dark: palette.sand.800
+      light: palette.sand.100
+      use: "Hover fills and raised rows."
+  text:
+    base:
+      dark: palette.sand.25
+      light: palette.sand.950
+      use: "Primary reading text."
+    subdued:
+      dark: palette.sand.300
+      light: palette.sand.600
+      use: "Secondary readable text, never disabled text."
+    subtle:
+      dark: palette.sand.400
+      light: palette.sand.600
+      use: "Tertiary text. Quieter than subdued, still readable."
+  border:
+    base:
+      dark: palette.sand.500
+      light: palette.sand.500
+      use: "Control boundaries. Must clear 3:1 on every surface."
+    subdued:
+      dark: palette.sand.850
+      light: palette.sand.200
+      use: "Hairline separators. Not a control boundary."
+  accent:
+    base:
+      dark: palette.brown.300
+      light: palette.brown.800
+      use:
+        dark: "Accent-toned text on dark fills. Rare: selection and quiet actions."
+        light: "Accent-toned text on light fills."
+    strong:
+      dark: palette.brown.400
+      light: palette.brown.900
+      use: "Stronger accent text for emphasis."
+    fill:
+      dark: palette.brown.600
+      light: palette.brown.600
+      use:
+        dark: "Primary action fill. White text. Darkened from brown.900 so labels clear 4.5:1."
+        light: "Primary action fill. White text."
+    fill-hover:
+      dark: palette.brown.700
+      light: palette.brown.700
+      use: "Accent fill while the pointer is over it."
+    on-fill:
+      dark: palette.white
+      light: palette.white
+      use: "Text on accent fills."
+  focus:
+    dark: palette.brown.300
+    light: palette.brown.800
+    use: "Keyboard focus indicator."
+  success:
+    base:
+      dark: palette.green.300
+      light: palette.green.700
+      use: "Success text."
+  warning:
+    base:
+      dark: palette.amber.300
+      light: palette.amber.700
+      use: "Warning text."
+  critical:
+    base:
+      dark: palette.red.300
+      light: palette.red.700
+      use: "Critical text."
+    fill:
+      dark: palette.red.800
+      light: palette.red.800
+      use: "Destructive action fill. White text."
+    on-fill:
+      dark: palette.white
+      light: palette.white
+      use: "Text on critical fills."
+  info:
+    base:
+      dark: palette.blue.300
+      light: palette.blue.700
+      use: "Informational text."
+  chart:
+    series-1:
+      dark: color.accent.base
+      light: color.accent.base
+      use: "First chart series. Follows the accent."
+    series-2:
+      dark: palette.sand.300
+      light: palette.sand.500
+      use: "Second chart series."
+    series-3:
+      dark: palette.sand.500
+      light: palette.sand.800
+      use: "Third chart series."

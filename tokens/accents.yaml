@@ -1,0 +1,54 @@
+# Alternate accents. Brown is the default and stays in color.yaml.
+# One accent is active at a time: [data-primer-accent="green"]
+# Red stays reserved for critical; the build rejects an accent fill that matches color.critical.fill.
+green:
+  dark:
+    color.accent.base: palette.green.300
+    color.accent.strong: palette.green.300
+    color.accent.fill: palette.green.700
+    color.accent.fill-hover: palette.green.700
+    color.accent.on-fill: palette.white
+    color.focus: palette.green.300
+    color.chart.series-1: palette.green.300
+  light:
+    color.accent.base: palette.green.700
+    color.accent.strong: palette.green.700
+    color.accent.fill: palette.green.700
+    color.accent.fill-hover: palette.green.700
+    color.accent.on-fill: palette.white
+    color.focus: palette.green.700
+    color.chart.series-1: palette.green.700
+amber:
+  dark:
+    color.accent.base: palette.amber.300
+    color.accent.strong: palette.amber.300
+    color.accent.fill: palette.amber.700
+    color.accent.fill-hover: palette.amber.700
+    color.accent.on-fill: palette.white
+    color.focus: palette.amber.300
+    color.chart.series-1: palette.amber.300
+  light:
+    color.accent.base: palette.amber.700
+    color.accent.strong: palette.amber.700
+    color.accent.fill: palette.amber.700
+    color.accent.fill-hover: palette.amber.700
+    color.accent.on-fill: palette.white
+    color.focus: palette.amber.700
+    color.chart.series-1: palette.amber.700
+blue:
+  dark:
+    color.accent.base: palette.blue.300
+    color.accent.strong: palette.blue.300
+    color.accent.fill: palette.blue.700
+    color.accent.fill-hover: palette.blue.700
+    color.accent.on-fill: palette.white
+    color.focus: palette.blue.300
+    color.chart.series-1: palette.blue.300
+  light:
+    color.accent.base: palette.blue.700
+    color.accent.strong: palette.blue.700
+    color.accent.fill: palette.blue.700
+    color.accent.fill-hover: palette.blue.700
+    color.accent.on-fill: palette.white
+    color.focus: palette.blue.700
+    color.chart.series-1: palette.blue.700

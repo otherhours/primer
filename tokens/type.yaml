@@ -1,0 +1,41 @@
+# Outfit for reading, monospace for code and terminal text.
+font:
+  body:
+    type: fontFamily
+    value: [Outfit, ui-sans-serif, system-ui, sans-serif]
+  mono:
+    type: fontFamily
+    value: [ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace]
+  size:
+    type: fontSize
+    small-100: 13px
+    base: 16px
+    large-100: 18px
+    large-200: 24px
+    large-300: 60px
+  weight:
+    type: fontWeight
+    regular: 400
+    medium: 500
+    bold: 600
+    display: 800
+  lineHeight:
+    type: lineHeight
+    display: 1
+    heading: 1.15
+    body: 1.5
+    small: 1.4
+  letterSpacing:
+    type: letterSpacing
+    display:
+      value: "-3%"
+      tracks: font.size.large-300
+      use: "Display tracking."
+    heading:
+      value: "-3%"
+      tracks: font.size.large-200
+      use: "Heading tracking."
+    title:
+      value: "-2%"
+      tracks: font.size.large-100
+      use: "Title tracking."

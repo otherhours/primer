@@ -1,0 +1,24 @@
+name: badge
+summary: A short status label.
+element: span
+keyboard: Text states the status. Color is not the only signal.
+sizes:
+  - small-100
+states:
+  - rest
+variants:
+  neutral:
+    parts:
+      root:
+        background: color.background.strong
+        color: color.text.base
+  accent:
+    parts:
+      root:
+        background: color.accent.fill
+        color: color.accent.on-fill
+  critical:
+    parts:
+      root:
+        background: color.critical.fill
+        color: color.critical.on-fill

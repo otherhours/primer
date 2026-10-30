@@ -13,7 +13,7 @@
 
 html {
   min-width: 320px;
-  background: var(--primer-color-canvas);
+  background: var(--primer-color-background-subdued);
 }
 
 body {
@@ -53,7 +53,7 @@ svg {
 
 .app-shell {
   min-height: 100vh;
-  background: var(--primer-color-canvas);
+  background: var(--primer-color-background-subdued);
 }
 
 .topbar {
@@ -64,8 +64,8 @@ svg {
   height: var(--prototype-topbar-height);
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--primer-color-border-subtle);
-  background: color-mix(in srgb, var(--primer-color-canvas) 92%, transparent);
+  border-bottom: 1px solid var(--primer-color-border-subdued);
+  background: color-mix(in srgb, var(--primer-color-background-subdued) 92%, transparent);
   padding: 0 20px;
   backdrop-filter: blur(16px);
 }
@@ -98,9 +98,9 @@ svg {
   width: 28px;
   height: 28px;
   place-items: center;
-  border-radius: var(--primer-radius-medium);
+  border-radius: var(--primer-radius-base);
   background: var(--primer-color-accent-fill);
-  color: var(--primer-color-on-accent);
+  color: var(--primer-color-accent-on-fill);
   font-size: 13px;
   font-weight: 800;
 }
@@ -110,7 +110,7 @@ svg {
 }
 
 .demo-label {
-  color: var(--primer-color-subtle);
+  color: var(--primer-color-text-subtle);
   font-size: 12px;
 }
 
@@ -121,25 +121,25 @@ svg {
 .add-task {
   min-height: 34px;
   border: 1px solid transparent;
-  border-radius: var(--primer-radius-medium);
+  border-radius: var(--primer-radius-base);
   background: transparent;
   cursor: pointer;
   transition:
-    background var(--primer-motion-fast) var(--primer-motion-ease),
-    border-color var(--primer-motion-fast) var(--primer-motion-ease);
+    background var(--primer-motion-duration-small-100) var(--primer-motion-easing-base),
+    border-color var(--primer-motion-duration-small-100) var(--primer-motion-easing-base);
 }
 
 .icon-button {
   display: grid;
   width: 34px;
   place-items: center;
-  color: var(--primer-color-muted);
+  color: var(--primer-color-text-subdued);
 }
 
 .text-button {
   padding: 0 12px;
-  color: var(--primer-color-muted);
-  font-size: var(--primer-font-size-small);
+  color: var(--primer-color-text-subdued);
+  font-size: var(--primer-font-size-small-100);
 }
 
 .icon-button:hover,
@@ -147,8 +147,8 @@ svg {
 .view-switch button:hover,
 .date-switch button:hover,
 .add-task:hover {
-  border-color: var(--primer-color-border-subtle);
-  background: var(--primer-color-raised);
+  border-color: var(--primer-color-border-subdued);
+  background: var(--primer-color-background-strong);
 }
 
 .sidebar {
@@ -160,7 +160,7 @@ svg {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  border-right: 1px solid var(--primer-color-border-subtle);
+  border-right: 1px solid var(--primer-color-border-subdued);
   padding: 18px 0;
 }
 
@@ -171,9 +171,9 @@ svg {
 }
 
 .sidebar .icon-button[aria-current="page"] {
-  border-color: var(--primer-color-border-subtle);
-  background: var(--primer-color-raised);
-  color: var(--primer-color-text);
+  border-color: var(--primer-color-border-subdued);
+  background: var(--primer-color-background-strong);
+  color: var(--primer-color-text-base);
 }
 
 .avatar {
@@ -181,10 +181,10 @@ svg {
   width: 32px;
   height: 32px;
   place-items: center;
-  border: 1px solid var(--primer-color-border-subtle);
-  border-radius: var(--primer-radius-pill);
-  background: var(--primer-color-raised);
-  color: var(--primer-color-accent);
+  border: 1px solid var(--primer-color-border-subdued);
+  border-radius: var(--primer-radius-full);
+  background: var(--primer-color-background-strong);
+  color: var(--primer-color-accent-base);
   font-size: 11px;
   font-weight: 700;
 }
@@ -209,7 +209,7 @@ svg {
 }
 
 .eyebrow {
-  color: var(--primer-color-subtle);
+  color: var(--primer-color-text-subtle);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.12em;
@@ -225,21 +225,21 @@ svg {
 
 .view-switch {
   gap: 2px;
-  border: 1px solid var(--primer-color-border-subtle);
-  border-radius: var(--primer-radius-medium);
+  border: 1px solid var(--primer-color-border-subdued);
+  border-radius: var(--primer-radius-base);
   padding: 3px;
 }
 
 .view-switch button {
   min-height: 28px;
   padding: 0 10px;
-  color: var(--primer-color-subtle);
+  color: var(--primer-color-text-subtle);
   font-size: 12px;
 }
 
 .view-switch button[aria-pressed="true"] {
-  background: var(--primer-color-raised);
-  color: var(--primer-color-text);
+  background: var(--primer-color-background-strong);
+  color: var(--primer-color-text-base);
 }
 
 .prototype-nav {
@@ -248,9 +248,9 @@ svg {
   right: 16px;
   bottom: 16px;
   gap: 4px;
-  border: 1px solid var(--primer-color-border-subtle);
-  border-radius: var(--primer-radius-pill);
-  background: color-mix(in srgb, var(--primer-color-surface) 94%, transparent);
+  border: 1px solid var(--primer-color-border-subdued);
+  border-radius: var(--primer-radius-full);
+  background: color-mix(in srgb, var(--primer-color-background-base) 94%, transparent);
   box-shadow: var(--prototype-shadow);
   padding: 4px;
   backdrop-filter: blur(16px);
@@ -261,21 +261,21 @@ svg {
   min-width: 30px;
   height: 30px;
   place-items: center;
-  border-radius: var(--primer-radius-pill);
-  color: var(--primer-color-subtle);
+  border-radius: var(--primer-radius-full);
+  color: var(--primer-color-text-subtle);
   font: 11px var(--primer-font-mono);
 }
 
 .prototype-nav a:hover,
 .prototype-nav a[aria-current="page"] {
-  background: var(--primer-color-raised);
-  color: var(--primer-color-text);
+  background: var(--primer-color-background-strong);
+  color: var(--primer-color-text-base);
 }
 
 .panel {
-  border: 1px solid var(--primer-color-border-subtle);
-  border-radius: var(--primer-radius-large);
-  background: var(--primer-color-surface);
+  border: 1px solid var(--primer-color-border-subdued);
+  border-radius: var(--primer-radius-large-100);
+  background: var(--primer-color-background-base);
 }
 
 .section-title {
@@ -292,24 +292,24 @@ svg {
   display: inline-flex;
   min-height: 22px;
   align-items: center;
-  border: 1px solid var(--primer-color-border-subtle);
-  border-radius: var(--primer-radius-pill);
+  border: 1px solid var(--primer-color-border-subdued);
+  border-radius: var(--primer-radius-full);
   padding: 0 8px;
-  color: var(--primer-color-subtle);
+  color: var(--primer-color-text-subtle);
   font-size: 11px;
   line-height: 1;
 }
 
 .chip.accent {
-  border-color: color-mix(in srgb, var(--primer-color-accent) 36%, transparent);
-  background: color-mix(in srgb, var(--primer-color-accent) 9%, transparent);
-  color: var(--primer-color-accent);
+  border-color: color-mix(in srgb, var(--primer-color-accent-base) 36%, transparent);
+  background: color-mix(in srgb, var(--primer-color-accent-base) 9%, transparent);
+  color: var(--primer-color-accent-base);
 }
 
 .add-task {
   width: 100%;
-  border-color: var(--primer-color-border-subtle);
-  color: var(--primer-color-subtle);
+  border-color: var(--primer-color-border-subdued);
+  color: var(--primer-color-text-subtle);
   text-align: left;
 }
 
@@ -326,17 +326,17 @@ svg {
   min-height: 48px;
   justify-content: space-between;
   gap: 12px;
-  border: 1px solid var(--primer-color-border-subtle);
-  border-radius: var(--primer-radius-medium);
-  background: var(--primer-color-surface);
+  border: 1px solid var(--primer-color-border-subdued);
+  border-radius: var(--primer-radius-base);
+  background: var(--primer-color-background-base);
   padding: 8px 10px;
   transition:
-    transform var(--primer-motion-fast) var(--primer-motion-ease),
-    border-color var(--primer-motion-fast) var(--primer-motion-ease);
+    transform var(--primer-motion-duration-small-100) var(--primer-motion-easing-base),
+    border-color var(--primer-motion-duration-small-100) var(--primer-motion-easing-base);
 }
 
 .task-line:hover {
-  border-color: var(--primer-color-border);
+  border-color: var(--primer-color-border-base);
   transform: translateY(-1px);
 }
 
@@ -361,7 +361,7 @@ svg {
 .task-copy small {
   display: block;
   margin-top: 1px;
-  color: var(--primer-color-subtle);
+  color: var(--primer-color-text-subtle);
   font-size: 11px;
 }
 
@@ -375,8 +375,8 @@ svg {
   width: 18px;
   height: 18px;
   flex: 0 0 auto;
-  border: 1px solid var(--primer-color-border);
-  border-radius: var(--primer-radius-pill);
+  border: 1px solid var(--primer-color-border-base);
+  border-radius: var(--primer-radius-full);
   background: transparent;
   cursor: pointer;
 }
@@ -398,12 +398,12 @@ svg {
 }
 
 .task-line[data-complete="true"] .task-copy {
-  color: var(--primer-color-subtle);
+  color: var(--primer-color-text-subtle);
   text-decoration: line-through;
 }
 
 .time {
-  color: var(--primer-color-subtle);
+  color: var(--primer-color-text-subtle);
   font: 11px var(--primer-font-mono);
   white-space: nowrap;
 }
@@ -411,20 +411,20 @@ svg {
 .priority {
   width: 6px;
   height: 6px;
-  border-radius: var(--primer-radius-pill);
-  background: var(--primer-color-accent);
+  border-radius: var(--primer-radius-full);
+  background: var(--primer-color-accent-base);
 }
 
 .quiet-divider {
   height: 1px;
   border: 0;
-  background: var(--primer-color-border-subtle);
+  background: var(--primer-color-border-subdued);
 }
 
 .progress-row {
   justify-content: space-between;
   gap: 16px;
-  color: var(--primer-color-muted);
+  color: var(--primer-color-text-subdued);
   font-size: 12px;
 }
 
@@ -432,8 +432,8 @@ svg {
   overflow: hidden;
   width: 100%;
   height: 4px;
-  border-radius: var(--primer-radius-pill);
-  background: var(--primer-color-raised);
+  border-radius: var(--primer-radius-full);
+  background: var(--primer-color-background-strong);
 }
 
 .progress-fill {
@@ -449,8 +449,8 @@ svg {
 .hour {
   position: relative;
   min-height: 64px;
-  border-top: 1px solid var(--primer-color-border-subtle);
-  color: var(--primer-color-subtle);
+  border-top: 1px solid var(--primer-color-border-subdued);
+  color: var(--primer-color-text-subtle);
   font: 10px var(--primer-font-mono);
 }
 
@@ -458,14 +458,14 @@ svg {
   position: absolute;
   top: -8px;
   left: 0;
-  background: var(--primer-color-surface);
+  background: var(--primer-color-background-base);
   padding-right: 8px;
 }
 
 .event {
-  border-left: 2px solid var(--primer-color-accent);
-  border-radius: 0 var(--primer-radius-medium) var(--primer-radius-medium) 0;
-  background: color-mix(in srgb, var(--primer-color-accent) 10%, var(--primer-color-raised));
+  border-left: 2px solid var(--primer-color-accent-base);
+  border-radius: 0 var(--primer-radius-base) var(--primer-radius-base) 0;
+  background: color-mix(in srgb, var(--primer-color-accent-base) 10%, var(--primer-color-background-strong));
   padding: 10px 12px;
 }
 
@@ -481,7 +481,7 @@ svg {
 
 .event p {
   margin-top: 3px;
-  color: var(--primer-color-subtle);
+  color: var(--primer-color-text-subtle);
   font-size: 11px;
 }
 
@@ -509,9 +509,9 @@ svg {
     height: 52px;
     flex-direction: row;
     justify-content: center;
-    border-top: 1px solid var(--primer-color-border-subtle);
+    border-top: 1px solid var(--primer-color-border-subdued);
     border-right: 0;
-    background: color-mix(in srgb, var(--primer-color-canvas) 94%, transparent);
+    background: color-mix(in srgb, var(--primer-color-background-subdued) 94%, transparent);
     padding: 6px;
     backdrop-filter: blur(16px);
   }

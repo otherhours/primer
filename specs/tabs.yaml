@@ -1,0 +1,20 @@
+name: tabs
+summary: Switches a panel without leaving the page.
+element: div
+keyboard: Arrow keys move between tabs. The selected tab is named.
+sizes:
+  - base
+states:
+  - selected
+  - rest
+  - focus
+variants:
+  default:
+    parts:
+      tab:
+        color: color.text.subdued
+      selected:
+        color: color.text.base
+        border: color.accent.base
+      panel:
+        color: color.text.base

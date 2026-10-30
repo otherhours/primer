@@ -1,0 +1,18 @@
+name: menu
+summary: A list of actions.
+element: menu
+keyboard: Arrow keys move. Enter activates. Escape closes.
+sizes:
+  - base
+states:
+  - open
+  - closed
+variants:
+  default:
+    parts:
+      panel:
+        background: color.background.base
+        color: color.text.base
+        border: color.border.subdued
+      item:
+        color: color.text.base

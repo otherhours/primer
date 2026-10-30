@@ -1,0 +1,11 @@
+# Terminal cell counts. Adapters read these from themes.json.
+terminal:
+  space:
+    type: cells
+    small-100: 1
+    base: 2
+    large-100: 4
+  width:
+    type: cells
+    compact: 48
+    normal: 80

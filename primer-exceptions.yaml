@@ -1,0 +1,5 @@
+- id: object-notes-craft
+  what: Object Notes overrides Primer color variables with a Craft-like study palette.
+  why: The study compares a candidate palette. It is not a product theme and does not change Primer.
+  owner: primer
+  review: 2027-04-01

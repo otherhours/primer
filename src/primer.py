@@ -8,6 +8,10 @@ from pathlib import Path
 _THEMES = json.loads((Path(__file__).resolve().parent.parent / "dist/themes.json").read_text(encoding="utf-8"))
 _ANSI = {"text": 37, "muted": 37, "subtle": 37, "accent": 35,
          "success": 32, "warning": 33, "error": 31, "info": 34}
+_TOKEN_ROLES = {"text": "color.text.base", "muted": "color.text.subdued", "subtle": "color.text.subtle",
+                "accent": "color.accent.base", "success": "color.success.base", "warning": "color.warning.base",
+                "error": "color.critical.base", "info": "color.info.base"}
+_SYMBOL_NAMES = {"success": "success", "warning": "warning", "error": "critical", "info": "info"}
 
 def plain(value):
     text = re.sub(r"\x1b\][^\x07]*?(?:\x07|\x1b\\)", "", str(value))
@@ -44,7 +48,7 @@ class Terminal:
         text = plain(value)
         if self.color == "none":
             return text
-        hex_value = self.tokens[f"color.{role}"].lstrip("#")
+        hex_value = self.tokens[_TOKEN_ROLES[role]].lstrip("#")
         rgb = [int(hex_value[i:i+2], 16) for i in (0, 2, 4)]
         if self.color == "truecolor":
             code = "38;2;" + ";".join(map(str, rgb))
@@ -65,5 +69,5 @@ class Terminal:
     def status(self, message, tone="info"):
         if tone not in ("success", "warning", "error", "info"):
             raise ValueError(f"Unknown status: {tone}")
-        symbol = self.tokens[f"terminal.symbols.{tone}"] if self.unicode else {"success": "+", "warning": "!", "error": "x", "info": "i"}[tone]
+        symbol = self.tokens[f"terminal.symbols.{_SYMBOL_NAMES[tone]}"] if self.unicode else {"success": "+", "warning": "!", "error": "x", "info": "i"}[tone]
         return self.style(f"{symbol} {tone.upper()}  {plain(message)}", tone)

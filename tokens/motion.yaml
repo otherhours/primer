@@ -1,0 +1,9 @@
+# Durations and easing.
+motion:
+  duration:
+    type: duration
+    small-100: 120ms
+    base: 160ms
+  easing:
+    type: easing
+    base: [0.2, 0, 0, 1]

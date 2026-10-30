@@ -47,7 +47,7 @@ Components, patterns, and screen layouts belong to the app. Primer does not rend
 
 ## Compose from foundations
 
-Use semantic roles such as `color.text`, `color.surface`, and `color.accentFill` in application CSS. Keep foreground/fill pairs together; a semantic name does not guarantee contrast against every other role. Palette primitives describe available values, while semantic roles describe their intended jobs.
+Use semantic roles such as `color.text.base`, `color.background.base`, and `color.accent.fill` in application CSS. Keep foreground/fill pairs together; a semantic name does not guarantee contrast against every other role. Palette primitives describe available values, while semantic roles describe their intended jobs.
 
 Build hierarchy with type, spacing, and grouping before adding decoration. Use a border to communicate a boundary and a raised surface to communicate a distinct layer. A card grid, badge, or accent block should serve the content or interaction rather than appear by default.
 

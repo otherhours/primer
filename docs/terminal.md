@@ -1,7 +1,7 @@
 # Terminal and script usage
 
 ```js
-import { createTerminal } from '@primer/design-system/terminal';
+import { createTerminal } from '@hyugin/primer/terminal';
 const ui = createTerminal({ theme: 'dark', columns: process.stdout.columns || 80 });
 console.log(ui.panel('Projects', ['Primer', 'Raven tools']));
 console.log(ui.table(['PROJECT', 'STATE'], [['Primer', 'Ready']]));
@@ -24,11 +24,11 @@ Text is treated as untrusted content and strips ANSI/OSC/control codes. Output t
 Read `dist/themes.json` and map semantic roles to your framework's theme object. Examples of the flat contract:
 
 ```js
-const foreground = themes.dark['color.text'];
-const background = themes.dark['color.canvas'];
-const selected = themes.dark['color.accent'];
-const error = themes.dark['color.error'];
-const gap = themes.dark['terminal.space.medium']; // 2 cells
+const foreground = themes.dark['color.text.base'];
+const background = themes.dark['color.background.subdued'];
+const selected = themes.dark['color.accent.base'];
+const error = themes.dark['color.critical.base'];
+const gap = themes.dark['terminal.space.base']; // 2 cells
 ```
 
 Use the same approach in Python, Go, Rust, or shell templates. Full-screen TUIs should let their framework own keyboard input, focus, scrolling, screen updates, and cleanup. Primer supplies the visual vocabulary, not a replacement terminal runtime.

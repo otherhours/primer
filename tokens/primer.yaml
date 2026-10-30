@@ -1,0 +1,41 @@
+# Primer token document. Edit the foundation files, then run npm run build.
+prefix: primer
+specVersion: "2025.10"
+themes: [dark, light]
+defaultTheme: dark
+defaultAccent: brown
+accents: accents.yaml
+files:
+  - color.yaml
+  - space.yaml
+  - type.yaml
+  - motion.yaml
+  - layout.yaml
+  - terminal.yaml
+deprecated: deprecated.yaml
+symbols:
+  success: "✓"
+  warning: "!"
+  critical: "×"
+  info: "i"
+  progress: "━"
+  empty: "─"
+symbolAliases:
+  error: critical
+guarantees:
+  - contrast: 4.5
+    foreground: [color.text.base, color.text.subdued, color.text.subtle, color.accent.base, color.accent.strong, color.success.base, color.warning.base, color.critical.base, color.info.base]
+    background: [color.background.subdued, color.background.base, color.background.strong]
+  - contrast: 4.5
+    foreground: [color.accent.on-fill]
+    background: [color.accent.fill, color.accent.fill-hover]
+  - contrast: 4.5
+    foreground: [color.critical.on-fill]
+    background: [color.critical.fill]
+  - contrast: 3
+    foreground: [color.border.base, color.focus]
+    background: [color.background.subdued, color.background.base, color.background.strong]
+  - contrast: 3
+    foreground: [color.chart.series-2, color.chart.series-3]
+    background: [color.background.base, color.background.subdued]
+  - ascending: [space, radius, font.size, font.weight]

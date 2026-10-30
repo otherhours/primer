@@ -1,50 +1,136 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {mkdtempSync, cpSync, readFileSync, writeFileSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
 import {readFile} from 'node:fs/promises';
-import {compile,flatten,resolve} from '../scripts/build.mjs';
-const source = JSON.parse(await readFile(new URL('../tokens/source.json',import.meta.url),'utf8'));
-const output = compile(source);const themes=JSON.parse(output['dist/themes.json']);
-const luminance = hex => hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
-const contrast = (a,b) => {const values=[luminance(a),luminance(b)].sort((a,b)=>b-a);return (values[0]+.05)/(values[1]+.05);};
-test('both themes resolve the same semantic contract',()=>{assert.deepEqual(Object.keys(themes.dark).sort(),Object.keys(themes.light).sort());assert.ok(Object.keys(themes.dark).length>=70);});
-test('palette edits propagate through semantic aliases and all generated themes',()=>{const changed=structuredClone(source);changed.global.palette.brown['300'].$value={colorSpace:'srgb',components:[238/255,238/255,1],alpha:1};const built=compile(changed);assert.equal(JSON.parse(built['dist/themes.json']).dark['color.accent'],'#eeeeff');assert.match(built['dist/tokens.css'],/--primer-palette-brown-300: #eeeeff/);assert.equal(JSON.parse(built['dist/tokens-studio.json']).global.palette.brown['300'].value,'#eeeeff');});
-test('resolver rejects missing, circular, malformed and mismatched references',()=>{
- assert.throws(()=>resolve({a:{$type:'color',$value:'{b}'}}),/Missing/);
- assert.throws(()=>resolve({a:{$type:'color',$value:'{b}'},b:{$type:'color',$value:'{a}'}}),/Circular/);
- assert.throws(()=>resolve({a:{$type:'color',$value:'{b}'},b:{$type:'number',$value:1}}),/Type mismatch/);
- assert.throws(()=>resolve({a:{$type:'color',$value:'#fff'}}),/structured sRGB/);
- assert.throws(()=>resolve({a:{$type:'dimension',$value:'4px'}}),/structured dimension/);
- assert.throws(()=>resolve({a:{$type:'number',$value:'2'}}),/number/);
- assert.throws(()=>resolve({a:{$type:'cubicBezier',$value:[2,0,1,1]}}),/easing/);
-});
-for (const [name,t] of Object.entries(themes)) {
- test(`${name}: all readable foreground roles meet 4.5:1 on all three surfaces`,()=>{
-  for (const foreground of ['text','muted','subtle','accent','success','warning','error','info']) for (const background of ['canvas','surface','raised']) {
-   const ratio=contrast(t[`color.${foreground}`],t[`color.${background}`]);assert.ok(ratio>=4.5,`${foreground} on ${background}: ${ratio.toFixed(2)}`);
-  }
- });
- test(`${name}: button foreground and control boundaries meet contrast thresholds`,()=>{
-  for (const foreground of ['accent','accentStrong']) for (const background of ['canvas','surface','raised']) assert.ok(contrast(t[`color.${foreground}`],t[`color.${background}`])>=4.5,`${foreground} on ${background}`);
-  for (const bg of ['accentFill','accentFillHover','dangerFill']) assert.ok(contrast(t['color.onAccent'],t[`color.${bg}`])>=4.5,bg);
-  for (const bg of ['canvas','surface','raised']) for (const role of ['border','focus']) assert.ok(contrast(t[`color.${role}`],t[`color.${bg}`])>=3,`${role} on ${bg}`);
- });
-}
-test('Supernova export preserves aliases, token sets and themes',()=>{const data=JSON.parse(output['dist/tokens-studio.json']);assert.equal(data.dark.color.accent.value,'{palette.brown.300}');assert.equal(data.dark.color.accentFill.value,'{palette.brown.600}');assert.deepEqual(data.$metadata.tokenSetOrder,['global','dark','light']);assert.equal(data.$themes.length,2);});
-test('DTCG dimensions use structured units and aliases point to their global group',()=>{const dtcg=JSON.parse(output['dist/tokens.dtcg.json']);assert.deepEqual(dtcg.global.space['1'].$value,{value:4,unit:'px'});assert.equal(dtcg.dark.color.accent.$value,'{global.palette.brown.300}');assert.ok(dtcg.$extensions['io.primer.terminalSymbols']);assert.equal(dtcg.global.font.body.$type,'fontFamily');assert.deepEqual(dtcg.global.font.body.$value,['Outfit','ui-sans-serif','system-ui','sans-serif']);assert.equal(dtcg.global.layout.sidebar.$value.value,240);assert.equal(dtcg.global.layout.rail.$value.value,320);});
-test('all artifacts on disk match the compiler output',async()=>{for (const [name,content] of Object.entries(output)) assert.equal(await readFile(new URL('../'+name,import.meta.url),'utf8'),content,name);});
+import {execFileSync} from 'node:child_process';
+import {compile, contrast} from '../scripts/tokens/index.mjs';
+import {cssName} from '../scripts/tokens/css-name.mjs';
 
-test('DTCG is the source of truth and its export preserves all metadata',()=>{
- const exported=JSON.parse(output['dist/tokens.dtcg.json']);assert.deepEqual(exported,source);
- assert.deepEqual(source.global.palette.white.$value,{colorSpace:'srgb',components:[1,1,1],alpha:1});
- assert.equal(source.dark.color.accent.$value,'{global.palette.brown.300}');
- assert.equal(source.dark.color.accentFill.$value,'{global.palette.brown.600}');
- for (const token of Object.values(flatten(source))) {assert.ok('$value' in token || '$ref' in token);assert.ok(!('type' in token));assert.ok(!('value' in token));}
- const changed=structuredClone(source);changed.$extensions['example.vendor']={custom:'preserve me'};
- assert.deepEqual(JSON.parse(compile(changed)['dist/tokens.dtcg.json']).$extensions['example.vendor'],{custom:'preserve me'});
+const built = compile();
+const themes = JSON.parse(built.files['dist/themes.json']);
+const tokensDir = new URL('../tokens/', import.meta.url);
+
+function withTokens(edit) {
+  const dir = mkdtempSync(path.join(tmpdir(), 'primer-tokens-'));
+  cpSync(tokensDir, dir, {recursive: true});
+  edit(dir);
+  try { return compile(dir); }
+  finally { rmSync(dir, {recursive: true, force: true}); }
+}
+function replace(dir, file, from, to) {
+  const target = path.join(dir, file);
+  const text = readFileSync(target, 'utf8');
+  if (!text.includes(from)) throw new Error(`Missing ${JSON.stringify(from)} in ${file}`);
+  writeFileSync(target, text.replace(from, to));
+}
+
+test('both themes resolve the same semantic contract', () => {
+  assert.deepEqual(Object.keys(themes.dark).sort(), Object.keys(themes.light).sort());
+  assert.ok(Object.keys(themes.dark).length >= 70);
 });
-test('migration fixture preserves all legacy values without locking future palette edits',async()=>{
- const fixture=JSON.parse(await readFile(new URL('./fixtures/tokens-v0.1.dtcg.json',import.meta.url),'utf8'));
- const baseline=JSON.parse(await readFile(new URL('./fixtures/themes-v0.1.json',import.meta.url),'utf8'));
- assert.deepEqual(JSON.parse(compile(fixture)['dist/themes.json']),baseline);
- for (const key of ['color.canvas','color.text','color.accent','color.onAccent','layout.sidebar']) assert.ok(key in themes.dark,key);
+
+test('palette edits propagate through semantic aliases and all generated themes', () => {
+  const changed = withTokens(dir => replace(dir, 'color.yaml', '"#dbb594"', '"#eeeeff"'));
+  assert.equal(JSON.parse(changed.files['dist/themes.json']).dark['color.accent.base'], '#eeeeff');
+  assert.match(changed.files['dist/tokens.css'], /--primer-palette-brown-300: #eeeeff/);
+  assert.equal(JSON.parse(changed.files['dist/tokens.dtcg.json']).global.palette.brown['300'].$value.components[2], 1);
+});
+
+test('authored references, missing targets, cycles and type mismatches are rejected', () => {
+  assert.throws(() => withTokens(dir => replace(dir, 'color.yaml', 'dark: palette.sand.950', 'dark: palette.missing')), /color\.yaml:\d+: Missing reference/);
+  assert.throws(() => withTokens(dir => writeFileSync(path.join(dir, 'color.yaml'), 'color:\n  type: color\n  a:\n    value: color.b\n  b:\n    value: color.a\n')), /Circular reference/);
+  assert.throws(() => withTokens(dir => replace(dir, 'color.yaml', 'dark: palette.sand.950', 'dark: space.small-300')), /Type mismatch/);
+  assert.throws(() => withTokens(dir => replace(dir, 'color.yaml', '"#eeeeec"', '"red"')), /color\.yaml:\d+: Expected a #rrggbb/);
+});
+
+for (const [name, theme] of Object.entries(themes)) {
+  test(`${name}: readable foreground roles meet 4.5:1 on all three surfaces`, () => {
+    for (const foreground of ['text', 'muted', 'subtle', 'accent', 'success', 'warning', 'error', 'info']) {
+      for (const background of ['canvas', 'surface', 'raised']) {
+        const ratio = contrast(theme[`color.${foreground}`], theme[`color.${background}`]);
+        assert.ok(ratio >= 4.5, `${foreground} on ${background}: ${ratio.toFixed(2)}`);
+      }
+    }
+  });
+  test(`${name}: button foreground and control boundaries meet contrast thresholds`, () => {
+    for (const foreground of ['accent', 'accentStrong']) for (const background of ['canvas', 'surface', 'raised']) assert.ok(contrast(theme[`color.${foreground}`], theme[`color.${background}`]) >= 4.5);
+    for (const background of ['accentFill', 'accentFillHover', 'dangerFill']) assert.ok(contrast(theme['color.accent.on-fill'], theme[`color.${background}`]) >= 4.5);
+    for (const background of ['canvas', 'surface', 'raised']) for (const role of ['border', 'focus']) assert.ok(contrast(theme[`color.${role}`], theme[`color.${background}`]) >= 3);
+  });
+}
+
+test('DTCG dimensions, aliases and terminal symbols survive the YAML round trip', () => {
+  const dtcg = JSON.parse(built.files['dist/tokens.dtcg.json']);
+  assert.deepEqual(dtcg.global.space['small-300'].$value, {value: 4, unit: 'px'});
+  assert.equal(dtcg.global.space['1'].$value, '{global.space.small-300}');
+  assert.equal(dtcg.dark.color.accent.base.$value, '{global.palette.brown.300}');
+  assert.equal(dtcg.dark.color.accent.$value, '{dark.color.accent.base}');
+  assert.equal(dtcg.dark.color.accent.fill.$value, '{global.palette.brown.600}');
+  assert.equal(dtcg.$extensions['io.primer'].specVersion, '2025.10');
+  assert.ok(dtcg.$extensions['io.primer.terminalSymbols']);
+  assert.equal(dtcg.global.font.body.$type, 'fontFamily');
+  assert.deepEqual(dtcg.global.font.body.$value, ['Outfit', 'ui-sans-serif', 'system-ui', 'sans-serif']);
+  assert.equal(dtcg.global.layout.sidebar.$value.value, 240);
+  assert.equal(dtcg.global.layout.rail.$value.value, 320);
+});
+
+test('all artifacts on disk match the compiler output', async () => {
+  for (const [name, content] of Object.entries(built.files)) assert.equal(await readFile(new URL('../' + name, import.meta.url), 'utf8'), content, name);
+});
+
+test('unit values, font stacks and named weights translate to CSS and JSON', () => {
+  const changed = withTokens(dir => {
+    replace(dir, 'space.yaml', 'small-300: 4px', 'small-300: 0.25rem');
+    replace(dir, 'motion.yaml', 'small-100: 120ms', 'small-100: 0.12s');
+    replace(dir, 'type.yaml', 'bold: 600', 'bold: bold');
+    replace(dir, 'type.yaml', 'value: [Outfit, ui-sans-serif, system-ui, sans-serif]', 'value: ["A Font", system-ui]');
+  });
+  const theme = JSON.parse(changed.files['dist/themes.json']).dark;
+  assert.equal(theme['space.small-300'], '0.25rem');
+  assert.equal(theme['motion.duration.small-100'], '0.12s');
+  assert.equal(theme['font.weight.bold'], 700);
+  assert.equal(theme['font.body'], '"A Font", system-ui');
+  assert.match(changed.files['dist/tokens.css'], /--primer-space-small-300: 0.25rem/);
+});
+
+test('missing themes, invalid cell values and CSS-name collisions are rejected', () => {
+  assert.throws(() => withTokens(dir => replace(dir, 'primer.yaml', 'themes: [dark, light]', 'themes: [dark]')), /Primer themes must be dark and light/);
+  assert.throws(() => withTokens(dir => replace(dir, 'color.yaml', '    subdued:\n      dark: palette.sand.950\n      light: palette.sand.50\n', '    subdued:\n      dark: palette.sand.950\n')), /must set both dark and light/);
+  assert.throws(() => withTokens(dir => replace(dir, 'terminal.yaml', 'base: 2', 'base: 1.5')), /positive integer/);
+  assert.throws(() => withTokens(dir => replace(dir, 'color.yaml', '  focus:\n', '  accent-strong:\n    dark: palette.brown.400\n    light: palette.brown.900\n    use: "Collision probe."\n  focus:\n')), /collision/);
+});
+
+test('unusual names generate safe CSS and do not pollute object prototypes', () => {
+  const changed = withTokens(dir => {
+    writeFileSync(path.join(dir, 'extra.yaml'), 'extra:\n  type: number\n  $root: 1\n  "a/b": 2\nsafety:\n  type: number\n  __proto__: 3\n');
+    replace(dir, 'primer.yaml', '  - terminal.yaml\n', '  - terminal.yaml\n  - extra.yaml\n');
+  });
+  assert.match(changed.files['dist/tokens.css'], /--primer-extra: 1/);
+  assert.match(changed.files['dist/tokens.css'], /--primer-extra-a-u2f-b: 2/);
+  assert.equal(JSON.parse(changed.files['dist/themes.json']).dark['safety.__proto__'], 3);
+  assert.equal(Object.prototype.value, undefined);
+  assert.equal(cssName('extra.$root'), '--primer-extra');
+});
+
+let baseline = null;
+try { baseline = JSON.parse(execFileSync('git', ['show', 'v0.1.0:dist/themes.json'], {cwd: new URL('..', import.meta.url), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']})); }
+catch { /* shallow clones may not have the tag */ }
+test('every 0.1.0 name still resolves to its 0.1.0 value', {skip: baseline ? false : 'v0.1.0 is not available'}, () => {
+  for (const theme of ['dark', 'light']) {
+    for (const [key, value] of Object.entries(baseline[theme])) assert.deepEqual(themes[theme][key], value, `${theme} ${key}`);
+  }
+});
+
+test('each accent overrides only the accent roles and keeps the default theme values', () => {
+  const css = built.files['dist/tokens.css'];
+  const accentRoles = ['color.accent.base', 'color.accent.strong', 'color.accent.fill', 'color.accent.fill-hover', 'color.accent.on-fill', 'color.focus', 'color.chart.series-1'];
+  assert.deepEqual(built.model.accents.map(accent => accent.name), ['green', 'amber', 'blue']);
+  for (const accent of built.model.accents) {
+    for (const theme of ['dark', 'light']) assert.deepEqual(Object.keys(accent.hex[theme]).sort(), [...accentRoles].sort());
+    assert.match(css, new RegExp(`\\[data-primer-theme="light"\\]\\[data-primer-accent="${accent.name}"\\] \\{`));
+  }
+  assert.equal(themes.dark['color.accent.base'], themes.dark['palette.brown.300']);
+  assert.throws(() => withTokens(dir => writeFileSync(path.join(dir, 'accents.yaml'), readFileSync(path.join(dir, 'accents.yaml'), 'utf8').replaceAll('palette.blue.700', 'palette.red.800'))), /matches color.critical.fill/);
 });

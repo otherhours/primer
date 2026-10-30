@@ -5,4 +5,4 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'src'))
 from primer import Terminal
 ui = Terminal(unicode=True)
 print(ui.status('Tokens generated.', 'success'))
-print(ui.status('Supernova is not connected yet.', 'warning'), file=sys.stderr)
+print(ui.status('Deprecated names are still in use.', 'warning'), file=sys.stderr)

@@ -1,11 +1,11 @@
 /* Application-owned layouts. Primer supplies the color and type foundations. */
 :root {
   --nav-width:224px; --context-width:252px; --reading-width:700px; --reading-size:18px;
-  --ink:var(--primer-color-text); --muted:var(--primer-color-muted);
-  --paper:var(--primer-color-surface); --canvas:var(--primer-color-canvas);
-  --raised:var(--primer-color-raised); --line:var(--primer-color-border-subtle);
-  --accent:var(--primer-color-accent); --fill:var(--primer-color-accent-fill);
-  --on-fill:var(--primer-color-on-accent);
+  --ink:var(--primer-color-text-base); --muted:var(--primer-color-text-subdued);
+  --paper:var(--primer-color-background-base); --canvas:var(--primer-color-background-subdued);
+  --raised:var(--primer-color-background-strong); --line:var(--primer-color-border-subdued);
+  --accent:var(--primer-color-accent-base); --fill:var(--primer-color-accent-fill);
+  --on-fill:var(--primer-color-accent-on-fill);
 }
 * { box-sizing:border-box; }
 html,body { margin:0; height:100%; min-width:320px; background:var(--paper); color:var(--ink); font:400 14px/1.5 var(--primer-font-body); -webkit-font-smoothing:antialiased; }
@@ -14,7 +14,7 @@ button { display:inline-flex; align-items:center; justify-content:center; gap:8p
 button:hover { background:var(--raised); }
 button:disabled { opacity:.45; cursor:default; }
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[contenteditable]:focus-visible { outline:2px solid var(--primer-color-focus); outline-offset:3px; }
-input,select { border:1px solid var(--primer-color-border); border-radius:6px; background:var(--paper); padding:10px 12px; }
+input,select { border:1px solid var(--primer-color-border-base); border-radius:6px; background:var(--paper); padding:10px 12px; }
 input::placeholder { color:var(--muted); opacity:1; }
 a { color:var(--accent); }
 h1,h2,h3,p { margin:0; }
@@ -25,7 +25,7 @@ h1,h2,h3 { line-height:1.2; }
 .skip-link:focus { top:12px; }
 .primary { background:var(--fill); color:var(--on-fill); min-height:40px; }
 .primary:hover { background:var(--primer-color-accent-fill-hover); }
-.outline { border:1px solid var(--primer-color-border); }
+.outline { border:1px solid var(--primer-color-border-base); }
 .icon-button { width:36px; height:36px; padding:8px; flex:none; color:var(--muted); }
 .icon-button:hover,.icon-button[aria-pressed=true] { color:var(--accent); background:var(--raised); }
 .eyebrow { font-size:11px; letter-spacing:1.15px; text-transform:uppercase; font-weight:500; color:var(--muted); }
@@ -111,7 +111,7 @@ kbd { font:10px ui-monospace,monospace; border:1px solid var(--line); padding:2p
 .collection-filters select { padding:7px 22px 7px 5px; border:0; background:transparent; font-size:11px; color:var(--muted); max-width:148px; }
 .object-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; align-items:stretch; }
 .library-card { position:relative; border:1px solid var(--line); border-radius:8px; background:var(--paper); overflow:hidden; transition:border-color 160ms,box-shadow 160ms; min-width:0; }
-.library-card:hover { border-color:var(--primer-color-border); box-shadow:0 5px 18px color-mix(in srgb,var(--ink) 4%,transparent); }
+.library-card:hover { border-color:var(--primer-color-border-base); box-shadow:0 5px 18px color-mix(in srgb,var(--ink) 4%,transparent); }
 .card-main { display:flex; flex-direction:column; align-items:stretch; text-align:left; width:100%; height:100%; padding:26px; border-radius:0; gap:0; }
 .card-main:hover { background:transparent; }
 .card-main:focus-visible { outline-offset:-3px; }
@@ -680,9 +680,9 @@ dialog::backdrop { background:#11111040; backdrop-filter:blur(3px); }
 .editor h3 { line-height:1.45; }
 .editor h2:not(:first-child) { margin-top:40px; }
 .editor a:not(.object-link) { text-underline-offset:4px; }
-.dialog-field textarea { width:100%; resize:vertical; min-height:190px; padding:14px; border:1px solid var(--primer-color-border); border-radius:6px; background:var(--canvas); font:13px/1.8 var(--primer-font-mono,ui-monospace,monospace); }
+.dialog-field textarea { width:100%; resize:vertical; min-height:190px; padding:14px; border:1px solid var(--primer-color-border-base); border-radius:6px; background:var(--canvas); font:13px/1.8 var(--primer-font-mono,ui-monospace,monospace); }
 textarea:focus-visible,.table-wrap:focus-visible { outline:2px solid var(--primer-color-focus); outline-offset:3px; }
-.form-message { font-size:13px; color:var(--primer-color-error); }
+.form-message { font-size:13px; color:var(--primer-color-critical-base); }
 
 /* The margin is a page map. Incoming mentions have one home after the writing. */
 .context-panel { padding-top:28px; }
