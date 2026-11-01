@@ -57,7 +57,7 @@ A Git connection is optional. To use it later, first commit and push the complet
 
 ## GitLab's role
 
-`.gitlab-ci.yml` retains the `checks` job for pushes and merge requests on the existing personal `macos` runner. It installs the lockfile dependencies with Node 24 and Python 3.12 through `mise.toml`, checks generated tokens and Node/Python adapters, builds the complete site, and runs the terminal example.
+`.gitlab-ci.yml` retains the `checks` job for pushes and merge requests without a runner tag requirement. The shell runner must accept untagged jobs and provide `mise`. The job installs the lockfile dependencies with Node 24 and Python 3.12 through `mise.toml`, checks generated tokens and Node/Python adapters, builds the complete site, and runs the terminal example.
 
 The GitLab Pages deployment job, `/primer/` hosting defaults, and Pages-specific script have been removed. Push those changes to stop the old pipeline publishing Pages. A previously published Pages deployment is separate remote state: remove it in **Deploy > Pages** after verifying the Vercel URL. The repository's GitLab origin and validation pipeline remain useful independently of hosting.
 

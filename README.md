@@ -62,7 +62,7 @@ This builds the documentation at `/` and the complete study library at `/studies
 
 Vercel hosts the site. Run `npm run site:deploy` with your authenticated local Vercel CLI to build, check, and publish only the static site to `hyugin1/primer`. The command uses the project's existing production origin; set `PRIMER_SITE_URL` when deploying to a different domain. [`vercel.json`](vercel.json) also records the Astro build and `site/` output. The site defaults to root hosting.
 
-[GitLab CI](.gitlab-ci.yml) continues to validate branch pushes and merge requests using the `macos` runner, Node 24, and Python 3.12. Its Pages publishing job and the Pages-specific build script have been removed. See [deployment setup](docs/deployment.md) for the Vercel project, Git connection, preview deployments, and retiring the former host.
+[GitLab CI](.gitlab-ci.yml) continues to validate branch pushes and merge requests using Node 24 and Python 3.12. Jobs have no runner tag requirement; the shell runner must accept untagged jobs and provide `mise`. Its Pages publishing job and the Pages-specific build script have been removed. See [deployment setup](docs/deployment.md) for the Vercel project, Git connection, preview deployments, and retiring the former host.
 
 ## Edit documentation
 
