@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "primer-elements.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "PrimerBadge",
+          "tagName": "primer-badge",
+          "customElement": true,
+          "description": "A short non-interactive status label. Text communicates the status.",
+          "attributes": [
+            {
+              "name": "tone",
+              "type": {
+                "text": "'neutral' | 'accent' | 'critical'"
+              },
+              "default": "'neutral'"
+            }
+          ],
+          "members": [
+            {
+              "kind": "field",
+              "name": "tone",
+              "attribute": "tone",
+              "type": {
+                "text": "'neutral' | 'accent' | 'critical'"
+              },
+              "default": "'neutral'"
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The status text."
+            }
+          ],
+          "cssParts": [
+            {
+              "name": "label",
+              "description": "The visible label container."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

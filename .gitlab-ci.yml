@@ -1,4 +1,4 @@
-# Run on the personal macOS shell runner tagged `macos`.
+# Run on a shell runner that accepts untagged jobs and provides mise.
 workflow:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
@@ -16,8 +16,6 @@ variables:
   TZ: "UTC"
 
 default:
-  tags:
-    - macos
   interruptible: true
   before_script:
     # LaunchAgents may not inherit the interactive shell's Homebrew PATH.
@@ -28,7 +26,7 @@ default:
     - mise exec node python -- npm ci
   cache:
     key:
-      prefix: macos-npm
+      prefix: npm
       files:
         - package-lock.json
     paths:
