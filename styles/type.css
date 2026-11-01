@@ -1,5 +1,5 @@
 /* Import dist/tokens.css before this file.
-   Type rules only. Components belong to the app. */
+   Foundation type rules only. Component shadow styles live with each element. */
 @font-face {
   font-family: Outfit;
   font-style: normal;

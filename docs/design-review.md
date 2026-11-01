@@ -1,6 +1,6 @@
 # Design review
 
-Review a named surface against its purpose and Primer's foundation contract. A prototype may explore a different layout; a shipped application has different behavior requirements. State which one you are evaluating before calling something a defect.
+Review a named surface against its purpose and Primer's foundation and shipped component contracts. A prototype may explore a different layout; a shipped application has different behavior requirements. State which one you are evaluating before calling something a defect. Use [elements](elements.md) to distinguish implemented APIs from future plans.
 
 These review conventions adapt the evidence-first approach in [Brad Frost's design skills](https://github.com/bradfrost/skills). See [design skills](design-skills.md) for the complete workflows and retained attribution.
 
@@ -17,7 +17,7 @@ Do not infer a Figma library, component API, production backend, or usage analyt
 | Area | What to inspect |
 | --- | --- |
 | Foundations | Existing semantic roles, foreground/fill pairs, type hierarchy, spacing, both themes |
-| Ownership | Verified app components; separate app layout CSS from duplicated foundation values |
+| Ownership | Verified Primer and app components; separate app layout CSS from duplicated foundation values |
 | Content and hierarchy | Clear primary job, useful headings and labels, restrained accent, readable density |
 | Interaction | Keyboard flow, visible focus, active/disabled states, loading/empty/error/success behavior where relevant |
 | Layout | Wrapping, overflow, long labels, dense data, narrow views and zoom |
@@ -38,6 +38,6 @@ Prioritize blockers and accessibility failures before decorative refinement. Sta
 
 ## Verify a change
 
-For token changes, run `npm run build` and `npm run verify`. Review the affected interface in dark and light, at wide and narrow sizes, with long content and keyboard navigation. For terminal changes, inspect actual output and the relevant capability modes. For documentation changes, run `npm run docs:build` to check generated guide links. The full contributor checks are in [contributing](contributing.md).
+For token changes, run `npm run build` and `npm run verify`. Review the affected interface in dark and light, at wide and narrow sizes, with long content and keyboard navigation. For element or delivery changes, use the checks in [elements](elements.md), including hosted failures and offline use where affected. For terminal changes, inspect actual output and the relevant capability modes. For documentation changes, run `npm run docs:build` to check generated guide links. The full contributor checks are in [contributing](contributing.md).
 
 Report what passed, what was visually inspected, and what remains uninspected. Automated foundation checks do not substitute for checking the application that consumes them.

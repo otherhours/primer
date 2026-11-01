@@ -3,6 +3,12 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const root = fileURLToPath(new URL('../site/',import.meta.url));
 const base = (process.env.PRIMER_SITE_BASE || '/').replace(/\/$/,'') + '/';
+for (const directory of ['dist/elements', 'dist/distribution']) {
+  if (await stat(path.join(root, directory)).catch(error => {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  })) throw new Error(`Component assets must use canonical release/development routes, not ${directory}.`);
+}
 async function files(dir) {
   const entries = await readdir(dir,{withFileTypes:true});
   return (await Promise.all(entries.map(entry => entry.isDirectory() ? files(path.join(dir,entry.name)) : [path.join(dir,entry.name)]))).flat();

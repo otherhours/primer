@@ -14,6 +14,8 @@ The **[Task Manifesto](https://hyugin.com/manifestos/tasks/)** and **[Notes Mani
 | `assets/brand/explorations/` | Preserved identity directions | Registered comparison images appear alongside product studies |
 | `packages/brand/` | Shared brand masters, generators, and downloadable assets | `packages/brand/README.md` |
 | `tokens/`, `styles/`, `src/` | Primer's exported foundations and terminal adapters | `tokens/primer.yaml`, `styles/type.css`, `src/terminal.mjs`, `src/primer.py` |
+| `src/elements/` | Authored Web Components and hosted loading entry | [Elements and delivery](elements.md) |
+| `releases/`, `release-channels.json` | Retained immutable component archives and deliberate channel mappings | [Tagged releases and channels](elements.md#tagged-releases-and-channels) |
 | `specs/` | Component specs: variants, sizes, states, and roles | One YAML file per component |
 | `docs/` | Canonical guides | Edit these Markdown files |
 | `catalog/src/` | Astro documentation shell and visual specimens | `components/`, `content/docs/`, and `styles/` |
@@ -31,6 +33,7 @@ The **[Task Manifesto](https://hyugin.com/manifestos/tasks/)** and **[Notes Mani
 | `prototypes/collections/*.mjs` and `prototypes/studies.mjs` | `prototypes/catalog.js` and `prototypes/README.md` via `npm run prototypes` |
 | `prototypes/_templates/` | Workshop, concept, commitments, and workbench HTML via `npm run prototypes` |
 | `docs/*.md` | Ignored `catalog/src/content/docs/guides/` via the site build |
+| Component build artifacts | `dist/distribution/development/current/` via development distribution assembly; the site build stages `/development/current/` |
 | Repository library and registered study assets | Ignored `catalog/public/studies/` and `site/studies/` via the site build |
 
 The Duet folder contains a preserved standalone build; its original application source is not in this repository. Its inventory entry identifies that distinction. Existing prototype paths remain stable so saved bookmarks, relative assets, and local-file behavior continue to work.
@@ -46,5 +49,8 @@ The Duet folder contains a preserved standalone build; its original application 
 | `npm run site:preview` | Serve the production build locally |
 | `npm run site:deploy` | Build, verify, and publish static files through the local Vercel CLI |
 | `npm run verify` | Check generated token output and run Node tests |
+| `npm run build:elements` | Build the classic Web Component runtime and public metadata |
+| `npm run check:elements` | Check the component artifacts and public declarations |
+| `npm run test:browser` | Run hosted/local component browser smoke checks |
 
-Primer continues to own tokens, typography, and terminal adapters. Prototype components and layouts remain application-owned. See [prototype authoring](prototypes.md), [contributing](contributing.md), and [deployment](deployment.md).
+Primer owns tokens, typography, terminal adapters, and documented shipped Web Components. Prototype components and layouts remain application-owned. See [elements](elements.md), [prototype authoring](prototypes.md), [contributing](contributing.md), and [deployment](deployment.md).

@@ -1,6 +1,6 @@
 # Design principles
 
-Primer is a token set and a type stylesheet. Apps build their own components. Nothing here is a shared button, list, dialog, or layout.
+Primer supplies tokens, type rules, terminal text adapters, component specs, and an initial Web Component runtime. Primer owns the markup, appearance, interaction, and public API of shipped elements. Applications own data, persistence, business validation, and page composition. The first element is `primer-badge`; a spec or a catalog specimen alone does not mean an implementation is available. See [elements](elements.md) for the current boundary.
 
 Dark is the identity. Light mode uses the same roles.
 
@@ -20,7 +20,7 @@ Do not add a second hue, a purple or blue gradient, or a serif.
 | `raised` | A slightly lifted neutral for the app to use where it needs one. |
 | `text`, `muted`, `subtle` | Readable foregrounds. Size and weight carry hierarchy. `muted` is for secondary copy. |
 | `accent`, `accentStrong` | Accent-colored text. |
-| `accentFill`, `accentFillHover`, `onAccent` | A brown fill and the white label that clears 4.5:1 on it. The app applies these; Primer does not draw the control. |
+| `accentFill`, `accentFillHover`, `onAccent` | A brown fill and the white label that clears 4.5:1 on it. Keep the pair together in app controls and Primer elements. |
 | `border` | A boundary that clears 3:1. |
 | `borderSubtle` | A hairline. Not a focus color. |
 | `success`, `warning`, `error`, `info` | Status text colors. |
@@ -41,9 +41,9 @@ Outfit. Display is weight 800 with tracking `-0.03em`. Body is 16px, weight 400,
 - **Radius:** 4px, 6px, 12px, and a pill. The app decides which control uses which.
 - **Motion:** 120ms and 160ms. Reduced motion removes animation in `.primer`.
 
-## What Primer does not include
+## Shared elements and product composition
 
-Components, patterns, and screen layouts belong to the app. Primer does not render a shell, a list, or a dialog. Terminal and script adapters read the same color tokens when you want styled text output. They are not UI components.
+Only the elements documented in [elements](elements.md) are shipped component APIs. Product shells, workflows, and layouts remain application-owned. Shared controls can grow when repeated needs justify their API, behavior, tests, and maintenance. Terminal and script adapters continue to return styled text; they do not become browser UI components.
 
 ## Compose from foundations
 
@@ -53,4 +53,4 @@ Build hierarchy with type, spacing, and grouping before adding decoration. Use a
 
 Before creating a new token or local visual variant, check whether an existing role already represents that decision. Repeated use alone does not make a product pattern part of Primer: promote a decision when it belongs to the shared foundations and needs to change consistently across consumers. Applications can keep their own component-specific aliases and layouts.
 
-Treat the catalog and prototypes as examples, not exported component contracts. A design-system review should assess the foundations Primer promises. Product reviews should separately assess the components and behavior the application owns. See [design review](design-review.md) and [design skills](design-skills.md).
+Treat catalog specimens and prototypes as examples unless they explicitly demonstrate a documented shipped element. A design-system review should assess Primer's promised foundations and component contracts. Product reviews should separately assess application behavior and composition. See [design review](design-review.md) and [design skills](design-skills.md).

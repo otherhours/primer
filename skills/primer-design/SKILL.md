@@ -1,6 +1,6 @@
 ---
 name: primer-design
-description: Design, review, or migrate Primer-based interfaces using the repository's tokens, typography, and application-owned components. Use for Primer visual decisions and to scope Brad Frost design workflows to this foundation library.
+description: Design, review, or migrate Primer-based interfaces using its tokens, typography, and shipped Web Components. Use for Primer visual decisions, component adoption, and applying Brad Frost design workflows within the implemented system boundary.
 ---
 
 # Design with Primer
@@ -15,6 +15,7 @@ Resolve this repository from the location of this file, not the caller's working
 | Accessibility and visual proof | `docs/accessibility.md`, `docs/design-review.md` |
 | Terminal capability and cell sizing | `docs/terminal.md`, `src/terminal.mjs`, `src/primer.py` |
 | Component variants, states, and roles | `specs/*.yaml` |
+| Shipped Web Component APIs and delivery | `docs/elements.md`, `src/elements/`; `docs/web-component-plan.md` for later work |
 | Tally or Notami mapping | `skills/primer-tally/SKILL.md`, `skills/primer-notami/SKILL.md`, `docs/tally.md`, `docs/notami.md` |
 | Actual product components | The target application's authored source |
 
@@ -22,7 +23,9 @@ Tally and Notami keep their own themes for now. Work on them is reference work u
 
 ## Scope the design system correctly
 
-Primer owns foundations and component specs. It does not ship web components. Tally and Notami keep their React components. Catalog specimens and prototypes demonstrate ideas; they are not exported component APIs.
+Primer owns foundations, component specs, and the markup, appearance, interaction, and public API of shipped Web Components. Applications own data, persistence, business validation, and page composition. Read `docs/elements.md` before assuming an element exists: the initial badge proves hosted and offline delivery; the select and Fable integration remain planned work. Tally and Notami keep their React components and themes. Catalog specimens and prototypes demonstrate ideas; they are not exported component APIs.
+
+Online consumers load a hosted browser bundle; Wick copies the same immutable release for offline use. No npm publishing or consumer dependency on Primer's source checkout is required. Preserve the existing foundation and terminal entry points.
 
 Levels of freedom are Standard, Composition, and Extension. Extension work lands in Primer's specs or tokens before the app. A composition rebuilt three times becomes a pattern.
 
@@ -33,9 +36,9 @@ Use semantic color roles in product CSS. The palette is deprecated and becomes i
 Read the selected sibling skill's `SKILL.md` and follow its relevant references. Keep the workflow within the user's requested scope. Use information already established by the user or repository before asking intake questions.
 
 - **`ds-inspection`**: inspect foundation coverage, theme contracts, docs, build, and adoption. Evaluate component coverage against the stated ownership boundary.
-- **`ds-token-architecture`**: assess aliases from `tokens/*.yaml`; use generated output to verify results. Foundations are palette and scales. Public roles are the semantic tier. Specs name component decisions without shipping the components.
+- **`ds-token-architecture`**: assess aliases from `tokens/*.yaml`; use generated output to verify results. Foundations are palette and scales. Public roles are the semantic tier. Distinguish component specs from the implementations documented in `docs/elements.md`.
 - **`product-inspection`**: inspect a named application or prototype as a product. Distinguish demo behavior from production requirements and state which runtime interactions were checked.
-- **`ds-adoption-plan`**: map colors, spacing, and type to Primer's existing contracts. Map components to verified application components. Separate foundation drift from deliberate app-owned layout CSS.
+- **`ds-adoption-plan`**: map colors, spacing, and type to Primer's existing contracts. Map components to verified shipped Primer or application components; distinguish future plans. Separate foundation drift from deliberate app-owned layout CSS.
 - **`ds-ascii`**: label regions with verified application components where available. Otherwise use upstream's `<unmapped: archetype>` notation and explain application ownership in the legend; do not invent `PrimerCard` or `PrimerButton`.
 - **`vibe-killer`**: apply Primer foundations while retaining the application's required structural and behavioral CSS. Upstream's zero-bespoke-CSS target assumes a component library; record this scope adjustment in the receipt rather than treating all app CSS as debt.
 

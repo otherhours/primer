@@ -7,6 +7,8 @@ Primer is a static Astro/Starlight site hosted by the **Primer** project in the 
 
 The documentation lives at `/`; the study library lives at `/studies/`. Existing prototype filenames, query-string alternatives, and bookmark IDs are preserved inside the library. No server adapter, database, or deployment secret is needed by the application.
 
+The initial Web Component build also stages a development distribution at `/development/current/`. This is a build route, not a claim that the current production deployment contains it. Tagged archives and compatible channel loaders are assembled separately; the default build does not create a stable channel. See [elements and delivery](elements.md) for the badge API, loader readiness, release checks, and local Wick copies. No npm publishing is involved.
+
 ## Project configuration
 
 `vercel.json` is the checked-in hosting configuration. Keep the Vercel project's Root Directory at the repository root, even though the Astro source is in `catalog/`.

@@ -1,6 +1,7 @@
 import {cp, mkdir, readFile, rename, rm, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath, pathToFileURL} from 'node:url';
+import {buildOutputRoutes} from './hosting.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 
@@ -8,7 +9,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 export async function packageVercelOutput({site = path.join(root, 'site'), output = path.join(root, '.vercel/output')} = {}) {
   await readFile(path.join(site, 'index.html'));
   const {redirects = []} = JSON.parse(await readFile(path.join(root, 'vercel.json'), 'utf8'));
-  const routes = redirects.map(({source, destination, statusCode}) => ({
+  const redirectRoutes = redirects.map(({source, destination, statusCode}) => ({
     src: `^${source.replace(/\/$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/?$`,
     status: statusCode,
     headers: {Location: destination},
@@ -18,7 +19,7 @@ export async function packageVercelOutput({site = path.join(root, 'site'), outpu
   await mkdir(staging, {recursive: true});
   try {
     await cp(site, path.join(staging, 'static'), {recursive: true});
-    await writeFile(path.join(staging, 'config.json'), `${JSON.stringify({version: 3, routes: [...routes, {handle: 'filesystem'}]}, null, 2)}\n`);
+    await writeFile(path.join(staging, 'config.json'), `${JSON.stringify({version: 3, routes: [...buildOutputRoutes(), ...redirectRoutes, {handle: 'filesystem'}]}, null, 2)}\n`);
     await rm(output, {recursive: true, force: true});
     await rename(staging, output);
   } finally {

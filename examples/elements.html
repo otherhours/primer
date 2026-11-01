@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Primer hosted element example</title>
+<style>body{margin:32px;font:16px/1.5 system-ui}button,select{font:inherit}main{max-width:48rem}.sample{padding:24px;margin-block:20px;border:1px solid #777}label{margin-right:20px}[hidden]{display:none!important}</style></head>
+<body><main>
+  <h1>Primer hosted badge</h1>
+  <p>The application stays usable while its optional component loads.</p>
+  <label>Tone <select id="tone"><option>neutral</option><option>accent</option><option>critical</option></select></label>
+  <label>Theme <select id="theme"><option>dark</option><option>light</option></select></label>
+  <div class="primer-components sample" data-primer-theme="dark" id="sample"><span id="native-fallback">Ready</span><primer-badge id="badge" hidden>Ready</primer-badge></div>
+  <button id="action">Keep using app</button><p id="actions">App actions: 0</p><p id="load-state">Loading Primer</p>
+</main><script>
+  const badge = document.getElementById('badge');
+  const fallback = document.getElementById('native-fallback');
+  const state = document.getElementById('load-state');
+  document.getElementById('tone').addEventListener('change', event => { badge.tone = event.target.value; });
+  document.getElementById('theme').addEventListener('change', event => { document.getElementById('sample').dataset.primerTheme = event.target.value; });
+  let actions = 0;
+  document.getElementById('action').addEventListener('click', () => { document.getElementById('actions').textContent = `App actions: ${++actions}`; });
+  let settled = false;
+  const script = document.createElement('script');
+  function finish(error, result) {
+    if (settled) return;
+    settled = true;
+    clearTimeout(timer);
+    if (error) { state.textContent = 'Using native text'; return; }
+    badge.tone = document.getElementById('tone').value;
+    badge.hidden = false;
+    fallback.hidden = true;
+    state.textContent = `Primer ready ${result.version}`;
+  }
+  const timer = setTimeout(() => finish(new Error('Startup timed out')), 1500);
+  script.async = true;
+  script.src = new URL('../development/current/primer.js', document.baseURI).href;
+  script.onerror = () => finish(new Error('Loader could not load'));
+  script.onload = () => {
+    if (!window.Primer?.ready) { finish(new Error('Readiness unavailable')); return; }
+    window.Primer.ready.then(result => finish(null, result), error => finish(error));
+  };
+  document.head.appendChild(script);
+</script></body></html>
