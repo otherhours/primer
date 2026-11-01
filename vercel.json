@@ -24,5 +24,10 @@
         {"key": "Vercel-CDN-Cache-Control", "value": "no-store"}
       ]
     }
+  ],
+  "redirects": [
+    {"source": "/tally-manifesto/", "destination": "https://hyugin.com/manifestos/tasks/", "statusCode": 301},
+    {"source": "/task-manifesto/", "destination": "https://hyugin.com/manifestos/tasks/", "statusCode": 301},
+    {"source": "/notes-manifesto/", "destination": "https://hyugin.com/manifestos/notes/", "statusCode": 301}
   ]
 }
