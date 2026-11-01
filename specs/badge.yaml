@@ -1,5 +1,5 @@
 name: badge
-summary: A short status label.
+summary: A short status label with softly rounded corners.
 element: span
 keyboard: Text states the status. Color is not the only signal.
 sizes:

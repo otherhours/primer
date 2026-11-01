@@ -6,17 +6,17 @@ Primer includes six design and development skills from [Brad Frost's skills repo
 
 | Skill | Use it for | Primer context |
 | --- | --- | --- |
-| `primer-design` | Design decisions, reviews, and foundation adoption | Start here for local sources and ownership rules |
+| `primer-design` | Design decisions, reviews, and Primer adoption | Start here for local sources and ownership rules |
 | `primer-tally` | Mapping and reviewing Tally against Primer | Reference only; Tally keeps its theme until its owner asks |
 | `primer-notami` | Mapping and reviewing Notami against Primer | Reference only; Notami's design gate is open |
-| `ds-inspection` | Review the design system across ten stations | Inspect foundations and specs; apps own components |
+| `ds-inspection` | Review the design system across ten stations | Inspect foundations, specs, and documented shipped elements |
 | `ds-token-architecture` | Review token tiers, aliases, themes, and consumption | Palette and scales → public roles → component specs |
 | `product-inspection` | Review a running product across ten stations | Name the app or prototype and its core user jobs |
-| `ds-adoption-plan` | Inventory drift and plan a phased migration | Map foundations and verified app components separately |
+| `ds-adoption-plan` | Inventory drift and plan a phased migration | Distinguish shipped Primer elements, app components, and plans |
 | `ds-ascii` | Draw a text wireframe with an anatomy legend | Mark app regions without a verified component as unmapped |
 | `vibe-killer` | Rebuild one page using the chosen system | Primer still requires app-owned layout and behavior CSS |
 
-The upstream component workflows assume a broader system than Primer supplies. Primer specifies components but does not export buttons, cards, or layouts; that is intentional. See [design principles](design-principles.md), [the token contract](tokens.md), and [design review](design-review.md).
+Use [elements](elements.md) to establish the implemented component boundary before applying upstream component workflows. Primer's initial Web Component is a badge; other component specs, catalog specimens, prototypes, and the future select plan are not shipped APIs. Applications retain their frameworks, data, workflows, and composition. See [design principles](design-principles.md), [the token contract](tokens.md), and [design review](design-review.md).
 
 ## Use in this repository
 

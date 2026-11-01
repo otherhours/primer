@@ -13,3 +13,7 @@ site/
 catalog/.astro/
 catalog/public/
 catalog/src/content/docs/guides/
+dist/elements/
+dist/distribution/
+test-results/
+playwright-report/

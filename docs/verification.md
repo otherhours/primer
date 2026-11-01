@@ -7,7 +7,7 @@ Checked locally on October 5, 2026.
 | Shared editable foundations | Sand/brown product tokens in `tokens/*.yaml`; deterministic compilation to CSS, resolved JSON, the public contract, and a DTCG exchange file |
 | Theme/custom palette propagation | Node tests modify a primitive and assert updated semantic values and exports |
 | Readable light/dark palettes | Both themes pass 4.5:1 text/button and 3:1 boundary/focus checks |
-| Type rules | `styles/type.css` sets the Outfit scale and text colors. Primer does not ship components. |
+| Type rules | `styles/type.css` sets the Outfit scale and text colors. No components shipped in this October 5 verification pass. See [elements](elements.md) for the later component milestone. |
 | User-facing review | Catalog covers theme switching and the type scale |
 | Responsive catalog | 1440px desktop and 390px mobile; document width equals viewport width at both sizes |
 | Terminal modes and width | 32 Node tests pass overall, including NO_COLOR, forced depth, redirected output, sanitization, grapheme/CJK truncation and 8/16/32/80-column rendering |

@@ -2,7 +2,9 @@
 
 # Primer
 
-One visual vocabulary for web apps, terminal apps, and scripts. Sand neutrals, one brown accent, and Outfit. Primer supplies **DTCG tokens and CSS type rules**; applications own their components and behavior.
+One visual vocabulary for web apps, terminal apps, and scripts. Sand neutrals, one brown accent, and Outfit. Primer supplies **DTCG tokens, CSS type rules, terminal adapters, and an initial Web Component runtime**. Primer owns shipped component appearance and interaction; applications own their data, workflows, and layouts.
+
+The first component milestone proves hosted and local delivery with `<primer-badge>`. Online consumers can load browser files from the Primer host; Wick uses a matching local copy for offline use. The current default build produces a development distribution, without publishing a stable channel or deploying it. No npm publishing or private registry is required. The shared select and Fable integration remain planned work. See [Web Components and delivery](docs/elements.md) for the current API and [implementation plan](docs/web-component-plan.md) for later slices.
 
 The documentation site uses **Astro + Starlight**: search, navigation, theme selection, code snippets, visual specimens, and an interactive token explorer. There is no hosted presentation account to configure.
 
@@ -21,6 +23,7 @@ Search by name, idea, tag, or source path. Filter by project, type, collection, 
 | Understand the repository layout | [Repository map](docs/repository.md) |
 | Add a prototype, mockup, or layout alternative | [Prototype guide](docs/prototypes.md) |
 | Change tokens or typography | `tokens/*.yaml` and `styles/type.css` |
+| Use or release a Web Component | [Elements and delivery](docs/elements.md) |
 | Map Primer onto Tally or Notami | [Tally reference](docs/tally.md) and [Notami reference](docs/notami.md) |
 | Work on brand masters | [Brand package](packages/brand/README.md) |
 | Configure hosting | [Vercel deployment](docs/deployment.md) |
@@ -77,7 +80,7 @@ The build copies `docs/*.md` into ignored Starlight guide pages and rewrites gui
 
 ## Design skills and reviews
 
-The repository includes [Brad Frost's six design skills](https://github.com/bradfrost/skills) and a local `primer-design` skill for Primer's token-and-type scope. Use them for design-system and product inspections, token architecture, adoption plans, ASCII wireframes, and page conversion. Complete supporting references and the upstream MIT notice are retained in `skills/`; `.agents/skills/` links make the skills discoverable in project sessions.
+The repository includes [Brad Frost's six design skills](https://github.com/bradfrost/skills) and a local `primer-design` skill for Primer's foundations and shipped components. Use them for design-system and product inspections, token architecture, adoption plans, ASCII wireframes, and page conversion. Complete supporting references and the upstream MIT notice are retained in `skills/`; `.agents/skills/` links make the skills discoverable in project sessions.
 
 See [design skills and example prompts](docs/design-skills.md) and [design review conventions](docs/design-review.md). Run `npm run skills:check` to verify the imported copies and discovery links.
 

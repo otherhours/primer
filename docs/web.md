@@ -1,6 +1,6 @@
 # Web usage
 
-Primer supplies custom properties and type rules. Your application owns components, layout, and behavior.
+Primer supplies custom properties, type rules, and initial Web Components. Use the foundations below independently, or see [elements and delivery](elements.md) for hosted browser files and local offline copies. Applications own data, persistence, workflows, and layout; Primer owns the documented interaction and appearance of its shipped elements.
 
 ```js
 import '@hyugin/primer/tokens.css';
@@ -27,3 +27,5 @@ Set `data-primer-theme="light"` or `"dark"` on `<html>`. To change the accent, s
 ## Plain HTML
 
 Serve `dist/tokens.css`, `styles/type.css`, and the bundled font while preserving their relative paths. Open the included basic example at `/examples/basic-app.html` on the docs server. Bare package imports require a bundler.
+
+Component consumers do not need a Primer npm dependency. The hosted loader selects one immutable runtime and its matching scoped theme stylesheet; offline consumers copy that release and load the local runtime directly. Existing CSS imports and terminal exports remain supported. See [elements](elements.md) for readiness, versioning, and the initial badge API.

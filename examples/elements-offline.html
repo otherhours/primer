@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Primer local element example</title>
+<link rel="stylesheet" href="../dist/distribution/development/current/primer-components.css">
+<script src="../dist/distribution/development/current/primer-elements.js"></script>
+<style>body{margin:32px;font:16px/1.5 system-ui}button{font:inherit}.sample{padding:24px;margin-block:20px;border:1px solid #777}</style></head>
+<body><main>
+  <h1>Primer local badge</h1><p>Open this file directly after building Primer. Its runtime and styles use local files.</p>
+  <div class="primer-components sample" data-primer-theme="light"><primer-badge id="badge" tone="accent">Available offline</primer-badge></div>
+  <button id="change-tone">Mark critical</button><p id="version"></p>
+</main><script>
+  document.getElementById('change-tone').addEventListener('click', () => { document.getElementById('badge').tone = 'critical'; });
+  document.getElementById('version').textContent = window.PrimerRuntime ? `Local Primer ${window.PrimerRuntime.version}` : 'Build Primer before opening this example.';
+</script></body></html>

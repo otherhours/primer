@@ -1,6 +1,6 @@
 # Type
 
-Primer ships tokens and these type rules. It does not ship components. The app owns markup, layout, and behavior.
+These foundation type rules work independently of Primer's Web Components. Applications own their page markup and layout; shipped elements own their internal markup, appearance, and interaction. See [elements](elements.md) for the implemented component APIs and hosted/local loading paths.
 
 Import both stylesheets. Put the theme on `<html>` so it covers the page.
 
@@ -41,4 +41,4 @@ import '@hyugin/primer/type.css';
 
 `.primer-muted` and `.primer-error` still work until 1.0.0. Tracking and line heights come from `font.letterSpacing.*` and `font.lineHeight.*`.
 
-Color, space, radius, and motion stay as custom properties (`--primer-color-background-subdued`, `--primer-space-base`, and the rest). Use them in the app's own CSS. Do not expect a button, list, dialog, or shell class; `specs/` describes those components for apps to build.
+Color, space, radius, and motion stay as custom properties (`--primer-color-background-subdued`, `--primer-space-base`, and the rest). Use them in the app's own CSS. This stylesheet does not supply button, list, dialog, or shell classes and does not style inside shadow roots. Component specifications in `specs/` describe decisions; only elements documented in [elements](elements.md) have shipped implementations.

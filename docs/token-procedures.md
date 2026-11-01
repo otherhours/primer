@@ -1,10 +1,10 @@
 # Token procedures
 
-Primer is the visual source for Tally and Notami. Each app keeps its components. Primer owns the tokens, the guarantees, and the component specs.
+Primer owns shared tokens, guarantees, component specs, and the public API and behavior of its shipped Web Components. Applications own domain data, persistence, and page composition. Tally and Notami remain reference integrations and keep their current components and themes until adoption is requested.
 
 ## Levels of freedom
 
-- **Standard.** Use the app's components and patterns that follow a Primer spec.
+- **Standard.** Use a documented Primer element or an app-owned component that follows a Primer spec.
 - **Composition.** Build a layout from those components and public tokens.
 - **Extension.** A new component, variant, or visual style. Change the spec or the tokens in Primer first, then the app.
 
@@ -12,7 +12,7 @@ A composition rebuilt three times becomes a pattern. If it needs its own visuals
 
 ## Who owns accessibility
 
-Radix components in Tally and AFFiNE components in Notami carry keyboard behavior, focus, and labels. Specs require those behaviors. Apps own the accessibility of compositions they build. Primer's contrast guarantees cover the color pairs.
+Primer owns keyboard behavior, focus, and semantics for its shipped elements. Applications supply content and labels through those APIs and own the accessibility of their compositions and app-owned controls. Radix components in Tally and AFFiNE components in Notami retain their existing responsibilities. Primer's token contrast guarantees cover the declared color pairs.
 
 ## Exceptions
 
@@ -28,12 +28,14 @@ The public name is the identity. Before 1.0, a breaking change bumps the minor v
 
 `npm run release:check` compares the current contract with the last `v*` tag and rejects a version that does not match the change.
 
+Review public element properties, attributes, events, styling hooks, and behavior for compatibility as well as tokens. A token-contract diff alone does not establish component compatibility. See [elements](elements.md) for the implemented checks and release process.
+
 ## Releases
 
-Tag `v*` and do not move a published tag. Protecting those tags is a GitLab setting. Primer does not publish to a CDN or a package registry. `npm run deliver -- <app>` writes a checksummed bundle into the app repo from a clean checkout of a release tag.
+Tag `v*` and do not move a published tag. Protecting those tags is a GitLab setting. Primer does not publish npm packages. Online Web Component consumers load a hosted browser release; offline consumers copy the matching immutable release. See [elements](elements.md) for component release commands, archive retention, and channels. The existing `npm run deliver -- <app>` foundation path continues to write a checksummed bundle from a clean checkout of a release tag.
 
 Neither app has received a bundle. Until an app's owner asks for adoption, `dist/adapters/` and the [Tally](tally.md) and [Notami](notami.md) guides are reference material.
 
 ## What stays out
 
-No Figma file, no Supernova project, and no Primer web components. Apps keep React. Stylelint is not installed. Add it only after the dependency is approved. Custom properties are added only when a real composite needs them.
+No Figma file or Supernova project is required. Applications keep their framework and workflows; a Web Component is consumed through browser APIs. Stylelint is not installed. Add it only after the dependency is approved. Custom properties and component styling hooks are added for a demonstrated consumer need and documented as public contracts.
