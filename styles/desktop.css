@@ -37,3 +37,26 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Opt-in page composition. Apps assign roles; controls/overlays are untouched. */
+.primer-desktop [data-primer-surface="page"] {
+  --page-section-background: transparent;
+  --page-section-border: 0;
+  --page-section-radius: 0;
+  --page-section-padding: 0;
+  --page-section-shadow: none;
+  --page-section-gap: var(--primer-desktop-section-space, 40px);
+  background: var(--primer-desktop-canvas);
+  border: 1px solid var(--primer-desktop-separator);
+  border-radius: var(--primer-desktop-radius-panel);
+}
+.primer-desktop [data-primer-surface="page"] [data-primer-surface="section"] {
+  background: var(--page-section-background);
+  border: var(--page-section-border);
+  border-radius: var(--page-section-radius);
+  padding: var(--page-section-padding);
+  box-shadow: var(--page-section-shadow);
+}
+.primer-desktop [data-primer-surface="section"] + [data-primer-surface="section"] {
+  margin-block-start: var(--page-section-gap);
+}

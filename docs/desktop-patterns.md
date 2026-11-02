@@ -194,3 +194,5 @@ Use the [desktop artwork and icon pattern](desktop-artwork-icons.md) for decorat
 page covers, destination artwork and an established interface icon library.
 This is app-owned composition on Primer foundations; it does not imply a new
 shipped element. Wick's direct sidebar navigation remains independent of imagery.
+
+See [page surfaces and flat sections](desktop-page-surfaces.md) for the shared outer-page and inner-section composition.
