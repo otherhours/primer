@@ -7,10 +7,10 @@ Dark is the identity. Light mode uses the same roles.
 Three brand choices live in the tokens:
 
 - **Sand** neutrals for canvas, text, and borders.
-- **Brown** as the only accent.
+- **Brown** as the default accent; one accent is active at a time.
 - **Outfit** for prose. Mono is for code, shortcuts, and figures.
 
-Do not add a second hue, a purple or blue gradient, or a serif.
+Do not mix multiple accents, add decorative gradients, or introduce a serif. The explicitly opt-in [open-canvas desktop profile](desktop.md) uses neutral white and charcoal surfaces with lavender selection; the violet accent supports those foundations without changing the sand and brown default. Navigation is a separate composition decision: a side rail and a toolbar-only shell can use the same surface profile.
 
 ## Color
 
@@ -33,7 +33,7 @@ Use the brown rarely. Do not paint large regions with the accent fill. Dashboard
 
 ## Type
 
-Outfit. Display is weight 800 with tracking `-0.03em`. Body is 16px, weight 400, line height 1.5. Small text is 13px. Mono uses the system mono stack. Figures in columns use tabular numerals, which `.primer` sets.
+Outfit. Display is weight 800 with tracking `-0.03em`. Body is 16px, weight 400, line height 1.5. Small text is 13px. Mono uses the system mono stack. Figures in columns use tabular numerals, which `.primer` sets. The opt-in [desktop profile](desktop.md) uses native interface typography while preserving these default reading and brand rules.
 
 ## Space, shape, motion
 
@@ -43,7 +43,7 @@ Outfit. Display is weight 800 with tracking `-0.03em`. Body is 16px, weight 400,
 
 ## Shared elements and product composition
 
-Only the elements documented in [elements](elements.md) are shipped component APIs. Product shells, workflows, and layouts remain application-owned. Shared controls can grow when repeated needs justify their API, behavior, tests, and maintenance. Terminal and script adapters continue to return styled text; they do not become browser UI components.
+Only the elements documented in [elements](elements.md) are shipped component APIs. Product shells, workflows, and layouts remain application-owned. Shared controls can grow when repeated needs justify their API, behavior, tests, and maintenance. Terminal and script adapters continue to return styled text; they do not become browser UI components. The [desktop patterns](desktop-patterns.md) use Tally and Fable as inspected references while keeping each application's themes and implementations independent.
 
 ## Compose from foundations
 

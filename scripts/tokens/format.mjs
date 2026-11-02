@@ -11,6 +11,10 @@ const measureText = value => value.unit === '%' ? `${Number((value.value / 100).
 
 export function cssText(type, value) {
   switch (type) {
+    case 'shadow': return (Array.isArray(value) ? value : [value]).map(shadow => {
+      const alpha = Math.round((shadow.color.alpha ?? 1) * 255).toString(16).padStart(2, '0');
+      return `${shadow.inset ? 'inset ' : ''}${['offsetX', 'offsetY', 'blur', 'spread'].map(key => measureText(shadow[key])).join(' ')} ${colorHex(shadow.color)}${alpha}`;
+    }).join(', ');
     case 'color': return colorHex(value);
     case 'dimension':
     case 'duration': return measureText(value);
@@ -23,6 +27,7 @@ export function cssText(type, value) {
 
 export function jsonValue(type, value) {
   switch (type) {
+    case 'shadow': return cssText(type, value);
     case 'color': return colorHex(value);
     case 'dimension':
     case 'duration': return measureText(value);

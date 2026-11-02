@@ -1,0 +1,299 @@
+# Opt-in native desktop foundations. Applications own their shell and controls.
+# Named aliases keep the profile reusable without changing Primer's defaults.
+desktop:
+  canvas:
+    type: color
+    value: color.background.subdued
+    use: "Quiet background behind the active workspace."
+  sidebar:
+    type: color
+    value: color.background.strong
+    use: "Recessive navigation surface. Use text and spacing before dividers."
+  surface:
+    type: color
+    dark: palette.sand.800
+    light: palette.white
+    use: "Paper-like grouped content above the desktop canvas."
+  inset:
+    type: color
+    dark: palette.sand.950
+    light: palette.sand.100
+    use: "Recessed wells, segmented-control tracks, and supporting content."
+  text:
+    type: color
+    value: color.text.base
+    use: "Primary desktop reading text."
+  muted:
+    type: color
+    value: color.text.subdued
+    use: "Readable supporting copy and secondary labels."
+  subtle:
+    type: color
+    value: color.text.subtle
+    use: "Tertiary desktop copy; not disabled text."
+  border:
+    type: color
+    value: color.border.base
+    use: "Control boundary when a visible edge is needed to identify a control."
+  separator:
+    type: color
+    value: color.border.subdued
+    use: "Decorative hairlines between already identifiable groups, never a focus indicator."
+  accent:
+    type: color
+    value: color.accent.base
+    use: "Restrained accent text and icons on desktop surfaces."
+  accent-fill:
+    type: color
+    value: color.accent.fill
+    use: "Primary desktop action fill. Pair with desktop.on-accent."
+  accent-fill-hover:
+    type: color
+    value: color.accent.fill-hover
+    use: "Primary desktop action hover fill. Pair with desktop.on-accent."
+  on-accent:
+    type: color
+    value: color.accent.on-fill
+    use: "Text on the desktop accent fill."
+  selection:
+    type: color
+    dark: palette.sand.850
+    light: palette.sand.200
+    use: "Quiet selected-row fill. Pair with desktop.selection-text and a non-color state cue."
+  selection-text:
+    type: color
+    value: color.text.base
+    use: "Readable text on the desktop selection fill."
+  focus:
+    type: color
+    value: color.focus
+    use: "Solid keyboard focus outline; no glow."
+  radius:
+    type: radius
+    control: 8px
+    panel: 16px
+  shadow:
+    type: shadow
+    control:
+      dark: {color: "#00000026", offsetX: 0px, offsetY: 1px, blur: 2px, spread: 0px}
+      light: {color: "#1c1b190a", offsetX: 0px, offsetY: 1px, blur: 2px, spread: 0px}
+    panel:
+      dark: {color: "#0000001f", offsetX: 0px, offsetY: 4px, blur: 20px, spread: 0px}
+      light: {color: "#1c1b1905", offsetX: 0px, offsetY: 4px, blur: 20px, spread: 0px}
+  control-height:
+    type: dimension
+    value: 36px
+  font-size:
+    type: fontSize
+    value: font.size.small-100
+    use: "Working interface text. Comfortable density increases it without changing the prose scale."
+  supporting-size:
+    type: fontSize
+    value: font.size.small-100
+    use: "Supporting desktop labels and metadata; never shrink below this to fit more controls."
+  row-height:
+    type: dimension
+    value: desktop.control-height
+    use: "Minimum height of a single-line navigation or content row. Multiline rows grow."
+  sidebar-width:
+    type: dimension
+    value: layout.sidebar
+  content-width:
+    type: dimension
+    value: layout.content
+    use: "Maximum comfortable reading region. Applications may use the full width for editors and data tables."
+  content-space:
+    type: space
+    value: space.large-200
+  section-space:
+    type: space
+    value: space.large-100
+  toolbar:
+    type: color
+    value: desktop.sidebar
+    use: "Quiet native toolbar surface, separate from the main canvas."
+  toolbar-height:
+    type: dimension
+    value: 64px
+    use: "Native window toolbar height; traffic-light placement remains application-owned."
+  title-size:
+    type: fontSize
+    value: 32px
+    use: "Page title, distinct from supporting section headings."
+  detail-width:
+    type: dimension
+    value: 300px
+    use: "Contextual detail column measure; stack or dismiss the pane when space is limited."
+  context-space:
+    type: space
+    value: space.large-200
+    use: "Space between a primary list and its contextual detail or saved places."
+  navigation:
+    width:
+      type: dimension
+      value: 240px
+      use: "Labeled primary navigation measure. Applications own the column and its scrolling."
+    width-narrow:
+      type: dimension
+      value: 220px
+      use: "Labeled navigation at smaller desktop widths; keep label and target sizes unchanged."
+    compact-width:
+      type: dimension
+      value: 64px
+      use: "Icon-only navigation rail for familiar destinations; every control retains a name and tooltip."
+    target-size:
+      type: dimension
+      value: 44px
+      use: "Minimum navigation hit target in either rail composition. Multiline labels grow."
+    icon-size:
+      type: dimension
+      value: 20px
+      use: "Consistent navigation glyph box, independent of the larger hit target."
+    label-size:
+      type: fontSize
+      value: 14px
+      use: "Labeled navigation text. Page content retains its independent comfortable density."
+    inset:
+      type: space
+      value: space.small-100
+      use: "Inner edge around labeled navigation controls. Center compact controls within their rail."
+    item-gap:
+      type: space
+      value: space.small-300
+      use: "Space between navigation rows in one group."
+    group-gap:
+      type: space
+      value: space.large-100
+      use: "Space between meaningful navigation groups; prefer this to repeated dividers."
+  layout:
+    open-canvas:
+      canvas:
+        type: color
+        dark: palette.neutral.900
+        light: palette.white
+        use: "Unboxed workspace canvas. Open-canvas is opt-in; the sand default remains unchanged."
+      toolbar:
+        type: color
+        dark: palette.neutral.800
+        light: palette.neutral.50
+        use: "Quiet top navigation and native window toolbar."
+      sidebar:
+        type: color
+        value: desktop.layout.open-canvas.toolbar
+        use: "Quiet neutral left navigation, separate from the workspace; independent of rail or toolbar composition."
+      surface:
+        type: color
+        dark: palette.neutral.800
+        light: palette.white
+        use: "Separate layers such as dialogs and popovers, not a default content card."
+      inset:
+        type: color
+        dark: palette.neutral.800
+        light: palette.neutral.100
+        use: "Recessed fields, quiet icon tiles, and hover fills."
+      text:
+        type: color
+        dark: palette.neutral.50
+        light: palette.neutral.950
+        use: "Primary reading text on every open-canvas surface."
+      muted:
+        type: color
+        dark: palette.neutral.300
+        light: palette.neutral.600
+        use: "Supporting text and secondary labels on every open-canvas surface."
+      subtle:
+        type: color
+        dark: palette.neutral.300
+        light: palette.neutral.600
+        use: "Tertiary copy retains supporting-text contrast; spacing and size carry hierarchy."
+      border:
+        type: color
+        dark: palette.neutral.500
+        light: palette.neutral.400
+        use: "Identifiable control boundaries, checked at 3:1 on open-canvas surfaces."
+      separator:
+        type: color
+        dark: palette.neutral.700
+        light: palette.neutral.200
+        use: "Decorative hairlines between sections or contextual columns."
+      selection:
+        type: color
+        dark: palette.violet.950
+        light: palette.violet.50
+        use: "Lavender selection for the open-canvas profile. Pair with selection-text and a non-color cue."
+      selection-text:
+        type: color
+        dark: palette.violet.200
+        light: palette.violet.800
+        use: "Readable lavender selection and quiet-action foreground."
+      toolbar-height:
+        type: dimension
+        value: 64px
+      content-width:
+        type: dimension
+        value: 1040px
+        use: "Maximum content measure excluding outer page insets; suitable for a list and context column."
+      title-size:
+        type: fontSize
+        value: 36px
+      title-size-narrow:
+        type: fontSize
+        value: 32px
+      detail-width:
+        type: dimension
+        value: 300px
+      detail-width-narrow:
+        type: dimension
+        value: 240px
+      context-space:
+        type: space
+        value: space.large-200
+      context-space-narrow:
+        type: space
+        value: space.large-100
+      viewport-narrow:
+        type: dimension
+        value: 1050px
+        use: "Smaller contextual column and title; applications choose when to stack their layout."
+  density:
+    comfortable:
+      viewport-narrow:
+        type: dimension
+        value: 1050px
+        use: "Viewport breakpoint for the comfortable density's smaller margins and sidebar."
+      font-size:
+        type: fontSize
+        value: 15px
+        use: "Roomier desktop working text, between compact labels and prose."
+      control-height:
+        type: dimension
+        value: 44px
+        use: "Minimum comfortable control target. Keep this size at narrow widths."
+      row-height:
+        type: dimension
+        value: 48px
+        use: "Single-line navigation and list row minimum; supporting content adds height."
+      sidebar-width:
+        type: dimension
+        value: 260px
+        use: "Room for a short, legible list of primary destinations."
+      sidebar-width-narrow:
+        type: dimension
+        value: 220px
+        use: "Navigation width at viewports up to 1050px; labels retain their text size."
+      content-width:
+        type: dimension
+        value: 960px
+        use: "Focused reading and home-page measure, centered within the available workspace."
+      content-space:
+        type: space
+        value: space.large-300
+        use: "Page inset around the active content."
+      content-space-narrow:
+        type: space
+        value: space.large-100
+        use: "Page inset up to 1050px; reclaim margins before shrinking controls."
+      section-space:
+        type: space
+        value: 40px
+        use: "Separate major content groups without surrounding each group with a box."

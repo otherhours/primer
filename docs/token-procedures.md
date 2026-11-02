@@ -8,7 +8,7 @@ Primer owns shared tokens, guarantees, component specs, and the public API and b
 - **Composition.** Build a layout from those components and public tokens.
 - **Extension.** A new component, variant, or visual style. Change the spec or the tokens in Primer first, then the app.
 
-A composition rebuilt three times becomes a pattern. If it needs its own visuals, it becomes a spec.
+A composition rebuilt three times becomes a candidate shared pattern. Record the observed product evidence, use cases, intentional differences, states, keyboard behavior, and responsive behavior before promoting it. A pattern is guidance and a review contract, not a new shared React component. If it needs coordinated visual decisions, change the spec or tokens first. The [desktop patterns](desktop-patterns.md) and [reference audit](desktop-reference-audit.md) demonstrate this process for Tally, Fable, and Wick's left navigation.
 
 ## Who owns accessibility
 
@@ -34,7 +34,7 @@ Review public element properties, attributes, events, styling hooks, and behavio
 
 Tag `v*` and do not move a published tag. Protecting those tags is a GitLab setting. Primer does not publish npm packages. Online Web Component consumers load a hosted browser release; offline consumers copy the matching immutable release. See [elements](elements.md) for component release commands, archive retention, and channels. The existing `npm run deliver -- <app>` foundation path continues to write a checksummed bundle from a clean checkout of a release tag.
 
-Neither app has received a bundle. Until an app's owner asks for adoption, `dist/adapters/` and the [Tally](tally.md) and [Notami](notami.md) guides are reference material.
+Tally, Fable, and Notami remain reference consumers until their owner requests adoption. `dist/adapters/` and their app guides do not imply integration. Wick currently records a development snapshot of `tokens.css` and `desktop.css` with source provenance and checksums; that checkout-local workflow is distinct from a release-tag delivery. Keep the original source and snapshot verification explicit, and regenerate rather than editing a delivered copy.
 
 ## What stays out
 

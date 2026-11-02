@@ -35,8 +35,15 @@ test('structured colors reject legacy hex, bad components and stale fallback',()
 test('unsupported gamut/alpha/types fail explicitly rather than silently approximating',()=>{
  assert.throws(()=>resolve({a:{$type:'color',$value:{colorSpace:'display-p3',components:[1,0,0]}}}),/sRGB/);
  assert.throws(()=>resolve({a:{$type:'color',$value:{colorSpace:'srgb',components:[1,0,0],alpha:.5}}}),/opaque/);
- assert.throws(()=>resolve({a:{$type:'shadow',$value:{}}}),/Unsupported/);
+ assert.throws(()=>resolve({a:{$type:'gradient',$value:{}}}),/Unsupported/);
  assert.throws(()=>flatten({a:{$extends:'#/b'}}),/inheritance/);
+});
+test('typed shadows preserve dimensions and translucent color without weakening standalone color rules',()=>{
+ const shadow={color:{...color.$value,alpha:.15},offsetX:{value:0,unit:'px'},offsetY:{value:2,unit:'px'},blur:{value:12,unit:'px'},spread:{value:0,unit:'px'}};
+ assert.deepEqual(resolve({elevation:{$type:'shadow',$value:shadow}}).elevation.$value,shadow);
+ assert.deepEqual(resolve({elevation:{$type:'shadow',$value:[shadow,{...shadow,inset:true}]}}).elevation.$value,[shadow,{...shadow,inset:true}]);
+ for(const value of [{...shadow,blur:{value:-1,unit:'px'}},{...shadow,color:{...shadow.color,alpha:2}},{...shadow,color:{...shadow.color,alpha:null}},{...shadow,inset:'yes'},{...shadow,spread:undefined},{...shadow,unknown:0}]) assert.throws(()=>resolve({elevation:{$type:'shadow',$value:value}}),/blur|alpha|inset|dimension|Unknown/);
+ assert.throws(()=>resolve({a:{$type:'color',$value:shadow.color}}),/opaque/);
 });
 test('group names, legacy token nodes and ambiguous token structures are rejected',()=>{
  assert.throws(()=>flatten({'a.b':{$type:'number',$value:1}}),/name/);

@@ -54,6 +54,42 @@ export interface PrimerTokens {
   /** @deprecated Internal from 1.0.0. Use a color role. */
   readonly "palette.blue.700": string;
   /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.violet.50": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.violet.200": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.violet.300": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.violet.600": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.violet.700": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.violet.800": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.violet.950": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.50": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.100": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.200": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.300": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.400": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.500": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.600": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.700": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.800": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.900": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.950": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
   readonly "palette.white": string;
   readonly "color.background.subdued": string;
   readonly "color.background.base": string;
@@ -91,6 +127,7 @@ export interface PrimerTokens {
   readonly "radius.base": string;
   readonly "radius.large-100": string;
   readonly "radius.full": string;
+  readonly "font.interface": string;
   readonly "font.body": string;
   readonly "font.mono": string;
   readonly "font.size.small-100": string;
@@ -115,6 +152,79 @@ export interface PrimerTokens {
   readonly "layout.content": string;
   readonly "layout.sidebar": string;
   readonly "layout.rail": string;
+  readonly "desktop.canvas": string;
+  readonly "desktop.sidebar": string;
+  readonly "desktop.surface": string;
+  readonly "desktop.inset": string;
+  readonly "desktop.text": string;
+  readonly "desktop.muted": string;
+  readonly "desktop.subtle": string;
+  readonly "desktop.border": string;
+  readonly "desktop.separator": string;
+  readonly "desktop.accent": string;
+  readonly "desktop.accent-fill": string;
+  readonly "desktop.accent-fill-hover": string;
+  readonly "desktop.on-accent": string;
+  readonly "desktop.selection": string;
+  readonly "desktop.selection-text": string;
+  readonly "desktop.focus": string;
+  readonly "desktop.radius.control": string;
+  readonly "desktop.radius.panel": string;
+  readonly "desktop.shadow.control": string;
+  readonly "desktop.shadow.panel": string;
+  readonly "desktop.control-height": string;
+  readonly "desktop.font-size": string;
+  readonly "desktop.supporting-size": string;
+  readonly "desktop.row-height": string;
+  readonly "desktop.sidebar-width": string;
+  readonly "desktop.content-width": string;
+  readonly "desktop.content-space": string;
+  readonly "desktop.section-space": string;
+  readonly "desktop.toolbar": string;
+  readonly "desktop.toolbar-height": string;
+  readonly "desktop.title-size": string;
+  readonly "desktop.detail-width": string;
+  readonly "desktop.context-space": string;
+  readonly "desktop.navigation.width": string;
+  readonly "desktop.navigation.width-narrow": string;
+  readonly "desktop.navigation.compact-width": string;
+  readonly "desktop.navigation.target-size": string;
+  readonly "desktop.navigation.icon-size": string;
+  readonly "desktop.navigation.label-size": string;
+  readonly "desktop.navigation.inset": string;
+  readonly "desktop.navigation.item-gap": string;
+  readonly "desktop.navigation.group-gap": string;
+  readonly "desktop.layout.open-canvas.canvas": string;
+  readonly "desktop.layout.open-canvas.toolbar": string;
+  readonly "desktop.layout.open-canvas.sidebar": string;
+  readonly "desktop.layout.open-canvas.surface": string;
+  readonly "desktop.layout.open-canvas.inset": string;
+  readonly "desktop.layout.open-canvas.text": string;
+  readonly "desktop.layout.open-canvas.muted": string;
+  readonly "desktop.layout.open-canvas.subtle": string;
+  readonly "desktop.layout.open-canvas.border": string;
+  readonly "desktop.layout.open-canvas.separator": string;
+  readonly "desktop.layout.open-canvas.selection": string;
+  readonly "desktop.layout.open-canvas.selection-text": string;
+  readonly "desktop.layout.open-canvas.toolbar-height": string;
+  readonly "desktop.layout.open-canvas.content-width": string;
+  readonly "desktop.layout.open-canvas.title-size": string;
+  readonly "desktop.layout.open-canvas.title-size-narrow": string;
+  readonly "desktop.layout.open-canvas.detail-width": string;
+  readonly "desktop.layout.open-canvas.detail-width-narrow": string;
+  readonly "desktop.layout.open-canvas.context-space": string;
+  readonly "desktop.layout.open-canvas.context-space-narrow": string;
+  readonly "desktop.layout.open-canvas.viewport-narrow": string;
+  readonly "desktop.density.comfortable.viewport-narrow": string;
+  readonly "desktop.density.comfortable.font-size": string;
+  readonly "desktop.density.comfortable.control-height": string;
+  readonly "desktop.density.comfortable.row-height": string;
+  readonly "desktop.density.comfortable.sidebar-width": string;
+  readonly "desktop.density.comfortable.sidebar-width-narrow": string;
+  readonly "desktop.density.comfortable.content-width": string;
+  readonly "desktop.density.comfortable.content-space": string;
+  readonly "desktop.density.comfortable.content-space-narrow": string;
+  readonly "desktop.density.comfortable.section-space": string;
   readonly "terminal.space.small-100": number;
   readonly "terminal.space.base": number;
   readonly "terminal.space.large-100": number;

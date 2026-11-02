@@ -13,6 +13,7 @@ const valueType = {
   number: 'number',
   easing: 'readonly [number, number, number, number]',
   string: 'string',
+  shadow: 'string',
 };
 
 export function dts(model) {

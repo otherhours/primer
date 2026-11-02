@@ -9,7 +9,7 @@ const target = path.join(root, 'catalog/public');
 for (const mode of ['dark','light']) await cp(path.join(root,`assets/brand/primer-mark-${mode}.svg`),path.join(root,`catalog/src/assets/primer-mark-${mode}.svg`));
 await rm(target, {recursive:true, force:true});
 await mkdir(target, {recursive:true});
-for (const item of ['dist','styles/type.css','assets/fonts','assets/brand/primer-mark.svg','assets/brand/primer-mark-dark.svg','assets/brand/primer-mark-light.svg','assets/brand/favicon.svg']) {
+for (const item of ['dist','styles/type.css','styles/desktop.css','assets/fonts','assets/brand/primer-mark.svg','assets/brand/primer-mark-dark.svg','assets/brand/primer-mark-light.svg','assets/brand/favicon.svg']) {
   await mkdir(path.dirname(path.join(target,item)), {recursive:true});
   const options = item === 'dist'
     ? {recursive: true, filter: source => !['elements', 'distribution'].includes(path.relative(path.join(root, 'dist'), source).split(path.sep)[0])}
@@ -26,6 +26,9 @@ for (const filename of ['elements.html', 'elements-offline.html']) {
   if (filename === 'elements-offline.html') source = source.replaceAll('../dist/distribution/development/current/', '../development/current/');
   await writeFile(path.join(target, 'examples', filename), source);
 }
+await cp(path.join(root,'examples/desktop-density.html'), path.join(target,'examples/desktop-density.html'));
+await cp(path.join(root,'examples/desktop-open-canvas.html'), path.join(target,'examples/desktop-open-canvas.html'));
+await cp(path.join(root,'examples/desktop-side-rail.html'), path.join(target,'examples/desktop-side-rail.html'));
 const guides = path.join(root,'catalog/src/content/docs/guides');
 await mkdir(guides,{recursive:true});
 // Starlight drops dots from slugs, so migrating-to-1.0.md is published as guides/migrating-to-1-0/.

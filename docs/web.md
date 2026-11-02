@@ -22,7 +22,9 @@ Add `.primer` to your application root. Use semantic color roles in your own CSS
 
 ## Theme and type
 
-Set `data-primer-theme="light"` or `"dark"` on `<html>`. To change the accent, set `data-primer-accent` to `green`, `amber`, or `blue` on the same element; brown is the default. Red is reserved for critical actions. Keep filled controls paired with `color.accent.on-fill` and `color.accent.fill`. Use `color.accent.base` for text emphasis. See [type rules](type.md) and [accessibility](accessibility.md).
+Set `data-primer-theme="light"`, `"dark"`, or `"system"` on `<html>`. System follows the operating system's appearance. To change the accent, set `data-primer-accent` to `violet`, `green`, `amber`, or `blue` on the same element; brown is the default. Red is reserved for critical actions. Keep filled controls paired with `color.accent.on-fill` and `color.accent.fill`. Use `color.accent.base` for text emphasis. See [type rules](type.md) and [accessibility](accessibility.md).
+
+For native desktop applications, use the opt-in [desktop foundations](desktop.md) stylesheet instead of the prose type rules. It adds native interface typography, comfortable density, and an optional open-canvas profile with white or charcoal surfaces and lavender selection. Existing application defaults remain unchanged.
 
 ## Plain HTML
 

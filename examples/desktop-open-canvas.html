@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" class="primer-desktop" data-primer-theme="light" data-primer-density="comfortable" data-primer-layout="open-canvas" data-primer-accent="violet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open canvas · Primer desktop specimen</title>
+  <link rel="stylesheet" href="../dist/tokens.css">
+  <link rel="stylesheet" href="../styles/desktop.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, input, select { color: inherit; }
+    input::placeholder { color: var(--primer-desktop-muted); opacity: 1; }
+    button, select, input { min-height: var(--primer-desktop-control-height); border-radius: var(--primer-desktop-radius-control); }
+    button, select { cursor: pointer; }
+    button { background: transparent; border: 0; padding: var(--primer-space-small-200) var(--primer-space-base); }
+    a { color: inherit; text-decoration: none; }
+    svg { width: 20px; height: 20px; flex: none; stroke: currentColor; stroke-width: 1.6; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    button:hover, a.row:hover { background: var(--primer-desktop-inset); }
+    button:disabled { cursor: default; }
+    [hidden] { display: none !important; }
+    .toolbar { min-height: var(--primer-desktop-toolbar-height); padding: var(--primer-space-small-200) var(--primer-space-large-100); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--primer-space-base); background: var(--primer-desktop-toolbar); border-bottom: 1px solid var(--primer-desktop-separator); }
+    .window-brand { display: flex; align-items: center; gap: var(--primer-space-large-100); white-space: nowrap; }
+    .window-dots { display: flex; gap: var(--primer-space-small-200); }
+    .window-dots i { width: 12px; height: 12px; border-radius: var(--primer-radius-full); background: var(--primer-color-critical-base); }
+    .window-dots i:nth-child(2) { background: var(--primer-color-warning-base); }
+    .window-dots i:nth-child(3) { background: var(--primer-color-success-base); }
+    .brand { display: flex; gap: var(--primer-space-small-200); align-items: center; font-weight: var(--primer-font-weight-bold); }
+    .brand svg { width: 14px; }
+    .navigation { display: flex; gap: var(--primer-space-small-300); }
+    .navigation a { display: inline-flex; align-items: center; min-height: var(--primer-desktop-control-height); padding: var(--primer-space-small-200) var(--primer-space-base); border-radius: var(--primer-desktop-radius-control); color: var(--primer-desktop-muted); }
+    .navigation a[aria-current="page"] { background: var(--primer-desktop-selection); color: var(--primer-desktop-selection-text); font-weight: var(--primer-font-weight-bold); }
+    .appearance { justify-self: end; }
+    select { appearance: none; border: 1px solid var(--primer-desktop-border); padding: var(--primer-space-small-200) var(--primer-space-base); background: var(--primer-desktop-surface); }
+    main { padding: var(--primer-desktop-content-space); }
+    .page { max-width: var(--primer-desktop-content-width); margin-inline: auto; }
+    .page-header { margin-bottom: var(--primer-desktop-section-space); }
+    h1 { margin: 0; font-size: var(--primer-desktop-title-size); font-weight: 650; line-height: 1.2; letter-spacing: -.025em; }
+    h2 { margin: 0 0 var(--primer-space-base); font-size: 18px; font-weight: var(--primer-font-weight-bold); }
+    p { margin: 0; }
+    .intro { margin-top: var(--primer-space-small-200); color: var(--primer-desktop-muted); font-size: 17px; }
+    .context-layout { display: grid; grid-template-columns: minmax(0, 1fr) var(--primer-desktop-detail-width); gap: var(--primer-desktop-context-space); align-items: start; }
+    .context { border-left: 1px solid var(--primer-desktop-separator); padding-left: var(--primer-desktop-context-space); min-width: 0; }
+    .row { min-height: var(--primer-desktop-row-height); display: flex; align-items: center; gap: var(--primer-space-base); padding: var(--primer-space-base) var(--primer-space-small-200); border-radius: var(--primer-desktop-radius-control); width: 100%; text-align: left; }
+    .row-copy { min-width: 0; flex: 1; }
+    .row-title { display: block; font-weight: var(--primer-font-weight-medium); overflow-wrap: anywhere; }
+    .row small, .supporting { display: block; font-size: var(--primer-desktop-supporting-size); color: var(--primer-desktop-muted); margin-top: var(--primer-space-small-300); }
+    .row > .chevron { color: var(--primer-desktop-muted); width: 16px; }
+    .thumbnail { width: 112px; height: 72px; flex: none; display: grid; place-items: center; border-radius: var(--primer-desktop-radius-control); background: var(--primer-desktop-selection); color: var(--primer-desktop-selection-text); }
+    .thumbnail svg { width: 36px; height: 36px; }
+    .thumbnail.neutral { background: var(--primer-desktop-inset); color: var(--primer-desktop-muted); }
+    .saved .row { padding: var(--primer-space-small-200) 0; }
+    .saved .row svg { color: var(--primer-desktop-muted); }
+    .quiet-action { display: inline-flex; gap: var(--primer-space-small-200); align-items: center; color: var(--primer-desktop-accent); min-height: var(--primer-desktop-control-height); margin-top: var(--primer-space-large-100); }
+    .filters { display: flex; align-items: center; justify-content: space-between; gap: var(--primer-space-base); margin-bottom: var(--primer-space-large-100); }
+    .subnav { display: flex; flex-wrap: wrap; gap: var(--primer-space-small-300); }
+    .subnav button[aria-pressed="true"] { background: var(--primer-desktop-selection); color: var(--primer-desktop-selection-text); font-weight: var(--primer-font-weight-bold); }
+    .filter-actions { display: flex; align-items: center; gap: var(--primer-space-small-200); }
+    .search-label { display: flex; align-items: center; gap: var(--primer-space-small-200); padding-inline: var(--primer-space-small-200); color: var(--primer-desktop-muted); }
+    .search-label input { width: 140px; border: 0; padding: 0; background: transparent; }
+    .search-label input::placeholder { color: var(--primer-desktop-muted); }
+    .primary { background: var(--primer-desktop-accent-fill); color: var(--primer-desktop-on-accent); }
+    .primary:hover { background: var(--primer-desktop-accent-fill-hover); }
+    .secondary { background: var(--primer-desktop-selection); color: var(--primer-desktop-selection-text); }
+    .secondary:hover { background: var(--primer-desktop-selection); text-decoration: underline; }
+    .person { padding: var(--primer-space-base); }
+    .person[aria-pressed="true"] { background: var(--primer-desktop-selection); color: var(--primer-desktop-selection-text); }
+    .person[aria-pressed="true"] small { color: inherit; }
+    .person[aria-pressed="true"] .row-title { font-weight: var(--primer-font-weight-bold); }
+    .avatar { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--primer-desktop-inset); color: var(--primer-desktop-text); font-weight: var(--primer-font-weight-bold); flex: none; }
+    .person-detail { padding-top: var(--primer-space-base); }
+    .person-detail .avatar { width: 72px; height: 72px; font-size: 22px; margin-bottom: var(--primer-space-base); background: var(--primer-desktop-selection); color: var(--primer-desktop-selection-text); }
+    .person-detail h2 { margin-bottom: var(--primer-space-small-300); font-size: 22px; }
+    .detail-section { margin-top: var(--primer-space-large-200); }
+    .detail-section h3 { margin: 0 0 var(--primer-space-small-200); font-size: var(--primer-desktop-font-size); }
+    .detail-section p { color: var(--primer-desktop-muted); line-height: 1.6; }
+    .tool-tabs { margin-bottom: var(--primer-space-large-100); }
+    .tool { border-top: 1px solid var(--primer-desktop-separator); padding-block: var(--primer-space-small-200); }
+    .tool:last-of-type { border-bottom: 1px solid var(--primer-desktop-separator); }
+    .tool summary { display: flex; gap: var(--primer-space-base); align-items: center; min-height: 88px; cursor: pointer; list-style: none; padding: var(--primer-space-small-200); border-radius: var(--primer-desktop-radius-control); }
+    .tool summary::-webkit-details-marker { display: none; }
+    .tool summary::after { content: '›'; color: var(--primer-desktop-muted); font-size: 22px; }
+    .tool[open] summary::after { transform: rotate(90deg); }
+    .tool-icon { width: 44px; height: 44px; display: grid; place-items: center; color: var(--primer-desktop-selection-text); background: var(--primer-desktop-selection); border-radius: var(--primer-desktop-radius-control); }
+    .tool-icon.neutral { background: var(--primer-desktop-inset); color: var(--primer-desktop-muted); }
+    .tool-content { margin: 0 0 var(--primer-space-large-100) 68px; }
+    .download-form { display: flex; gap: var(--primer-space-small-200); }
+    .download-form input { flex: 1; min-width: 0; background: var(--primer-desktop-inset); border: 1px solid var(--primer-desktop-border); padding: var(--primer-space-small-200) var(--primer-space-base); }
+    .tool-options { margin-top: var(--primer-space-base); }
+    .tool-options summary { min-height: var(--primer-desktop-control-height); padding: 0; justify-content: flex-start; color: var(--primer-desktop-muted); }
+    .tool-options summary::after { display: none; }
+    .tool-options p, .feedback { color: var(--primer-desktop-muted); font-size: var(--primer-desktop-supporting-size); }
+    .specimen-note { max-width: var(--primer-desktop-content-width); margin: var(--primer-desktop-section-space) auto; padding-top: var(--primer-space-large-100); border-top: 1px solid var(--primer-desktop-separator); font-size: var(--primer-desktop-supporting-size); color: var(--primer-desktop-muted); }
+    .specimen-note a { color: var(--primer-desktop-accent); text-decoration: underline; }
+    .empty { padding-block: var(--primer-space-large-200); color: var(--primer-desktop-muted); }
+    @media (max-width: 900px) {
+      .toolbar { grid-template-columns: 1fr auto; }
+      .navigation { grid-row: 2; grid-column: 1 / -1; justify-content: center; }
+      .context-layout { grid-template-columns: minmax(0, 1fr); }
+      .context { border-left: 0; border-top: 1px solid var(--primer-desktop-separator); padding-left: 0; padding-top: var(--primer-desktop-context-space); }
+      .filters { flex-wrap: wrap; }
+      .window-dots { display: none; }
+    }
+    @media (max-width: 500px) {
+      .toolbar { padding-inline: var(--primer-space-base); }
+      .navigation { gap: 0; }
+      .navigation a { padding-inline: var(--primer-space-small-100); }
+      .thumbnail { width: 72px; height: 64px; }
+      .filter-actions { width: 100%; }
+      .search-label { flex: 1; min-width: 0; }
+      .search-label input { width: 100%; min-width: 0; }
+      .tool-content { margin-left: 0; }
+      .download-form { flex-wrap: wrap; }
+      .download-form input { flex-basis: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" style="display:none">
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v11H3zM3 7V4h7l2 3"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M17 15a5 5 0 0 1 4 5"/></symbol>
+    <symbol id="music" viewBox="0 0 24 24"><path d="M9 18V5l12-3v13M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="15" rx="3" ry="2"/></symbol>
+    <symbol id="design" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 6-6 4 4 4-5 4 6"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/></symbol>
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M4 8V4h4m8 0h4v4M4 16v4h4m8 0h4v-4M3 12h18"/></symbol>
+    <symbol id="document" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></symbol>
+  </svg>
+  <header class="toolbar">
+    <div class="window-brand"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="brand">Workspace <svg aria-hidden="true"><use href="#chevron"/></svg></span></div>
+    <nav class="navigation" aria-label="Primary">
+      <a href="#home" aria-current="page">Home</a><a href="#work">Data</a><a href="#people-page">People</a><a href="#tools">Tools</a>
+    </nav>
+    <label class="appearance"><select id="appearance" aria-label="Appearance"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></label>
+  </header>
+  <main>
+    <section class="page" id="home" aria-labelledby="home-title">
+      <header class="page-header"><h1 id="home-title">Home</h1><p class="intro">Pick up where you left off.</p></header>
+      <div class="context-layout">
+        <section><h2>Recently opened</h2>
+          <a class="row" href="#work"><span class="thumbnail"><svg aria-hidden="true"><use href="#music"/></svg></span><span class="row-copy"><span class="row-title">Music</span><small>Projects · opened a moment ago</small></span><svg class="chevron" aria-hidden="true"><use href="#chevron"/></svg></a>
+          <a class="row" href="#work"><span class="thumbnail neutral"><svg aria-hidden="true"><use href="#design"/></svg></span><span class="row-copy"><span class="row-title">Design</span><small>Projects · opened yesterday</small></span><svg class="chevron" aria-hidden="true"><use href="#chevron"/></svg></a>
+          <a class="row" href="#people-page"><span class="thumbnail"><svg aria-hidden="true"><use href="#people"/></svg></span><span class="row-copy"><span class="row-title">People</span><small>Keep the good conversations going</small></span><svg class="chevron" aria-hidden="true"><use href="#chevron"/></svg></a>
+        </section>
+        <aside class="context saved" aria-label="Saved places"><h2>Saved places</h2>
+          <a class="row" href="#work"><svg aria-hidden="true"><use href="#folder"/></svg><span class="row-copy">Projects</span><svg class="chevron" aria-hidden="true"><use href="#chevron"/></svg></a>
+          <a class="row" href="#people-page"><svg aria-hidden="true"><use href="#people"/></svg><span class="row-copy">Contacts</span><svg class="chevron" aria-hidden="true"><use href="#chevron"/></svg></a>
+          <a class="row" href="#work"><svg aria-hidden="true"><use href="#document"/></svg><span class="row-copy">Notes</span><svg class="chevron" aria-hidden="true"><use href="#chevron"/></svg></a>
+          <a class="quiet-action" href="#tools">Browse all tools <svg aria-hidden="true"><use href="#chevron"/></svg></a>
+        </aside>
+      </div>
+    </section>
+    <section class="page" id="work" aria-labelledby="work-title" hidden>
+      <header class="page-header"><h1 id="work-title">Data</h1><p class="intro">Imported Notion data, kept here for now.</p></header>
+      <h2>Imported collections</h2>
+      <p class="supporting">Legacy Notion records stay here while their longer-term home is decided.</p>
+    </section>
+    <section class="page" id="people-page" aria-labelledby="people-title" hidden>
+      <header class="page-header"><h1 id="people-title">People</h1></header>
+      <div class="filters"><div class="subnav" aria-label="People filter"><button type="button" aria-pressed="true" data-filter="all">Everyone</button><button type="button" aria-pressed="false" data-filter="catch-up">Catch up</button></div><div class="filter-actions"><label class="search-label"><svg aria-hidden="true"><use href="#search"/></svg><input id="person-search" type="search" aria-label="Search people" placeholder="Search people"></label><button type="button" class="secondary" id="add-person">Add person</button></div></div>
+      <div class="context-layout"><section id="people-list" aria-label="People"></section><aside class="context person-detail" id="person-detail" aria-label="Person details"></aside></div>
+      <p class="feedback" id="people-feedback" role="status"></p>
+    </section>
+    <section class="page" id="tools" aria-labelledby="tools-title" hidden>
+      <header class="page-header"><h1 id="tools-title">Tools</h1><p class="intro">A few useful things, all in one place.</p></header>
+      <div class="subnav tool-tabs" aria-label="Tool categories"><button type="button" data-tool-filter="scans" aria-pressed="true">Scans &amp; downloads</button><button type="button" data-tool-filter="rename" aria-pressed="false">Rename</button><button type="button" data-tool-filter="review" aria-pressed="false">ChatGPT review</button></div>
+      <div data-tool-panel="scans">
+        <details class="tool" open><summary><span class="tool-icon"><svg aria-hidden="true"><use href="#download"/></svg></span><span class="row-copy"><span class="row-title">Download a video</span><span class="supporting">Save a video or just the audio.</span></span></summary><div class="tool-content"><form class="download-form"><input type="url" aria-label="Video URL" placeholder="Paste a video link…" required><button class="primary" type="submit">Download</button></form><details class="tool-options"><summary>Save settings <svg aria-hidden="true"><use href="#chevron"/></svg></summary><p>Sample destination: Downloads. Original quality.</p></details><p class="feedback" id="download-feedback" role="status"></p></div></details>
+        <details class="tool"><summary><span class="tool-icon neutral"><svg aria-hidden="true"><use href="#scan"/></svg></span><span class="row-copy"><span class="row-title">Scan a document</span><span class="supporting">Bring paper into your workspace.</span></span></summary><div class="tool-content"><p class="supporting">Applications provide their own scanner connection and native file dialogs.</p></div></details>
+        <details class="tool"><summary><span class="tool-icon neutral"><svg aria-hidden="true"><use href="#document"/></svg></span><span class="row-copy"><span class="row-title">Convert a file</span><span class="supporting">Turn a document into the format you need.</span></span></summary><div class="tool-content"><p class="supporting">Applications provide their own conversion workflow.</p></div></details>
+      </div>
+      <div data-tool-panel="rename" hidden><h2>Rename files</h2><p class="supporting">Preview a set of clearer names before changing your files.</p></div>
+      <div data-tool-panel="review" hidden><h2>Review conversations</h2><p class="supporting">Find useful ideas in your saved conversations.</p></div>
+    </section>
+    <footer class="specimen-note">Primer open-canvas specimen · Sample content demonstrates app-owned composition. <a href="desktop-density.html">Compare the sidebar density specimen</a>.</footer>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const appearance = document.querySelector('#appearance');
+    const params = new URLSearchParams(location.search);
+    const initialTheme = params.get('theme');
+    if (['light', 'dark', 'system'].includes(initialTheme)) root.dataset.primerTheme = appearance.value = initialTheme;
+    if (['violet', 'green', 'amber', 'blue'].includes(params.get('accent'))) root.dataset.primerAccent = params.get('accent');
+    appearance.addEventListener('change', () => { root.dataset.primerTheme = appearance.value; });
+    const pages = [...document.querySelectorAll('.page')];
+    function navigate() {
+      const id = location.hash.slice(1);
+      const page = pages.find(page => page.id === id) || pages[0];
+      pages.forEach(item => { item.hidden = item !== page; });
+      document.querySelectorAll('.navigation a').forEach(link => {
+        if (link.hash === `#${page.id}`) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+      document.title = `${page.querySelector('h1').textContent} · Primer open-canvas specimen`;
+    }
+    addEventListener('hashchange', navigate);
+    navigate();
+    const people = [
+      {name: 'Maya Chen', initials: 'MC', role: 'Designer · Brooklyn', note: 'Working on a new collection of small, useful things.', checkin: 'Coffee last Thursday', catchup: true},
+      {name: 'Alex Rivera', initials: 'AR', role: 'Friend · Portland', note: 'A good person to share a new music discovery with.', checkin: 'Caught up two weeks ago', catchup: true},
+      {name: 'Jordan Ellis', initials: 'JE', role: 'Collaborator · Austin', note: 'Planning a weekend workshop together.', checkin: 'Spoke yesterday', catchup: false},
+      {name: 'Sam Taylor', initials: 'ST', role: 'Friend · London', note: 'Ask about the new studio next time.', checkin: 'Sent a note on Monday', catchup: false}
+    ];
+    let selected = people[0];
+    let filter = 'all';
+    const list = document.querySelector('#people-list');
+    const detail = document.querySelector('#person-detail');
+    function renderPeople() {
+      const query = document.querySelector('#person-search').value.toLowerCase();
+      const visible = people.filter(person => (filter === 'all' || person.catchup) && person.name.toLowerCase().includes(query));
+      list.replaceChildren();
+      for (const person of visible) {
+        const button = document.createElement('button');
+        button.type = 'button'; button.className = 'row person'; button.setAttribute('aria-pressed', String(person === selected));
+        button.innerHTML = `<span class="avatar" aria-hidden="true">${person.initials}</span><span class="row-copy"><span class="row-title">${person.name}</span><small>${person.role}</small></span>`;
+        button.addEventListener('click', () => { selected = person; renderPeople(); list.querySelectorAll('button')[visible.indexOf(person)]?.focus(); });
+        list.append(button);
+      }
+      if (!visible.length) { const empty = document.createElement('p'); empty.className = 'empty'; empty.textContent = 'No people match this search.'; list.append(empty); }
+      detail.innerHTML = `<span class="avatar" aria-hidden="true">${selected.initials}</span><h2>${selected.name}</h2><p class="supporting">${selected.role}</p><section class="detail-section"><h3>Notes</h3><p>${selected.note}</p></section><section class="detail-section"><h3>Last check-in</h3><p>${selected.checkin}</p></section><button type="button" class="secondary quiet-action" id="check-in">Log check-in</button>`;
+      detail.querySelector('#check-in').addEventListener('click', () => { document.querySelector('#people-feedback').textContent = `Sample check-in with ${selected.name} recorded.`; });
+    }
+    document.querySelector('#person-search').addEventListener('input', renderPeople);
+    document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => { filter = button.dataset.filter; document.querySelectorAll('[data-filter]').forEach(item => item.setAttribute('aria-pressed', String(item === button))); renderPeople(); }));
+    document.querySelector('#add-person').addEventListener('click', () => { document.querySelector('#people-feedback').textContent = 'This specimen shows foundations. The application owns its person editor.'; });
+    renderPeople();
+    document.querySelectorAll('[data-tool-filter]').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('[data-tool-filter]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      document.querySelectorAll('[data-tool-panel]').forEach(panel => { panel.hidden = panel.dataset.toolPanel !== button.dataset.toolFilter; });
+    }));
+    document.querySelector('.download-form').addEventListener('submit', event => { event.preventDefault(); document.querySelector('#download-feedback').textContent = 'Ready to download. This specimen does not transfer files.'; });
+  </script>
+</body>
+</html>

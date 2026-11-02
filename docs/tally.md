@@ -2,7 +2,24 @@
 
 Tally keeps its own theme. This page and the generated `dist/adapters/shadcn.css` show how Primer's roles map onto it. Tally does not import anything from Primer yet. The `primer-tally` skill works from this page.
 
-App facts were read from `../tally` on October 28, 2026: React 19, Tailwind 4, shadcn components on Radix, and Bun 1.4.2. Check the files again before relying on them.
+The theme-value comparison below was first read from `../tally` on October 28, 2026: React 19, Tailwind 4, shadcn components on Radix, and Bun 1.4.2. The desktop anatomy was re-audited on November 1, 2026 at revision `64b3df5325f0155fa3d8dcf3f34a1a4124ec7d57` (package `1.2.4`, clean working tree). Check authored files again before relying on measured values.
+
+## Desktop reference
+
+Tally's current desktop navigation is a persistent **48px icon rail**, not an expandable labeled sidebar. It uses 36px controls, 16px outline icons, 4px item gaps, 8px vertical padding, and right-side tooltips after 300ms. Main destinations are grouped above planning/focus actions; Settings stays at the bottom. The 44px header contains global utilities rather than repeating the rail destinations. The working canvas sits inside quiet chrome with a small rounded inset.
+
+This is the compact reference for the [desktop patterns](desktop-patterns.md). Wick deliberately uses the labeled variant and larger comfortable targets. Tally's task-card and toolbar density is not a requirement to shrink all consumers. Its product charter explicitly permits empty space and says compact controls must not justify a dense dashboard.
+
+| Source relative to Tally | What it establishes |
+| --- | --- |
+| `apps/web/src/components/layout/app-sidebar.tsx` | Rail geometry, destination grouping, current-location semantics, tooltips. |
+| `apps/web/src/routes/app.tsx` | Rail/content relationship, inset canvas, responsive navigation replacement. |
+| `apps/web/src/components/layout/header.tsx` | Quiet global utility header. |
+| `apps/web/src/components/layout/mobile-bottom-nav.tsx` | Labeled bottom navigation below 1024px; 56px targets. |
+| `apps/web/src/components/app/right-panel.tsx` | Optional calendar, closed by default unless explicitly saved open, with focus return. |
+| `apps/web/src/hooks/useKeyboardShortcuts.tsx` | Central shortcut definitions and editing guards. |
+
+The [dated reference audit](desktop-reference-audit.md) records exact lines and inspected historical images. It also records two limits: the images show some removed features, and plain rail controls lack visible focus styling while the global stylesheet suppresses outlines. Primer requires a visible focus indicator; this omission is not a design-system convention. No live Tally interactions or native UI were verified by that audit, and Tally has not adopted Primer through it.
 
 ## Where Tally's theme lives
 
@@ -34,7 +51,7 @@ App facts were read from `../tally` on October 28, 2026: React 19, Tailwind 4, s
 | `--radius` | `radius.base` |
 | `--font-family` | `font.body` |
 
-These stay in Tally because Primer has no role for them: `--chrome`, `--tray` (already `hsl(var(--muted))`), `--primary-glow`, `--gradient-start`, `--gradient-end`, `--shadow-*`, `--transition-*`, and `--safe-area-top`. Giving one of them a Primer role is an extension: add the role to `tokens/*.yaml` first.
+These remain app-owned in the existing shadcn mapping: `--chrome`, `--tray` (already `hsl(var(--muted))`), `--primary-glow`, `--gradient-start`, `--gradient-end`, `--shadow-*`, `--transition-*`, and `--safe-area-top`. The newer [desktop profile](desktop.md) offers `desktop.sidebar`, `desktop.toolbar`, `desktop.canvas`, and optional shadow roles that could cover parts of the shell through a separate, explicit adoption. They are not automatically supplied by the shadcn adapter. A remaining need without a public role is an extension: add it to `tokens/*.yaml` first.
 
 ## What would change
 
@@ -60,7 +77,7 @@ Tally's values are converted from its HSL channels.
 
 ## Color themes and accents
 
-Tally's picker has eight color themes. Primer has four accents. Before adoption, someone has to decide what happens to the four without a match.
+Tally's picker has eight color themes. Primer now has five accents, including violet. The table gives candidates rather than exact visual equivalents; adopting them still requires an explicit product decision.
 
 | Tally color theme | Nearest Primer accent |
 | --- | --- |
@@ -68,13 +85,14 @@ Tally's picker has eight color themes. Primer has four accents. Before adoption,
 | ocean | blue |
 | forest | green |
 | amber | amber |
-| sunset, slate, lavender, rose | none |
+| lavender | violet, a related candidate rather than an exact match |
+| sunset, slate, rose | none |
 
-Those four could fall back to brown, leave the picker, or become new accents in `tokens/accents.yaml`. A new accent is a minor release, and it must pass every contrast guarantee. Rose cannot reuse Primer's red, because a red accent fill would match the destructive fill.
+The unmatched themes could fall back to brown, leave the picker, or become new accents in `tokens/accents.yaml`; no choice has been made for Tally. A new accent is a minor release, and it must pass every contrast guarantee. Rose cannot reuse Primer's red, because a red accent fill would match the destructive fill.
 
 ## Coverage
 
-`node scripts/tokens/check.mjs ../tally/apps/web/src` only reads. These counts are a burn-down list, not failures:
+`node scripts/tokens/check.mjs ../tally/apps/web/src` only reads. These October 28 reference counts are a burn-down list, not failures or fresh output from the November desktop audit:
 
 | Path | Tailwind palette classes | Hex colors | px sizes |
 | --- | --- | --- | --- |

@@ -159,7 +159,7 @@ function walk(node, tokenPath, inherited, file, tokens, seen) {
       raw = {};
       for (const theme of ['dark', 'light']) {
         const themeNode = meta.get(theme).value;
-        if (themeNode.kind === 'map' || (themeNode.kind === 'seq' && type !== 'fontFamily' && type !== 'easing')) {
+        if ((themeNode.kind === 'map' && type !== 'shadow') || (themeNode.kind === 'seq' && type !== 'fontFamily' && type !== 'easing')) {
           throw new TokenError(`${tokenPath}.${theme} must be a value`, file, themeNode.line);
         }
         raw[theme] = rawFromPlain(type ?? (looksLikeReference(plain(themeNode)) ? null : type), plain(themeNode), {...loc, line: themeNode.line});

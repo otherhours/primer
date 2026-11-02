@@ -92,6 +92,24 @@
   --affine-font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
 }
 
+[data-theme="light"][data-primer-accent="violet"] {
+  --affine-primary-color: rgb(118, 88, 245);
+  --affine-text-emphasis-color: rgb(92, 56, 219);
+  --affine-link-color: rgb(92, 56, 219);
+  --affine-v2-text-emphasis: rgb(92, 56, 219);
+  --affine-v2-text-link: rgb(92, 56, 219);
+  --affine-v2-button-primary: rgb(118, 88, 245);
+}
+
+[data-theme="dark"][data-primer-accent="violet"] {
+  --affine-primary-color: rgb(118, 88, 245);
+  --affine-text-emphasis-color: rgb(197, 179, 255);
+  --affine-link-color: rgb(197, 179, 255);
+  --affine-v2-text-emphasis: rgb(197, 179, 255);
+  --affine-v2-text-link: rgb(197, 179, 255);
+  --affine-v2-button-primary: rgb(118, 88, 245);
+}
+
 [data-theme="light"][data-primer-accent="green"] {
   --affine-primary-color: rgb(27, 94, 58);
   --affine-text-emphasis-color: rgb(27, 94, 58);

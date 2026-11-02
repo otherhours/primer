@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" class="primer-desktop" data-primer-theme="light" data-primer-density="comfortable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Primer · Comfortable desktop density</title>
+  <link rel="stylesheet" href="../dist/tokens.css">
+  <link rel="stylesheet" href="../styles/desktop.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, select { font: inherit; }
+    button { cursor: pointer; }
+    .review-controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding: 16px 24px; border-bottom: 1px solid var(--primer-desktop-separator); }
+    .review-controls label { display: flex; align-items: center; gap: 8px; font-size: var(--primer-desktop-supporting-size); }
+    .review-controls select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 12px) center, calc(100% - 8px) center; background-size: 4px 4px; background-repeat: no-repeat; min-height: var(--primer-desktop-control-height); border: 1px solid var(--primer-desktop-border); border-radius: var(--primer-desktop-radius-control); background-color: var(--primer-desktop-surface); color: var(--primer-desktop-text); padding: 8px 28px 8px 10px; }
+    .shell { display: flex; min-height: calc(100dvh - 77px); }
+    .sidebar { width: var(--primer-desktop-sidebar-width); flex-shrink: 0; padding: 40px 20px; background: var(--primer-desktop-sidebar); }
+    .brand { font-size: 20px; font-weight: 600; margin: 0 12px 32px; }
+    .sidebar nav { display: grid; gap: 4px; }
+    .sidebar a { display: flex; align-items: center; gap: 12px; min-height: var(--primer-desktop-row-height); padding: 8px 12px; border-radius: var(--primer-desktop-radius-control); color: var(--primer-desktop-muted); text-decoration: none; }
+    .sidebar a[aria-current="page"] { background: var(--primer-desktop-selection); color: var(--primer-desktop-selection-text); font-weight: 600; }
+    .nav-icon { width: 20px; font-size: 18px; text-align: center; }
+    .page { width: 100%; max-width: var(--primer-desktop-content-width); margin-inline: auto; padding: var(--primer-desktop-content-space); min-width: 0; }
+    .page h1 { font-size: 32px; font-weight: 600; letter-spacing: -.03em; line-height: 1.2; margin: 0 0 12px; }
+    .intro { color: var(--primer-desktop-muted); margin: 0; max-width: 42em; }
+    .page section { margin-top: var(--primer-desktop-section-space); }
+    .page h2 { font-size: 18px; font-weight: 600; margin: 0 0 16px; }
+    .list { display: grid; gap: 4px; }
+    .row { display: flex; align-items: center; gap: 16px; min-height: var(--primer-desktop-row-height); padding: 12px 0; }
+    .row .symbol { display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px; color: var(--primer-desktop-accent); background: var(--primer-desktop-sidebar); border-radius: 12px; font-size: 22px; }
+    .row-copy { min-width: 0; flex: 1; }
+    .row-copy strong { display: block; font-size: var(--primer-desktop-font-size); font-weight: 500; overflow-wrap: anywhere; }
+    .row-copy small { display: block; font-size: var(--primer-desktop-supporting-size); color: var(--primer-desktop-muted); margin-top: 4px; }
+    .quiet-action { display: flex; align-items: center; padding: 8px 12px; min-height: var(--primer-desktop-control-height); color: var(--primer-desktop-accent); text-decoration: none; border-radius: var(--primer-desktop-radius-control); }
+    .quiet-action:hover { background: var(--primer-desktop-sidebar); }
+    .hint { color: var(--primer-desktop-muted); max-width: 44em; line-height: 1.7; }
+    @media (max-width: 700px) { .sidebar { width: 72px; padding: 28px 10px; } .sidebar a { justify-content: center; padding-inline: 8px; } .sidebar .label, .brand { display: none; } .page { padding: 32px 24px; } .page h1 { font-size: 28px; } }
+  </style>
+</head>
+<body>
+  <div class="review-controls" aria-label="Specimen controls">
+    <label>Density <select id="density"><option value="comfortable">Comfortable</option><option value="base">Base</option></select></label>
+    <label>Appearance <select id="theme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System</option></select></label>
+    <label>Accent <select id="accent"><option value="brown">Brown</option><option value="green">Green</option><option value="blue">Blue</option><option value="amber">Amber</option></select></label>
+  </div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Example navigation">
+      <p class="brand">Your space</p>
+      <nav>
+        <a href="#home" aria-current="page" aria-label="Home"><span class="nav-icon" aria-hidden="true">⌂</span><span class="label">Home</span></a>
+        <a href="#saved" aria-label="Saved places"><span class="nav-icon" aria-hidden="true">☆</span><span class="label">Saved places</span></a>
+        <a href="#reading" aria-label="Reading"><span class="nav-icon" aria-hidden="true">≡</span><span class="label">Reading</span></a>
+      </nav>
+    </aside>
+    <main class="page" id="home">
+      <h1>A place to pick things up.</h1>
+      <p class="intro">A specimen of shared spacing and typography. The application owns this composition and its content.</p>
+      <section aria-labelledby="saved" id="saved-section">
+        <h2 id="saved">Saved places</h2>
+        <div class="list">
+          <div class="row"><span class="symbol" aria-hidden="true">↗</span><div class="row-copy"><strong>Weekend ideas</strong><small>A few good places to start.</small></div><a class="quiet-action" href="#reading" aria-label="Read the weekend ideas example">Open</a></div>
+          <div class="row"><span class="symbol" aria-hidden="true">◇</span><div class="row-copy"><strong>A project with a longer title that has room to wrap naturally</strong><small>Supporting text stays readable at every width.</small></div><a class="quiet-action" href="#reading" aria-label="Read the project example">Open</a></div>
+        </div>
+      </section>
+      <section aria-labelledby="reading">
+        <h2 id="reading">Room for the content</h2>
+        <p class="hint">Sections use space to create a rhythm. The page has a reading measure, rows have comfortable targets, and a few quiet actions leave the content in charge. These are sample labels, not activity from an account.</p>
+      </section>
+    </main>
+  </div>
+  <script>
+    const root = document.documentElement;
+    for (const [id, attribute] of [['density', 'primerDensity'], ['theme', 'primerTheme'], ['accent', 'primerAccent']]) {
+      document.getElementById(id).addEventListener('change', event => { root.dataset[attribute] = event.target.value; });
+    }
+  </script>
+</body>
+</html>

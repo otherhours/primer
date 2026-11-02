@@ -1,5 +1,5 @@
 /** DTCG 2025.10 subset used by Primer; unsupported features fail explicitly. */
-const types = new Set(['color', 'dimension', 'fontFamily', 'fontWeight', 'duration', 'cubicBezier', 'number']);
+const types = new Set(['color', 'dimension', 'fontFamily', 'fontWeight', 'duration', 'cubicBezier', 'number', 'shadow']);
 const own = (object, key) => Object.hasOwn(object, key);
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const finite = value => typeof value === 'number' && Number.isFinite(value);
@@ -52,7 +52,22 @@ export const tokenReference = value => typeof value === 'string' ? value.match(/
 export function validateValue(type, value, name) {
   const error = message => {throw new Error(`${message}: ${name}`);};
   if (!types.has(type)) error(`Unsupported or missing DTCG type ${type}`);
-  if (type === 'color') {
+  if (type === 'shadow') {
+    const shadows = Array.isArray(value) ? value : [value];
+    if (!shadows.length) error('Expected at least one shadow');
+    for (const shadow of shadows) {
+      if (!object(shadow)) error('Expected a structured shadow');
+      const allowed = new Set(['color', 'offsetX', 'offsetY', 'blur', 'spread', 'inset']);
+      if (Object.keys(shadow).some(key => !allowed.has(key))) error('Unknown shadow property');
+      if (!object(shadow.color)) error('Expected a structured shadow color');
+      const alpha = shadow.color.alpha === undefined ? 1 : shadow.color.alpha;
+      if (!finite(alpha) || alpha < 0 || alpha > 1) error('Shadow alpha must be from 0 to 1');
+      validateValue('color', {...shadow.color, alpha: 1}, `${name}.color`);
+      for (const key of ['offsetX', 'offsetY', 'blur', 'spread']) validateValue('dimension', shadow[key], `${name}.${key}`);
+      if (shadow.blur.value < 0) error('Shadow blur must be nonnegative');
+      if (shadow.inset !== undefined && typeof shadow.inset !== 'boolean') error('Shadow inset must be boolean');
+    }
+  } else if (type === 'color') {
     if (!object(value) || value.colorSpace !== 'srgb') error('Primer requires structured sRGB color values');
     if (!Array.isArray(value.components) || value.components.length !== 3 || value.components.some(v => !finite(v) || v < 0 || v > 1)) error('sRGB components must be three numbers from 0 to 1');
     if (value.alpha !== undefined && value.alpha !== 1) error('Primer terminal themes require opaque colors (alpha 1)');

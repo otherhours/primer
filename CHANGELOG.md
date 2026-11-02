@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- Add desktop navigation roles and a left-navigation spec: labeled 240px/220px navigation, a 64px compact reference, 44px targets, and shared icon, label, and grouping dimensions. Open-canvas navigation now shares the quiet neutral toolbar surface. Preserve the earlier profile and toolbar-only composition.
+- Document desktop patterns and source evidence from Tally and Fable before adopting them in Wick. Publish the pattern handbook, reference audit, Fable guide, and side-rail specimen; render composition guidance in the spec catalog. Applications retain their own themes, components, and behavior.
+- Add an opt-in open-canvas desktop profile and violet accent: white or charcoal workspace, lavender selection, a 64px toolbar, a 1040px content measure, and responsive contextual-column roles. Document open Home, People, and Tools compositions for reuse across Wick, Tally, and Fable without changing existing themes.
+- Add an opt-in comfortable desktop density: 15px working text, 44px controls, 48px rows, a focused content width, and responsive page spacing. Document restrained navigation and contextual actions for Wick, Tally, and Fable to compose in their own interfaces.
+- Add the opt-in native desktop profile: system interface font, semantic surfaces and selection, quieter elevation, rounded controls, and shared spacing. Wick adopts it; Tally and Fable can consume the same foundation snapshot.
+- Add CSS-only `data-primer-theme="system"` appearance, including alternate accents, without changing explicit dark/light defaults.
+- Add typed shadow serialization to preserve elevation in the DTCG interchange file, and contrast guarantees for desktop surfaces and selection.
+
 ### 0.2.0
 
 - Tokens are authored in YAML. DTCG is a generated exchange file.

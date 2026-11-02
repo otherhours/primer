@@ -1,4 +1,4 @@
-import {fontWeights} from '../dtcg.mjs';
+import {fontWeights, validateValue} from '../dtcg.mjs';
 import {TokenError} from './error.mjs';
 
 const DTCG = {
@@ -16,6 +16,7 @@ const DTCG = {
   number: 'number',
   easing: 'cubicBezier',
   string: 'string',
+  shadow: 'shadow',
 };
 
 export const authoringTypes = new Set(Object.keys(DTCG));
@@ -43,6 +44,20 @@ export function parseLiteral(type, raw, loc) {
   if (!authoringTypes.has(type)) throw new TokenError(`Unknown type: ${type}`, loc.file, loc.line);
   if (looksLikeReference(raw)) return {kind: 'ref', path: raw};
   switch (type) {
+    case 'shadow': {
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw) || typeof raw.color !== 'string' || !/^#[0-9a-fA-F]{6}(?:[0-9a-fA-F]{2})?$/.test(raw.color)) throw new TokenError('Expected a shadow with a #rrggbb or #rrggbbaa color', loc.file, loc.line);
+      const hex = raw.color.slice(1);
+      const value = {
+        color: {colorSpace: 'srgb', components: [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16) / 255), alpha: hex.length === 8 ? parseInt(hex.slice(6), 16) / 255 : 1},
+        ...Object.fromEntries(['offsetX', 'offsetY', 'blur', 'spread'].map(key => [key, dimension(raw[key], ['px', 'rem'], loc)])),
+        ...(raw.inset === undefined ? {} : {inset: raw.inset}),
+      };
+      const allowed = new Set(['color', 'offsetX', 'offsetY', 'blur', 'spread', 'inset']);
+      if (Object.keys(raw).some(key => !allowed.has(key))) throw new TokenError('Unknown shadow property', loc.file, loc.line);
+      try { validateValue('shadow', value, loc.path); }
+      catch (error) { throw new TokenError(error.message, loc.file, loc.line); }
+      return {kind: 'literal', value};
+    }
     case 'color': {
       if (typeof raw !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(raw)) throw new TokenError('Expected a #rrggbb color or a token reference', loc.file, loc.line);
       const hex = raw.slice(1);

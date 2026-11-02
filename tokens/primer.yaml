@@ -11,6 +11,7 @@ files:
   - type.yaml
   - motion.yaml
   - layout.yaml
+  - desktop.yaml
   - terminal.yaml
 deprecated: deprecated.yaml
 symbols:
@@ -38,4 +39,28 @@ guarantees:
   - contrast: 3
     foreground: [color.chart.series-2, color.chart.series-3]
     background: [color.background.base, color.background.subdued]
+  - contrast: 4.5
+    foreground: [desktop.text, desktop.muted, desktop.subtle, color.accent.base, color.success.base, color.warning.base, color.critical.base, color.info.base]
+    background: [desktop.canvas, desktop.sidebar, desktop.surface, desktop.inset]
+  - contrast: 4.5
+    foreground: [desktop.selection-text]
+    background: [desktop.selection]
+  - contrast: 3
+    foreground: [desktop.border, color.focus]
+    background: [desktop.canvas, desktop.sidebar, desktop.surface, desktop.inset]
+  - contrast: 3
+    foreground: [color.focus]
+    background: [desktop.selection]
+  - contrast: 4.5
+    foreground: [desktop.layout.open-canvas.text, desktop.layout.open-canvas.muted, desktop.layout.open-canvas.subtle, color.accent.base, color.success.base, color.warning.base, color.critical.base, color.info.base]
+    background: [desktop.layout.open-canvas.canvas, desktop.layout.open-canvas.sidebar, desktop.layout.open-canvas.toolbar, desktop.layout.open-canvas.surface, desktop.layout.open-canvas.inset]
+  - contrast: 4.5
+    foreground: [desktop.layout.open-canvas.selection-text]
+    background: [desktop.layout.open-canvas.selection]
+  - contrast: 3
+    foreground: [desktop.layout.open-canvas.border, color.focus]
+    background: [desktop.layout.open-canvas.canvas, desktop.layout.open-canvas.sidebar, desktop.layout.open-canvas.toolbar, desktop.layout.open-canvas.surface, desktop.layout.open-canvas.inset]
+  - contrast: 3
+    foreground: [color.focus]
+    background: [desktop.layout.open-canvas.selection]
   - ascending: [space, radius, font.size, font.weight]

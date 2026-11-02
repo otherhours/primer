@@ -1,0 +1,39 @@
+/* Import tokens.css first. Opt-in foundations, not a component or layout library.
+   Apps own their shell, controls, content composition, and platform window regions. */
+.primer-desktop {
+  color: var(--primer-desktop-text);
+  background: var(--primer-desktop-canvas);
+  font-family: var(--primer-font-interface);
+  font-size: var(--primer-desktop-font-size);
+  line-height: var(--primer-font-line-height-body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+.primer-desktop :where(button, input, select, textarea) {
+  font-family: inherit;
+}
+
+.primer-desktop :where(code, kbd, pre) {
+  font-family: var(--primer-font-mono);
+}
+
+.primer-desktop :focus-visible {
+  outline: 2px solid var(--primer-desktop-focus);
+  outline-offset: 3px;
+}
+
+.primer-desktop ::selection {
+  background: var(--primer-desktop-selection);
+  color: var(--primer-desktop-selection-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primer-desktop *,
+  .primer-desktop *::before,
+  .primer-desktop *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

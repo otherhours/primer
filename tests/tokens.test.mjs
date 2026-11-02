@@ -126,11 +126,70 @@ test('every 0.1.0 name still resolves to its 0.1.0 value', {skip: baseline ? fal
 test('each accent overrides only the accent roles and keeps the default theme values', () => {
   const css = built.files['dist/tokens.css'];
   const accentRoles = ['color.accent.base', 'color.accent.strong', 'color.accent.fill', 'color.accent.fill-hover', 'color.accent.on-fill', 'color.focus', 'color.chart.series-1'];
-  assert.deepEqual(built.model.accents.map(accent => accent.name), ['green', 'amber', 'blue']);
+  assert.deepEqual(built.model.accents.map(accent => accent.name), ['violet', 'green', 'amber', 'blue']);
   for (const accent of built.model.accents) {
     for (const theme of ['dark', 'light']) assert.deepEqual(Object.keys(accent.hex[theme]).sort(), [...accentRoles].sort());
     assert.match(css, new RegExp(`\\[data-primer-theme="light"\\]\\[data-primer-accent="${accent.name}"\\] \\{`));
   }
   assert.equal(themes.dark['color.accent.base'], themes.dark['palette.brown.300']);
   assert.throws(() => withTokens(dir => writeFileSync(path.join(dir, 'accents.yaml'), readFileSync(path.join(dir, 'accents.yaml'), 'utf8').replaceAll('palette.blue.700', 'palette.red.800'))), /matches color.critical.fill/);
+});
+
+test('desktop foreground guarantees reject unreadable selection and surface edits', () => {
+  assert.throws(() => withTokens(dir => replace(dir, 'desktop.yaml', '    value: color.text.base\n    use: "Readable text on the desktop selection fill."', '    value: color.text.subtle\n    use: "Readable text on the desktop selection fill."')), /desktop.selection-text on desktop.selection.*below 4.5/);
+  assert.throws(() => withTokens(dir => replace(dir, 'desktop.yaml', '    dark: palette.sand.800\n    light: palette.white', '    dark: palette.sand.400\n    light: palette.white')), /on desktop.surface.*below 4.5/);
+  const contract = JSON.parse(built.files['dist/contract.json']);
+  assert.ok(contract.classes.some(entry => entry.name === 'primer-desktop'));
+  assert.ok(contract.specs.some(spec => spec.name === 'desktop-shell'));
+  assert.equal(themes.light['font.interface'], 'system-ui, "-apple-system", BlinkMacSystemFont, "Segoe UI", sans-serif');
+  assert.equal(themes.light['font.body'], 'Outfit, ui-sans-serif, system-ui, sans-serif');
+});
+
+test('system theme serializes complete light overrides and all alternate accents', () => {
+  const css = built.files['dist/tokens.css'];
+  const lightBlock = css.match(/@media \(prefers-color-scheme: light\) \{\n\[data-primer-theme="system"\] \{\n([\s\S]*?)\n\}\n\}/)?.[1];
+  assert.ok(lightBlock, 'system theme follows the operating-system light appearance');
+  for (const token of built.model.emitted.themed) {
+    assert.ok(lightBlock.includes(`${cssName(token.path)}: ${token.css.light};`), `system light includes ${token.path}`);
+  }
+  for (const accent of built.model.accents) {
+    const selector = `[data-primer-theme="system"][data-primer-accent="${accent.name}"]`;
+    const block = css.slice(css.indexOf(`@media (prefers-color-scheme: light) {\n${selector}`));
+    for (const [variable, value] of Object.entries(accent.css.light)) {
+      assert.ok(block.includes(`${variable}: ${value};`), `${accent.name} system appearance includes ${variable}`);
+    }
+  }
+});
+
+test('comfortable desktop density stays opt-in and generates validated semantic aliases', () => {
+  const css = built.files['dist/tokens.css'];
+  assert.equal(themes.light['desktop.font-size'], '13px', 'the base profile remains compatible');
+  assert.equal(themes.light['font.size.base'], '16px', 'prose type is independent of interface density');
+  assert.match(css, /\.primer-desktop\[data-primer-density="comfortable"\] \{\n  --primer-desktop-font-size: var\(--primer-desktop-density-comfortable-font-size\)/);
+  assert.match(css, /@media \(max-width: 1050px\) \{\n\.primer-desktop\[data-primer-density="comfortable"\]/);
+  assert.throws(() => withTokens(dir => replace(dir, 'desktop.yaml', '      row-height:\n        type: dimension', '      row-height:\n        type: space')), /Comfortable density needs matching desktop.row-height/);
+  const changed = withTokens(dir => replace(dir, 'desktop.yaml', '        value: 1050px', '        value: 1000px'));
+  assert.match(changed.files['dist/tokens.css'], /@media \(max-width: 1000px\)/, 'responsive behavior is generated from the token source');
+});
+
+test('open-canvas foundations are opt-in, compose with density and reject invalid pairs', () => {
+  const css = built.files['dist/tokens.css'];
+  const selector = '.primer-desktop[data-primer-layout="open-canvas"]';
+  assert.equal(themes.dark['desktop.canvas'], '#111110', 'the sand desktop default stays stable');
+  assert.equal(themes.light['desktop.content-width'], '1120px');
+  assert.equal(themes.dark['desktop.layout.open-canvas.canvas'], '#202124');
+  assert.equal(themes.light['desktop.layout.open-canvas.canvas'], '#ffffff');
+  assert.equal(themes.light['desktop.layout.open-canvas.sidebar'], themes.light['desktop.layout.open-canvas.toolbar'], 'navigation uses the neutral shell surface');
+  assert.equal(themes.dark['desktop.layout.open-canvas.sidebar'], themes.dark['desktop.layout.open-canvas.toolbar']);
+  assert.equal(themes.light['desktop.layout.open-canvas.content-width'], '1040px');
+  const profile = css.slice(css.indexOf(`${selector} {`));
+  assert.ok(profile.includes('--primer-desktop-canvas: var(--primer-desktop-layout-open-canvas-canvas);'));
+  assert.ok(profile.includes('--primer-desktop-sidebar: var(--primer-desktop-layout-open-canvas-sidebar);'), 'left navigation cannot retain the original sand surface in open-canvas');
+  assert.ok(profile.includes('--primer-desktop-detail-width: var(--primer-desktop-layout-open-canvas-detail-width-narrow);'));
+  assert.ok(css.indexOf(selector) > css.indexOf('.primer-desktop[data-primer-density="comfortable"]'), 'layout measure composes after density');
+  assert.ok(!profile.includes('--primer-desktop-control-height:'), 'layout does not override density targets');
+  assert.throws(() => withTokens(dir => replace(dir, 'desktop.yaml', '      detail-width:\n        type: dimension', '      detail-width:\n        type: space')), /Open-canvas layout needs matching desktop.detail-width/);
+  assert.throws(() => withTokens(dir => replace(dir, 'desktop.yaml', '        dark: palette.neutral.300', '        dark: palette.neutral.700')), /desktop.layout.open-canvas.muted on .*below 4.5/);
+  assert.throws(() => withTokens(dir => replace(dir, 'desktop.yaml', '        light: palette.violet.800', '        light: palette.violet.300')), /desktop.layout.open-canvas.selection-text on .*below 4.5/);
+  assert.throws(() => withTokens(dir => replace(dir, 'desktop.yaml', '        value: desktop.layout.open-canvas.toolbar', '        value: palette.neutral.500')), /on desktop.layout.open-canvas.sidebar.*below 4.5/, 'new navigation surfaces are covered by contrast guarantees');
 });

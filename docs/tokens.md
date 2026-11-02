@@ -14,6 +14,7 @@ DTCG is an output for other tools. It is not the file people edit. Supernova and
 | `tokens/type.yaml` | Font families, sizes, weights, line height |
 | `tokens/motion.yaml` | Duration and easing |
 | `tokens/layout.yaml` | Page measurements |
+| `tokens/desktop.yaml` | Opt-in native desktop surfaces, comfortable density, open-canvas composition roles, shape, and elevation |
 | `tokens/terminal.yaml` | Terminal cell counts |
 | `tokens/deprecated.yaml` | Old public names, removed in 1.0.0 |
 | `tokens/accents.yaml` | Alternate accents. Brown is the default |
@@ -32,11 +33,15 @@ The palette is public but deprecated. Product CSS uses color roles. `color.chart
 
 ## Themes and accents
 
-Dark is the default. Light overrides it with `[data-primer-theme="light"]`. One accent is active at a time. Brown is the default. Another accent is `[data-primer-accent="green"]` and the other names in `tokens/accents.yaml`.
+Dark is the default. Light overrides it with `[data-primer-theme="light"]`. `[data-primer-theme="system"]` follows the operating system through a media query; it chooses one of the same two themes. One accent is active at a time. Brown is the default. Another accent is `[data-primer-accent="green"]` and the other names in `tokens/accents.yaml`.
+
+Desktop profiles compose independently: `data-primer-density="comfortable"` remaps sizing, while `data-primer-layout="open-canvas"` remaps surfaces, selection, and composition measures on `.primer-desktop`. The generated CSS validates every remapped token's type. The underlying `desktop.density.comfortable.*` and `desktop.layout.open-canvas.*` roles are also available directly. See [desktop foundations](desktop.md) for adoption and application ownership.
 
 ## Types
 
 `color` is `#rrggbb`. `space`, `radius`, `fontSize`, and `dimension` are `px` or `rem`. `duration` is `ms` or `s`. `letterSpacing` may also be a percent. `lineHeight` is a number. `fontFamily` and `fontWeight` are families and weights. `easing` is four numbers. `cells` is a positive integer. A value that matches another token's path is a reference. A path that matches nothing fails the build.
+
+`shadow` is a structured value with `color` (`#rrggbb` or `#rrggbbaa`), dimensions `offsetX`, `offsetY`, `blur`, and `spread`, and optional boolean `inset`. The authoring format supports one shadow per token, or a whole-token alias. CSS and app JSON expose the usable box-shadow string; the DTCG output preserves the structured [shadow value](https://www.designtokens.org/tr/2025.10/format/#shadow). Translucency is allowed inside shadows; ordinary color roles remain opaque for contrast and terminal rendering.
 
 ## Guarantees
 

@@ -11,8 +11,10 @@ const terminalRoles = {
 
 function classes(directory) {
   let text = '';
-  try { text = readFileSync(path.join(directory, '..', 'styles', 'type.css'), 'utf8'); }
-  catch { return []; }
+  for (const file of ['type.css', 'desktop.css']) {
+    try { text += readFileSync(path.join(directory, '..', 'styles', file), 'utf8'); }
+    catch { /* A copied token fixture does not include the optional styles. */ }
+  }
   const names = [...text.matchAll(/\.primer(?:-[a-z0-9-]+)?/g)].map(match => match[0].slice(1));
   return [...new Set(names)].sort().map(name => ({
     name,
@@ -34,7 +36,7 @@ function specs(directory) {
 
 function assertRoles(spec, model) {
   const walk = value => {
-    if (typeof value === 'string' && /^(color|space|radius|font|motion|layout)\./.test(value) && !model.byPath.has(value)) {
+    if (typeof value === 'string' && /^(color|space|radius|font|motion|layout|desktop)\./.test(value) && !model.byPath.has(value)) {
       throw new Error(`Spec ${spec.name} uses an unknown token: ${value}`);
     }
     if (value && typeof value === 'object') for (const child of Object.values(value)) walk(child);

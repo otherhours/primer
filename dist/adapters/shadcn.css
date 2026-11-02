@@ -56,6 +56,18 @@
   --font-family: Outfit, ui-sans-serif, system-ui, sans-serif;
 }
 
+:root[data-primer-accent="violet"] {
+  --primary: 251 88.7% 65.3%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 253 69.4% 53.9%;
+}
+
+.dark[data-primer-accent="violet"] {
+  --primary: 251 88.7% 65.3%;
+  --primary-foreground: 0 0% 100%;
+  --ring: 254 100% 85.1%;
+}
+
 :root[data-primer-accent="green"] {
   --primary: 148 55.4% 23.7%;
   --primary-foreground: 0 0% 100%;

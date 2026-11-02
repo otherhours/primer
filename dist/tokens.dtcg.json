@@ -472,6 +472,316 @@
           }
         }
       },
+      "violet": {
+        "50": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9411764705882353,
+              0.9215686274509803,
+              1
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "200": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8549019607843137,
+              0.8117647058823529,
+              1
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7725490196078432,
+              0.7019607843137254,
+              1
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "600": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4627450980392157,
+              0.34509803921568627,
+              0.9607843137254902
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.42745098039215684,
+              0.29411764705882354,
+              0.9176470588235294
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "800": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3607843137254902,
+              0.2196078431372549,
+              0.8588235294117647
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "950": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2235294117647059,
+              0.20392156862745098,
+              0.30980392156862746
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        }
+      },
+      "neutral": {
+        "50": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9647058823529412,
+              0.9647058823529412,
+              0.9725490196078431
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "100": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9568627450980393,
+              0.9568627450980393,
+              0.9686274509803922
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "200": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9137254901960784,
+              0.9137254901960784,
+              0.9372549019607843
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7098039215686275,
+              0.7098039215686275,
+              0.7568627450980392
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "400": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5333333333333333,
+              0.5333333333333333,
+              0.5843137254901961
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "500": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4627450980392157,
+              0.4627450980392157,
+              0.5098039215686274
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "600": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.40784313725490196,
+              0.40784313725490196,
+              0.4745098039215686
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2627450980392157,
+              0.26666666666666666,
+              0.29411764705882354
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "800": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.16862745098039217,
+              0.17254901960784313,
+              0.18823529411764706
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "900": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.12549019607843137,
+              0.12941176470588237,
+              0.1411764705882353
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "950": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.09019607843137255,
+              0.08627450980392157,
+              0.1411764705882353
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        }
+      },
       "white": {
         "$type": "color",
         "$value": {
@@ -716,6 +1026,17 @@
       }
     },
     "font": {
+      "interface": {
+        "$type": "fontFamily",
+        "$value": [
+          "system-ui",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Segoe UI",
+          "sans-serif"
+        ],
+        "$description": "Native interface typography for the opt-in desktop profile. Outfit remains the reading and brand face."
+      },
       "body": {
         "$type": "fontFamily",
         "$value": [
@@ -965,6 +1286,298 @@
         "$value": {
           "value": 320,
           "unit": "px"
+        }
+      }
+    },
+    "desktop": {
+      "radius": {
+        "control": {
+          "$type": "dimension",
+          "$value": {
+            "value": 8,
+            "unit": "px"
+          }
+        },
+        "panel": {
+          "$type": "dimension",
+          "$value": {
+            "value": 16,
+            "unit": "px"
+          }
+        }
+      },
+      "control-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        }
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{global.font.size.small-100}",
+        "$description": "Working interface text. Comfortable density increases it without changing the prose scale."
+      },
+      "supporting-size": {
+        "$type": "dimension",
+        "$value": "{global.font.size.small-100}",
+        "$description": "Supporting desktop labels and metadata; never shrink below this to fit more controls."
+      },
+      "row-height": {
+        "$type": "dimension",
+        "$value": "{global.desktop.control-height}",
+        "$description": "Minimum height of a single-line navigation or content row. Multiline rows grow."
+      },
+      "sidebar-width": {
+        "$type": "dimension",
+        "$value": "{global.layout.sidebar}"
+      },
+      "content-width": {
+        "$type": "dimension",
+        "$value": "{global.layout.content}",
+        "$description": "Maximum comfortable reading region. Applications may use the full width for editors and data tables."
+      },
+      "content-space": {
+        "$type": "dimension",
+        "$value": "{global.space.large-200}"
+      },
+      "section-space": {
+        "$type": "dimension",
+        "$value": "{global.space.large-100}"
+      },
+      "toolbar-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 64,
+          "unit": "px"
+        },
+        "$description": "Native window toolbar height; traffic-light placement remains application-owned."
+      },
+      "title-size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "Page title, distinct from supporting section headings."
+      },
+      "detail-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 300,
+          "unit": "px"
+        },
+        "$description": "Contextual detail column measure; stack or dismiss the pane when space is limited."
+      },
+      "context-space": {
+        "$type": "dimension",
+        "$value": "{global.space.large-200}",
+        "$description": "Space between a primary list and its contextual detail or saved places."
+      },
+      "navigation": {
+        "width": {
+          "$type": "dimension",
+          "$value": {
+            "value": 240,
+            "unit": "px"
+          },
+          "$description": "Labeled primary navigation measure. Applications own the column and its scrolling."
+        },
+        "width-narrow": {
+          "$type": "dimension",
+          "$value": {
+            "value": 220,
+            "unit": "px"
+          },
+          "$description": "Labeled navigation at smaller desktop widths; keep label and target sizes unchanged."
+        },
+        "compact-width": {
+          "$type": "dimension",
+          "$value": {
+            "value": 64,
+            "unit": "px"
+          },
+          "$description": "Icon-only navigation rail for familiar destinations; every control retains a name and tooltip."
+        },
+        "target-size": {
+          "$type": "dimension",
+          "$value": {
+            "value": 44,
+            "unit": "px"
+          },
+          "$description": "Minimum navigation hit target in either rail composition. Multiline labels grow."
+        },
+        "icon-size": {
+          "$type": "dimension",
+          "$value": {
+            "value": 20,
+            "unit": "px"
+          },
+          "$description": "Consistent navigation glyph box, independent of the larger hit target."
+        },
+        "label-size": {
+          "$type": "dimension",
+          "$value": {
+            "value": 14,
+            "unit": "px"
+          },
+          "$description": "Labeled navigation text. Page content retains its independent comfortable density."
+        },
+        "inset": {
+          "$type": "dimension",
+          "$value": "{global.space.small-100}",
+          "$description": "Inner edge around labeled navigation controls. Center compact controls within their rail."
+        },
+        "item-gap": {
+          "$type": "dimension",
+          "$value": "{global.space.small-300}",
+          "$description": "Space between navigation rows in one group."
+        },
+        "group-gap": {
+          "$type": "dimension",
+          "$value": "{global.space.large-100}",
+          "$description": "Space between meaningful navigation groups; prefer this to repeated dividers."
+        }
+      },
+      "layout": {
+        "open-canvas": {
+          "toolbar-height": {
+            "$type": "dimension",
+            "$value": {
+              "value": 64,
+              "unit": "px"
+            }
+          },
+          "content-width": {
+            "$type": "dimension",
+            "$value": {
+              "value": 1040,
+              "unit": "px"
+            },
+            "$description": "Maximum content measure excluding outer page insets; suitable for a list and context column."
+          },
+          "title-size": {
+            "$type": "dimension",
+            "$value": {
+              "value": 36,
+              "unit": "px"
+            }
+          },
+          "title-size-narrow": {
+            "$type": "dimension",
+            "$value": {
+              "value": 32,
+              "unit": "px"
+            }
+          },
+          "detail-width": {
+            "$type": "dimension",
+            "$value": {
+              "value": 300,
+              "unit": "px"
+            }
+          },
+          "detail-width-narrow": {
+            "$type": "dimension",
+            "$value": {
+              "value": 240,
+              "unit": "px"
+            }
+          },
+          "context-space": {
+            "$type": "dimension",
+            "$value": "{global.space.large-200}"
+          },
+          "context-space-narrow": {
+            "$type": "dimension",
+            "$value": "{global.space.large-100}"
+          },
+          "viewport-narrow": {
+            "$type": "dimension",
+            "$value": {
+              "value": 1050,
+              "unit": "px"
+            },
+            "$description": "Smaller contextual column and title; applications choose when to stack their layout."
+          }
+        }
+      },
+      "density": {
+        "comfortable": {
+          "viewport-narrow": {
+            "$type": "dimension",
+            "$value": {
+              "value": 1050,
+              "unit": "px"
+            },
+            "$description": "Viewport breakpoint for the comfortable density's smaller margins and sidebar."
+          },
+          "font-size": {
+            "$type": "dimension",
+            "$value": {
+              "value": 15,
+              "unit": "px"
+            },
+            "$description": "Roomier desktop working text, between compact labels and prose."
+          },
+          "control-height": {
+            "$type": "dimension",
+            "$value": {
+              "value": 44,
+              "unit": "px"
+            },
+            "$description": "Minimum comfortable control target. Keep this size at narrow widths."
+          },
+          "row-height": {
+            "$type": "dimension",
+            "$value": {
+              "value": 48,
+              "unit": "px"
+            },
+            "$description": "Single-line navigation and list row minimum; supporting content adds height."
+          },
+          "sidebar-width": {
+            "$type": "dimension",
+            "$value": {
+              "value": 260,
+              "unit": "px"
+            },
+            "$description": "Room for a short, legible list of primary destinations."
+          },
+          "sidebar-width-narrow": {
+            "$type": "dimension",
+            "$value": {
+              "value": 220,
+              "unit": "px"
+            },
+            "$description": "Navigation width at viewports up to 1050px; labels retain their text size."
+          },
+          "content-width": {
+            "$type": "dimension",
+            "$value": {
+              "value": 960,
+              "unit": "px"
+            },
+            "$description": "Focused reading and home-page measure, centered within the available workspace."
+          },
+          "content-space": {
+            "$type": "dimension",
+            "$value": "{global.space.large-300}",
+            "$description": "Page inset around the active content."
+          },
+          "content-space-narrow": {
+            "$type": "dimension",
+            "$value": "{global.space.large-100}",
+            "$description": "Page inset up to 1050px; reclaim margins before shrinking controls."
+          },
+          "section-space": {
+            "$type": "dimension",
+            "$value": {
+              "value": 40,
+              "unit": "px"
+            },
+            "$description": "Separate major content groups without surrounding each group with a box."
+          }
         }
       }
     },
@@ -1328,6 +1941,219 @@
           }
         }
       }
+    },
+    "desktop": {
+      "canvas": {
+        "$type": "color",
+        "$value": "{dark.color.background.subdued}",
+        "$description": "Quiet background behind the active workspace."
+      },
+      "sidebar": {
+        "$type": "color",
+        "$value": "{dark.color.background.strong}",
+        "$description": "Recessive navigation surface. Use text and spacing before dividers."
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{global.palette.sand.800}",
+        "$description": "Paper-like grouped content above the desktop canvas."
+      },
+      "inset": {
+        "$type": "color",
+        "$value": "{global.palette.sand.950}",
+        "$description": "Recessed wells, segmented-control tracks, and supporting content."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{dark.color.text.base}",
+        "$description": "Primary desktop reading text."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{dark.color.text.subdued}",
+        "$description": "Readable supporting copy and secondary labels."
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{dark.color.text.subtle}",
+        "$description": "Tertiary desktop copy; not disabled text."
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{dark.color.border.base}",
+        "$description": "Control boundary when a visible edge is needed to identify a control."
+      },
+      "separator": {
+        "$type": "color",
+        "$value": "{dark.color.border.subdued}",
+        "$description": "Decorative hairlines between already identifiable groups, never a focus indicator."
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{dark.color.accent.base}",
+        "$description": "Restrained accent text and icons on desktop surfaces."
+      },
+      "accent-fill": {
+        "$type": "color",
+        "$value": "{dark.color.accent.fill}",
+        "$description": "Primary desktop action fill. Pair with desktop.on-accent."
+      },
+      "accent-fill-hover": {
+        "$type": "color",
+        "$value": "{dark.color.accent.fill-hover}",
+        "$description": "Primary desktop action hover fill. Pair with desktop.on-accent."
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{dark.color.accent.on-fill}",
+        "$description": "Text on the desktop accent fill."
+      },
+      "selection": {
+        "$type": "color",
+        "$value": "{global.palette.sand.850}",
+        "$description": "Quiet selected-row fill. Pair with desktop.selection-text and a non-color state cue."
+      },
+      "selection-text": {
+        "$type": "color",
+        "$value": "{dark.color.text.base}",
+        "$description": "Readable text on the desktop selection fill."
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{dark.color.focus}",
+        "$description": "Solid keyboard focus outline; no glow."
+      },
+      "shadow": {
+        "control": {
+          "$type": "shadow",
+          "$value": {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "alpha": 0.14901960784313725
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 2,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "panel": {
+          "$type": "shadow",
+          "$value": {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [
+                0,
+                0,
+                0
+              ],
+              "alpha": 0.12156862745098039
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 4,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 20,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        }
+      },
+      "toolbar": {
+        "$type": "color",
+        "$value": "{dark.desktop.sidebar}",
+        "$description": "Quiet native toolbar surface, separate from the main canvas."
+      },
+      "layout": {
+        "open-canvas": {
+          "canvas": {
+            "$type": "color",
+            "$value": "{global.palette.neutral.900}",
+            "$description": "Unboxed workspace canvas. Open-canvas is opt-in; the sand default remains unchanged."
+          },
+          "toolbar": {
+            "$type": "color",
+            "$value": "{global.palette.neutral.800}",
+            "$description": "Quiet top navigation and native window toolbar."
+          },
+          "sidebar": {
+            "$type": "color",
+            "$value": "{dark.desktop.layout.open-canvas.toolbar}",
+            "$description": "Quiet neutral left navigation, separate from the workspace; independent of rail or toolbar composition."
+          },
+          "surface": {
+            "$type": "color",
+            "$value": "{global.palette.neutral.800}",
+            "$description": "Separate layers such as dialogs and popovers, not a default content card."
+          },
+          "inset": {
+            "$type": "color",
+            "$value": "{global.palette.neutral.800}",
+            "$description": "Recessed fields, quiet icon tiles, and hover fills."
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{global.palette.neutral.50}",
+            "$description": "Primary reading text on every open-canvas surface."
+          },
+          "muted": {
+            "$type": "color",
+            "$value": "{global.palette.neutral.300}",
+            "$description": "Supporting text and secondary labels on every open-canvas surface."
+          },
+          "subtle": {
+            "$type": "color",
+            "$value": "{global.palette.neutral.300}",
+            "$description": "Tertiary copy retains supporting-text contrast; spacing and size carry hierarchy."
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{global.palette.neutral.500}",
+            "$description": "Identifiable control boundaries, checked at 3:1 on open-canvas surfaces."
+          },
+          "separator": {
+            "$type": "color",
+            "$value": "{global.palette.neutral.700}",
+            "$description": "Decorative hairlines between sections or contextual columns."
+          },
+          "selection": {
+            "$type": "color",
+            "$value": "{global.palette.violet.950}",
+            "$description": "Lavender selection for the open-canvas profile. Pair with selection-text and a non-color cue."
+          },
+          "selection-text": {
+            "$type": "color",
+            "$value": "{global.palette.violet.200}",
+            "$description": "Readable lavender selection and quiet-action foreground."
+          }
+        }
+      }
     }
   },
   "light": {
@@ -1630,6 +2456,219 @@
           "io.primer": {
             "deprecated": "Use color.critical.fill.",
             "replacedBy": "color.critical.fill"
+          }
+        }
+      }
+    },
+    "desktop": {
+      "canvas": {
+        "$type": "color",
+        "$value": "{light.color.background.subdued}",
+        "$description": "Quiet background behind the active workspace."
+      },
+      "sidebar": {
+        "$type": "color",
+        "$value": "{light.color.background.strong}",
+        "$description": "Recessive navigation surface. Use text and spacing before dividers."
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{global.palette.white}",
+        "$description": "Paper-like grouped content above the desktop canvas."
+      },
+      "inset": {
+        "$type": "color",
+        "$value": "{global.palette.sand.100}",
+        "$description": "Recessed wells, segmented-control tracks, and supporting content."
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{light.color.text.base}",
+        "$description": "Primary desktop reading text."
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{light.color.text.subdued}",
+        "$description": "Readable supporting copy and secondary labels."
+      },
+      "subtle": {
+        "$type": "color",
+        "$value": "{light.color.text.subtle}",
+        "$description": "Tertiary desktop copy; not disabled text."
+      },
+      "border": {
+        "$type": "color",
+        "$value": "{light.color.border.base}",
+        "$description": "Control boundary when a visible edge is needed to identify a control."
+      },
+      "separator": {
+        "$type": "color",
+        "$value": "{light.color.border.subdued}",
+        "$description": "Decorative hairlines between already identifiable groups, never a focus indicator."
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{light.color.accent.base}",
+        "$description": "Restrained accent text and icons on desktop surfaces."
+      },
+      "accent-fill": {
+        "$type": "color",
+        "$value": "{light.color.accent.fill}",
+        "$description": "Primary desktop action fill. Pair with desktop.on-accent."
+      },
+      "accent-fill-hover": {
+        "$type": "color",
+        "$value": "{light.color.accent.fill-hover}",
+        "$description": "Primary desktop action hover fill. Pair with desktop.on-accent."
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{light.color.accent.on-fill}",
+        "$description": "Text on the desktop accent fill."
+      },
+      "selection": {
+        "$type": "color",
+        "$value": "{global.palette.sand.200}",
+        "$description": "Quiet selected-row fill. Pair with desktop.selection-text and a non-color state cue."
+      },
+      "selection-text": {
+        "$type": "color",
+        "$value": "{light.color.text.base}",
+        "$description": "Readable text on the desktop selection fill."
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{light.color.focus}",
+        "$description": "Solid keyboard focus outline; no glow."
+      },
+      "shadow": {
+        "control": {
+          "$type": "shadow",
+          "$value": {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [
+                0.10980392156862745,
+                0.10588235294117647,
+                0.09803921568627451
+              ],
+              "alpha": 0.0392156862745098
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 1,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 2,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        },
+        "panel": {
+          "$type": "shadow",
+          "$value": {
+            "color": {
+              "colorSpace": "srgb",
+              "components": [
+                0.10980392156862745,
+                0.10588235294117647,
+                0.09803921568627451
+              ],
+              "alpha": 0.0196078431372549
+            },
+            "offsetX": {
+              "value": 0,
+              "unit": "px"
+            },
+            "offsetY": {
+              "value": 4,
+              "unit": "px"
+            },
+            "blur": {
+              "value": 20,
+              "unit": "px"
+            },
+            "spread": {
+              "value": 0,
+              "unit": "px"
+            }
+          }
+        }
+      },
+      "toolbar": {
+        "$type": "color",
+        "$value": "{light.desktop.sidebar}",
+        "$description": "Quiet native toolbar surface, separate from the main canvas."
+      },
+      "layout": {
+        "open-canvas": {
+          "canvas": {
+            "$type": "color",
+            "$value": "{global.palette.white}",
+            "$description": "Unboxed workspace canvas. Open-canvas is opt-in; the sand default remains unchanged."
+          },
+          "toolbar": {
+            "$type": "color",
+            "$value": "{global.palette.neutral.50}",
+            "$description": "Quiet top navigation and native window toolbar."
+          },
+          "sidebar": {
+            "$type": "color",
+            "$value": "{light.desktop.layout.open-canvas.toolbar}",
+            "$description": "Quiet neutral left navigation, separate from the workspace; independent of rail or toolbar composition."
+          },
+          "surface": {
+            "$type": "color",
+            "$value": "{global.palette.white}",
+            "$description": "Separate layers such as dialogs and popovers, not a default content card."
+          },
+          "inset": {
+            "$type": "color",
+            "$value": "{global.palette.neutral.100}",
+            "$description": "Recessed fields, quiet icon tiles, and hover fills."
+          },
+          "text": {
+            "$type": "color",
+            "$value": "{global.palette.neutral.950}",
+            "$description": "Primary reading text on every open-canvas surface."
+          },
+          "muted": {
+            "$type": "color",
+            "$value": "{global.palette.neutral.600}",
+            "$description": "Supporting text and secondary labels on every open-canvas surface."
+          },
+          "subtle": {
+            "$type": "color",
+            "$value": "{global.palette.neutral.600}",
+            "$description": "Tertiary copy retains supporting-text contrast; spacing and size carry hierarchy."
+          },
+          "border": {
+            "$type": "color",
+            "$value": "{global.palette.neutral.400}",
+            "$description": "Identifiable control boundaries, checked at 3:1 on open-canvas surfaces."
+          },
+          "separator": {
+            "$type": "color",
+            "$value": "{global.palette.neutral.200}",
+            "$description": "Decorative hairlines between sections or contextual columns."
+          },
+          "selection": {
+            "$type": "color",
+            "$value": "{global.palette.violet.50}",
+            "$description": "Lavender selection for the open-canvas profile. Pair with selection-text and a non-color cue."
+          },
+          "selection-text": {
+            "$type": "color",
+            "$value": "{global.palette.violet.800}",
+            "$description": "Readable lavender selection and quiet-action foreground."
           }
         }
       }

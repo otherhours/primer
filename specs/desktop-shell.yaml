@@ -1,0 +1,111 @@
+name: desktop-shell
+summary: Calm native desktop foundations with generous content spacing and independent navigation compositions.
+element: main
+keyboard: Use named navigation landmarks, aria-current for destinations, visible keyboard focus, and logical focus order. Never make the content area draggable.
+sizes:
+  - base
+  - comfortable
+states:
+  - rest
+  - selected
+  - focus
+variants:
+  open-canvas:
+    parts:
+      root:
+        background: desktop.layout.open-canvas.canvas
+        color: desktop.layout.open-canvas.text
+        font: font.interface
+        font-size: desktop.density.comfortable.font-size
+      toolbar:
+        height: desktop.layout.open-canvas.toolbar-height
+        background: desktop.layout.open-canvas.toolbar
+        separator: desktop.layout.open-canvas.separator
+      navigation:
+        background: desktop.layout.open-canvas.sidebar
+        width: desktop.navigation.width
+        narrow-width: desktop.navigation.width-narrow
+        minimum-target: desktop.navigation.target-size
+      page:
+        max-content-width: desktop.layout.open-canvas.content-width
+        spacing: desktop.density.comfortable.content-space
+        narrow-spacing: desktop.density.comfortable.content-space-narrow
+        title-size: desktop.layout.open-canvas.title-size
+        narrow-title-size: desktop.layout.open-canvas.title-size-narrow
+      context:
+        width: desktop.layout.open-canvas.detail-width
+        narrow-width: desktop.layout.open-canvas.detail-width-narrow
+        spacing: desktop.layout.open-canvas.context-space
+        narrow-spacing: desktop.layout.open-canvas.context-space-narrow
+        separator: desktop.layout.open-canvas.separator
+      selection:
+        background: desktop.layout.open-canvas.selection
+        color: desktop.layout.open-canvas.selection-text
+        radius: desktop.radius.control
+      control:
+        height: desktop.density.comfortable.control-height
+        radius: desktop.radius.control
+        focus: desktop.focus
+  native:
+    parts:
+      root:
+        background: desktop.canvas
+        color: desktop.text
+        font: font.interface
+        spacing: desktop.content-space
+      sidebar:
+        background: desktop.sidebar
+        width: desktop.sidebar-width
+      panel:
+        background: desktop.surface
+        radius: desktop.radius.panel
+        shadow: desktop.shadow.panel
+        spacing: desktop.section-space
+      selection:
+        background: desktop.selection
+        color: desktop.selection-text
+        radius: desktop.radius.control
+      control:
+        height: desktop.control-height
+        radius: desktop.radius.control
+        focus: desktop.focus
+  comfortable:
+    parts:
+      root:
+        background: desktop.canvas
+        color: desktop.text
+        font: font.interface
+        font-size: desktop.density.comfortable.font-size
+      sidebar:
+        background: desktop.sidebar
+        width: desktop.density.comfortable.sidebar-width
+        narrow-width: desktop.density.comfortable.sidebar-width-narrow
+        row-height: desktop.density.comfortable.row-height
+      page:
+        max-width: desktop.density.comfortable.content-width
+        spacing: desktop.density.comfortable.content-space
+        narrow-spacing: desktop.density.comfortable.content-space-narrow
+      section:
+        spacing: desktop.density.comfortable.section-space
+      row:
+        height: desktop.density.comfortable.row-height
+        color: desktop.text
+        supporting-size: desktop.supporting-size
+        supporting-color: desktop.muted
+        selection: desktop.selection
+        selection-text: desktop.selection-text
+      quiet-action:
+        color: desktop.muted
+        focus: desktop.focus
+        height: desktop.density.comfortable.control-height
+      control:
+        height: desktop.density.comfortable.control-height
+        radius: desktop.radius.control
+        focus: desktop.focus
+composition:
+  navigation: Open-canvas describes surfaces and content measures, independently of navigation. A left rail keeps stable destinations beside the workspace; the desktop-navigation spec defines labeled and compact variants. A toolbar-only composition remains available for a small set of destinations. Choose one primary navigation location. Put occasional destinations in a named, searchable picker and keep the current destination discoverable. Use aria-current for destinations; reserve tab semantics for actual tab panels.
+  content: Use a focused content width and plain sections separated by space. Reserve raised surfaces for distinct layers such as dialogs, popovers, or editing regions.
+  context: Show detail beside a selected list item only when it is useful. Use a single hairline and generous space, not a surrounding card. At narrow widths stack or present detail through a named action while preserving keyboard access and selection.
+  actions: Keep the primary action available. Move secondary actions into a named menu and reveal row actions on both hover and keyboard focus; touch users must have an equivalent visible route.
+  home: Show real recent content, saved places, or useful next actions. Do not use fabricated recency, idle connection badges, or repeated navigation tiles to fill space.
+  responsive: Reduce page margins and contextual or sidebar width before text or target sizes. If navigation no longer fits, use an understandable compact rail or a named navigation layer with focus restoration. A toolbar-only composition wraps or supplies an accessible overflow route. Long labels wrap or remain accessible. Editors and data tables can use more width than the reading measure. Keep native window dragging separate from navigation and controls.

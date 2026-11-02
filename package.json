@@ -11,6 +11,7 @@
     ".": "./dist/themes.json",
     "./tokens.css": "./dist/tokens.css",
     "./type.css": "./styles/type.css",
+    "./desktop.css": "./styles/desktop.css",
     "./terminal": "./src/terminal.mjs",
     "./themes": "./dist/themes.json",
     "./contract.json": "./dist/contract.json",
