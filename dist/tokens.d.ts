@@ -152,6 +152,15 @@ export interface PrimerTokens {
   readonly "layout.content": string;
   readonly "layout.sidebar": string;
   readonly "layout.rail": string;
+  readonly "desktop.workspace.title-size": string;
+  readonly "desktop.workspace.section-title-size": string;
+  readonly "desktop.workspace.item-title-size": string;
+  readonly "desktop.workspace.section-gap": string;
+  readonly "desktop.workspace.heading-gap": string;
+  readonly "desktop.workspace.related-gap": string;
+  readonly "desktop.workspace.row-space": string;
+  readonly "desktop.workspace.page-inset": string;
+  readonly "desktop.workspace.page-inset-narrow": string;
   readonly "desktop.canvas": string;
   readonly "desktop.sidebar": string;
   readonly "desktop.surface": string;

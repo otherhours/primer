@@ -1,6 +1,36 @@
 # Opt-in native desktop foundations. Applications own their shell and controls.
 # Named aliases keep the profile reusable without changing Primer's defaults.
 desktop:
+  workspace:
+    title-size:
+      type: fontSize
+      value: 30px
+      use: "Working page title; one per view, distinct from section and item headings."
+    section-title-size:
+      type: fontSize
+      value: font.size.large-100
+    item-title-size:
+      type: fontSize
+      value: font.size.base
+    section-gap:
+      type: space
+      value: space.large-200
+      use: "Total gap between sections. Split around a divider; do not double it."
+    heading-gap:
+      type: space
+      value: space.base
+    related-gap:
+      type: space
+      value: space.small-200
+    row-space:
+      type: space
+      value: space.small-100
+    page-inset:
+      type: space
+      value: space.large-300
+    page-inset-narrow:
+      type: space
+      value: space.large-100
   canvas:
     type: color
     value: color.background.subdued

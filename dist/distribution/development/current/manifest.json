@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "kind": "development",
   "version": "0.3.0-dev.0",
-  "buildId": "f6ff7c95d8fb6cc23b0035bca7b1d3206ca9b98d94160843673656dc7e887182",
+  "buildId": "cb8c111b9cdedfc45211eda8fc39dae608700d59a08b23cc2b0a05c772df7556",
   "source": {
-    "commit": "99951592600323c627df30f31d4fb191caee5dd7",
+    "commit": "a5cf766ecf59cac92f9145ed48654ba222feaefc",
     "dirty": true,
     "development": true
   },
   "files": {
     "primer-elements.js": {
       "bytes": 20219,
-      "sha256": "b9bcc82ccc6530cc5f9a52eb66a9b6b9e8f259d5f6530933eca93e8f80539704"
+      "sha256": "ff66c1ca48e7569e5427060897a0f4052d5513b1fca389c8eeee074d4e6c2afe"
     },
     "primer-components.css": {
-      "bytes": 18487,
-      "sha256": "b6413fa277239e8d2cfae54e86182ad1506697212e46db4e01e77311bef82a61"
+      "bytes": 19819,
+      "sha256": "c60c8f7cae11b36802f88e6dad8095ecd27f7622ce6c8140d73c30f91fa95f6d"
     },
     "primer-elements.d.ts": {
       "bytes": 803,
@@ -29,7 +29,7 @@
   "hostedFiles": {
     "primer.js": {
       "bytes": 3781,
-      "sha256": "0c94847332f4b1ca53b6785b3fe81cb782535b8796db0b5b2ed93ffaef7f4d16"
+      "sha256": "94c124f943a4a6205d9abec656c45385a10fe36c03996a57e9922d84552ef14a"
     }
   }
 }
