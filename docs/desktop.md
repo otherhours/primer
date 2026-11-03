@@ -210,3 +210,5 @@ The stylesheet supplies visible focus, selection foregrounds, and reduced-motion
 
 For decorative page covers and consistent library icons, see
 [Desktop artwork and interface icons](desktop-artwork-icons.md).
+
+For reusable operational page composition, see [Workspace hierarchy and rhythm](desktop-workspace-rhythm.md). The hooks work with an open canvas and do not require a page card.
