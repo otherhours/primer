@@ -1,0 +1,35 @@
+name: Verify Primer
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    runs-on: [self-hosted, beelink, linux, x64]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check Python
+        run: python3 --version
+      - run: npm ci
+      - run: npm run build
+      - run: npm run tokens:check
+      - run: npm run verify
+      - run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - run: npm run demo:terminal
+      - run: npm run site:build
