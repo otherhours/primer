@@ -2,7 +2,7 @@
 
 Open the repository's `index.html` to browse prototypes, mockups, and references in one library. Search by name, idea, source path, or tag; use the project and type filters to narrow the work. The generated `prototypes/README.md` project index lists every registered study and its editable source so the work is also easy to find in an editor.
 
-The library includes Notami, Commonplace, Tally, Daybook, Duet, and Primer visual studies. Interactive HTML prototypes and static image mockups are labeled separately. The shell previews the original files without changing application code. It has no runtime dependencies and does not turn prototypes into exported Primer components.
+The library includes Notami, Commonplace, Tally, Daybook, Duet, Fable, and Primer visual studies. Interactive HTML prototypes and static image mockups are labeled separately. The shell previews the original files without changing application code. It has no runtime dependencies and does not turn prototypes into exported Primer components.
 
 ## Find the source
 

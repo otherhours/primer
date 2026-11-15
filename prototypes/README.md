@@ -4,7 +4,7 @@
 
 Open the [study library](../index.html) to search, filter by project or type, and preview the work. This index also shows where to edit each study.
 
-36 studies across 6 projects. Archived routes stay listed here so their history is easy to find.
+37 studies across 7 projects. Archived routes stay listed here so their history is easy to find.
 
 ## Where things live
 
@@ -85,5 +85,11 @@ Generated HTML in `workshop/`, `concept/index.html`, `commitments/index.html`, a
 | [Shared brand assets](../packages/brand/index.html) · [library](../index.html#brand-assets) | reference | reference | [packages/brand/src/printing-block.mjs](../packages/brand/src/printing-block.mjs) |
 | [Type specimen](../examples/basic-app.html) · [library](../index.html#type-example) | reference | reference | [examples/basic-app.html](../examples/basic-app.html) |
 | [Primer · Printing-plate comparison](../assets/brand/explorations/primer-logo-explorations-2026-10-18/flat-original/comparison.png) · [library](../index.html#primer-logo-comparison) | mockup | reference | [assets/brand/explorations/primer-logo-explorations-2026-10-18/flat-original/build.mjs](../assets/brand/explorations/primer-logo-explorations-2026-10-18/flat-original/build.mjs) |
+
+## Fable
+
+| Study | Type | Lifecycle | Edit source |
+| --- | --- | --- | --- |
+| [Fable · Page component study](fable-page-study/index.html?design=2) · [library](../index.html#fable-page-study) | prototype | active | [prototypes/fable-page-study/](fable-page-study) |
 
 See the [prototype guide](../docs/prototypes.md) to add a study, share the library, or work with HTML templates.
