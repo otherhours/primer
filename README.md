@@ -2,6 +2,8 @@
 
 # Primer
 
+**Live site:** [primer-opal.vercel.app](https://primer-opal.vercel.app/) · [Study library](https://primer-opal.vercel.app/studies/)
+
 One visual vocabulary for web apps, terminal apps, and scripts. Sand neutrals, one brown accent, and Outfit. Primer supplies **DTCG tokens, CSS type rules, terminal adapters, and an initial Web Component runtime**. Primer owns shipped component appearance and interaction; applications own their data, workflows, and layouts.
 
 The first component milestone proves hosted and local delivery with `<primer-badge>`. Online consumers can load browser files from the Primer host; Wick uses a matching local copy for offline use. The current default build produces a development distribution, without publishing a stable channel or deploying it. No npm publishing or private registry is required. The shared select and Fable integration remain planned work. See [Web Components and delivery](docs/elements.md) for the current API and [implementation plan](docs/web-component-plan.md) for later slices.
@@ -12,7 +14,7 @@ The documentation site uses **Astro + Starlight**: search, navigation, theme sel
 
 ## Find your work
 
-Open the [hosted study library](https://primer-opal.vercel.app/studies/) or [`index.html`](index.html) directly in a browser. The library brings together **36 studies across Notami, Commonplace, Tally, Daybook, Duet, and Primer**, including interactive apps, layout alternatives, image mockups, and brand references.
+Open the [hosted study library](https://primer-opal.vercel.app/studies/) or [`index.html`](index.html) directly in a browser. The library brings together studies across Notami, Commonplace, Tally, Daybook, Duet, Primer, and Fable, including interactive apps, layout alternatives, image mockups, and brand references.
 
 Search by name, idea, tag, or source path. Filter by project, type, collection, and lifecycle; preview a study, switch to a narrow view, or open it full page. Each selection has a stable bookmark, such as `index.html#reading-room`. The source field tells you where to edit and lets you copy the path. The standalone library needs no installation, build, or server; keep the repository together when copying it.
 
