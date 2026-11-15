@@ -4,9 +4,10 @@ import tally from './collections/tally.mjs';
 import daybook from './collections/daybook.mjs';
 import duet from './collections/duet.mjs';
 import primer from './collections/primer.mjs';
+import fable from './collections/fable.mjs';
 
 // Keep study IDs and URLs stable: browser bookmarks and saved demo data use them.
-export const collections = [notami, commonplace, tally, daybook, duet, primer];
+export const collections = [notami, commonplace, tally, daybook, duet, primer, fable];
 export const questions = Object.assign({}, ...collections.map(collection => collection.questions));
 export const studies = collections.flatMap(collection => collection.studies.map(entry => {
   const kind = entry.kind || 'prototype';
