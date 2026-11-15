@@ -1290,6 +1290,49 @@
       }
     },
     "desktop": {
+      "workspace": {
+        "title-size": {
+          "$type": "dimension",
+          "$value": {
+            "value": 30,
+            "unit": "px"
+          },
+          "$description": "Working page title; one per view, distinct from section and item headings."
+        },
+        "section-title-size": {
+          "$type": "dimension",
+          "$value": "{global.font.size.large-100}"
+        },
+        "item-title-size": {
+          "$type": "dimension",
+          "$value": "{global.font.size.base}"
+        },
+        "section-gap": {
+          "$type": "dimension",
+          "$value": "{global.space.large-200}",
+          "$description": "Total gap between sections. Split around a divider; do not double it."
+        },
+        "heading-gap": {
+          "$type": "dimension",
+          "$value": "{global.space.base}"
+        },
+        "related-gap": {
+          "$type": "dimension",
+          "$value": "{global.space.small-200}"
+        },
+        "row-space": {
+          "$type": "dimension",
+          "$value": "{global.space.small-100}"
+        },
+        "page-inset": {
+          "$type": "dimension",
+          "$value": "{global.space.large-300}"
+        },
+        "page-inset-narrow": {
+          "$type": "dimension",
+          "$value": "{global.space.large-100}"
+        }
+      },
       "radius": {
         "control": {
           "$type": "dimension",

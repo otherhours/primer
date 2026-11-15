@@ -671,6 +671,25 @@ globalThis.primerPrototypeLibrary = {
       "project": "Primer",
       "question": "How should the shared identity appear?",
       "stage": "Mockup"
+    },
+    {
+      "id": "fable-page-study",
+      "group": "Fable · Page component",
+      "name": "Fable · Page component study",
+      "note": "Selected Compact folio with a full-width phone title, small landscape artwork and a compact two-column property inspector.",
+      "url": "prototypes/fable-page-study/index.html?design=2",
+      "source": "prototypes/fable-page-study/",
+      "kind": "prototype",
+      "project": "Fable",
+      "tags": [
+        "notes",
+        "writing",
+        "page",
+        "objects"
+      ],
+      "question": "How can the page become more distinctive and enjoyable to read without losing Fable’s document identity?",
+      "lifecycle": "active",
+      "stage": "Exploration"
     }
   ],
   "questions": {
@@ -748,6 +767,11 @@ globalThis.primerPrototypeLibrary = {
       "question": "How should the shared identity appear?",
       "try": "Inspect marks and typography at different sizes. These are visual references rather than task flows.",
       "limit": "Brand explorations and specimens; inclusion does not imply an approved product direction."
+    },
+    "Fable · Page component": {
+      "question": "How can the page become more distinctive and enjoyable to read without losing Fable’s document identity?",
+      "try": "Switch between the five treatments. Compare desktop and phone, open Properties and More, preview every object type, and test the proposed card backgrounds in light and dark themes.",
+      "limit": "A self-contained HTML visual prototype using Fable’s fixture, fonts, artwork, labels, and actions. Editor behavior, real type conversion, card backgrounds, and Tag objects are mocked or proposed. Scores apply only to the tested fixture and views."
     }
   }
 };

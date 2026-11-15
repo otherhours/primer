@@ -4,6 +4,12 @@ Fable is a reference for labeled navigation, generous library/document spacing, 
 
 The local `../fable` checkout was read on November 1, 2026 at revision `71e9850b658be4def495d0a7d261b7ced052fd4c`, package version `0.1.0`, with a clean working tree. See the [desktop reference audit](desktop-reference-audit.md) for exact source lines, existing-image evidence, and limits. The rules generalized from both apps live in [desktop patterns](desktop-patterns.md).
 
+## Page component study
+
+The [Fable page component study](../../studies/prototypes/fable-page-study/index.html?design=2) compares the current page opening with three distinct treatments. Compact folio is the selected direction. It is a self-contained HTML prototype using Fable’s fixture, typography, artwork, labels, and actions. It can be opened directly from the filesystem; no preview server is required.
+
+Compact folio keeps the cover beside the title at desktop width. On phone, a small landscape artwork sits above a full-width, two-line title, and expanded properties use a compact two-column inspector that keeps substantially more of the writing visible. The surrounding Fable shell and component content remain fixed. Type conversion, Tag objects, and card backgrounds are mocked proposals. The study records the design tradeoffs and remains separate from application integration.
+
 ## What to borrow
 
 Fable keeps its labeled navigation beside the working area. Identity, search, and creation sit near the top; Library destinations are followed by object types, collections, tags, and recent objects; recovery/import utilities sit below the scrollable middle. That hierarchy suits a personal library with many named objects. Another app should borrow the separation of concerns, not reproduce all those groups.

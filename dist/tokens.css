@@ -83,6 +83,15 @@
   --primer-layout-content: 1120px;
   --primer-layout-sidebar: 240px;
   --primer-layout-rail: 320px;
+  --primer-desktop-workspace-title-size: 30px;
+  --primer-desktop-workspace-section-title-size: var(--primer-font-size-large-100);
+  --primer-desktop-workspace-item-title-size: var(--primer-font-size-base);
+  --primer-desktop-workspace-section-gap: var(--primer-space-large-200);
+  --primer-desktop-workspace-heading-gap: var(--primer-space-base);
+  --primer-desktop-workspace-related-gap: var(--primer-space-small-200);
+  --primer-desktop-workspace-row-space: var(--primer-space-small-100);
+  --primer-desktop-workspace-page-inset: var(--primer-space-large-300);
+  --primer-desktop-workspace-page-inset-narrow: var(--primer-space-large-100);
   --primer-desktop-radius-control: 8px;
   --primer-desktop-radius-panel: 16px;
   --primer-desktop-control-height: 36px;

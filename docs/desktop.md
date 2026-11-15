@@ -207,3 +207,8 @@ The [desktop density specimen](/examples/desktop-density.html) demonstrates an a
 The compiler checks readable text, accent, and status foregrounds at 4.5:1 on every desktop surface, including open-canvas navigation and its toolbar; selection text at 4.5:1 on its fill; and control boundaries and focus at 3:1 on desktop surfaces. Every available accent is checked in both appearances. Focus also clears 3:1 on a selected row. `separator` is decorative and has no control-boundary guarantee. Use `selection-text` for copy on the lavender selection fill; do not substitute supporting copy without checking its contrast.
 
 The stylesheet supplies visible focus, selection foregrounds, and reduced-motion behavior. Apps must verify labels, keyboard order, selected-state semantics, responsive wrapping, scroll access, zoom, and both appearances in their actual UI. Those interactions cannot be guaranteed by a foundation stylesheet.
+
+For decorative page covers and consistent library icons, see
+[Desktop artwork and interface icons](desktop-artwork-icons.md).
+
+For reusable operational page composition, see [Workspace hierarchy and rhythm](desktop-workspace-rhythm.md). The hooks work with an open canvas and do not require a page card.

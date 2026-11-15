@@ -187,3 +187,14 @@ Use one clearly fictional fixture across a wide window, the supported narrow des
 - [ ] Native lifecycle checks and hands-on native menu/dialog inspection are recorded separately; unavailable permissions are an evidence limit.
 
 See [design review](design-review.md) for recording results, [desktop reference audit](desktop-reference-audit.md) for the source trail, and [desktop foundations](desktop.md) for delivery and token verification.
+
+## Warm artwork and consistent icons
+
+Use the [desktop artwork and icon pattern](desktop-artwork-icons.md) for decorative
+page covers, destination artwork and an established interface icon library.
+This is app-owned composition on Primer foundations; it does not imply a new
+shipped element. Wick's direct sidebar navigation remains independent of imagery.
+
+See [page surfaces and flat sections](desktop-page-surfaces.md) for the shared outer-page and inner-section composition.
+
+Use [workspace hierarchy and rhythm](desktop-workspace-rhythm.md) for shared page/section/item typography, consistent section breaks, state-aware primary actions and messages that collapse when empty.

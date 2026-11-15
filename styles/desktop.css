@@ -37,3 +37,141 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Opt-in page composition. Apps assign roles; controls/overlays are untouched. */
+.primer-desktop [data-primer-surface="page"] {
+  --page-section-background: transparent;
+  --page-section-border: 0;
+  --page-section-radius: 0;
+  --page-section-padding: 0;
+  --page-section-shadow: none;
+  --page-section-gap: var(--primer-desktop-section-space, 40px);
+  background: var(--primer-desktop-canvas);
+  border: 1px solid var(--primer-desktop-separator);
+  border-radius: var(--primer-desktop-radius-panel);
+}
+.primer-desktop [data-primer-surface="page"] [data-primer-surface="section"] {
+  background: var(--page-section-background);
+  border: var(--page-section-border);
+  border-radius: var(--page-section-radius);
+  padding: var(--page-section-padding);
+  box-shadow: var(--page-section-shadow);
+}
+.primer-desktop [data-primer-surface="section"] + [data-primer-surface="section"] {
+  margin-block-start: var(--page-section-gap);
+}
+
+/* Workspace hierarchy is opt-in and independent of the page's surface style.
+   App components assign parts; these are composition hooks, not Web Components. */
+.primer-desktop [data-primer-workspace] {
+  color: var(--primer-desktop-text);
+  font-size: var(--primer-desktop-font-size);
+  line-height: var(--primer-font-line-height-body);
+}
+.primer-desktop [data-primer-workspace] [data-primer-part="page-heading"] {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--primer-desktop-workspace-heading-gap);
+  margin-block: 0 var(--primer-desktop-workspace-section-gap);
+}
+.primer-desktop [data-primer-workspace] [data-primer-part="page-heading"] h1 {
+  margin: 0;
+  font-size: var(--primer-desktop-workspace-title-size);
+  font-weight: var(--primer-font-weight-bold);
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
+.primer-desktop [data-primer-workspace] [data-primer-part="description"] {
+  max-width: 65ch;
+  margin: var(--primer-desktop-workspace-related-gap) 0 0;
+  color: var(--primer-desktop-muted);
+  font-size: var(--primer-desktop-supporting-size);
+  line-height: 1.6;
+}
+.primer-desktop [data-primer-workspace] [data-primer-part="section-heading"] {
+  margin: 0 0 var(--primer-desktop-workspace-heading-gap);
+  font-size: var(--primer-desktop-workspace-section-title-size);
+  font-weight: var(--primer-font-weight-bold);
+  line-height: 1.4;
+  letter-spacing: -.015em;
+}
+.primer-desktop [data-primer-workspace] [data-primer-part="toolbar"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--primer-desktop-workspace-heading-gap);
+  margin-block-end: var(--primer-desktop-workspace-heading-gap);
+}
+.primer-desktop [data-primer-workspace] [data-primer-part="status"] {
+  color: var(--primer-desktop-muted);
+  font-size: var(--primer-desktop-supporting-size);
+  line-height: 1.6;
+  margin: 0 0 var(--primer-desktop-workspace-heading-gap);
+}
+.primer-desktop [data-primer-workspace] [data-primer-part="status"]:empty { display: none; }
+.primer-desktop [data-primer-workspace] [data-primer-part="status"][data-tone="critical"] {
+  color: var(--primer-color-critical-base);
+  padding-inline-start: var(--primer-desktop-workspace-row-space);
+  border-inline-start: 2px solid currentColor;
+}
+.primer-desktop [data-primer-workspace] [data-primer-part="empty"] {
+  max-width: 48ch;
+  margin: var(--primer-desktop-workspace-section-gap) auto;
+  padding: var(--primer-desktop-workspace-heading-gap) 0;
+  text-align: center;
+}
+.primer-desktop [data-primer-workspace] [data-primer-part="empty"] h2,
+.primer-desktop [data-primer-workspace] [data-primer-part="empty"] h3 {
+  margin: 0 0 var(--primer-desktop-workspace-related-gap);
+  font-size: var(--primer-desktop-workspace-section-title-size);
+  line-height: 1.4;
+}
+.primer-desktop [data-primer-workspace] [data-primer-part="empty"] p {
+  margin: 0 0 var(--primer-desktop-workspace-heading-gap);
+  color: var(--primer-desktop-muted);
+  line-height: 1.6;
+}
+.primer-desktop [data-primer-workspace] button[data-primer-action="primary"] {
+  background: var(--primer-desktop-accent-fill);
+  border-color: var(--primer-desktop-accent-fill);
+  color: var(--primer-desktop-on-accent);
+}
+.primer-desktop [data-primer-workspace] button[data-primer-action="primary"]:hover:not(:disabled) {
+  background: var(--primer-desktop-accent-fill-hover);
+  border-color: var(--primer-desktop-accent-fill-hover);
+}
+
+/* Local views share selection styling while retaining their own semantics. */
+.primer-desktop [data-primer-workspace] [data-primer-part="local-views"] > button {
+  border: 0;
+  border-radius: var(--primer-desktop-radius-control);
+  background: transparent;
+  color: var(--primer-desktop-muted);
+  font-size: var(--primer-desktop-supporting-size);
+  min-height: var(--primer-desktop-control-height);
+  padding: var(--primer-desktop-workspace-related-gap) var(--primer-desktop-workspace-heading-gap);
+}
+.primer-desktop [data-primer-workspace] [data-primer-part="local-views"] > button:is([aria-current="page"], [role="tab"][aria-selected="true"]) {
+  background: var(--primer-desktop-selection);
+  color: var(--primer-desktop-selection-text);
+  font-weight: var(--primer-font-weight-bold);
+  box-shadow: none;
+}
+.primer-desktop [data-primer-workspace] [data-primer-part="local-views"] > button:hover:not([aria-current="page"]):not([aria-selected="true"]) {
+  background: var(--primer-desktop-inset);
+  color: var(--primer-desktop-text);
+}
+.primer-desktop [data-primer-workspace] [data-primer-part="metrics"] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--primer-desktop-workspace-row-space);
+}
+.primer-desktop [data-primer-workspace] [data-primer-part="metrics"] > * { min-width: 0; overflow-wrap: anywhere; }
+@container (max-width: 640px) {
+  .primer-desktop [data-primer-workspace] [data-primer-part="metrics"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .primer-desktop [data-primer-workspace] [data-primer-part="metrics"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
