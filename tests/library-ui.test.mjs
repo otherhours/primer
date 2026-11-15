@@ -48,11 +48,11 @@ function library({hash = '', mobile = false, protocol = 'file:', clipboard = tru
   elements.docs.hidden = true;
   const windowListeners = {};
   const copied = [];
-  const document = {getElementById: id => elements[id], createElement: () => new Element(), documentElement: {dataset: {}}};
+  const document = {querySelector: () => new Element(), getElementById: id => elements[id], createElement: () => new Element(), documentElement: {dataset: {}}, addEventListener() {}};
   const context = vm.createContext({
     primerPrototypeLibrary: {studies, questions: Object.fromEntries(['Notes', 'Planning'].map(group => [group, {question: group, try: 'Explore', limit: 'Demo'}]))},
     document, location: {hash, protocol},
-    window: {matchMedia: () => ({matches: mobile}), addEventListener: (name, callback) => {windowListeners[name] = callback;}},
+    window: {matchMedia: () => ({matches: mobile, addEventListener() {}}), addEventListener: (name, callback) => {windowListeners[name] = callback;}},
     Option: class {constructor(text, value) {this.text = text; this.value = value;}},
     localStorage: {getItem() {throw new Error('Storage unavailable');}, setItem() {throw new Error('Storage unavailable');}},
     navigator: clipboard ? {clipboard: {writeText: async text => copied.push(text)}} : {}

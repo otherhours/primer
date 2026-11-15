@@ -4,6 +4,10 @@ Open the repository's `index.html` to browse prototypes, mockups, and references
 
 The library includes Notami, Commonplace, Tally, Daybook, Duet, and Primer visual studies. Interactive HTML prototypes and static image mockups are labeled separately. The shell previews the original files without changing application code. It has no runtime dependencies and does not turn prototypes into exported Primer components.
 
+## Site navigation
+
+The documentation and study library use a site-owned workspace sidebar with Docs and Studies links. On desktop, the sidebar can be collapsed and the choice is remembered locally. On smaller screens it opens as a drawer; Escape, the close control, or the backdrop closes it. Search and Settings stay at the bottom of the sidebar. These are local site compositions for exploration, not a standardized Primer interaction or a component API. The study library remains usable from a local file, where the hosted documentation link is unavailable.
+
 ## Find the source
 
 | Location | Maintain here |

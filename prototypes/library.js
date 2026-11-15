@@ -78,11 +78,42 @@ function renderCatalog() {
   element('clear-filters').hidden = !filterIds.some(id => element(id).value !== (id === 'lifecycle' ? 'current' : ''));
 }
 
-function setBrowseOpen(open) {
+const mobile = window.matchMedia('(max-width: 49.999rem)');
+let desktopOpen = true;
+try { desktopOpen = localStorage.getItem('primer-sidebar') !== 'closed'; } catch {}
+let sidebarOpen = false;
+function setBrowseOpen(open, returnFocus = false) {
+  sidebarOpen = open;
+  const library = element('library');
   element('shell').classList.toggle('library-collapsed', !open);
+  library.inert = !open;
+  element('skip-preview').inert = mobile.matches && open;
+  document.querySelector('.viewer').inert = mobile.matches && open;
+  element('sidebar-backdrop').hidden = !mobile.matches || !open;
+  if (mobile.matches && open) { library.setAttribute('role', 'dialog'); library.setAttribute('aria-modal', 'true'); }
+  else { library.removeAttribute('role'); library.removeAttribute('aria-modal'); }
   element('browse').setAttribute('aria-expanded', String(open));
-  element('browse').textContent = open ? 'Hide studies' : 'Browse studies';
+  element('browse').setAttribute('aria-label', open ? 'Hide sidebar' : 'Show sidebar');
+  if (returnFocus) element('browse').focus();
 }
+function syncSidebar() { setBrowseOpen(mobile.matches ? false : desktopOpen); }
+mobile.addEventListener('change', syncSidebar);
+document.addEventListener('keydown', event => {
+  if (!mobile.matches || !sidebarOpen) return;
+  if (event.key === 'Escape') { event.preventDefault(); setBrowseOpen(false, true); return; }
+  if (event.key !== 'Tab') return;
+  const items = [...element('library').querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), summary')].filter(item => item.getClientRects().length);
+  if (!items.length) return;
+  event.preventDefault();
+  const current = items.indexOf(document.activeElement);
+  const next = current < 0 ? (event.shiftKey ? items.length - 1 : 0) : (current + (event.shiftKey ? -1 : 1) + items.length) % items.length;
+  items[next].focus();
+});
+element('sidebar-close').addEventListener('click', () => {
+  if (!mobile.matches) { desktopOpen = false; try { localStorage.setItem('primer-sidebar', 'closed'); } catch {} }
+  setBrowseOpen(false, true);
+});
+element('sidebar-backdrop').addEventListener('click', () => setBrowseOpen(false, true));
 
 function selectStudy(study) {
   if (!study) return;
@@ -146,7 +177,7 @@ element('catalog').addEventListener('click', event => {
   } else {
     location.hash = link.dataset.study;
   }
-  if (window.matchMedia('(max-width: 600px)').matches) {
+  if (mobile.matches) {
     setBrowseOpen(false);
     element('preview-title').focus({preventScroll: true});
   }
@@ -159,10 +190,15 @@ element('clear-filters').addEventListener('click', () => {
   element('search').focus();
 });
 element('browse').addEventListener('click', () => {
-  const open = element('browse').getAttribute('aria-expanded') !== 'true';
+  const open = !sidebarOpen;
+  if (!mobile.matches) {
+    desktopOpen = open;
+    try { localStorage.setItem('primer-sidebar', open ? 'open' : 'closed'); } catch {}
+  }
   setBrowseOpen(open);
-  if (open) element('search').focus();
+  if (open && mobile.matches) element('search').focus();
 });
+element('focus-search').addEventListener('click', () => element('search').focus());
 element('reload').addEventListener('click', () => selectStudy(selectedStudy));
 element('viewport').addEventListener('click', () => {
   const narrow = element('preview').classList.toggle('narrow');
@@ -201,5 +237,5 @@ if (location.protocol !== 'file:') {
 window.addEventListener('hashchange', selectFromHash);
 
 element('shell').hidden = false;
-setBrowseOpen(!window.matchMedia('(max-width: 600px)').matches);
+syncSidebar();
 selectFromHash();
