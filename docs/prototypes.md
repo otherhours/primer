@@ -46,6 +46,14 @@ For example, a static mockup can use `url: 'output/imagegen/my-project/concept.p
 
 Run `npm run verify`, `npm run prototypes:build`, and `npm run docs:build` after changing the integration. Check search, filters, notes, selection, preview resizing, full-page links, and demo interactions in a browser.
 
+## Fable-owned application studies
+
+Fable owns the source, builds, and hosting for **Sunsama-inspired task pages**, **Recurring page designs**, and **Actual sidebar and board**. Primer catalogs links to each study and its Fable source. The runnable links depend on the deployment of [Fable MR !139](https://gitlab.com/hyugin/tally/-/merge_requests/139); they may not work until that deployment is available.
+
+The task pages compare Current Fable and Sunsama-inspired treatments across Backlog, Today and Recurring. The Recurring study opens Cadence list and also offers the current baseline, Inspector workspace and Backlog inspector. The sidebar and board study uses Fable's application components. Each uses isolated sample data.
+
+These studies open at full browser width to preserve Fable's responsive layout. Earlier `#fable-kit-*` bookmarks redirect to the sidebar and board study. The older Fable page component study remains a local Primer prototype.
+
 ## Reuse settled HTML pieces
 
 The template workshop is a repo-local prototyping layer, separate from Primer's exported tokens and type rules. It uses build-time HTML includes rather than web components or a browser framework. Generated pages contain ordinary HTML and work directly from the filesystem.

@@ -72,6 +72,10 @@ test('all library pages and their local resources resolve from file URLs', async
   }
 
   for (const study of studies) {
+    if (/^https?:\/\//.test(study.url)) {
+      assert.equal(new URL(study.url).protocol, 'https:');
+      continue;
+    }
     await check(new URL(study.url, pathToFileURL(path.join(root, 'index.html'))));
   }
 });
@@ -95,9 +99,14 @@ test('every study carries discoverable project, source, type, and review context
     assert.ok(collections.some(collection => collection.project === study.project), `Unknown project: ${study.id}`);
     assert.ok(study.tags.length > 0 && study.tags.every(tag => typeof tag === 'string' && tag.trim()), `Missing search tags: ${study.id}`);
     assert.equal(new Set(study.tags).size, study.tags.length, `Duplicate tags: ${study.id}`);
-    assert.ok(study.source && !path.isAbsolute(study.source) && !study.source.split('/').includes('..'), `Invalid source path: ${study.id}`);
-    const source = await stat(path.join(root, study.source));
-    assert.ok(source.isFile() || source.isDirectory(), `Missing editable source: ${study.id}`);
+    assert.ok(study.source, `Missing source: ${study.id}`);
+    if (/^https?:\/\//.test(study.source)) {
+      assert.equal(new URL(study.source).protocol, 'https:');
+    } else {
+      assert.ok(!path.isAbsolute(study.source) && !study.source.split('/').includes('..'), `Invalid source path: ${study.id}`);
+      const source = await stat(path.join(root, study.source));
+      assert.ok(source.isFile() || source.isDirectory(), `Missing editable source: ${study.id}`);
+    }
     assert.ok(questions[study.group].try && questions[study.group].limit, `Incomplete review guide: ${study.id}`);
   }
 });

@@ -4,7 +4,7 @@
 
 Open the [study library](../index.html) to search, filter by project or type, and preview the work. This index also shows where to edit each study.
 
-37 studies across 7 projects. Archived routes stay listed here so their history is easy to find.
+40 studies across 7 projects. Archived routes stay listed here so their history is easy to find.
 
 ## Where things live
 
@@ -90,6 +90,9 @@ Generated HTML in `workshop/`, `concept/index.html`, `commitments/index.html`, a
 
 | Study | Type | Lifecycle | Edit source |
 | --- | --- | --- | --- |
+| [Fable · Sunsama-inspired task pages](https://tally-demo-hyugin1.vercel.app/studies/backlog/index.html?variant=sunsama) · [library](../index.html#fable-backlog-study) | prototype | active | [https://gitlab.com/hyugin/tally/-/tree/codex/fable-recurring-study-20261115-10ce-r1/apps/client/src/studies/backlog/](https://gitlab.com/hyugin/tally/-/tree/codex/fable-recurring-study-20261115-10ce-r1/apps/client/src/studies/backlog/) |
+| [Fable · Recurring page designs](https://tally-demo-hyugin1.vercel.app/studies/recurring/index.html?variant=cadence) · [library](../index.html#fable-recurring-study) | prototype | active | [https://gitlab.com/hyugin/tally/-/tree/codex/fable-recurring-study-20261115-10ce-r1/apps/client/src/studies/recurring/](https://gitlab.com/hyugin/tally/-/tree/codex/fable-recurring-study-20261115-10ce-r1/apps/client/src/studies/recurring/) |
+| [Fable · Actual sidebar and board](https://tally-demo-hyugin1.vercel.app/studies/sidebar-board/index.html) · [library](../index.html#fable-sidebar-board-baseline) | prototype | active | [https://gitlab.com/hyugin/tally/-/tree/codex/fable-recurring-study-20261115-10ce-r1/apps/client/src/studies/sidebar-board/](https://gitlab.com/hyugin/tally/-/tree/codex/fable-recurring-study-20261115-10ce-r1/apps/client/src/studies/sidebar-board/) |
 | [Fable · Page component study](fable-page-study/index.html?design=2) · [library](../index.html#fable-page-study) | prototype | active | [prototypes/fable-page-study/](fable-page-study) |
 
 See the [prototype guide](../docs/prototypes.md) to add a study, share the library, or work with HTML templates.

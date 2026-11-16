@@ -1,6 +1,7 @@
 import {cp, mkdir, readFile, readdir, rm, stat, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
 import {studies} from '../prototypes/studies.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -13,7 +14,7 @@ export function studyIndexHtml() {
 <html lang="en" data-primer-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Primer · All studies</title><link rel="stylesheet" href="dist/tokens.css"><link rel="stylesheet" href="styles/type.css"><style>body{margin:0;padding:var(--primer-space-5)}main{max-width:70rem;margin:auto}li{margin-bottom:var(--primer-space-4)}small{display:block;color:var(--primer-color-muted)}a{color:var(--primer-color-accent)}code{overflow-wrap:anywhere}</style></head>
 <body class="primer"><main><p><a href="index.html">Open the interactive study library</a></p><h1>Prototypes and mockups</h1><p>${studies.length} studies across ${projects.length} projects. This index works without JavaScript.</p>
 ${projects.map(project => `<section><h2>${escape(project)}</h2><ul>${studies.filter(study => study.project === project).map(study => {
-    const sourceUrl = `https://gitlab.com/hyugin/primer/-/${study.source.endsWith('/') ? 'tree' : 'blob'}/main/${study.source}`;
+    const sourceUrl = /^https?:\/\//.test(study.source) ? study.source : `https://gitlab.com/hyugin/primer/-/${study.source.endsWith('/') ? 'tree' : 'blob'}/main/${study.source}`;
     return `<li><a href="${escape(study.url)}">${escape(study.name)}</a> · ${study.kind} · ${study.lifecycle}<small>${escape(study.note)}</small><small>Source: <a href="${escape(sourceUrl)}"><code>${escape(study.source)}</code></a></small></li>`;
   }).join('\n')}</ul></section>`).join('\n')}
 </main></body></html>\n`;
@@ -38,6 +39,11 @@ export async function buildStudyAssets(target = path.join(root, 'catalog/public/
     let source = await readFile(file, 'utf8');
     if (safePath === 'index.html') {
       source = source.replace('href="prototypes/README.md"', 'href="browse.html"');
+      // A refreshed preview must not combine new HTML with a cached old catalog.
+      for (const asset of ['prototypes/catalog.js', 'prototypes/library.js', 'prototypes/library.css']) {
+        const revision = createHash('sha256').update(await readFile(path.join(root, asset))).digest('hex').slice(0, 12);
+        source = source.replaceAll(`"${asset}"`, `"${asset}?v=${revision}"`);
+      }
       await writeFile(path.join(target, safePath), source);
     }
     source = source.replace(/(<script\b[^>]*>)[\s\S]*?<\/script>/gi, '$1</script>');
@@ -64,7 +70,7 @@ export async function buildStudyAssets(target = path.join(root, 'catalog/public/
   }
   await copy('index.html');
   await copyPrototypes();
-  for (const study of studies) await copy(study.url.split(/[?#]/)[0]);
+  for (const study of studies) if (!/^https?:\/\//.test(study.url)) await copy(study.url.split(/[?#]/)[0]);
   await writeFile(path.join(target, 'browse.html'), studyIndexHtml());
   return visited.size;
 }

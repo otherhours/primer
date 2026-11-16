@@ -9,6 +9,7 @@ const studies = [
   {id: 'notami', name: 'Object gallery', project: 'Notami', kind: 'prototype', group: 'Notes', lifecycle: 'active', stage: 'Exploration', note: 'Connected writing', source: 'prototypes/object-notes/', tags: ['capture', 'sidebar'], url: 'prototypes/object-notes/index.html'},
   {id: 'tally', name: 'Today board', project: 'Tally', kind: 'prototype', group: 'Planning', lifecycle: 'active', stage: 'Exploration', note: 'Quiet planning', source: 'prototypes/workshop/', tags: ['tasks'], url: 'prototypes/workshop/tally.html'},
   {id: 'image', name: 'Paper direction', project: 'Notami', kind: 'mockup', group: 'Notes', lifecycle: 'reference', stage: 'Visual study', note: 'Image exploration', source: 'output/imagegen/paper.png', tags: ['paper'], url: 'output/imagegen/paper.png'},
+  {id: 'fable', name: 'Fable board', project: 'Fable', kind: 'prototype', group: 'Planning', lifecycle: 'active', stage: 'Exploration', note: 'Actual board', source: 'https://example.com/source/fable/', tags: [], url: 'https://example.com/studies/fable/index.html', presentation: 'standalone', legacyIds: ['fable-kit-overview']},
   {id: 'retired', name: 'Earlier board', project: 'Tally', kind: 'prototype', group: 'Planning', lifecycle: 'archived', stage: 'Archived', note: 'Retained route', source: 'prototypes/earlier/', tags: [], url: 'prototypes/earlier/index.html'}
 ];
 
@@ -48,17 +49,18 @@ function library({hash = '', mobile = false, protocol = 'file:', clipboard = tru
   elements.docs.hidden = true;
   const windowListeners = {};
   const copied = [];
+  const redirects = [];
   const document = {querySelector: () => new Element(), getElementById: id => elements[id], createElement: () => new Element(), documentElement: {dataset: {}}, addEventListener() {}};
   const context = vm.createContext({
     primerPrototypeLibrary: {studies, questions: Object.fromEntries(['Notes', 'Planning'].map(group => [group, {question: group, try: 'Explore', limit: 'Demo'}]))},
-    document, location: {hash, protocol},
+    document, location: {hash, protocol, replace: url => redirects.push(url)},
     window: {matchMedia: () => ({matches: mobile, addEventListener() {}}), addEventListener: (name, callback) => {windowListeners[name] = callback;}},
     Option: class {constructor(text, value) {this.text = text; this.value = value;}},
     localStorage: {getItem() {throw new Error('Storage unavailable');}, setItem() {throw new Error('Storage unavailable');}},
     navigator: clipboard ? {clipboard: {writeText: async text => copied.push(text)}} : {}
   });
   vm.runInContext(source, context);
-  return {elements, context, document, windowListeners, copied};
+  return {elements, context, document, windowListeners, copied, redirects};
 }
 
 function resultIds(element) {
@@ -67,7 +69,7 @@ function resultIds(element) {
 
 test('search combines words across tags, project, and source, with reversible filters', () => {
   const {elements} = library();
-  assert.deepEqual(resultIds(elements.catalog), ['notami', 'image', 'tally']);
+  assert.deepEqual(resultIds(elements.catalog), ['notami', 'image', 'tally', 'fable']);
   elements.search.value = 'Notami SIDEBAR object-notes';
   elements.search.fire('input');
   assert.deepEqual(resultIds(elements.catalog), ['notami']);
@@ -77,7 +79,7 @@ test('search combines words across tags, project, and source, with reversible fi
   assert.match(elements.catalog.children[0].textContent, /clear the filters/);
   elements['clear-filters'].fire('click');
   assert.equal(elements['clear-filters'].hidden, true);
-  assert.deepEqual(resultIds(elements.catalog), ['notami', 'image', 'tally']);
+  assert.deepEqual(resultIds(elements.catalog), ['notami', 'image', 'tally', 'fable']);
   elements.project.value = 'Tally';
   elements.project.fire('change');
   assert.deepEqual(resultIds(elements.catalog), ['tally']);
@@ -89,6 +91,13 @@ test('archive bookmarks reveal the study and malformed bookmarks still load', ()
   assert.equal(archived.elements.frame.src, 'prototypes/earlier/index.html');
   assert.deepEqual(resultIds(archived.elements.catalog), ['retired']);
   assert.equal(library({hash: '#%xx'}).elements.frame.src, 'prototypes/object-notes/index.html');
+});
+
+test('the obsolete Fable kit bookmark opens its actual application replacement', () => {
+  const oldLink = library({hash: '#fable-kit-overview'});
+  assert.deepEqual(oldLink.redirects, ['https://example.com/studies/fable/index.html']);
+  assert.equal(oldLink.elements.frame.src, undefined);
+  assert.deepEqual(library({hash: '#fable'}).redirects, []);
 });
 
 test('history from archive to an active study restores visibility and keeps compatible filters', () => {
@@ -160,4 +169,33 @@ test('mobile browse closes after selection and theme works without storage', () 
   assert.equal(document.documentElement.dataset.primerTheme, 'light');
   assert.equal(elements.docs.hidden, true);
   assert.equal(library({protocol: 'https:'}).elements.docs.hidden, false);
+});
+
+
+test('standalone entries follow their link and bookmarked details never embed them', () => {
+  const {elements, context, windowListeners} = library();
+  let prevented = false;
+  elements.catalog.fire('click', {target: {closest: () => ({dataset: {study: 'fable'}})}, button: 0, preventDefault() { prevented = true; }});
+  assert.equal(prevented, false);
+  assert.equal(context.location.hash, '');
+  context.location.hash = '#fable';
+  windowListeners.hashchange();
+  assert.equal(elements.frame.hidden, true);
+  assert.equal(elements.frame.src, undefined);
+  assert.equal(elements['launch-card'].hidden, false);
+  assert.equal(elements.launch.href, 'https://example.com/studies/fable/index.html');
+  assert.equal(elements.viewport.hidden, true);
+  assert.equal(elements.reload.hidden, true);
+  assert.equal(elements.source.value, 'https://example.com/source/fable/');
+  context.location.hash = '#tally';
+  windowListeners.hashchange();
+  assert.equal(elements.frame.src, 'prototypes/workshop/tally.html');
+  assert.equal(elements.frame.hidden, false);
+  assert.equal(elements['launch-card'].hidden, true);
+  assert.equal(elements.viewport.hidden, false);
+  assert.equal(elements.reload.hidden, false);
+  prevented = false;
+  elements.catalog.fire('click', {target: {closest: () => ({dataset: {study: 'notami'}})}, button: 0, preventDefault() { prevented = true; }});
+  assert.equal(prevented, true);
+  assert.equal(context.location.hash, 'notami');
 });
