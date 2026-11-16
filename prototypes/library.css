@@ -511,3 +511,17 @@ button {
 }
 .sidebar-toggle, .sidebar-close { display: grid; place-items: center; }
 .library-intro, .library-footer { flex-shrink: 0; }
+
+.launch-card {
+  align-self: center;
+  max-width: 30rem;
+  margin: var(--primer-space-large-100);
+  padding: var(--primer-space-large-200);
+  color: var(--primer-color-text-base);
+  background: var(--primer-color-background-subdued);
+  border-radius: var(--primer-radius-large-100);
+}
+
+.launch-card p {
+  margin: var(--primer-space-small-300) 0 var(--primer-space-large-100);
+}

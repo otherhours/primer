@@ -6,6 +6,7 @@ import path from 'node:path';
 import {pathToFileURL, fileURLToPath} from 'node:url';
 import {buildStudyAssets} from '../scripts/study-assets.mjs';
 import {studies} from '../prototypes/studies.mjs';
+import {createHash} from 'node:crypto';
 
 const temporary = await mkdtemp(path.join(tmpdir(), 'primer-study-assets-'));
 const target = path.join(temporary, 'studies');
@@ -25,12 +26,24 @@ async function files(directory = target) {
 
 test('the deployed library retains every registered preview and its query route', async () => {
   for (const study of studies) {
+    if (/^https?:\/\//.test(study.url)) continue;
     const destination = new URL(study.url, pathToFileURL(`${target}/`));
     assert.ok(destination.pathname.startsWith(`${target}/`), `Preview escaped library: ${study.id}`);
     assert.ok((await stat(fileURLToPath(destination))).isFile(), `Missing deployed preview: ${study.url}`);
   }
   const catalog = await readFile(path.join(target, 'prototypes/catalog.js'), 'utf8');
   for (const study of studies) assert.ok(catalog.includes(JSON.stringify(study.url)), `Route changed during packaging: ${study.url}`);
+});
+
+test('the published shell refreshes cached catalog, behavior and appearance assets', async () => {
+  const html = await readFile(path.join(target, 'index.html'), 'utf8');
+  const resources = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(match => match[1]);
+  for (const asset of ['prototypes/catalog.js', 'prototypes/library.js', 'prototypes/library.css']) {
+    const resource = resources.find(url => url.split('?')[0] === asset);
+    const url = new URL(resource, 'https://primer.invalid/studies/');
+    const revision = createHash('sha256').update(await readFile(path.join(target, asset))).digest('hex').slice(0, 12);
+    assert.equal(url.searchParams.get('v'), revision, `A cached older ${asset} could override the current study`);
+  }
 });
 
 test('deployment includes dynamic images, nested app assets, and foundation dependencies', async () => {
@@ -66,4 +79,15 @@ test('hosted fallback inventory links to public previews and repository source',
   }
   assert.match(html, /https:\/\/gitlab\.com\/hyugin\/primer\/-\/(?:blob|tree)\/main\//);
   assert.doesNotMatch(html, /href=["'](?:prototypes\/collections\/|prototypes\/_templates\/)/, 'Source links must leave the static deployment');
+});
+
+test('Fable studies remain external and are not packaged', async () => {
+  const html = await readFile(path.join(target, 'browse.html'), 'utf8');
+  const published = (await files()).map(file => path.relative(target, file).split(path.sep).join('/'));
+  for (const id of ['backlog', 'recurring', 'sidebar-board']) {
+    const study = studies.find(item => item.id === (id === 'sidebar-board' ? 'fable-sidebar-board-baseline' : `fable-${id}-study`));
+    assert.ok(study.url.startsWith(`https://tally-demo-hyugin1.vercel.app/studies/${id}/`));
+    assert.ok(html.includes(`href="${study.source}"`), `Missing external source: ${id}`);
+    assert.ok(!published.some(file => file.startsWith(`prototypes/fable-${id}/`)), `Packaged Fable output: ${id}`);
+  }
 });

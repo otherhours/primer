@@ -119,6 +119,7 @@ function selectStudy(study) {
   if (!study) return;
   selectedStudy = study;
   const review = questions[study.group];
+  const standalone = study.presentation === 'standalone';
   const image = /\.(?:png|jpe?g|webp|gif|svg)(?:[?#]|$)/i.test(study.url);
   element('preview-title').textContent = study.name;
   element('preview-collection').textContent = `${study.group} · ${study.stage}`;
@@ -128,9 +129,16 @@ function selectStudy(study) {
   element('copy-source').textContent = 'Copy path';
   element('open').href = study.url;
   element('open').textContent = image ? 'Open image ↗' : 'Open full page ↗';
-  element('frame').hidden = image;
-  element('mockup').hidden = !image;
-  if (image) {
+  element('frame').hidden = image || standalone;
+  element('mockup').hidden = !image || standalone;
+  element('launch-card').hidden = !standalone;
+  element('viewport').hidden = standalone;
+  element('reload').hidden = standalone;
+  element('launch').href = study.url;
+  if (standalone) {
+    element('frame').removeAttribute('src');
+    element('mockup').removeAttribute('src');
+  } else if (image) {
     element('frame').removeAttribute('src');
     element('mockup').src = study.url;
     element('mockup').alt = study.name;
@@ -149,6 +157,11 @@ function selectStudy(study) {
 function selectFromHash() {
   let id;
   try { id = decodeURIComponent(location.hash.slice(1).split('&')[0]); } catch { id = ''; }
+  const replacement = studies.find(study => study.legacyIds?.includes(id));
+  if (replacement) {
+    location.replace(replacement.url);
+    return;
+  }
   const study = studies.find(study => study.id === id) || studies.find(study => study.lifecycle !== 'archived') || studies[0];
   if (!study) return;
   // Bookmarks and browser history reveal their study while retaining compatible filters.
@@ -171,6 +184,7 @@ element('skip-preview').addEventListener('click', event => {
 element('catalog').addEventListener('click', event => {
   const link = event.target.closest('[data-study]');
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+  if (studies.find(study => study.id === link.dataset.study)?.presentation === 'standalone') return;
   event.preventDefault();
   if (location.hash === `#${link.dataset.study}`) {
     selectStudy(studies.find(study => study.id === link.dataset.study));

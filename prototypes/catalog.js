@@ -673,6 +673,88 @@ globalThis.primerPrototypeLibrary = {
       "stage": "Mockup"
     },
     {
+      "id": "fable-backlog-study",
+      "group": "Fable · Task pages",
+      "name": "Fable · Sunsama-inspired task pages",
+      "note": "A direct study of Sunsama’s flat task rows, gentle horizon bands, inline folder labels and quiet metadata, using Fable’s real Backlog and daily task components. Compare Current Fable with Sunsama inspired across Backlog, Today and Recurring. Recurring uses cadence sections and next-occurrence details.",
+      "url": "https://tally-demo-hyugin1.vercel.app/studies/backlog/index.html?variant=sunsama",
+      "source": "https://gitlab.com/hyugin/tally/-/tree/codex/fable-recurring-study-20261115-10ce-r1/apps/client/src/studies/backlog/",
+      "presentation": "standalone",
+      "tags": [
+        "notes",
+        "writing",
+        "page",
+        "objects",
+        "backlog",
+        "sunsama",
+        "daily tasks",
+        "actual components",
+        "comparison"
+      ],
+      "kind": "prototype",
+      "project": "Fable",
+      "question": "Does Sunsama’s list design give Fable a clearer, more coherent task interface?",
+      "lifecycle": "active",
+      "stage": "Exploration"
+    },
+    {
+      "id": "fable-recurring-study",
+      "group": "Fable · Recurring page",
+      "name": "Fable · Recurring page designs",
+      "note": "Compare the Current baseline (1), original Inspector workspace (4), Backlog inspector (5), and Cadence list (6). Design 6 brings the Sunsama-inspired Backlog’s flat rows and soft sections to Daily, Weekly, Monthly, Yearly and Ended series, with next-occurrence details and an optional inspector.",
+      "url": "https://tally-demo-hyugin1.vercel.app/studies/recurring/index.html?variant=cadence",
+      "source": "https://gitlab.com/hyugin/tally/-/tree/codex/fable-recurring-study-20261115-10ce-r1/apps/client/src/studies/recurring/",
+      "presentation": "standalone",
+      "tags": [
+        "notes",
+        "writing",
+        "page",
+        "objects",
+        "recurring",
+        "schedule",
+        "layout",
+        "actual components",
+        "comparison"
+      ],
+      "kind": "prototype",
+      "project": "Fable",
+      "question": "Do the cadence sections and next-occurrence details give Recurring the same clarity as the Sunsama-inspired Backlog?",
+      "lifecycle": "active",
+      "stage": "Exploration"
+    },
+    {
+      "id": "fable-sidebar-board-baseline",
+      "group": "Fable · Actual application studies",
+      "name": "Fable · Actual sidebar and board",
+      "note": "The real Fable app components with animated sidebar icons, the day board, task cards, recurring records and calendar interactions. Built and maintained in Fable; Primer links the Fable-hosted study.",
+      "url": "https://tally-demo-hyugin1.vercel.app/studies/sidebar-board/index.html",
+      "source": "https://gitlab.com/hyugin/tally/-/tree/codex/fable-recurring-study-20261115-10ce-r1/apps/client/src/studies/sidebar-board/",
+      "presentation": "standalone",
+      "legacyIds": [
+        "fable-kit-overview",
+        "fable-kit-writing",
+        "fable-kit-work",
+        "fable-kit-library",
+        "fable-kit-starter"
+      ],
+      "tags": [
+        "notes",
+        "writing",
+        "page",
+        "objects",
+        "actual components",
+        "sidebar",
+        "animation",
+        "board",
+        "baseline"
+      ],
+      "kind": "prototype",
+      "project": "Fable",
+      "question": "Does a study retain Fable’s actual UI and interactions when only the aspect under study changes?",
+      "lifecycle": "active",
+      "stage": "Exploration"
+    },
+    {
       "id": "fable-page-study",
       "group": "Fable · Page component",
       "name": "Fable · Page component study",
@@ -767,6 +849,21 @@ globalThis.primerPrototypeLibrary = {
       "question": "How should the shared identity appear?",
       "try": "Inspect marks and typography at different sizes. These are visual references rather than task flows.",
       "limit": "Brand explorations and specimens; inclusion does not imply an approved product direction."
+    },
+    "Fable · Task pages": {
+      "question": "Does Sunsama’s list design give Fable a clearer, more coherent task interface?",
+      "try": "Use Study controls to switch Current Fable/Sunsama inspired and Backlog/Today/Recurring. Try adding, editing, completing a task, filtering by folder or channel, and moving a task between time buckets. Compare Typical, Empty and Long titles samples.",
+      "limit": "Fable-owned application study with isolated fictional data. Layout changes and reset discard sample edits. This studies visual treatment and existing task interactions; it does not add Sunsama services, timers or planning rules."
+    },
+    "Fable · Recurring page": {
+      "question": "Do the cadence sections and next-occurrence details give Recurring the same clarity as the Sunsama-inspired Backlog?",
+      "try": "Use Study controls to compare 1 Current baseline, 4 Inspector workspace, 5 Backlog inspector and 6 Cadence list. Design 6 groups by cadence with next-occurrence details. Select a series to inspect its schedule and history, close the pane, or reopen it with your selection retained. Search, creation, schedule editing, ending and deletion use Fable’s real controls.",
+      "limit": "A Fable-owned design study using production controls and isolated fictional data. Changing designs or reloading resets sample edits. The demo is not evidence of live recurrence delivery; no real accounts or services are connected."
+    },
+    "Fable · Actual application studies": {
+      "question": "Does a study retain Fable’s actual UI and interactions when only the aspect under study changes?",
+      "try": "Click a sidebar destination to see the one-shot animation. Switch Board/Today, navigate dates, complete a task, record a recurring item, drag a card to the calendar, and open Appearance. Study controls select Typical, Empty or Long titles and reset the sample.",
+      "limit": "A Fable-owned baseline using its production components and local demo backend. Host account/session storage is isolated in memory; reload resets edits. External accounts and services are unavailable."
     },
     "Fable · Page component": {
       "question": "How can the page become more distinctive and enjoyable to read without losing Fable’s document identity?",

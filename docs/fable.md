@@ -1,5 +1,11 @@
 # Fable reference
 
+## Actual sidebar and board study
+
+Use **Fable · Actual sidebar and board** in the study library for the current application baseline. Its source lives in Fable, and it renders the actual sidebar, animated icons, virtualized board, cards and calendar using the existing local demo backend. Primer links to the Fable-hosted study and its source. See the [prototype guide](prototypes.md#fable-owned-application-studies) for the deployment dependency.
+
+The older standalone references below describe their own dated sources and are not the current Fable component baseline.
+
 Fable is a reference for labeled navigation, generous library/document spacing, restrained purple selection, and contextual reading tools. It keeps its own React components, themes, editor behavior, and object model. This work does **not** install Primer in Fable or change its appearance.
 
 The local `../fable` checkout was read on November 1, 2026 at revision `71e9850b658be4def495d0a7d261b7ced052fd4c`, package version `0.1.0`, with a clean working tree. See the [desktop reference audit](desktop-reference-audit.md) for exact source lines, existing-image evidence, and limits. The rules generalized from both apps live in [desktop patterns](desktop-patterns.md).

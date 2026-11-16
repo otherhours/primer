@@ -13,7 +13,7 @@ export function catalogSource() {
 }
 
 export function inventorySource() {
-  const relative = source => path.posix.relative('prototypes', source);
+  const relative = source => /^https?:\/\//.test(source) ? source : path.posix.relative('prototypes', source);
   const safe = text => text.replace(/\|/g, '\\|').replace(/\n/g, ' ');
   const lines = [
     '# Prototypes and mockups',
