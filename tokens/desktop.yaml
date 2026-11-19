@@ -45,8 +45,7 @@ desktop:
     use: "Paper-like grouped content above the desktop canvas."
   inset:
     type: color
-    dark: palette.sand.950
-    light: palette.sand.100
+    value: color.background.subdued
     use: "Recessed wells, segmented-control tracks, and supporting content."
   text:
     type: color
@@ -86,8 +85,7 @@ desktop:
     use: "Text on the desktop accent fill."
   selection:
     type: color
-    dark: palette.sand.850
-    light: palette.sand.200
+    value: color.background.strong
     use: "Quiet selected-row fill. Pair with desktop.selection-text and a non-color state cue."
   selection-text:
     type: color
@@ -200,7 +198,7 @@ desktop:
         type: color
         dark: palette.neutral.900
         light: palette.white
-        use: "Unboxed workspace canvas. Open-canvas is opt-in; the sand default remains unchanged."
+        use: "Unboxed workspace canvas. Open-canvas is opt-in; the default remains unchanged."
       toolbar:
         type: color
         dark: palette.neutral.800

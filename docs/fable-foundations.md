@@ -28,7 +28,7 @@ Dovli's optional Frost and Mica themes are not the default. Its violet/lime acce
 
 ## Intentional adjustments
 
-Fable's vivid orange is #f97015 in light and #fa8638 in dark. White text on those fills measures about 2.85:1 and 2.47:1. Primer preserves them as ingredients while using darker orange action fills and theme-appropriate accent text to retain its existing contrast guarantees. Supporting text and necessary boundaries are also adjusted where the source pairing misses a guarantee.
+Fable's vivid orange is #f97015 in light and #fa8638 in dark. White text on those fills measures about 2.85:1 and 2.47:1. Primer exposes them as color.accent.vivid for decoration while using darker orange action fills and theme-appropriate accent text to retain its existing contrast guarantees. Supporting text and necessary boundaries are also adjusted where the source pairing misses a guarantee.
 
 Source font, geometry, and authored icon timing are retained. Compact control visuals do not reduce the 44px touch target. Existing public token names and aliases remain available, but values intentionally change with this 0.4 development baseline. Brown is now an explicit alternate accent.
 

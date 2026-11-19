@@ -229,6 +229,7 @@
   --primer-color-text-subtle: var(--primer-palette-neutral-subtle-dark);
   --primer-color-border-base: var(--primer-palette-neutral-boundary);
   --primer-color-border-subdued: var(--primer-palette-neutral-line-dark);
+  --primer-color-accent-vivid: var(--primer-palette-orange-vivid-dark);
   --primer-color-accent-base: var(--primer-palette-orange-300);
   --primer-color-accent-strong: var(--primer-palette-orange-400);
   --primer-color-accent-fill: var(--primer-palette-orange-600);
@@ -242,15 +243,15 @@
   --primer-color-critical-on-fill: var(--primer-palette-white);
   --primer-color-info-base: var(--primer-palette-blue-300);
   --primer-color-chart-series-1: var(--primer-color-accent-base);
-  --primer-color-chart-series-2: var(--primer-palette-sand-300);
-  --primer-color-chart-series-3: var(--primer-palette-sand-500);
+  --primer-color-chart-series-2: var(--primer-color-text-subdued);
+  --primer-color-chart-series-3: var(--primer-palette-neutral-600);
   --primer-shell-radius-panel: 10px;
   --primer-opacity-overlay: 0.6;
   --primer-workspace-shell-gap: 6px;
   --primer-desktop-canvas: var(--primer-color-background-subdued);
   --primer-desktop-sidebar: var(--primer-color-shell-panel);
   --primer-desktop-surface: var(--primer-color-shell-raised);
-  --primer-desktop-inset: var(--primer-palette-sand-950);
+  --primer-desktop-inset: var(--primer-color-background-subdued);
   --primer-desktop-text: var(--primer-color-text-base);
   --primer-desktop-muted: var(--primer-color-text-subdued);
   --primer-desktop-subtle: var(--primer-color-text-subtle);
@@ -260,7 +261,7 @@
   --primer-desktop-accent-fill: var(--primer-color-accent-fill);
   --primer-desktop-accent-fill-hover: var(--primer-color-accent-fill-hover);
   --primer-desktop-on-accent: var(--primer-color-accent-on-fill);
-  --primer-desktop-selection: var(--primer-palette-sand-850);
+  --primer-desktop-selection: var(--primer-color-background-strong);
   --primer-desktop-selection-text: var(--primer-color-text-base);
   --primer-desktop-focus: var(--primer-color-focus);
   --primer-desktop-shadow-control: 0px 1px 2px 0px #00000026;
@@ -308,6 +309,7 @@
   --primer-color-text-subtle: var(--primer-palette-neutral-subtle-light);
   --primer-color-border-base: var(--primer-palette-neutral-boundary);
   --primer-color-border-subdued: var(--primer-palette-neutral-line-light);
+  --primer-color-accent-vivid: var(--primer-palette-orange-vivid-light);
   --primer-color-accent-base: var(--primer-palette-orange-800);
   --primer-color-accent-strong: var(--primer-palette-orange-900);
   --primer-color-accent-fill: var(--primer-palette-orange-600);
@@ -321,15 +323,15 @@
   --primer-color-critical-on-fill: var(--primer-palette-white);
   --primer-color-info-base: var(--primer-palette-blue-700);
   --primer-color-chart-series-1: var(--primer-color-accent-base);
-  --primer-color-chart-series-2: var(--primer-palette-sand-500);
-  --primer-color-chart-series-3: var(--primer-palette-sand-800);
+  --primer-color-chart-series-2: var(--primer-color-text-subdued);
+  --primer-color-chart-series-3: var(--primer-palette-neutral-800);
   --primer-shell-radius-panel: 20px;
   --primer-opacity-overlay: 0.32;
   --primer-workspace-shell-gap: 12px;
   --primer-desktop-canvas: var(--primer-color-background-subdued);
   --primer-desktop-sidebar: var(--primer-color-shell-panel);
   --primer-desktop-surface: var(--primer-color-shell-raised);
-  --primer-desktop-inset: var(--primer-palette-sand-100);
+  --primer-desktop-inset: var(--primer-color-background-subdued);
   --primer-desktop-text: var(--primer-color-text-base);
   --primer-desktop-muted: var(--primer-color-text-subdued);
   --primer-desktop-subtle: var(--primer-color-text-subtle);
@@ -339,7 +341,7 @@
   --primer-desktop-accent-fill: var(--primer-color-accent-fill);
   --primer-desktop-accent-fill-hover: var(--primer-color-accent-fill-hover);
   --primer-desktop-on-accent: var(--primer-color-accent-on-fill);
-  --primer-desktop-selection: var(--primer-palette-sand-200);
+  --primer-desktop-selection: var(--primer-color-background-strong);
   --primer-desktop-selection-text: var(--primer-color-text-base);
   --primer-desktop-focus: var(--primer-color-focus);
   --primer-desktop-shadow-control: 0px 1px 2px 0px #1c1b190a;
@@ -388,6 +390,7 @@
   --primer-color-text-subtle: var(--primer-palette-neutral-subtle-light);
   --primer-color-border-base: var(--primer-palette-neutral-boundary);
   --primer-color-border-subdued: var(--primer-palette-neutral-line-light);
+  --primer-color-accent-vivid: var(--primer-palette-orange-vivid-light);
   --primer-color-accent-base: var(--primer-palette-orange-800);
   --primer-color-accent-strong: var(--primer-palette-orange-900);
   --primer-color-accent-fill: var(--primer-palette-orange-600);
@@ -401,15 +404,15 @@
   --primer-color-critical-on-fill: var(--primer-palette-white);
   --primer-color-info-base: var(--primer-palette-blue-700);
   --primer-color-chart-series-1: var(--primer-color-accent-base);
-  --primer-color-chart-series-2: var(--primer-palette-sand-500);
-  --primer-color-chart-series-3: var(--primer-palette-sand-800);
+  --primer-color-chart-series-2: var(--primer-color-text-subdued);
+  --primer-color-chart-series-3: var(--primer-palette-neutral-800);
   --primer-shell-radius-panel: 20px;
   --primer-opacity-overlay: 0.32;
   --primer-workspace-shell-gap: 12px;
   --primer-desktop-canvas: var(--primer-color-background-subdued);
   --primer-desktop-sidebar: var(--primer-color-shell-panel);
   --primer-desktop-surface: var(--primer-color-shell-raised);
-  --primer-desktop-inset: var(--primer-palette-sand-100);
+  --primer-desktop-inset: var(--primer-color-background-subdued);
   --primer-desktop-text: var(--primer-color-text-base);
   --primer-desktop-muted: var(--primer-color-text-subdued);
   --primer-desktop-subtle: var(--primer-color-text-subtle);
@@ -419,7 +422,7 @@
   --primer-desktop-accent-fill: var(--primer-color-accent-fill);
   --primer-desktop-accent-fill-hover: var(--primer-color-accent-fill-hover);
   --primer-desktop-on-accent: var(--primer-color-accent-on-fill);
-  --primer-desktop-selection: var(--primer-palette-sand-200);
+  --primer-desktop-selection: var(--primer-color-background-strong);
   --primer-desktop-selection-text: var(--primer-color-text-base);
   --primer-desktop-focus: var(--primer-color-focus);
   --primer-desktop-shadow-control: 0px 1px 2px 0px #1c1b190a;
@@ -455,6 +458,7 @@
 }
 }
 :root[data-primer-accent="violet"], [data-primer-theme="dark"][data-primer-accent="violet"] {
+  --primer-color-accent-vivid: #c5b3ff;
   --primer-color-accent-base: #c5b3ff;
   --primer-color-accent-strong: #dacfff;
   --primer-color-accent-fill: #7658f5;
@@ -464,6 +468,7 @@
   --primer-color-chart-series-1: #c5b3ff;
 }
 [data-primer-theme="light"][data-primer-accent="violet"] {
+  --primer-color-accent-vivid: #c5b3ff;
   --primer-color-accent-base: #5c38db;
   --primer-color-accent-strong: #5c38db;
   --primer-color-accent-fill: #7658f5;
@@ -473,6 +478,7 @@
   --primer-color-chart-series-1: #5c38db;
 }
 [data-primer-theme="system"][data-primer-accent="violet"] {
+  --primer-color-accent-vivid: #c5b3ff;
   --primer-color-accent-base: #c5b3ff;
   --primer-color-accent-strong: #dacfff;
   --primer-color-accent-fill: #7658f5;
@@ -483,6 +489,7 @@
 }
 @media (prefers-color-scheme: light) {
 [data-primer-theme="system"][data-primer-accent="violet"] {
+  --primer-color-accent-vivid: #c5b3ff;
   --primer-color-accent-base: #5c38db;
   --primer-color-accent-strong: #5c38db;
   --primer-color-accent-fill: #7658f5;
@@ -493,6 +500,7 @@
 }
 }
 :root[data-primer-accent="green"], [data-primer-theme="dark"][data-primer-accent="green"] {
+  --primer-color-accent-vivid: #6a9f75;
   --primer-color-accent-base: #6a9f75;
   --primer-color-accent-strong: #6a9f75;
   --primer-color-accent-fill: #1b5e3a;
@@ -502,6 +510,7 @@
   --primer-color-chart-series-1: #6a9f75;
 }
 [data-primer-theme="light"][data-primer-accent="green"] {
+  --primer-color-accent-vivid: #6a9f75;
   --primer-color-accent-base: #1b5e3a;
   --primer-color-accent-strong: #1b5e3a;
   --primer-color-accent-fill: #1b5e3a;
@@ -511,6 +520,7 @@
   --primer-color-chart-series-1: #1b5e3a;
 }
 [data-primer-theme="system"][data-primer-accent="green"] {
+  --primer-color-accent-vivid: #6a9f75;
   --primer-color-accent-base: #6a9f75;
   --primer-color-accent-strong: #6a9f75;
   --primer-color-accent-fill: #1b5e3a;
@@ -521,6 +531,7 @@
 }
 @media (prefers-color-scheme: light) {
 [data-primer-theme="system"][data-primer-accent="green"] {
+  --primer-color-accent-vivid: #6a9f75;
   --primer-color-accent-base: #1b5e3a;
   --primer-color-accent-strong: #1b5e3a;
   --primer-color-accent-fill: #1b5e3a;
@@ -531,6 +542,7 @@
 }
 }
 :root[data-primer-accent="amber"], [data-primer-theme="dark"][data-primer-accent="amber"] {
+  --primer-color-accent-vivid: #b8933c;
   --primer-color-accent-base: #b8933c;
   --primer-color-accent-strong: #b8933c;
   --primer-color-accent-fill: #7a5610;
@@ -540,6 +552,7 @@
   --primer-color-chart-series-1: #b8933c;
 }
 [data-primer-theme="light"][data-primer-accent="amber"] {
+  --primer-color-accent-vivid: #b8933c;
   --primer-color-accent-base: #7a5610;
   --primer-color-accent-strong: #7a5610;
   --primer-color-accent-fill: #7a5610;
@@ -549,6 +562,7 @@
   --primer-color-chart-series-1: #7a5610;
 }
 [data-primer-theme="system"][data-primer-accent="amber"] {
+  --primer-color-accent-vivid: #b8933c;
   --primer-color-accent-base: #b8933c;
   --primer-color-accent-strong: #b8933c;
   --primer-color-accent-fill: #7a5610;
@@ -559,6 +573,7 @@
 }
 @media (prefers-color-scheme: light) {
 [data-primer-theme="system"][data-primer-accent="amber"] {
+  --primer-color-accent-vivid: #b8933c;
   --primer-color-accent-base: #7a5610;
   --primer-color-accent-strong: #7a5610;
   --primer-color-accent-fill: #7a5610;
@@ -569,6 +584,7 @@
 }
 }
 :root[data-primer-accent="blue"], [data-primer-theme="dark"][data-primer-accent="blue"] {
+  --primer-color-accent-vivid: #5e9ea3;
   --primer-color-accent-base: #5e9ea3;
   --primer-color-accent-strong: #5e9ea3;
   --primer-color-accent-fill: #1a5960;
@@ -578,6 +594,7 @@
   --primer-color-chart-series-1: #5e9ea3;
 }
 [data-primer-theme="light"][data-primer-accent="blue"] {
+  --primer-color-accent-vivid: #5e9ea3;
   --primer-color-accent-base: #1a5960;
   --primer-color-accent-strong: #1a5960;
   --primer-color-accent-fill: #1a5960;
@@ -587,6 +604,7 @@
   --primer-color-chart-series-1: #1a5960;
 }
 [data-primer-theme="system"][data-primer-accent="blue"] {
+  --primer-color-accent-vivid: #5e9ea3;
   --primer-color-accent-base: #5e9ea3;
   --primer-color-accent-strong: #5e9ea3;
   --primer-color-accent-fill: #1a5960;
@@ -597,6 +615,7 @@
 }
 @media (prefers-color-scheme: light) {
 [data-primer-theme="system"][data-primer-accent="blue"] {
+  --primer-color-accent-vivid: #5e9ea3;
   --primer-color-accent-base: #1a5960;
   --primer-color-accent-strong: #1a5960;
   --primer-color-accent-fill: #1a5960;
@@ -607,6 +626,7 @@
 }
 }
 :root[data-primer-accent="brown"], [data-primer-theme="dark"][data-primer-accent="brown"] {
+  --primer-color-accent-vivid: #dbb594;
   --primer-color-accent-base: #dbb594;
   --primer-color-accent-strong: #e7cdb6;
   --primer-color-accent-fill: #976e4d;
@@ -616,6 +636,7 @@
   --primer-color-chart-series-1: #dbb594;
 }
 [data-primer-theme="light"][data-primer-accent="brown"] {
+  --primer-color-accent-vivid: #dbb594;
   --primer-color-accent-base: #6b4a32;
   --primer-color-accent-strong: #543a27;
   --primer-color-accent-fill: #976e4d;
@@ -625,6 +646,7 @@
   --primer-color-chart-series-1: #6b4a32;
 }
 [data-primer-theme="system"][data-primer-accent="brown"] {
+  --primer-color-accent-vivid: #dbb594;
   --primer-color-accent-base: #dbb594;
   --primer-color-accent-strong: #e7cdb6;
   --primer-color-accent-fill: #976e4d;
@@ -635,6 +657,7 @@
 }
 @media (prefers-color-scheme: light) {
 [data-primer-theme="system"][data-primer-accent="brown"] {
+  --primer-color-accent-vivid: #dbb594;
   --primer-color-accent-base: #6b4a32;
   --primer-color-accent-strong: #543a27;
   --primer-color-accent-fill: #976e4d;

@@ -129,18 +129,30 @@ test('existing public contracts and legacy aliases survive intentional value cha
 
 test('each accent overrides only the accent roles and keeps the default theme values', () => {
   const css = built.files['dist/tokens.css'];
-  const accentRoles = ['color.accent.base', 'color.accent.strong', 'color.accent.fill', 'color.accent.fill-hover', 'color.accent.on-fill', 'color.focus', 'color.chart.series-1'];
+  const accentRoles = ['color.accent.vivid', 'color.accent.base', 'color.accent.strong', 'color.accent.fill', 'color.accent.fill-hover', 'color.accent.on-fill', 'color.focus', 'color.chart.series-1'];
   assert.deepEqual(built.model.accents.map(accent => accent.name), ['violet', 'green', 'amber', 'blue', 'brown']);
   for (const accent of built.model.accents) {
     for (const theme of ['dark', 'light']) assert.deepEqual(Object.keys(accent.hex[theme]).sort(), [...accentRoles].sort());
     assert.match(css, new RegExp(`\\[data-primer-theme="light"\\]\\[data-primer-accent="${accent.name}"\\] \\{`));
   }
   assert.equal(themes.dark['color.accent.base'], themes.dark['palette.orange.300']);
+  assert.equal(themes.dark['color.accent.vivid'], '#fa8638');
+  assert.equal(themes.light['color.accent.vivid'], '#f97015');
+  for (const accent of built.model.accents) {
+    for (const theme of ['dark', 'light']) assert.equal(accent.hex[theme]['color.accent.vivid'], themes[theme][`palette.${accent.name}.300`]);
+  }
+  const dtcg = JSON.parse(built.files['dist/tokens.dtcg.json']);
+  for (const theme of ['dark', 'light']) {
+    for (const name of ['desktop.inset', 'desktop.selection', 'color.chart.series-2', 'color.chart.series-3']) {
+      const node = name.split('.').reduce((current, part) => current[part], dtcg[theme]);
+      assert.doesNotMatch(node.$value, /palette\.sand\./, `${theme}: ${name}`);
+    }
+  }
   assert.throws(() => withTokens(dir => writeFileSync(path.join(dir, 'accents.yaml'), readFileSync(path.join(dir, 'accents.yaml'), 'utf8').replaceAll('palette.blue.700', 'palette.red.800'))), /matches color.critical.fill/);
 });
 
 test('desktop foreground guarantees reject unreadable selection and surface edits', () => {
-  assert.throws(() => withTokens(dir => replace(dir, 'desktop.yaml', '    value: color.text.base\n    use: "Readable text on the desktop selection fill."', '    value: color.text.subtle\n    use: "Readable text on the desktop selection fill."')), /desktop.selection-text on desktop.selection.*below 4.5/);
+  assert.throws(() => withTokens(dir => replace(dir, 'desktop.yaml', '    value: color.text.base\n    use: "Readable text on the desktop selection fill."', '    value: palette.neutral.500\n    use: "Readable text on the desktop selection fill."')), /desktop.selection-text on desktop.selection.*below 4.5/);
   assert.throws(() => withTokens(dir => replace(dir, 'desktop.yaml', '    value: color.shell.raised\n    use: "Paper-like', '    value: palette.sand.400\n    use: "Paper-like')), /on desktop.surface.*below 4.5/);
   const contract = JSON.parse(built.files['dist/contract.json']);
   assert.ok(contract.classes.some(entry => entry.name === 'primer-desktop'));
@@ -179,7 +191,7 @@ test('comfortable desktop density stays opt-in and generates validated semantic 
 test('open-canvas foundations are opt-in, compose with density and reject invalid pairs', () => {
   const css = built.files['dist/tokens.css'];
   const selector = '.primer-desktop[data-primer-layout="open-canvas"]';
-  assert.equal(themes.dark['desktop.canvas'], '#0c0c0d', 'the sand desktop default stays stable');
+  assert.equal(themes.dark['desktop.canvas'], '#0c0c0d', 'the neutral desktop default stays stable');
   assert.equal(themes.light['desktop.content-width'], '1120px');
   assert.equal(themes.dark['desktop.layout.open-canvas.canvas'], '#202124');
   assert.equal(themes.light['desktop.layout.open-canvas.canvas'], '#ffffff');
@@ -188,7 +200,7 @@ test('open-canvas foundations are opt-in, compose with density and reject invali
   assert.equal(themes.light['desktop.layout.open-canvas.content-width'], '1040px');
   const profile = css.slice(css.indexOf(`${selector} {`));
   assert.ok(profile.includes('--primer-desktop-canvas: var(--primer-desktop-layout-open-canvas-canvas);'));
-  assert.ok(profile.includes('--primer-desktop-sidebar: var(--primer-desktop-layout-open-canvas-sidebar);'), 'left navigation cannot retain the original sand surface in open-canvas');
+  assert.ok(profile.includes('--primer-desktop-sidebar: var(--primer-desktop-layout-open-canvas-sidebar);'), 'left navigation cannot retain the default surface in open-canvas');
   assert.ok(profile.includes('--primer-desktop-detail-width: var(--primer-desktop-layout-open-canvas-detail-width-narrow);'));
   assert.ok(css.indexOf(selector) > css.indexOf('.primer-desktop[data-primer-density="comfortable"]'), 'layout measure composes after density');
   assert.ok(!profile.includes('--primer-desktop-control-height:'), 'layout does not override density targets');

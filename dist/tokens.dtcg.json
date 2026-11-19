@@ -2382,6 +2382,11 @@
         }
       },
       "accent": {
+        "vivid": {
+          "$type": "color",
+          "$value": "{global.palette.orange.vivid-dark}",
+          "$description": "Decorative accent; not for text, controls, focus, or contrast-dependent charts."
+        },
         "base": {
           "$type": "color",
           "$value": "{global.palette.orange.300}",
@@ -2491,12 +2496,12 @@
         },
         "series-2": {
           "$type": "color",
-          "$value": "{global.palette.sand.300}",
+          "$value": "{dark.color.text.subdued}",
           "$description": "Second chart series."
         },
         "series-3": {
           "$type": "color",
-          "$value": "{global.palette.sand.500}",
+          "$value": "{global.palette.neutral.600}",
           "$description": "Third chart series."
         }
       },
@@ -2663,7 +2668,7 @@
       },
       "inset": {
         "$type": "color",
-        "$value": "{global.palette.sand.950}",
+        "$value": "{dark.color.background.subdued}",
         "$description": "Recessed wells, segmented-control tracks, and supporting content."
       },
       "text": {
@@ -2713,7 +2718,7 @@
       },
       "selection": {
         "$type": "color",
-        "$value": "{global.palette.sand.850}",
+        "$value": "{dark.color.background.strong}",
         "$description": "Quiet selected-row fill. Pair with desktop.selection-text and a non-color state cue."
       },
       "selection-text": {
@@ -2798,7 +2803,7 @@
           "canvas": {
             "$type": "color",
             "$value": "{global.palette.neutral.900}",
-            "$description": "Unboxed workspace canvas. Open-canvas is opt-in; the sand default remains unchanged."
+            "$description": "Unboxed workspace canvas. Open-canvas is opt-in; the default remains unchanged."
           },
           "toolbar": {
             "$type": "color",
@@ -2946,6 +2951,11 @@
         }
       },
       "accent": {
+        "vivid": {
+          "$type": "color",
+          "$value": "{global.palette.orange.vivid-light}",
+          "$description": "Decorative accent; not for text, controls, focus, or contrast-dependent charts."
+        },
         "base": {
           "$type": "color",
           "$value": "{global.palette.orange.800}",
@@ -3055,12 +3065,12 @@
         },
         "series-2": {
           "$type": "color",
-          "$value": "{global.palette.sand.500}",
+          "$value": "{light.color.text.subdued}",
           "$description": "Second chart series."
         },
         "series-3": {
           "$type": "color",
-          "$value": "{global.palette.sand.800}",
+          "$value": "{global.palette.neutral.800}",
           "$description": "Third chart series."
         }
       },
@@ -3227,7 +3237,7 @@
       },
       "inset": {
         "$type": "color",
-        "$value": "{global.palette.sand.100}",
+        "$value": "{light.color.background.subdued}",
         "$description": "Recessed wells, segmented-control tracks, and supporting content."
       },
       "text": {
@@ -3277,7 +3287,7 @@
       },
       "selection": {
         "$type": "color",
-        "$value": "{global.palette.sand.200}",
+        "$value": "{light.color.background.strong}",
         "$description": "Quiet selected-row fill. Pair with desktop.selection-text and a non-color state cue."
       },
       "selection-text": {
@@ -3362,7 +3372,7 @@
           "canvas": {
             "$type": "color",
             "$value": "{global.palette.white}",
-            "$description": "Unboxed workspace canvas. Open-canvas is opt-in; the sand default remains unchanged."
+            "$description": "Unboxed workspace canvas. Open-canvas is opt-in; the default remains unchanged."
           },
           "toolbar": {
             "$type": "color",

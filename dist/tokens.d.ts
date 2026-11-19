@@ -153,6 +153,7 @@ export interface PrimerTokens {
   readonly "color.text.subtle": string;
   readonly "color.border.base": string;
   readonly "color.border.subdued": string;
+  readonly "color.accent.vivid": string;
   readonly "color.accent.base": string;
   readonly "color.accent.strong": string;
   readonly "color.accent.fill": string;

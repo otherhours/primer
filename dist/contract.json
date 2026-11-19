@@ -87,6 +87,7 @@
     {"name":"color.text.subtle","css":"--primer-color-text-subtle","json":"color.text.subtle","type":"color","themed":true},
     {"name":"color.border.base","css":"--primer-color-border-base","json":"color.border.base","type":"color","themed":true},
     {"name":"color.border.subdued","css":"--primer-color-border-subdued","json":"color.border.subdued","type":"color","themed":true},
+    {"name":"color.accent.vivid","css":"--primer-color-accent-vivid","json":"color.accent.vivid","type":"color","themed":true},
     {"name":"color.accent.base","css":"--primer-color-accent-base","json":"color.accent.base","type":"color","themed":true},
     {"name":"color.accent.strong","css":"--primer-color-accent-strong","json":"color.accent.strong","type":"color","themed":true},
     {"name":"color.accent.fill","css":"--primer-color-accent-fill","json":"color.accent.fill","type":"color","themed":true},

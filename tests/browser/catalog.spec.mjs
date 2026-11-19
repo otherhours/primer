@@ -199,3 +199,19 @@ test('menus, popovers and dialogs preserve dismissal and modal focus', async ({p
   for (let index = 0; index < 6; index++) { await page.keyboard.press('Tab'); expect(await dialog.evaluate(el => el.contains(document.activeElement))).toBe(true); }
   await page.getByRole('button', {name: 'Cancel', exact: true}).click(); await expect(opener).toBeFocused();
 });
+
+
+test('vivid decorative specimens follow the theme and legacy sand stays disclosed', async ({page}) => {
+  await page.goto('/foundations/space/');
+  for (const [theme, color] of [['light', 'rgb(249, 112, 21)'], ['dark', 'rgb(250, 134, 56)']]) {
+    await page.evaluate(value => { document.documentElement.dataset.theme = value; document.documentElement.dataset.primerTheme = value; }, theme);
+    await expect(page.locator('.space-specimens span').first()).toHaveCSS('background-color', color);
+  }
+  await page.goto('/foundations/color/');
+  const sand = page.locator('tr[data-key="palette.sand.25"]');
+  await expect(sand).toBeHidden();
+  const disclosure = page.getByText('Legacy sand compatibility', {exact: true});
+  await disclosure.focus();
+  await page.keyboard.press('Enter');
+  await expect(sand).toBeVisible();
+});

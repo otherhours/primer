@@ -136,6 +136,10 @@ color:
       light: palette.neutral.line-light
       use: "Hairline separators. Not a control boundary."
   accent:
+    vivid:
+      dark: palette.orange.vivid-dark
+      light: palette.orange.vivid-light
+      use: "Decorative accent; not for text, controls, focus, or contrast-dependent charts."
     base:
       dark: palette.orange.300
       light: palette.orange.800
@@ -198,10 +202,10 @@ color:
       light: color.accent.base
       use: "First chart series. Follows the accent."
     series-2:
-      dark: palette.sand.300
-      light: palette.sand.500
+      dark: color.text.subdued
+      light: color.text.subdued
       use: "Second chart series."
     series-3:
-      dark: palette.sand.500
-      light: palette.sand.800
+      dark: palette.neutral.600
+      light: palette.neutral.800
       use: "Third chart series."

@@ -6,7 +6,7 @@ import {parseLiteral, looksLikeReference} from './types.mjs';
 
 const META = new Set(['type', 'use', 'value', 'dark', 'light', 'deprecated', 'replacedBy', 'visibility', 'tracks']);
 const PRIMER_KEYS = new Set(['prefix', 'specVersion', 'themes', 'defaultTheme', 'defaultAccent', 'files', 'symbols', 'symbolAliases', 'pipelines', 'guarantees', 'accents', 'deprecated']);
-const ACCENT_ROLES = ['color.accent.base', 'color.accent.strong', 'color.accent.fill', 'color.accent.fill-hover', 'color.accent.on-fill', 'color.focus', 'color.chart.series-1'];
+const ACCENT_ROLES = ['color.accent.vivid', 'color.accent.base', 'color.accent.strong', 'color.accent.fill', 'color.accent.fill-hover', 'color.accent.on-fill', 'color.focus', 'color.chart.series-1'];
 const SYMBOLS = ['success', 'warning', 'critical', 'info', 'progress', 'empty'];
 
 function parseYaml(text, filename) {

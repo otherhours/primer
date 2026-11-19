@@ -15,7 +15,7 @@ The default follows the chosen Fable direction: Geist, neutral paper surfaces, o
 
 Primitives describe ingredients: colors, spacing, font sizes and weights, radii, durations, easing, opacity, and elevation. Semantic roles describe their jobs. Component guidance maps an anatomy and its states onto those roles.
 
-Use color.text.base for primary reading, color.text.subdued for supporting copy, and color.text.subtle for quieter readable text. Use color.accent.base for text and icons, and pair color.accent.fill with color.accent.on-fill for actions. Vivid orange primitives are not interchangeable with contrast-safe text or action fills.
+Use color.text.base for primary reading, color.text.subdued for supporting copy, and color.text.subtle for quieter readable text. Use color.accent.base for text and icons, and pair color.accent.fill with color.accent.on-fill for actions. Use color.accent.vivid for decoration; it is not a contrast-safe text, action, focus, control boundary, or chart color.
 
 Decorative separators and necessary control boundaries have separate roles. A hairline does not satisfy a focus or control-boundary requirement. Foreground/fill pair guarantees are checked in both themes and across supported accents.
 
