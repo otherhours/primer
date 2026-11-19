@@ -1,0 +1,27 @@
+name: list-row
+summary: A compact item with independently reachable actions.
+element: li
+keyboard: Tab reaches each link and action in visual order. Do not nest controls.
+sizes:
+  - base
+states:
+  - rest
+  - hover
+  - focus
+  - selected
+variants:
+  default:
+    parts:
+      root:
+        background: color.background.base
+        color: color.text.base
+        border: color.border.subdued
+      action:
+        color: color.text.subdued
+        focus: color.focus
+composition:
+  anatomy: A row contains a primary label, optional supporting content, and separate secondary actions.
+  behavior: Keep secondary actions available by keyboard, pointer, and touch without relying on hover. Give icon actions
+    accessible names and 44px targets.
+  responsive: Wrap or truncate supporting content before removing actions. Keep focus visible and the reading order stable.
+status: guidance

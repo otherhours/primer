@@ -15,3 +15,4 @@ variants:
         background: color.background.strong
         color: color.text.base
         radius: radius.full
+status: outline

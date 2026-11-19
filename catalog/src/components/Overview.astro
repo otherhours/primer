@@ -1,11 +1,10 @@
 ---
-import themes from '../../../dist/themes.json';
 const base = import.meta.env.BASE_URL;
 ---
 <div class="overview">
   <div class="identity"><span class="eyebrow">WEB / TERMINAL / SCRIPTS</span><svg viewBox="0 0 128 128" aria-label="printing plate" role="img"><use href={`${base}assets/brand/primer-mark.svg#mark`} /></svg></div>
   <p class="statement">A common language.<br /><span>Room for your own voice.</span></p>
-  <p class="intro">Sand neutrals. One brown accent. Outfit.<br />The same decisions, wherever your app runs.</p>
+  <p class="intro">Paper and neutral surfaces. Orange by default. Geist.<br />The same decisions, wherever your app runs.</p>
   <div class="sample-pair">
     <div class="web-sample"><span class="eyebrow">ON THE WEB</span><h3>Today, with intention.</h3><p>Three projects. One place to begin.</p><div class="sample-line"><span class="sample-dot"></span><span>Ready to get started</span><code>3 / 3</code></div></div>
     <div class="terminal-sample"><span class="eyebrow">IN THE TERMINAL</span><pre><span class="terminal-accent">❯</span> projects
@@ -14,10 +13,12 @@ const base = import.meta.env.BASE_URL;
 <span class="terminal-accent">✓</span> Wick      Ready
 <span class="terminal-accent">✓</span> Primer    Ready</pre></div>
   </div>
-  <div class="palette-strip" aria-label="Primer sand and brown palette">{['palette.sand.950','palette.sand.800','palette.sand.500','palette.sand.300','palette.sand.100','palette.brown.600','palette.brown.300'].map(key=><span style={`background:${themes.dark[key]}`} title={key}></span>)}</div>
+
   <div class="route-list">
     <a href="https://hyugin.com/manifestos/tasks/"><span>Read the Task Manifesto</span><span>Capture now. Plan calmly. ↗</span></a>
     <a href="https://hyugin.com/manifestos/notes/"><span>Read the Notes Manifesto</span><span>A place for thoughts, context & connections ↗</span></a>
+    <a href={`${base}patterns/interactions/`}><span>Explore interaction guidance</span><span>Working examples & review criteria ↗</span></a>
+    <a href={`${base}foundations/icon-motion/`}><span>Explore icon motion</span><span>Resting images & intentional action ↗</span></a>
     <a href={`${base}tokens/explorer/`}><span>01 / Explore the tokens</span><span>Names, aliases, values & CSS ↗</span></a>
     <a href={`${base}guides/web/`}><span>02 / Build for the web</span><span>Custom properties & type rules ↗</span></a>
     <a href={`${base}guides/terminal/`}><span>03 / Bring it to the terminal</span><span>Semantic roles & cell spacing ↗</span></a>

@@ -1,0 +1,25 @@
+---
+import artworkNotice from '../assets/icon-motion/LICENSE?raw';
+import playerNotice from '../assets/icon-motion/LOTTIE-LICENSE.txt?raw';
+import documentUrl from '../assets/icon-motion/document.json?url';
+import calendarUrl from '../assets/icon-motion/calendar.json?url';
+import settingsUrl from '../assets/icon-motion/settings.json?url';
+import userUrl from '../assets/icon-motion/user.json?url';
+import starUrl from '../assets/icon-motion/star.json?url';
+import noteUrl from '../assets/icon-motion/sticky-note.json?url';
+import documentSvg from '../assets/icon-motion/document.svg?url';
+import calendarSvg from '../assets/icon-motion/calendar.svg?url';
+import settingsSvg from '../assets/icon-motion/settings.svg?url';
+import userSvg from '../assets/icon-motion/user.svg?url';
+import starSvg from '../assets/icon-motion/star.svg?url';
+import noteSvg from '../assets/icon-motion/sticky-note.svg?url';
+const icons = [['document','Document',21,documentUrl,documentSvg],['calendar','Calendar',25,calendarUrl,calendarSvg],['settings','Settings',34,settingsUrl,settingsSvg],['user','User',40,userUrl,userSvg],['star','Star',37,starUrl,starSvg],['sticky-note','Sticky note',37,noteUrl,noteSvg]];
+---
+<div class="motion-grid">{icons.map(([name,label,rest,url,svg]) => <button type="button" class="motion-example" data-motion={name} data-rest={rest} data-url={url}><span class="motion-art" aria-hidden="true"><span class="motion-fallback" style={`mask-image:url(${svg});-webkit-mask-image:url(${svg})`}></span><span class="motion-player"></span></span><span>{label}</span><span class="motion-replay">Replay</span></button>)}</div>
+<p>Choose an icon to replay its short action. Each returns to its resting image. Reduced motion keeps the resting image still.</p>
+<script>
+import {mountMotion} from '../scripts/icon-motion.js';
+document.querySelectorAll('[data-motion]').forEach(button => mountMotion(button));
+</script>
+
+<details class="motion-notices"><summary>Artwork and player notices</summary><p>The six strong icon timelines come from LottieFiles Generative Icons. The catalog uses the lottie-web player. Their notices are retained below and in the source asset folder.</p><pre>{artworkNotice}</pre><pre>{playerNotice}</pre></details>

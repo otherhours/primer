@@ -1,43 +1,26 @@
 # Design review
 
-Review a named surface against its purpose and Primer's foundation and shipped component contracts. A prototype may explore a different layout; a shipped application has different behavior requirements. State which one you are evaluating before calling something a defect. Use [elements](elements.md) to distinguish implemented APIs from future plans.
+Review a named application surface against its purpose, Primer's semantic roles, and the relevant component guidance. Applications own their implementation; catalog specimens are evidence of a recipe, not imported controls. The existing badge has a separate compatibility contract in [elements](elements.md).
 
-These review conventions adapt the evidence-first approach in [Brad Frost's design skills](https://github.com/bradfrost/skills). See [design skills](design-skills.md) for the complete workflows and retained attribution.
+## Establish evidence
 
-## Establish the evidence
+Record the surface, user job, source revision, appearance, viewport or terminal width, and actual running entry point. Use verified for directly inspected source or runtime evidence, reported for unconfirmed information, and not inspected when evidence is missing. Source handlers alone do not prove a usable rendered interaction.
 
-Record the surface, theme, viewport or terminal width, core user job, and source files inspected. Name the running URL or local entrypoint when available. Read authored source rather than generated site files or bundled CSS when measuring drift.
+## Inspect
 
-Use `[verified]` for directly inspected evidence and `[reported]` for information supplied without confirmation. Specify whether verification came from source or the running interface: an event handler in source does not prove that a person can complete the flow. Use **not inspected** when evidence is missing. Record deliberate exceptions with their rationale.
-
-Do not infer a Figma library, component API, production backend, or usage analytics from the presence of a prototype. Ask for additional evidence only when it matters to the requested review, and state any limits on the conclusion.
-
-## Inspect the surface
-
-| Area | What to inspect |
+| Area | Evidence to collect |
 | --- | --- |
-| Foundations | Existing semantic roles, foreground/fill pairs, type hierarchy, spacing, both themes |
-| Ownership | Verified Primer and app components; separate app layout CSS from duplicated foundation values |
-| Content and hierarchy | Clear primary job, useful headings and labels, restrained accent, readable density |
-| Interaction | Keyboard flow, visible focus, active/disabled states, loading/empty/error/success behavior where relevant |
-| Layout | Wrapping, overflow, long labels, dense data, narrow views and zoom |
-| Accessibility | Semantics, names, contrast in the actual context, status beyond color, reduced motion |
-| Consistency | Shared decisions across the sampled screens and accurate canonical documentation |
+| Foundations | Semantic layers, foreground/fill pairs, type hierarchy, spacing, active accent |
+| Anatomy and states | Native semantics, labels, rest/hover/focus/current/disabled/loading/invalid states where relevant |
+| Interaction | Pointer, native keyboard activation, touch routes, dismissal, focus order and restoration |
+| Responsive layout | Long content, wrapping, reading measure, narrow navigation, zoom and touch targets |
+| Motion | Deliberate activation, replay, resting pose, fallback and reduced motion |
+| Ownership | Portable token/guidance defect versus application workflow or composition issue |
 
-Measure contrast after resolving aliases in each theme. Token-pair checks cover the declared pairs; an app can still combine tokens incorrectly. Terminal verification uses real output with capability fallbacks and cell widths, rather than a browser terminal specimen.
+Use the [component guidance](component-guidance.md), [icon motion](icon-motion.md), and [source decisions](fable-foundations.md). Measure contrast in the actual combinations used. Token guarantees do not validate every possible application composition.
 
-## Turn findings into work
+## Report and verify
 
-Each finding should carry the observed behavior, evidence location, impact on the user, and the smallest useful next change. Separate foundation defects, product integration drift, and intentional app-owned decisions. A component absent from Primer is only a system gap if the agreed scope requires Primer to own it.
+For each finding provide the observable behavior, source or runtime evidence, user impact, smallest useful change, and priority. Separate confirmed defects from proposals and uninspected behavior. Do not infer a shared implementation or a production backend from a specimen.
 
-| Finding | Evidence | Impact | Next change | Priority |
-| --- | --- | --- | --- | --- |
-| Concrete symptom on a named surface | File/token or runtime steps, with evidence tag | Core job blocked, readability reduced, or maintenance cost | Specific source or behavior to change | Fix now / schedule / optional |
-
-Prioritize blockers and accessibility failures before decorative refinement. State the sample size; do not turn findings from one screen into claims about the whole product. Keep the findings and prioritized work order distinct when the selected skill requires separate artifacts.
-
-## Verify a change
-
-For token changes, run `npm run build` and `npm run verify`. Review the affected interface in dark and light, at wide and narrow sizes, with long content and keyboard navigation. For element or delivery changes, use the checks in [elements](elements.md), including hosted failures and offline use where affected. For terminal changes, inspect actual output and the relevant capability modes. For documentation changes, run `npm run docs:build` to check generated guide links. The full contributor checks are in [contributing](contributing.md).
-
-Report what passed, what was visually inspected, and what remains uninspected. Automated foundation checks do not substitute for checking the application that consumes them.
+Run the relevant contributor checks and inspect the changed behavior in light/dark, desktop/phone, keyboard, touch, long-content and reduced-motion scenarios. Existing badge delivery changes also require its browser compatibility checks. Report passes and concrete limits; tests do not substitute for rendered review.

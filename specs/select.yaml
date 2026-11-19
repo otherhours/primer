@@ -19,3 +19,4 @@ variants:
       item:
         background: color.background.base
         color: color.text.base
+status: outline

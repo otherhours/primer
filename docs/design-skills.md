@@ -9,14 +9,14 @@ Primer includes six design and development skills from [Brad Frost's skills repo
 | `primer-design` | Design decisions, reviews, and Primer adoption | Start here for local sources and ownership rules |
 | `primer-tally` | Mapping and reviewing Tally against Primer | Reference only; Tally keeps its theme until its owner asks |
 | `primer-notami` | Mapping and reviewing Notami against Primer | Reference only; Notami's design gate is open |
-| `ds-inspection` | Review the design system across ten stations | Inspect foundations, specs, and documented shipped elements |
+| `ds-inspection` | Review the design system across ten stations | Inspect foundations, behavior guidance, and application use |
 | `ds-token-architecture` | Review token tiers, aliases, themes, and consumption | Palette and scales → public roles → component specs |
 | `product-inspection` | Review a running product across ten stations | Name the app or prototype and its core user jobs |
-| `ds-adoption-plan` | Inventory drift and plan a phased migration | Distinguish shipped Primer elements, app components, and plans |
+| `ds-adoption-plan` | Inventory drift and plan a phased migration | Distinguish shared guidance and app-owned implementation |
 | `ds-ascii` | Draw a text wireframe with an anatomy legend | Mark app regions without a verified component as unmapped |
 | `vibe-killer` | Rebuild one page using the chosen system | Primer still requires app-owned layout and behavior CSS |
 
-Use [elements](elements.md) to establish the implemented component boundary before applying upstream component workflows. Primer's initial Web Component is a badge; other component specs, catalog specimens, prototypes, and the future select plan are not shipped APIs. Applications retain their frameworks, data, workflows, and composition. See [design principles](design-principles.md), [the token contract](tokens.md), and [design review](design-review.md).
+Use [component guidance](component-guidance.md) to establish the ownership boundary before applying upstream workflows. Catalog specimens are app-owned examples; the existing [badge](elements.md) remains a compatibility surface. Applications retain their frameworks, data, workflows, and composition. See [design principles](design-principles.md), [the token contract](tokens.md), and [design review](design-review.md).
 
 ## Use in this repository
 

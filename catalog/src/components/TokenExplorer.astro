@@ -4,11 +4,11 @@ import contract from '../../../dist/contract.json';
 import dtcg from '../../../dist/tokens.dtcg.json';
 import {cssName} from '../../../scripts/tokens/css-name.mjs';
 import ThemeSync from './ThemeSync.astro';
-const {category} = Astro.props;
+const {category, include, exclude} = Astro.props;
 const byName = new Map(contract.tokens.map(token => [token.name, token]));
 const nodeAt = (slot, key) => key.split('.').reduce((node, part) => node?.[part], dtcg[slot]);
 const refOf = node => typeof node?.$value === 'string' ? node.$value.match(/^\{(?:global|dark|light)\.(.+)\}$/)?.[1] : undefined;
-const entries = Object.keys(themes.dark).filter(key=>!category || key.startsWith(category)).map(key=>{
+const entries = Object.keys(themes.dark).filter(key=>(!category || key.startsWith(category)) && (!include || include.some(prefix => key.startsWith(prefix))) && (!exclude || !exclude.some(prefix => key.startsWith(prefix)))).map(key=>{
   const token = byName.get(key);
   const dark = nodeAt(token?.themed ? 'dark' : 'global', key);
   const light = nodeAt(token?.themed ? 'light' : 'global', key);
@@ -18,7 +18,7 @@ const entries = Object.keys(themes.dark).filter(key=>!category || key.startsWith
 ---
 <ThemeSync />
 <div class="token-explorer">
-  <div class="token-controls"><label>Find a token<input type="search" placeholder="Try accent, space, brown…" /></label>{!category && <label>Category<select><option value="">All tokens</option>{[...new Set(entries.map(e=>e.key.split('.')[0]))].map(c=><option value={c}>{c}</option>)}</select></label>}</div>
+  <div class="token-controls"><label>Find a token<input type="search" placeholder="Try accent, space, orange…" /></label>{!category && <label>Category<select><option value="">All tokens</option>{[...new Set(entries.map(e=>e.key.split('.')[0]))].map(c=><option value={c}>{c}</option>)}</select></label>}</div>
   <p class="token-count" aria-live="polite">{entries.length} tokens</p>
   <div class="token-table-wrap"><table class="token-table"><thead><tr><th>Token / source</th><th>Dark</th><th>Light</th><th>Use</th></tr></thead><tbody>{entries.map(e=><tr data-key={e.key} data-category={e.key.split('.')[0]} data-deprecated={e.deprecated || undefined}><th scope="row"><code>{e.key}</code><small>{e.note}</small>{e.darkRef && <small>Dark: {e.darkRef}</small>}{e.lightRef && e.lightRef !== e.darkRef && <small>Light: {e.lightRef}</small>}</th>{['dark','light'].map(mode=><td>{String(e[mode]).startsWith('#') && <span class="token-chip" style={`background:${e[mode]}`}></span>}<code>{Array.isArray(e[mode]) ? e[mode].join(', ') : String(e[mode])}</code></td>)}<td>{!e.key.startsWith('terminal.') ? <button type="button" data-copy={`var(${e.css})`} aria-label={`Copy CSS for ${e.key}`}>Copy CSS</button> : <code>JSON</code>}</td></tr>)}</tbody></table></div>
   <p class="empty-tokens" hidden>No tokens match. Try a different name or category.</p>

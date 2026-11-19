@@ -4,14 +4,39 @@ description: Explore Primer’s semantic color roles and palette.
 ---
 import TokenExplorer from '../../../components/TokenExplorer.astro';
 
-## Choose a role before a shade
+## Fable's neutral canvas and orange identity
 
-Use `color.text.base` for primary reading, `color.text.subdued` for supporting information, and `color.accent.base` for emphasis. Keep `color.accent.fill` and `color.accent.on-fill` together for filled controls. Status colors communicate state; brown carries the identity by default, and `data-primer-accent` swaps in violet, green, amber, or blue. Red stays reserved for critical actions.
+The default palette pairs cool neutral surfaces and readable ink with vivid orange decoration. The swatches follow the selected light or dark theme.
+
+<div className="color-summary" aria-label="Current palette specimens">
+  <div><span style="background:var(--primer-color-background-subdued)"></span><strong>Canvas</strong><code>color.background.subdued</code></div>
+  <div><span style="background:var(--primer-color-background-base)"></span><strong>Surface</strong><code>color.background.base</code></div>
+  <div><span style="background:var(--primer-color-text-base)"></span><strong>Ink</strong><code>color.text.base</code></div>
+  <div><span style="background:var(--primer-color-accent-vivid)"></span><strong>Vivid orange</strong><code>color.accent.vivid</code></div>
+</div>
+
+Use `color.accent.vivid` for decoration. For readable accent text and icons use `color.accent.base`; pair `color.accent.fill` and `color.accent.on-fill` for actions. Vivid is not guaranteed for text, controls, focus indicators, or charts. Status colors communicate state, and red stays reserved for critical actions.
+
+## Semantic roles
+
+Choose a role before a shade: use `color.text.base` for primary reading and `color.text.subdued` for supporting information. Semantic roles are the application contract.
 
 <TokenExplorer category="color." />
 
-## The palette underneath
+## Current neutral and orange ingredients
 
-Palette values are the ingredients; semantic roles are the application contract. Changing a role's alias updates both CSS and the resolved terminal theme after a build.
+Palette values are raw ingredients; changing a role's alias updates CSS and the resolved terminal theme after a build.
 
-<TokenExplorer category="palette." />
+<TokenExplorer include={['palette.neutral.', 'palette.orange.']} />
+
+## Supporting and alternate colors
+
+Status colors and alternate accents support the default palette. `data-primer-accent` selects brown, violet, green, amber, or blue; brown is an alternate accent.
+
+<TokenExplorer category="palette." exclude={['palette.neutral.', 'palette.orange.', 'palette.sand.']} />
+
+<details>
+  <summary>Legacy sand compatibility</summary>
+  <p>Sand primitives remain available for compatibility with existing consumers. The default semantic palette uses neutral surfaces instead.</p>
+  <TokenExplorer category="palette.sand." />
+</details>

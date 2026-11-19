@@ -1,0 +1,1619 @@
+{
+  "source": "Primer 0.3.0-dev.0 public contract at f3c4987c9b4583fd0399173104b3a77112cbab06",
+  "tokens": [
+    {
+      "name": "palette.sand.25",
+      "type": "color",
+      "css": "--primer-palette-sand-25",
+      "json": "palette.sand.25",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.sand.50",
+      "type": "color",
+      "css": "--primer-palette-sand-50",
+      "json": "palette.sand.50",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.sand.100",
+      "type": "color",
+      "css": "--primer-palette-sand-100",
+      "json": "palette.sand.100",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.sand.200",
+      "type": "color",
+      "css": "--primer-palette-sand-200",
+      "json": "palette.sand.200",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.sand.300",
+      "type": "color",
+      "css": "--primer-palette-sand-300",
+      "json": "palette.sand.300",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.sand.400",
+      "type": "color",
+      "css": "--primer-palette-sand-400",
+      "json": "palette.sand.400",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.sand.500",
+      "type": "color",
+      "css": "--primer-palette-sand-500",
+      "json": "palette.sand.500",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.sand.600",
+      "type": "color",
+      "css": "--primer-palette-sand-600",
+      "json": "palette.sand.600",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.sand.800",
+      "type": "color",
+      "css": "--primer-palette-sand-800",
+      "json": "palette.sand.800",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.sand.850",
+      "type": "color",
+      "css": "--primer-palette-sand-850",
+      "json": "palette.sand.850",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.sand.950",
+      "type": "color",
+      "css": "--primer-palette-sand-950",
+      "json": "palette.sand.950",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.brown.300",
+      "type": "color",
+      "css": "--primer-palette-brown-300",
+      "json": "palette.brown.300",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.brown.400",
+      "type": "color",
+      "css": "--primer-palette-brown-400",
+      "json": "palette.brown.400",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.brown.600",
+      "type": "color",
+      "css": "--primer-palette-brown-600",
+      "json": "palette.brown.600",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.brown.700",
+      "type": "color",
+      "css": "--primer-palette-brown-700",
+      "json": "palette.brown.700",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.brown.800",
+      "type": "color",
+      "css": "--primer-palette-brown-800",
+      "json": "palette.brown.800",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.brown.900",
+      "type": "color",
+      "css": "--primer-palette-brown-900",
+      "json": "palette.brown.900",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.green.300",
+      "type": "color",
+      "css": "--primer-palette-green-300",
+      "json": "palette.green.300",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.green.700",
+      "type": "color",
+      "css": "--primer-palette-green-700",
+      "json": "palette.green.700",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.amber.300",
+      "type": "color",
+      "css": "--primer-palette-amber-300",
+      "json": "palette.amber.300",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.amber.700",
+      "type": "color",
+      "css": "--primer-palette-amber-700",
+      "json": "palette.amber.700",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.red.300",
+      "type": "color",
+      "css": "--primer-palette-red-300",
+      "json": "palette.red.300",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.red.700",
+      "type": "color",
+      "css": "--primer-palette-red-700",
+      "json": "palette.red.700",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.red.800",
+      "type": "color",
+      "css": "--primer-palette-red-800",
+      "json": "palette.red.800",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.blue.300",
+      "type": "color",
+      "css": "--primer-palette-blue-300",
+      "json": "palette.blue.300",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.blue.700",
+      "type": "color",
+      "css": "--primer-palette-blue-700",
+      "json": "palette.blue.700",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.violet.50",
+      "type": "color",
+      "css": "--primer-palette-violet-50",
+      "json": "palette.violet.50",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.violet.200",
+      "type": "color",
+      "css": "--primer-palette-violet-200",
+      "json": "palette.violet.200",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.violet.300",
+      "type": "color",
+      "css": "--primer-palette-violet-300",
+      "json": "palette.violet.300",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.violet.600",
+      "type": "color",
+      "css": "--primer-palette-violet-600",
+      "json": "palette.violet.600",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.violet.700",
+      "type": "color",
+      "css": "--primer-palette-violet-700",
+      "json": "palette.violet.700",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.violet.800",
+      "type": "color",
+      "css": "--primer-palette-violet-800",
+      "json": "palette.violet.800",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.violet.950",
+      "type": "color",
+      "css": "--primer-palette-violet-950",
+      "json": "palette.violet.950",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.neutral.50",
+      "type": "color",
+      "css": "--primer-palette-neutral-50",
+      "json": "palette.neutral.50",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.neutral.100",
+      "type": "color",
+      "css": "--primer-palette-neutral-100",
+      "json": "palette.neutral.100",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.neutral.200",
+      "type": "color",
+      "css": "--primer-palette-neutral-200",
+      "json": "palette.neutral.200",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.neutral.300",
+      "type": "color",
+      "css": "--primer-palette-neutral-300",
+      "json": "palette.neutral.300",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.neutral.400",
+      "type": "color",
+      "css": "--primer-palette-neutral-400",
+      "json": "palette.neutral.400",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.neutral.500",
+      "type": "color",
+      "css": "--primer-palette-neutral-500",
+      "json": "palette.neutral.500",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.neutral.600",
+      "type": "color",
+      "css": "--primer-palette-neutral-600",
+      "json": "palette.neutral.600",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.neutral.700",
+      "type": "color",
+      "css": "--primer-palette-neutral-700",
+      "json": "palette.neutral.700",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.neutral.800",
+      "type": "color",
+      "css": "--primer-palette-neutral-800",
+      "json": "palette.neutral.800",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.neutral.900",
+      "type": "color",
+      "css": "--primer-palette-neutral-900",
+      "json": "palette.neutral.900",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.neutral.950",
+      "type": "color",
+      "css": "--primer-palette-neutral-950",
+      "json": "palette.neutral.950",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "palette.white",
+      "type": "color",
+      "css": "--primer-palette-white",
+      "json": "palette.white",
+      "deprecated": "Internal from 1.0.0. Use a color role."
+    },
+    {
+      "name": "color.background.subdued",
+      "type": "color",
+      "css": "--primer-color-background-subdued",
+      "json": "color.background.subdued"
+    },
+    {
+      "name": "color.background.base",
+      "type": "color",
+      "css": "--primer-color-background-base",
+      "json": "color.background.base"
+    },
+    {
+      "name": "color.background.strong",
+      "type": "color",
+      "css": "--primer-color-background-strong",
+      "json": "color.background.strong"
+    },
+    {
+      "name": "color.text.base",
+      "type": "color",
+      "css": "--primer-color-text-base",
+      "json": "color.text.base"
+    },
+    {
+      "name": "color.text.subdued",
+      "type": "color",
+      "css": "--primer-color-text-subdued",
+      "json": "color.text.subdued"
+    },
+    {
+      "name": "color.text.subtle",
+      "type": "color",
+      "css": "--primer-color-text-subtle",
+      "json": "color.text.subtle"
+    },
+    {
+      "name": "color.border.base",
+      "type": "color",
+      "css": "--primer-color-border-base",
+      "json": "color.border.base"
+    },
+    {
+      "name": "color.border.subdued",
+      "type": "color",
+      "css": "--primer-color-border-subdued",
+      "json": "color.border.subdued"
+    },
+    {
+      "name": "color.accent.base",
+      "type": "color",
+      "css": "--primer-color-accent-base",
+      "json": "color.accent.base"
+    },
+    {
+      "name": "color.accent.strong",
+      "type": "color",
+      "css": "--primer-color-accent-strong",
+      "json": "color.accent.strong"
+    },
+    {
+      "name": "color.accent.fill",
+      "type": "color",
+      "css": "--primer-color-accent-fill",
+      "json": "color.accent.fill"
+    },
+    {
+      "name": "color.accent.fill-hover",
+      "type": "color",
+      "css": "--primer-color-accent-fill-hover",
+      "json": "color.accent.fill-hover"
+    },
+    {
+      "name": "color.accent.on-fill",
+      "type": "color",
+      "css": "--primer-color-accent-on-fill",
+      "json": "color.accent.on-fill"
+    },
+    {
+      "name": "color.focus",
+      "type": "color",
+      "css": "--primer-color-focus",
+      "json": "color.focus"
+    },
+    {
+      "name": "color.success.base",
+      "type": "color",
+      "css": "--primer-color-success-base",
+      "json": "color.success.base"
+    },
+    {
+      "name": "color.warning.base",
+      "type": "color",
+      "css": "--primer-color-warning-base",
+      "json": "color.warning.base"
+    },
+    {
+      "name": "color.critical.base",
+      "type": "color",
+      "css": "--primer-color-critical-base",
+      "json": "color.critical.base"
+    },
+    {
+      "name": "color.critical.fill",
+      "type": "color",
+      "css": "--primer-color-critical-fill",
+      "json": "color.critical.fill"
+    },
+    {
+      "name": "color.critical.on-fill",
+      "type": "color",
+      "css": "--primer-color-critical-on-fill",
+      "json": "color.critical.on-fill"
+    },
+    {
+      "name": "color.info.base",
+      "type": "color",
+      "css": "--primer-color-info-base",
+      "json": "color.info.base"
+    },
+    {
+      "name": "color.chart.series-1",
+      "type": "color",
+      "css": "--primer-color-chart-series-1",
+      "json": "color.chart.series-1"
+    },
+    {
+      "name": "color.chart.series-2",
+      "type": "color",
+      "css": "--primer-color-chart-series-2",
+      "json": "color.chart.series-2"
+    },
+    {
+      "name": "color.chart.series-3",
+      "type": "color",
+      "css": "--primer-color-chart-series-3",
+      "json": "color.chart.series-3"
+    },
+    {
+      "name": "space.none",
+      "type": "space",
+      "css": "--primer-space-none",
+      "json": "space.none"
+    },
+    {
+      "name": "space.small-300",
+      "type": "space",
+      "css": "--primer-space-small-300",
+      "json": "space.small-300"
+    },
+    {
+      "name": "space.small-200",
+      "type": "space",
+      "css": "--primer-space-small-200",
+      "json": "space.small-200"
+    },
+    {
+      "name": "space.small-100",
+      "type": "space",
+      "css": "--primer-space-small-100",
+      "json": "space.small-100"
+    },
+    {
+      "name": "space.base",
+      "type": "space",
+      "css": "--primer-space-base",
+      "json": "space.base"
+    },
+    {
+      "name": "space.large-100",
+      "type": "space",
+      "css": "--primer-space-large-100",
+      "json": "space.large-100"
+    },
+    {
+      "name": "space.large-200",
+      "type": "space",
+      "css": "--primer-space-large-200",
+      "json": "space.large-200"
+    },
+    {
+      "name": "space.large-300",
+      "type": "space",
+      "css": "--primer-space-large-300",
+      "json": "space.large-300"
+    },
+    {
+      "name": "space.large-400",
+      "type": "space",
+      "css": "--primer-space-large-400",
+      "json": "space.large-400"
+    },
+    {
+      "name": "radius.small-100",
+      "type": "radius",
+      "css": "--primer-radius-small-100",
+      "json": "radius.small-100"
+    },
+    {
+      "name": "radius.base",
+      "type": "radius",
+      "css": "--primer-radius-base",
+      "json": "radius.base"
+    },
+    {
+      "name": "radius.large-100",
+      "type": "radius",
+      "css": "--primer-radius-large-100",
+      "json": "radius.large-100"
+    },
+    {
+      "name": "radius.full",
+      "type": "radius",
+      "css": "--primer-radius-full",
+      "json": "radius.full"
+    },
+    {
+      "name": "font.interface",
+      "type": "fontFamily",
+      "css": "--primer-font-interface",
+      "json": "font.interface"
+    },
+    {
+      "name": "font.body",
+      "type": "fontFamily",
+      "css": "--primer-font-body",
+      "json": "font.body"
+    },
+    {
+      "name": "font.mono",
+      "type": "fontFamily",
+      "css": "--primer-font-mono",
+      "json": "font.mono"
+    },
+    {
+      "name": "font.size.small-100",
+      "type": "fontSize",
+      "css": "--primer-font-size-small-100",
+      "json": "font.size.small-100"
+    },
+    {
+      "name": "font.size.base",
+      "type": "fontSize",
+      "css": "--primer-font-size-base",
+      "json": "font.size.base"
+    },
+    {
+      "name": "font.size.large-100",
+      "type": "fontSize",
+      "css": "--primer-font-size-large-100",
+      "json": "font.size.large-100"
+    },
+    {
+      "name": "font.size.large-200",
+      "type": "fontSize",
+      "css": "--primer-font-size-large-200",
+      "json": "font.size.large-200"
+    },
+    {
+      "name": "font.size.large-300",
+      "type": "fontSize",
+      "css": "--primer-font-size-large-300",
+      "json": "font.size.large-300"
+    },
+    {
+      "name": "font.weight.regular",
+      "type": "fontWeight",
+      "css": "--primer-font-weight-regular",
+      "json": "font.weight.regular"
+    },
+    {
+      "name": "font.weight.medium",
+      "type": "fontWeight",
+      "css": "--primer-font-weight-medium",
+      "json": "font.weight.medium"
+    },
+    {
+      "name": "font.weight.bold",
+      "type": "fontWeight",
+      "css": "--primer-font-weight-bold",
+      "json": "font.weight.bold"
+    },
+    {
+      "name": "font.weight.display",
+      "type": "fontWeight",
+      "css": "--primer-font-weight-display",
+      "json": "font.weight.display"
+    },
+    {
+      "name": "font.lineHeight.display",
+      "type": "lineHeight",
+      "css": "--primer-font-line-height-display",
+      "json": "font.lineHeight.display"
+    },
+    {
+      "name": "font.lineHeight.heading",
+      "type": "lineHeight",
+      "css": "--primer-font-line-height-heading",
+      "json": "font.lineHeight.heading"
+    },
+    {
+      "name": "font.lineHeight.body",
+      "type": "lineHeight",
+      "css": "--primer-font-line-height-body",
+      "json": "font.lineHeight.body"
+    },
+    {
+      "name": "font.lineHeight.small",
+      "type": "lineHeight",
+      "css": "--primer-font-line-height-small",
+      "json": "font.lineHeight.small"
+    },
+    {
+      "name": "font.letterSpacing.display",
+      "type": "letterSpacing",
+      "css": "--primer-font-letter-spacing-display",
+      "json": "font.letterSpacing.display"
+    },
+    {
+      "name": "font.letterSpacing.heading",
+      "type": "letterSpacing",
+      "css": "--primer-font-letter-spacing-heading",
+      "json": "font.letterSpacing.heading"
+    },
+    {
+      "name": "font.letterSpacing.title",
+      "type": "letterSpacing",
+      "css": "--primer-font-letter-spacing-title",
+      "json": "font.letterSpacing.title"
+    },
+    {
+      "name": "motion.duration.small-100",
+      "type": "duration",
+      "css": "--primer-motion-duration-small-100",
+      "json": "motion.duration.small-100"
+    },
+    {
+      "name": "motion.duration.base",
+      "type": "duration",
+      "css": "--primer-motion-duration-base",
+      "json": "motion.duration.base"
+    },
+    {
+      "name": "motion.easing.base",
+      "type": "easing",
+      "css": "--primer-motion-easing-base",
+      "json": "motion.easing.base"
+    },
+    {
+      "name": "layout.content",
+      "type": "dimension",
+      "css": "--primer-layout-content",
+      "json": "layout.content"
+    },
+    {
+      "name": "layout.sidebar",
+      "type": "dimension",
+      "css": "--primer-layout-sidebar",
+      "json": "layout.sidebar"
+    },
+    {
+      "name": "layout.rail",
+      "type": "dimension",
+      "css": "--primer-layout-rail",
+      "json": "layout.rail"
+    },
+    {
+      "name": "desktop.workspace.title-size",
+      "type": "fontSize",
+      "css": "--primer-desktop-workspace-title-size",
+      "json": "desktop.workspace.title-size"
+    },
+    {
+      "name": "desktop.workspace.section-title-size",
+      "type": "fontSize",
+      "css": "--primer-desktop-workspace-section-title-size",
+      "json": "desktop.workspace.section-title-size"
+    },
+    {
+      "name": "desktop.workspace.item-title-size",
+      "type": "fontSize",
+      "css": "--primer-desktop-workspace-item-title-size",
+      "json": "desktop.workspace.item-title-size"
+    },
+    {
+      "name": "desktop.workspace.section-gap",
+      "type": "space",
+      "css": "--primer-desktop-workspace-section-gap",
+      "json": "desktop.workspace.section-gap"
+    },
+    {
+      "name": "desktop.workspace.heading-gap",
+      "type": "space",
+      "css": "--primer-desktop-workspace-heading-gap",
+      "json": "desktop.workspace.heading-gap"
+    },
+    {
+      "name": "desktop.workspace.related-gap",
+      "type": "space",
+      "css": "--primer-desktop-workspace-related-gap",
+      "json": "desktop.workspace.related-gap"
+    },
+    {
+      "name": "desktop.workspace.row-space",
+      "type": "space",
+      "css": "--primer-desktop-workspace-row-space",
+      "json": "desktop.workspace.row-space"
+    },
+    {
+      "name": "desktop.workspace.page-inset",
+      "type": "space",
+      "css": "--primer-desktop-workspace-page-inset",
+      "json": "desktop.workspace.page-inset"
+    },
+    {
+      "name": "desktop.workspace.page-inset-narrow",
+      "type": "space",
+      "css": "--primer-desktop-workspace-page-inset-narrow",
+      "json": "desktop.workspace.page-inset-narrow"
+    },
+    {
+      "name": "desktop.canvas",
+      "type": "color",
+      "css": "--primer-desktop-canvas",
+      "json": "desktop.canvas"
+    },
+    {
+      "name": "desktop.sidebar",
+      "type": "color",
+      "css": "--primer-desktop-sidebar",
+      "json": "desktop.sidebar"
+    },
+    {
+      "name": "desktop.surface",
+      "type": "color",
+      "css": "--primer-desktop-surface",
+      "json": "desktop.surface"
+    },
+    {
+      "name": "desktop.inset",
+      "type": "color",
+      "css": "--primer-desktop-inset",
+      "json": "desktop.inset"
+    },
+    {
+      "name": "desktop.text",
+      "type": "color",
+      "css": "--primer-desktop-text",
+      "json": "desktop.text"
+    },
+    {
+      "name": "desktop.muted",
+      "type": "color",
+      "css": "--primer-desktop-muted",
+      "json": "desktop.muted"
+    },
+    {
+      "name": "desktop.subtle",
+      "type": "color",
+      "css": "--primer-desktop-subtle",
+      "json": "desktop.subtle"
+    },
+    {
+      "name": "desktop.border",
+      "type": "color",
+      "css": "--primer-desktop-border",
+      "json": "desktop.border"
+    },
+    {
+      "name": "desktop.separator",
+      "type": "color",
+      "css": "--primer-desktop-separator",
+      "json": "desktop.separator"
+    },
+    {
+      "name": "desktop.accent",
+      "type": "color",
+      "css": "--primer-desktop-accent",
+      "json": "desktop.accent"
+    },
+    {
+      "name": "desktop.accent-fill",
+      "type": "color",
+      "css": "--primer-desktop-accent-fill",
+      "json": "desktop.accent-fill"
+    },
+    {
+      "name": "desktop.accent-fill-hover",
+      "type": "color",
+      "css": "--primer-desktop-accent-fill-hover",
+      "json": "desktop.accent-fill-hover"
+    },
+    {
+      "name": "desktop.on-accent",
+      "type": "color",
+      "css": "--primer-desktop-on-accent",
+      "json": "desktop.on-accent"
+    },
+    {
+      "name": "desktop.selection",
+      "type": "color",
+      "css": "--primer-desktop-selection",
+      "json": "desktop.selection"
+    },
+    {
+      "name": "desktop.selection-text",
+      "type": "color",
+      "css": "--primer-desktop-selection-text",
+      "json": "desktop.selection-text"
+    },
+    {
+      "name": "desktop.focus",
+      "type": "color",
+      "css": "--primer-desktop-focus",
+      "json": "desktop.focus"
+    },
+    {
+      "name": "desktop.radius.control",
+      "type": "radius",
+      "css": "--primer-desktop-radius-control",
+      "json": "desktop.radius.control"
+    },
+    {
+      "name": "desktop.radius.panel",
+      "type": "radius",
+      "css": "--primer-desktop-radius-panel",
+      "json": "desktop.radius.panel"
+    },
+    {
+      "name": "desktop.shadow.control",
+      "type": "shadow",
+      "css": "--primer-desktop-shadow-control",
+      "json": "desktop.shadow.control"
+    },
+    {
+      "name": "desktop.shadow.panel",
+      "type": "shadow",
+      "css": "--primer-desktop-shadow-panel",
+      "json": "desktop.shadow.panel"
+    },
+    {
+      "name": "desktop.control-height",
+      "type": "dimension",
+      "css": "--primer-desktop-control-height",
+      "json": "desktop.control-height"
+    },
+    {
+      "name": "desktop.font-size",
+      "type": "fontSize",
+      "css": "--primer-desktop-font-size",
+      "json": "desktop.font-size"
+    },
+    {
+      "name": "desktop.supporting-size",
+      "type": "fontSize",
+      "css": "--primer-desktop-supporting-size",
+      "json": "desktop.supporting-size"
+    },
+    {
+      "name": "desktop.row-height",
+      "type": "dimension",
+      "css": "--primer-desktop-row-height",
+      "json": "desktop.row-height"
+    },
+    {
+      "name": "desktop.sidebar-width",
+      "type": "dimension",
+      "css": "--primer-desktop-sidebar-width",
+      "json": "desktop.sidebar-width"
+    },
+    {
+      "name": "desktop.content-width",
+      "type": "dimension",
+      "css": "--primer-desktop-content-width",
+      "json": "desktop.content-width"
+    },
+    {
+      "name": "desktop.content-space",
+      "type": "space",
+      "css": "--primer-desktop-content-space",
+      "json": "desktop.content-space"
+    },
+    {
+      "name": "desktop.section-space",
+      "type": "space",
+      "css": "--primer-desktop-section-space",
+      "json": "desktop.section-space"
+    },
+    {
+      "name": "desktop.toolbar",
+      "type": "color",
+      "css": "--primer-desktop-toolbar",
+      "json": "desktop.toolbar"
+    },
+    {
+      "name": "desktop.toolbar-height",
+      "type": "dimension",
+      "css": "--primer-desktop-toolbar-height",
+      "json": "desktop.toolbar-height"
+    },
+    {
+      "name": "desktop.title-size",
+      "type": "fontSize",
+      "css": "--primer-desktop-title-size",
+      "json": "desktop.title-size"
+    },
+    {
+      "name": "desktop.detail-width",
+      "type": "dimension",
+      "css": "--primer-desktop-detail-width",
+      "json": "desktop.detail-width"
+    },
+    {
+      "name": "desktop.context-space",
+      "type": "space",
+      "css": "--primer-desktop-context-space",
+      "json": "desktop.context-space"
+    },
+    {
+      "name": "desktop.navigation.width",
+      "type": "dimension",
+      "css": "--primer-desktop-navigation-width",
+      "json": "desktop.navigation.width"
+    },
+    {
+      "name": "desktop.navigation.width-narrow",
+      "type": "dimension",
+      "css": "--primer-desktop-navigation-width-narrow",
+      "json": "desktop.navigation.width-narrow"
+    },
+    {
+      "name": "desktop.navigation.compact-width",
+      "type": "dimension",
+      "css": "--primer-desktop-navigation-compact-width",
+      "json": "desktop.navigation.compact-width"
+    },
+    {
+      "name": "desktop.navigation.target-size",
+      "type": "dimension",
+      "css": "--primer-desktop-navigation-target-size",
+      "json": "desktop.navigation.target-size"
+    },
+    {
+      "name": "desktop.navigation.icon-size",
+      "type": "dimension",
+      "css": "--primer-desktop-navigation-icon-size",
+      "json": "desktop.navigation.icon-size"
+    },
+    {
+      "name": "desktop.navigation.label-size",
+      "type": "fontSize",
+      "css": "--primer-desktop-navigation-label-size",
+      "json": "desktop.navigation.label-size"
+    },
+    {
+      "name": "desktop.navigation.inset",
+      "type": "space",
+      "css": "--primer-desktop-navigation-inset",
+      "json": "desktop.navigation.inset"
+    },
+    {
+      "name": "desktop.navigation.item-gap",
+      "type": "space",
+      "css": "--primer-desktop-navigation-item-gap",
+      "json": "desktop.navigation.item-gap"
+    },
+    {
+      "name": "desktop.navigation.group-gap",
+      "type": "space",
+      "css": "--primer-desktop-navigation-group-gap",
+      "json": "desktop.navigation.group-gap"
+    },
+    {
+      "name": "desktop.layout.open-canvas.canvas",
+      "type": "color",
+      "css": "--primer-desktop-layout-open-canvas-canvas",
+      "json": "desktop.layout.open-canvas.canvas"
+    },
+    {
+      "name": "desktop.layout.open-canvas.toolbar",
+      "type": "color",
+      "css": "--primer-desktop-layout-open-canvas-toolbar",
+      "json": "desktop.layout.open-canvas.toolbar"
+    },
+    {
+      "name": "desktop.layout.open-canvas.sidebar",
+      "type": "color",
+      "css": "--primer-desktop-layout-open-canvas-sidebar",
+      "json": "desktop.layout.open-canvas.sidebar"
+    },
+    {
+      "name": "desktop.layout.open-canvas.surface",
+      "type": "color",
+      "css": "--primer-desktop-layout-open-canvas-surface",
+      "json": "desktop.layout.open-canvas.surface"
+    },
+    {
+      "name": "desktop.layout.open-canvas.inset",
+      "type": "color",
+      "css": "--primer-desktop-layout-open-canvas-inset",
+      "json": "desktop.layout.open-canvas.inset"
+    },
+    {
+      "name": "desktop.layout.open-canvas.text",
+      "type": "color",
+      "css": "--primer-desktop-layout-open-canvas-text",
+      "json": "desktop.layout.open-canvas.text"
+    },
+    {
+      "name": "desktop.layout.open-canvas.muted",
+      "type": "color",
+      "css": "--primer-desktop-layout-open-canvas-muted",
+      "json": "desktop.layout.open-canvas.muted"
+    },
+    {
+      "name": "desktop.layout.open-canvas.subtle",
+      "type": "color",
+      "css": "--primer-desktop-layout-open-canvas-subtle",
+      "json": "desktop.layout.open-canvas.subtle"
+    },
+    {
+      "name": "desktop.layout.open-canvas.border",
+      "type": "color",
+      "css": "--primer-desktop-layout-open-canvas-border",
+      "json": "desktop.layout.open-canvas.border"
+    },
+    {
+      "name": "desktop.layout.open-canvas.separator",
+      "type": "color",
+      "css": "--primer-desktop-layout-open-canvas-separator",
+      "json": "desktop.layout.open-canvas.separator"
+    },
+    {
+      "name": "desktop.layout.open-canvas.selection",
+      "type": "color",
+      "css": "--primer-desktop-layout-open-canvas-selection",
+      "json": "desktop.layout.open-canvas.selection"
+    },
+    {
+      "name": "desktop.layout.open-canvas.selection-text",
+      "type": "color",
+      "css": "--primer-desktop-layout-open-canvas-selection-text",
+      "json": "desktop.layout.open-canvas.selection-text"
+    },
+    {
+      "name": "desktop.layout.open-canvas.toolbar-height",
+      "type": "dimension",
+      "css": "--primer-desktop-layout-open-canvas-toolbar-height",
+      "json": "desktop.layout.open-canvas.toolbar-height"
+    },
+    {
+      "name": "desktop.layout.open-canvas.content-width",
+      "type": "dimension",
+      "css": "--primer-desktop-layout-open-canvas-content-width",
+      "json": "desktop.layout.open-canvas.content-width"
+    },
+    {
+      "name": "desktop.layout.open-canvas.title-size",
+      "type": "fontSize",
+      "css": "--primer-desktop-layout-open-canvas-title-size",
+      "json": "desktop.layout.open-canvas.title-size"
+    },
+    {
+      "name": "desktop.layout.open-canvas.title-size-narrow",
+      "type": "fontSize",
+      "css": "--primer-desktop-layout-open-canvas-title-size-narrow",
+      "json": "desktop.layout.open-canvas.title-size-narrow"
+    },
+    {
+      "name": "desktop.layout.open-canvas.detail-width",
+      "type": "dimension",
+      "css": "--primer-desktop-layout-open-canvas-detail-width",
+      "json": "desktop.layout.open-canvas.detail-width"
+    },
+    {
+      "name": "desktop.layout.open-canvas.detail-width-narrow",
+      "type": "dimension",
+      "css": "--primer-desktop-layout-open-canvas-detail-width-narrow",
+      "json": "desktop.layout.open-canvas.detail-width-narrow"
+    },
+    {
+      "name": "desktop.layout.open-canvas.context-space",
+      "type": "space",
+      "css": "--primer-desktop-layout-open-canvas-context-space",
+      "json": "desktop.layout.open-canvas.context-space"
+    },
+    {
+      "name": "desktop.layout.open-canvas.context-space-narrow",
+      "type": "space",
+      "css": "--primer-desktop-layout-open-canvas-context-space-narrow",
+      "json": "desktop.layout.open-canvas.context-space-narrow"
+    },
+    {
+      "name": "desktop.layout.open-canvas.viewport-narrow",
+      "type": "dimension",
+      "css": "--primer-desktop-layout-open-canvas-viewport-narrow",
+      "json": "desktop.layout.open-canvas.viewport-narrow"
+    },
+    {
+      "name": "desktop.density.comfortable.viewport-narrow",
+      "type": "dimension",
+      "css": "--primer-desktop-density-comfortable-viewport-narrow",
+      "json": "desktop.density.comfortable.viewport-narrow"
+    },
+    {
+      "name": "desktop.density.comfortable.font-size",
+      "type": "fontSize",
+      "css": "--primer-desktop-density-comfortable-font-size",
+      "json": "desktop.density.comfortable.font-size"
+    },
+    {
+      "name": "desktop.density.comfortable.control-height",
+      "type": "dimension",
+      "css": "--primer-desktop-density-comfortable-control-height",
+      "json": "desktop.density.comfortable.control-height"
+    },
+    {
+      "name": "desktop.density.comfortable.row-height",
+      "type": "dimension",
+      "css": "--primer-desktop-density-comfortable-row-height",
+      "json": "desktop.density.comfortable.row-height"
+    },
+    {
+      "name": "desktop.density.comfortable.sidebar-width",
+      "type": "dimension",
+      "css": "--primer-desktop-density-comfortable-sidebar-width",
+      "json": "desktop.density.comfortable.sidebar-width"
+    },
+    {
+      "name": "desktop.density.comfortable.sidebar-width-narrow",
+      "type": "dimension",
+      "css": "--primer-desktop-density-comfortable-sidebar-width-narrow",
+      "json": "desktop.density.comfortable.sidebar-width-narrow"
+    },
+    {
+      "name": "desktop.density.comfortable.content-width",
+      "type": "dimension",
+      "css": "--primer-desktop-density-comfortable-content-width",
+      "json": "desktop.density.comfortable.content-width"
+    },
+    {
+      "name": "desktop.density.comfortable.content-space",
+      "type": "space",
+      "css": "--primer-desktop-density-comfortable-content-space",
+      "json": "desktop.density.comfortable.content-space"
+    },
+    {
+      "name": "desktop.density.comfortable.content-space-narrow",
+      "type": "space",
+      "css": "--primer-desktop-density-comfortable-content-space-narrow",
+      "json": "desktop.density.comfortable.content-space-narrow"
+    },
+    {
+      "name": "desktop.density.comfortable.section-space",
+      "type": "space",
+      "css": "--primer-desktop-density-comfortable-section-space",
+      "json": "desktop.density.comfortable.section-space"
+    },
+    {
+      "name": "terminal.space.small-100",
+      "type": "cells",
+      "css": "--primer-terminal-space-small-100",
+      "json": "terminal.space.small-100"
+    },
+    {
+      "name": "terminal.space.base",
+      "type": "cells",
+      "css": "--primer-terminal-space-base",
+      "json": "terminal.space.base"
+    },
+    {
+      "name": "terminal.space.large-100",
+      "type": "cells",
+      "css": "--primer-terminal-space-large-100",
+      "json": "terminal.space.large-100"
+    },
+    {
+      "name": "terminal.width.compact",
+      "type": "cells",
+      "css": "--primer-terminal-width-compact",
+      "json": "terminal.width.compact"
+    },
+    {
+      "name": "terminal.width.normal",
+      "type": "cells",
+      "css": "--primer-terminal-width-normal",
+      "json": "terminal.width.normal"
+    },
+    {
+      "name": "color.canvas",
+      "type": "color",
+      "css": "--primer-color-canvas",
+      "json": "color.canvas",
+      "deprecated": "Use color.background.subdued.",
+      "replacedBy": "color.background.subdued"
+    },
+    {
+      "name": "color.surface",
+      "type": "color",
+      "css": "--primer-color-surface",
+      "json": "color.surface",
+      "deprecated": "Use color.background.base.",
+      "replacedBy": "color.background.base"
+    },
+    {
+      "name": "color.raised",
+      "type": "color",
+      "css": "--primer-color-raised",
+      "json": "color.raised",
+      "deprecated": "Use color.background.strong.",
+      "replacedBy": "color.background.strong"
+    },
+    {
+      "name": "color.text",
+      "type": "color",
+      "css": "--primer-color-text",
+      "json": "color.text",
+      "deprecated": "Use color.text.base.",
+      "replacedBy": "color.text.base"
+    },
+    {
+      "name": "color.muted",
+      "type": "color",
+      "css": "--primer-color-muted",
+      "json": "color.muted",
+      "deprecated": "Use color.text.subdued.",
+      "replacedBy": "color.text.subdued"
+    },
+    {
+      "name": "color.subtle",
+      "type": "color",
+      "css": "--primer-color-subtle",
+      "json": "color.subtle",
+      "deprecated": "Use color.text.subtle.",
+      "replacedBy": "color.text.subtle"
+    },
+    {
+      "name": "color.border",
+      "type": "color",
+      "css": "--primer-color-border",
+      "json": "color.border",
+      "deprecated": "Use color.border.base.",
+      "replacedBy": "color.border.base"
+    },
+    {
+      "name": "color.borderSubtle",
+      "type": "color",
+      "css": "--primer-color-border-subtle",
+      "json": "color.borderSubtle",
+      "deprecated": "Use color.border.subdued.",
+      "replacedBy": "color.border.subdued"
+    },
+    {
+      "name": "color.accent",
+      "type": "color",
+      "css": "--primer-color-accent",
+      "json": "color.accent",
+      "deprecated": "Use color.accent.base.",
+      "replacedBy": "color.accent.base"
+    },
+    {
+      "name": "color.accentStrong",
+      "type": "color",
+      "css": "--primer-color-accent-strong",
+      "json": "color.accentStrong",
+      "deprecated": "Use color.accent.strong.",
+      "replacedBy": "color.accent.strong"
+    },
+    {
+      "name": "color.accentFill",
+      "type": "color",
+      "css": "--primer-color-accent-fill",
+      "json": "color.accentFill",
+      "deprecated": "Use color.accent.fill.",
+      "replacedBy": "color.accent.fill"
+    },
+    {
+      "name": "color.accentFillHover",
+      "type": "color",
+      "css": "--primer-color-accent-fill-hover",
+      "json": "color.accentFillHover",
+      "deprecated": "Use color.accent.fill-hover.",
+      "replacedBy": "color.accent.fill-hover"
+    },
+    {
+      "name": "color.onAccent",
+      "type": "color",
+      "css": "--primer-color-on-accent",
+      "json": "color.onAccent",
+      "deprecated": "Use color.accent.on-fill.",
+      "replacedBy": "color.accent.on-fill"
+    },
+    {
+      "name": "color.success",
+      "type": "color",
+      "css": "--primer-color-success",
+      "json": "color.success",
+      "deprecated": "Use color.success.base.",
+      "replacedBy": "color.success.base"
+    },
+    {
+      "name": "color.warning",
+      "type": "color",
+      "css": "--primer-color-warning",
+      "json": "color.warning",
+      "deprecated": "Use color.warning.base.",
+      "replacedBy": "color.warning.base"
+    },
+    {
+      "name": "color.error",
+      "type": "color",
+      "css": "--primer-color-error",
+      "json": "color.error",
+      "deprecated": "Use color.critical.base.",
+      "replacedBy": "color.critical.base"
+    },
+    {
+      "name": "color.dangerFill",
+      "type": "color",
+      "css": "--primer-color-danger-fill",
+      "json": "color.dangerFill",
+      "deprecated": "Use color.critical.fill.",
+      "replacedBy": "color.critical.fill"
+    },
+    {
+      "name": "color.info",
+      "type": "color",
+      "css": "--primer-color-info",
+      "json": "color.info",
+      "deprecated": "Use color.info.base.",
+      "replacedBy": "color.info.base"
+    },
+    {
+      "name": "space.0",
+      "type": "space",
+      "css": "--primer-space-0",
+      "json": "space.0",
+      "deprecated": "Use space.none.",
+      "replacedBy": "space.none"
+    },
+    {
+      "name": "space.1",
+      "type": "space",
+      "css": "--primer-space-1",
+      "json": "space.1",
+      "deprecated": "Use space.small-300.",
+      "replacedBy": "space.small-300"
+    },
+    {
+      "name": "space.2",
+      "type": "space",
+      "css": "--primer-space-2",
+      "json": "space.2",
+      "deprecated": "Use space.small-200.",
+      "replacedBy": "space.small-200"
+    },
+    {
+      "name": "space.3",
+      "type": "space",
+      "css": "--primer-space-3",
+      "json": "space.3",
+      "deprecated": "Use space.small-100.",
+      "replacedBy": "space.small-100"
+    },
+    {
+      "name": "space.4",
+      "type": "space",
+      "css": "--primer-space-4",
+      "json": "space.4",
+      "deprecated": "Use space.base.",
+      "replacedBy": "space.base"
+    },
+    {
+      "name": "space.5",
+      "type": "space",
+      "css": "--primer-space-5",
+      "json": "space.5",
+      "deprecated": "Use space.large-100.",
+      "replacedBy": "space.large-100"
+    },
+    {
+      "name": "space.6",
+      "type": "space",
+      "css": "--primer-space-6",
+      "json": "space.6",
+      "deprecated": "Use space.large-200.",
+      "replacedBy": "space.large-200"
+    },
+    {
+      "name": "space.7",
+      "type": "space",
+      "css": "--primer-space-7",
+      "json": "space.7",
+      "deprecated": "Use space.large-300.",
+      "replacedBy": "space.large-300"
+    },
+    {
+      "name": "space.8",
+      "type": "space",
+      "css": "--primer-space-8",
+      "json": "space.8",
+      "deprecated": "Use space.large-400.",
+      "replacedBy": "space.large-400"
+    },
+    {
+      "name": "radius.small",
+      "type": "radius",
+      "css": "--primer-radius-small",
+      "json": "radius.small",
+      "deprecated": "Use radius.small-100.",
+      "replacedBy": "radius.small-100"
+    },
+    {
+      "name": "radius.medium",
+      "type": "radius",
+      "css": "--primer-radius-medium",
+      "json": "radius.medium",
+      "deprecated": "Use radius.base.",
+      "replacedBy": "radius.base"
+    },
+    {
+      "name": "radius.large",
+      "type": "radius",
+      "css": "--primer-radius-large",
+      "json": "radius.large",
+      "deprecated": "Use radius.large-100.",
+      "replacedBy": "radius.large-100"
+    },
+    {
+      "name": "radius.pill",
+      "type": "radius",
+      "css": "--primer-radius-pill",
+      "json": "radius.pill",
+      "deprecated": "Use radius.full.",
+      "replacedBy": "radius.full"
+    },
+    {
+      "name": "font.size.small",
+      "type": "fontSize",
+      "css": "--primer-font-size-small",
+      "json": "font.size.small",
+      "deprecated": "Use font.size.small-100.",
+      "replacedBy": "font.size.small-100"
+    },
+    {
+      "name": "font.size.body",
+      "type": "fontSize",
+      "css": "--primer-font-size-body",
+      "json": "font.size.body",
+      "deprecated": "Use font.size.base.",
+      "replacedBy": "font.size.base"
+    },
+    {
+      "name": "font.size.large",
+      "type": "fontSize",
+      "css": "--primer-font-size-large",
+      "json": "font.size.large",
+      "deprecated": "Use font.size.large-100.",
+      "replacedBy": "font.size.large-100"
+    },
+    {
+      "name": "font.size.heading",
+      "type": "fontSize",
+      "css": "--primer-font-size-heading",
+      "json": "font.size.heading",
+      "deprecated": "Use font.size.large-200.",
+      "replacedBy": "font.size.large-200"
+    },
+    {
+      "name": "font.size.display",
+      "type": "fontSize",
+      "css": "--primer-font-size-display",
+      "json": "font.size.display",
+      "deprecated": "Use font.size.large-300.",
+      "replacedBy": "font.size.large-300"
+    },
+    {
+      "name": "motion.fast",
+      "type": "duration",
+      "css": "--primer-motion-fast",
+      "json": "motion.fast",
+      "deprecated": "Use motion.duration.small-100.",
+      "replacedBy": "motion.duration.small-100"
+    },
+    {
+      "name": "motion.normal",
+      "type": "duration",
+      "css": "--primer-motion-normal",
+      "json": "motion.normal",
+      "deprecated": "Use motion.duration.base.",
+      "replacedBy": "motion.duration.base"
+    },
+    {
+      "name": "motion.ease",
+      "type": "easing",
+      "css": "--primer-motion-ease",
+      "json": "motion.ease",
+      "deprecated": "Use motion.easing.base.",
+      "replacedBy": "motion.easing.base"
+    },
+    {
+      "name": "terminal.space.small",
+      "type": "cells",
+      "css": "--primer-terminal-space-small",
+      "json": "terminal.space.small",
+      "deprecated": "Use terminal.space.small-100.",
+      "replacedBy": "terminal.space.small-100"
+    },
+    {
+      "name": "terminal.space.medium",
+      "type": "cells",
+      "css": "--primer-terminal-space-medium",
+      "json": "terminal.space.medium",
+      "deprecated": "Use terminal.space.base.",
+      "replacedBy": "terminal.space.base"
+    },
+    {
+      "name": "terminal.space.large",
+      "type": "cells",
+      "css": "--primer-terminal-space-large",
+      "json": "terminal.space.large",
+      "deprecated": "Use terminal.space.large-100.",
+      "replacedBy": "terminal.space.large-100"
+    },
+    {
+      "name": "terminal.symbols.error",
+      "type": "string",
+      "css": null,
+      "json": "terminal.symbols.error",
+      "deprecated": "Use terminal.symbols.critical.",
+      "replacedBy": "terminal.symbols.critical"
+    }
+  ],
+  "classes": [
+    {
+      "name": "primer"
+    },
+    {
+      "name": "primer-accent"
+    },
+    {
+      "name": "primer-body"
+    },
+    {
+      "name": "primer-critical"
+    },
+    {
+      "name": "primer-desktop"
+    },
+    {
+      "name": "primer-display"
+    },
+    {
+      "name": "primer-error",
+      "deprecated": "Use primer-critical.",
+      "replacedBy": "primer-critical"
+    },
+    {
+      "name": "primer-heading"
+    },
+    {
+      "name": "primer-info"
+    },
+    {
+      "name": "primer-mono"
+    },
+    {
+      "name": "primer-muted",
+      "deprecated": "Use primer-subdued.",
+      "replacedBy": "primer-subdued"
+    },
+    {
+      "name": "primer-small"
+    },
+    {
+      "name": "primer-subdued"
+    },
+    {
+      "name": "primer-subtle"
+    },
+    {
+      "name": "primer-success"
+    },
+    {
+      "name": "primer-title"
+    },
+    {
+      "name": "primer-warning"
+    }
+  ],
+  "terminalRoles": {
+    "text": "color.text.base",
+    "muted": "color.text.subdued",
+    "subtle": "color.text.subtle",
+    "accent": "color.accent.base",
+    "success": "color.success.base",
+    "warning": "color.warning.base",
+    "error": "color.critical.base",
+    "info": "color.info.base"
+  }
+}

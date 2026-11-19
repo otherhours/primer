@@ -1,8 +1,8 @@
 # Primer
 
-Primer is a shared design system for web and terminal applications: tokens, typography, terminal adapters, component specifications, and shipped Web Components. Browse the [catalog](https://primer-opal.vercel.app/) for foundations, examples, and guides.
+Primer is a shared design system for web and terminal applications: tokens, typography, terminal adapters, component specifications, and working guidance specimens. Browse the [catalog](https://primer-opal.vercel.app/) for foundations, examples, and guides.
 
-Primer owns the markup, appearance, interaction, and public API of its shipped elements. Applications own their data, persistence, validation, and page composition. See [elements and delivery](docs/elements.md) for what is shipped and how to use hosted or offline bundles. Consumers do not need a source checkout or a registry installation.
+Primer defines primitives, semantic roles, and component behavior guidance. Applications own their components, interactions, data, persistence, validation, and composition. The existing badge retains its compatibility API. See [elements and delivery](docs/elements.md) for what is shipped and how to use hosted or offline bundles. Consumers do not need a source checkout or a registry installation.
 
 ## Develop
 
@@ -27,3 +27,5 @@ For the catalog development server, run `npm run dev`. See [contributing](docs/c
 - [Tally](docs/tally.md), [Notami](docs/notami.md), and [Fable](docs/fable.md) reference maps
 
 Tokens are authored in `tokens/*.yaml`; generated foundation artifacts are committed. Component development outputs are ignored, and immutable releases follow the documented release workflow. The package remains private; no license has been selected for Primer as a whole. Imported material retains its own notices.
+
+The 0.4 default follows selected Fable decisions: Geist, neutral paper surfaces, orange, and Compact folio proportions. See [source and extraction](docs/fable-foundations.md), [component guidance](docs/component-guidance.md), and [icon motion](docs/icon-motion.md).

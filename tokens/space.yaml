@@ -16,3 +16,22 @@ radius:
   base: 6px
   large-100: 12px
   full: 999px
+
+# Shell geometry differs between the light and dark themes.
+shell-radius:
+  type: radius
+  panel:
+    dark: 10px
+    light: 20px
+  control: 8px
+focus-ring:
+  type: dimension
+  width: 2px
+  offset: 2px
+opacity:
+  type: number
+  disabled: 0.5
+  overlay:
+    dark: 0.6
+    light: 0.32
+  subtle-layer: 0.08

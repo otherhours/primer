@@ -1,6 +1,6 @@
 ---
 name: primer-design
-description: Design, review, or migrate Primer-based interfaces using its tokens, typography, and shipped Web Components. Use for Primer visual decisions, component adoption, and applying Brad Frost design workflows within the implemented system boundary.
+description: Design, review, or migrate Primer-based interfaces using its tokens, typography, and component guidance. Use for Primer visual decisions, component adoption, and applying Brad Frost design workflows within the implemented system boundary.
 ---
 
 # Design with Primer
@@ -15,7 +15,7 @@ Resolve this repository from the location of this file, not the caller's working
 | Accessibility and visual proof | `docs/accessibility.md`, `docs/design-review.md` |
 | Terminal capability and cell sizing | `docs/terminal.md`, `src/terminal.mjs`, `src/primer.py` |
 | Component variants, states, and roles | `specs/*.yaml` |
-| Shipped Web Component APIs and delivery | `docs/elements.md`, `src/elements/`; `docs/web-component-plan.md` for later work |
+| Shipped Web Component APIs and delivery | `docs/elements.md`, `src/elements/`; `docs/web-component-plan.md` for the guidance roadmap |
 | Tally or Notami mapping | `skills/primer-tally/SKILL.md`, `skills/primer-notami/SKILL.md`, `docs/tally.md`, `docs/notami.md` |
 | Actual product components | The target application's authored source |
 
@@ -23,13 +23,13 @@ Tally and Notami keep their own themes for now. Work on them is reference work u
 
 ## Scope the design system correctly
 
-Primer owns foundations, component specs, and the markup, appearance, interaction, and public API of shipped Web Components. Applications own data, persistence, business validation, and page composition. Read `docs/elements.md` before assuming an element exists: the initial badge proves hosted and offline delivery; the select and Fable integration remain planned work. Tally and Notami keep their React components and themes. Catalog specimens and prototypes demonstrate ideas; they are not exported component APIs.
+Primer defines primitives, semantic roles, component guidance, and working catalog specimens. Applications own component implementations and interactions. Existing badge APIs remain supported. Applications own data, persistence, business validation, and page composition. Use docs/component-guidance.md for the current guidance boundary. The existing badge in docs/elements.md is a compatibility surface; new catalog specimens are app-owned reference implementations. Tally and Notami keep their React components and themes. Catalog specimens and prototypes demonstrate ideas; they are not exported component APIs.
 
 Online consumers load a hosted browser bundle; Wick copies the same immutable release for offline use. No npm publishing or consumer dependency on Primer's source checkout is required. Preserve the existing foundation and terminal entry points.
 
 Levels of freedom are Standard, Composition, and Extension. Extension work lands in Primer's specs or tokens before the app. A composition rebuilt three times becomes a pattern.
 
-Use semantic color roles in product CSS. The palette is deprecated and becomes internal in 1.0. Check existing spacing and type rules before adding another value. Terminal cells and web dimensions are different units. One accent from `tokens/accents.yaml` is active at a time. Brown is the default.
+Use semantic color roles in product CSS. The palette is deprecated and becomes internal in 1.0. Check existing spacing and type rules before adding another value. Terminal cells and web dimensions are different units. One accent from `tokens/accents.yaml` is active at a time. Orange is the default; brown is an explicit alternate.
 
 ## Apply the imported workflows
 
@@ -49,3 +49,5 @@ Use the review format in `docs/design-review.md`: named scope, inspected sources
 For implementation changes, preserve the requested content and behavior, explain any approved visual changes, and verify the affected surfaces. Token/type changes require generated-output and contrast checks plus visual review; source inspection alone cannot verify wrapping, focus, or layout. When rendering is unavailable, say which claims remain unverified.
 
 Keep upstream files unchanged when improving local behavior. Update this skill or canonical guides instead. The import manifest and license in the parent directory identify the original material.
+
+The current baseline is Geist and Fable-derived neutral paper surfaces. Read docs/fable-foundations.md and docs/icon-motion.md before extracting values or motion. Preserve authored icon timelines and app-owned activation; do not substitute generic bounce or imply a new public component.

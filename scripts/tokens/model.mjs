@@ -178,7 +178,6 @@ export function resolveModel(loaded) {
     }
     return {name: accent.name, hex, css};
   });
-  if (loaded.defaultAccent !== 'brown') throw new TokenError('The default accent is brown.');
   const model = {...loaded, tokens, byPath, emitted, accents};
   checkGuarantees(model);
   for (const accent of accents) checkGuarantees(model, accent.hex, accent.name);

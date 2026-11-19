@@ -24,6 +24,22 @@ export interface PrimerTokens {
   /** @deprecated Internal from 1.0.0. Use a color role. */
   readonly "palette.sand.950": string;
   /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.orange.300": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.orange.400": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.orange.600": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.orange.700": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.orange.800": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.orange.900": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.orange.vivid-light": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.orange.vivid-dark": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
   readonly "palette.brown.300": string;
   /** @deprecated Internal from 1.0.0. Use a color role. */
   readonly "palette.brown.400": string;
@@ -68,6 +84,38 @@ export interface PrimerTokens {
   /** @deprecated Internal from 1.0.0. Use a color role. */
   readonly "palette.violet.950": string;
   /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.75": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.875": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.925": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.975": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.ink-light": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.ink-dark": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.muted-light": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.muted-dark": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.subtle-light": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.subtle-dark": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.boundary": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.line-light": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.line-dark": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.shell-canvas-dark": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.shell-light": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.neutral.shell-dark": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
   readonly "palette.neutral.50": string;
   /** @deprecated Internal from 1.0.0. Use a color role. */
   readonly "palette.neutral.100": string;
@@ -91,14 +139,21 @@ export interface PrimerTokens {
   readonly "palette.neutral.950": string;
   /** @deprecated Internal from 1.0.0. Use a color role. */
   readonly "palette.white": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.black": string;
+  readonly "color.overlay": string;
   readonly "color.background.subdued": string;
   readonly "color.background.base": string;
   readonly "color.background.strong": string;
+  readonly "color.shell.canvas": string;
+  readonly "color.shell.panel": string;
+  readonly "color.shell.raised": string;
   readonly "color.text.base": string;
   readonly "color.text.subdued": string;
   readonly "color.text.subtle": string;
   readonly "color.border.base": string;
   readonly "color.border.subdued": string;
+  readonly "color.accent.vivid": string;
   readonly "color.accent.base": string;
   readonly "color.accent.strong": string;
   readonly "color.accent.fill": string;
@@ -127,8 +182,17 @@ export interface PrimerTokens {
   readonly "radius.base": string;
   readonly "radius.large-100": string;
   readonly "radius.full": string;
+  readonly "shell-radius.panel": string;
+  readonly "shell-radius.control": string;
+  readonly "focus-ring.width": string;
+  readonly "focus-ring.offset": string;
+  readonly "opacity.disabled": number;
+  readonly "opacity.overlay": number;
+  readonly "opacity.subtle-layer": number;
   readonly "font.interface": string;
   readonly "font.body": string;
+  readonly "font.reading-size": string;
+  readonly "font.page-weight": number;
   readonly "font.mono": string;
   readonly "font.size.small-100": string;
   readonly "font.size.base": string;
@@ -148,10 +212,30 @@ export interface PrimerTokens {
   readonly "font.letterSpacing.title": string;
   readonly "motion.duration.small-100": string;
   readonly "motion.duration.base": string;
+  readonly "motion.duration.slow": string;
+  readonly "motion.duration.spring": string;
   readonly "motion.easing.base": readonly [number, number, number, number];
+  readonly "motion.easing.spring": readonly [number, number, number, number];
   readonly "layout.content": string;
   readonly "layout.sidebar": string;
   readonly "layout.rail": string;
+  readonly "workspace.shell-gap": string;
+  readonly "workspace.touch-target": string;
+  readonly "workspace.icon": string;
+  readonly "workspace.compact-control": string;
+  readonly "workspace.compact-row": string;
+  readonly "workspace.sidebar": string;
+  readonly "workspace.drawer-breakpoint": string;
+  readonly "workspace.drawer-max": string;
+  readonly "workspace.reading-measure": string;
+  readonly "workspace.desktop-art": string;
+  readonly "workspace.phone-art-width": string;
+  readonly "workspace.phone-art-height": string;
+  readonly "workspace.title-desktop": string;
+  readonly "workspace.title-mobile": string;
+  readonly "workspace.inset-desktop": string;
+  readonly "workspace.inset-mobile": string;
+  readonly "drawer.width-viewport-fraction": number;
   readonly "desktop.workspace.title-size": string;
   readonly "desktop.workspace.section-title-size": string;
   readonly "desktop.workspace.item-title-size": string;

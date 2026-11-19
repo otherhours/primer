@@ -63,7 +63,7 @@ export function shadcn(model) {
   const parts = [
     [
       '/* Generated from tokens/*.yaml. Reference only: Tally does not import this file.',
-      '   Accent is brown unless data-primer-accent is set. Chrome, glow, gradient, shadow, and',
+      `   Accent is ${model.defaultAccent} unless data-primer-accent is set. Chrome, glow, gradient, shadow, and`,
       '   --tray (hsl(var(--muted))) stay in Tally. The font picker classes override --font-family. */',
     ].join('\n'),
     `:root {\n${declarations(model, 'light')}\n}`,

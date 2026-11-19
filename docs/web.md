@@ -1,33 +1,35 @@
 # Web usage
 
-Primer supplies custom properties, type rules, and initial Web Components. Use the foundations below independently, or see [elements and delivery](elements.md) for hosted browser files and local offline copies. Applications own data, persistence, workflows, and layout; Primer owns the documented interaction and appearance of its shipped elements.
+Primer supplies semantic custom properties, foundation styles, and interaction guidance. Applications own their components, framework, data, and workflows. The catalog's working examples are references to adapt, not controls to import.
 
-```js
-import '@hyugin/primer/tokens.css';
-import '@hyugin/primer/type.css';
-document.documentElement.dataset.primerTheme = 'dark';
+## Use the foundations
+
+Serve the generated tokens, authored type styles, and bundled fonts with their relative paths preserved:
+
+```html
+<link rel="stylesheet" href="/dist/tokens.css">
+<link rel="stylesheet" href="/styles/type.css">
 ```
 
-Add `.primer` to your application root. Use semantic color roles in your own CSS:
+Set data-primer-theme="system" on the document root and class="primer" on the application root. Explicit light and dark appearances remain available. Bare package exports remain supported for existing bundler consumers; new consumers can use hosted static files or a delivered foundation copy without depending on Primer's checkout.
 
 ```css
-.app-panel {
-  background: var(--primer-color-background-strong);
+.application-panel {
+  background: var(--primer-color-background-base);
   color: var(--primer-color-text-base);
   padding: var(--primer-space-base);
-  border: 1px solid var(--primer-color-border-subdued);
-  border-radius: var(--primer-radius-base);
+  border-radius: var(--primer-shell-radius-panel);
 }
 ```
 
-## Theme and type
+## Appearance and roles
 
-Set `data-primer-theme="light"`, `"dark"`, or `"system"` on `<html>`. System follows the operating system's appearance. To change the accent, set `data-primer-accent` to `violet`, `green`, `amber`, or `blue` on the same element; brown is the default. Red is reserved for critical actions. Keep filled controls paired with `color.accent.on-fill` and `color.accent.fill`. Use `color.accent.base` for text emphasis. See [type rules](type.md) and [accessibility](accessibility.md).
+Orange is the default accent. Set data-primer-accent to brown, violet, green, amber, or blue on the same scope to choose an alternative. Pair color.accent.fill and color.accent.on-fill; use color.accent.base for text and icons. Red is reserved for critical actions.
 
-For native desktop applications, use the opt-in [desktop foundations](desktop.md) stylesheet instead of the prose type rules. It adds native interface typography, comfortable density, and an optional open-canvas profile with white or charcoal surfaces and lavender selection. Existing application defaults remain unchanged.
+The document/card and inner canvas use color.background.*. The outer workspace uses color.shell.*. Use necessary borders and decorative separators deliberately. [Fable-derived foundations](fable-foundations.md) records the source choices and contrast adjustments.
 
-## Plain HTML
+Use [type rules](type.md), [desktop foundations](desktop.md), and [component guidance](component-guidance.md) for layout and behavior. A component recipe specifies states and interactions; applications implement it. [Icon motion](icon-motion.md) includes a copyable activation recipe with application-owned artwork loading.
 
-Serve `dist/tokens.css`, `styles/type.css`, and the bundled font while preserving their relative paths. Open the included basic example at `/examples/basic-app.html` on the docs server. Bare package imports require a bundler.
+## Existing badge compatibility
 
-Component consumers do not need a Primer npm dependency. The hosted loader selects one immutable runtime and its matching scoped theme stylesheet; offline consumers copy that release and load the local runtime directly. Existing CSS imports and terminal exports remain supported. See [elements](elements.md) for readiness, versioning, and the initial badge API.
+The existing primer-badge browser runtime and hosted/offline delivery remain supported. It supplies no new control library and is independent of the catalog's animation player. See [elements](elements.md) for its API, readiness, and release paths.

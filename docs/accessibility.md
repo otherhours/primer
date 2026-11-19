@@ -1,11 +1,13 @@
 # Accessibility
 
-Primer aims for WCAG AA contrast on the color roles it publishes. Automated tests enforce 4.5:1 for readable text and status colors on canvas, surface, and raised backgrounds; 4.5:1 for white text on `accentFill`, `accentFillHover`, and `dangerFill`; and 3:1 for `border` and `focus` against those surfaces.
+Primer's published foreground/fill pairs retain 4.5:1 contrast for readable text and action labels, and 3:1 for necessary boundaries and focus indicators. Guarantees cover the declared canvas, content, shell, selection, and alternate-accent pairs in both themes. Decorative separators are not control boundaries.
 
-The type stylesheet sets a visible focus outline and drops animation under reduced motion. It does not build controls, and its selectors do not enter a component's shadow root. Primer owns the semantics, interaction, focus behavior, and internal styling of each shipped Web Component. Apps supply meaningful content and labels through the documented API and own the accessibility of their page composition and application controls.
+Applications own the accessibility of their controls and composition. [Component guidance](component-guidance.md) specifies native semantics, visible labels, keyboard and touch access, focus management, associated errors, and status announcements. An example is not certification of a consumer.
 
-The initial `primer-badge` is a noninteractive status label. Its text conveys the status; color is supplementary. It does not announce itself as a live region or receive keyboard focus. See [elements](elements.md) for its supported variants. The future select's keyboard and form behavior is planned work, not a guarantee supplied by the badge milestone.
+A 20px icon is artwork, not a touch target. Keep touch targets at least 44px, with visible focus and equivalent routes for secondary actions. Do not use color alone for current location or status.
 
-Color does not carry status alone. Terminal messages include a status word and symbol. Non-TTY output is plain unless deliberately forced.
+The [icon recipe](icon-motion.md) makes artwork decorative, preserves a static fallback, and responds to reduced motion before loading and during playback. Native activation covers pointer, touch, Enter, and Space. Hover and focus do not trigger animation.
 
-These checks are a foundation, not an accessibility certification. Verify shipped elements in their actual context as well as app-owned components: keyboard workflows, content order, zoom, screen-reader output, and touch targets remain part of product acceptance.
+The type stylesheet provides focus and reduced-motion foundations. Those selectors do not reach shadow roots. The existing primer-badge remains noninteractive status text with its documented semantics, no tab stop and no automatic live announcement; see [elements](elements.md).
+
+Terminal output retains meaningful words and symbols and a plain-output fallback. Real application acceptance still includes keyboard workflows, content order, zoom, screen-reader output, touch and failure handling.

@@ -4,7 +4,7 @@ desktop:
   workspace:
     title-size:
       type: fontSize
-      value: 30px
+      value: 36px
       use: "Working page title; one per view, distinct from section and item headings."
     section-title-size:
       type: fontSize
@@ -30,24 +30,22 @@ desktop:
       value: space.large-300
     page-inset-narrow:
       type: space
-      value: space.large-100
+      value: 20px
   canvas:
     type: color
     value: color.background.subdued
     use: "Quiet background behind the active workspace."
   sidebar:
     type: color
-    value: color.background.strong
+    value: color.shell.panel
     use: "Recessive navigation surface. Use text and spacing before dividers."
   surface:
     type: color
-    dark: palette.sand.800
-    light: palette.white
+    value: color.shell.raised
     use: "Paper-like grouped content above the desktop canvas."
   inset:
     type: color
-    dark: palette.sand.950
-    light: palette.sand.100
+    value: color.background.subdued
     use: "Recessed wells, segmented-control tracks, and supporting content."
   text:
     type: color
@@ -87,8 +85,7 @@ desktop:
     use: "Text on the desktop accent fill."
   selection:
     type: color
-    dark: palette.sand.850
-    light: palette.sand.200
+    value: color.background.strong
     use: "Quiet selected-row fill. Pair with desktop.selection-text and a non-color state cue."
   selection-text:
     type: color
@@ -115,7 +112,7 @@ desktop:
     value: 36px
   font-size:
     type: fontSize
-    value: font.size.small-100
+    value: font.size.base
     use: "Working interface text. Comfortable density increases it without changing the prose scale."
   supporting-size:
     type: fontSize
@@ -201,7 +198,7 @@ desktop:
         type: color
         dark: palette.neutral.900
         light: palette.white
-        use: "Unboxed workspace canvas. Open-canvas is opt-in; the sand default remains unchanged."
+        use: "Unboxed workspace canvas. Open-canvas is opt-in; the default remains unchanged."
       toolbar:
         type: color
         dark: palette.neutral.800
