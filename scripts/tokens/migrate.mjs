@@ -32,7 +32,7 @@ function filesIn(target, list) {
 }
 
 const targets = [];
-for (const arg of args.length ? args : ['src', 'styles', 'catalog/src', 'prototypes', 'examples', 'tests', 'index.html']) {
+for (const arg of args.length ? args : ['src', 'styles', 'catalog/src', 'examples', 'tests']) {
   try { filesIn(path.resolve(root, arg), targets); }
   catch { console.error(`Missing path: ${arg}`); process.exitCode = 1; }
 }

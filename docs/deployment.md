@@ -3,9 +3,8 @@
 Primer is a static Astro/Starlight site hosted by the **Primer** project in the **Hyugin** Vercel account:
 
 - [Documentation](https://primer-opal.vercel.app/)
-- [Prototypes and mockups](https://primer-opal.vercel.app/studies/)
 
-The documentation lives at `/`; the study library lives at `/studies/`. Existing prototype filenames, query-string alternatives, and bookmark IDs are preserved inside the library. No server adapter, database, or deployment secret is needed by the application.
+The documentation lives at `/`. No server adapter, database, or deployment secret is needed by the application.
 
 The initial Web Component build also stages a development distribution at `/development/current/`. This is a build route, not a claim that the current production deployment contains it. Tagged archives and compatible channel loaders are assembled separately; the default build does not create a stable channel. See [elements and delivery](elements.md) for the badge API, loader readiness, release checks, and local Wick copies. No npm publishing is involved.
 
@@ -21,9 +20,8 @@ The initial Web Component build also stages a development distribution at `/deve
 | Output directory | `site` |
 | Node | 24.x |
 | Hosting base | `/` |
-| HTML extensions | Preserved for standalone prototype links |
 
-The complete build generates tokens, rebuilds prototype templates and the browser catalog, copies canonical guides, packages study runtime assets and registered mockups, builds Astro and Pagefind, and checks local links. Authoring templates, private configuration, and the rest of the checkout are excluded from the published study directory. The hosted fallback index at `/studies/browse.html` lists previews without JavaScript; source links point back to GitLab.
+The complete build generates tokens and components, copies canonical guides and release assets, builds Astro and Pagefind, and checks local links.
 
 `PRIMER_SITE_URL` overrides the canonical origin. On Vercel, the build otherwise uses `VERCEL_PROJECT_PRODUCTION_URL` for production or `VERCEL_URL` for previews. Local builds default to the existing production origin, `https://primer-opal.vercel.app`, so CLI deployments generate correct canonical links. Keep `PRIMER_SITE_BASE=/` for this deployment; subdirectory builds remain available for other static hosts.
 
@@ -53,7 +51,7 @@ The former manifesto addresses are permanent redirects to their new home on `hyu
 
 ## Optional automatic deployments
 
-A Git connection is optional. To use it later, first commit and push the complete migration, including the registry modules and required prototype/mockup assets. Then explicitly authorize connecting Vercel to `hyugin/primer`, with `main` as the production branch. Branches and merge requests can create preview deployments.
+A Git connection is optional. To use it later, first commit and push the complete migration, including all required source and release assets. Then explicitly authorize connecting Vercel to `hyugin/primer`, with `main` as the production branch. Branches and merge requests can create preview deployments.
 
 ## GitLab's role
 
@@ -66,12 +64,14 @@ If automatic Git deployments are enabled later, they run independently of GitLab
 ## Validate locally
 
 ```sh
+npm run build:elements
+npm run build:distribution
 npm run verify
 python3 -m unittest discover -s tests -p 'test_*.py'
 PRIMER_SITE_URL=https://primer-opal.vercel.app npm run site:build
 npm run site:preview
 ```
 
-Review the documentation, `/studies/`, a prototype with query-string alternatives, an image mockup, mobile navigation, and both library themes. Check Pagefind against the production build. A local build or preview does not publish anything.
+Review the documentation, mobile navigation, and light and dark themes. Check Pagefind against the production build. A local build or preview does not publish anything.
 
 See [Vercel's Astro guide](https://vercel.com/docs/frameworks/frontend/astro), [project configuration](https://vercel.com/docs/project-configuration/vercel-json), and [GitLab integration](https://vercel.com/docs/git/vercel-for-gitlab).

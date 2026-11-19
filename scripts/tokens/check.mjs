@@ -37,7 +37,7 @@ function parseExceptions(file) {
 
 function walk(directory, files) {
   for (const entry of readdirSync(directory, {withFileTypes: true})) {
-    if (skipDirs.has(entry.name) || entry.name === 'duet' && directory.endsWith(`${path.sep}prototypes`)) continue;
+    if (skipDirs.has(entry.name)) continue;
     const full = path.join(directory, entry.name);
     if (entry.isDirectory()) walk(full, files);
     else if (textExtensions.has(path.extname(entry.name))) files.push(full);
@@ -136,7 +136,7 @@ for (const entry of exceptions) {
   }
 }
 const files = [];
-const roots = paths.length ? paths.map(item => path.resolve(item)) : ['src', 'styles', 'catalog/src', 'prototypes', 'examples', 'tests', 'index.html'].map(item => path.join(dir, item));
+const roots = paths.length ? paths.map(item => path.resolve(item)) : ['src', 'styles', 'catalog/src', 'examples', 'tests'].map(item => path.join(dir, item));
 for (const root of roots) {
   try {
     if (statSync(root).isDirectory()) walk(root, files);

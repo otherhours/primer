@@ -31,7 +31,7 @@ Keep the public token names stable and give me a prioritized work order.
 
 ```text
 Use $primer-design and $ds-adoption-plan to plan Primer adoption for
-prototypes/commitments/. Separate token drift from application-owned layout.
+Tally’s task view. Separate token drift from application-owned layout.
 ```
 
 ```text

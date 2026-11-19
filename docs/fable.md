@@ -1,20 +1,12 @@
 # Fable reference
 
-## Actual sidebar and board study
+## Application reference
 
-Use **Fable · Actual sidebar and board** in the study library for the current application baseline. Its source lives in Fable, and it renders the actual sidebar, animated icons, virtualized board, cards and calendar using the existing local demo backend. Primer links to the Fable-hosted study and its source. See the [prototype guide](prototypes.md#fable-owned-application-studies) for the deployment dependency.
-
-The older standalone references below describe their own dated sources and are not the current Fable component baseline.
+Fable owns its application studies, including the [sidebar and board study](https://tally-demo-hyugin1.vercel.app/studies/sidebar-board/index.html).
 
 Fable is a reference for labeled navigation, generous library/document spacing, restrained purple selection, and contextual reading tools. It keeps its own React components, themes, editor behavior, and object model. This work does **not** install Primer in Fable or change its appearance.
 
 The local `../fable` checkout was read on November 1, 2026 at revision `71e9850b658be4def495d0a7d261b7ced052fd4c`, package version `0.1.0`, with a clean working tree. See the [desktop reference audit](desktop-reference-audit.md) for exact source lines, existing-image evidence, and limits. The rules generalized from both apps live in [desktop patterns](desktop-patterns.md).
-
-## Page component study
-
-The [Fable page component study](../../studies/prototypes/fable-page-study/index.html?design=2) compares the current page opening with three distinct treatments. Compact folio is the selected direction. It is a self-contained HTML prototype using Fable’s fixture, typography, artwork, labels, and actions. It can be opened directly from the filesystem; no preview server is required.
-
-Compact folio keeps the cover beside the title at desktop width. On phone, a small landscape artwork sits above a full-width, two-line title, and expanded properties use a compact two-column inspector that keeps substantially more of the writing visible. The surrounding Fable shell and component content remain fixed. Type conversion, Tag objects, and card backgrounds are mocked proposals. The study records the design tradeoffs and remains separate from application integration.
 
 ## What to borrow
 

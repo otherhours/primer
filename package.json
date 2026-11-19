@@ -41,11 +41,8 @@
     "deliver": "node scripts/deliver.mjs",
     "deliver:wick": "npm run build:elements && node scripts/build-releases.mjs --development --deliver-wick ../wick/tools/cover-studio/vendor/primer",
     "release:assemble": "node scripts/build-releases.mjs --release",
-    "docs:build": "npm run build && npm run prototypes:build && node scripts/site-assets.mjs && astro build --root catalog && node scripts/check-site.mjs",
-    "docs:preview": "astro preview --ignore-lock --root catalog --host 127.0.0.1",
-    "prototypes": "node scripts/prototypes.mjs",
-    "prototypes:build": "node scripts/prototypes.mjs --build",
-    "prototypes:watch": "node scripts/prototypes.mjs --watch"
+    "docs:build": "npm run build && node scripts/site-assets.mjs && astro build --root catalog && node scripts/check-site.mjs",
+    "docs:preview": "astro preview --ignore-lock --root catalog --host 127.0.0.1"
   },
   "devDependencies": {
     "@astrojs/starlight": "^0.42.5",
@@ -58,8 +55,7 @@
     "yaml": "2.9.1"
   },
   "overrides": {
-    "postcss-selector-parser": "^7.1.6",
-    "lodash": "^4.18.1"
+    "postcss-selector-parser": "^7.1.6"
   },
   "dependencies": {
     "lit": "3.3.3"
