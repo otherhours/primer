@@ -10,10 +10,11 @@ export default defineConfig({
   vite: {server: {watch: {usePolling:true, interval:500}}},
   integrations: [starlight({title: 'Primer', description: 'One visual vocabulary for web and terminal.',
     logo: {light: './src/assets/primer-mark-light.svg', dark: './src/assets/primer-mark-dark.svg', alt: 'Primer printing plate'},
-    customCss: ['./src/styles/custom.css'],
-    components: {PageFrame: './src/components/WorkspaceFrame.astro', Sidebar: './src/components/WorkspaceSidebar.astro', ThemeSelect: './src/components/PrimerThemeSelect.astro'},
+    customCss: ['./src/styles/custom.css', './src/styles/docs.css'],
+    components: {PageFrame: './src/components/WorkspaceFrame.astro', Sidebar: './src/components/WorkspaceSidebar.astro', ThemeSelect: './src/components/PrimerThemeSelect.astro', PageTitle: './src/components/DocsTitle.astro'},
     sidebar: [
       {label: 'Start here', items: [{label:'Overview', slug:''}, {label:'Task Manifesto ↗', link:'https://hyugin.com/manifestos/tasks/'}, {label:'Notes Manifesto ↗', link:'https://hyugin.com/manifestos/notes/'}, 'guides/design-principles']},
+      {label: 'Components', items: ['components/badge', 'specs']},
       {label: 'Foundations', items: ['foundations/color','foundations/type','foundations/space','foundations/terminal','tokens/explorer']},
       {label: 'Use Primer', items: ['guides/web','guides/desktop','guides/elements','guides/terminal','guides/tokens','guides/token-procedures','guides/migrating-to-1-0','guides/accessibility','guides/design-review','guides/design-skills']},
       {label: 'Patterns', items: ['guides/desktop-patterns', 'guides/desktop-reference-audit', 'dashboards', 'specs']},

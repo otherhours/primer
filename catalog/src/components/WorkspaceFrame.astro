@@ -1,19 +1,30 @@
 ---
 import SiteTitle from 'virtual:starlight/components/SiteTitle';
-import ThemeSync from './ThemeSync.astro';
-import Search from 'virtual:starlight/components/Search';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+import ThemeSync from './ThemeSync.astro';
+const base = import.meta.env.BASE_URL;
 const { hasSidebar } = Astro.locals.starlightRoute;
+const navigation = [
+  {label: 'Product UI', href: base},
+  {label: 'Foundations', href: `${base}foundations/color/`},
+  {label: 'Patterns', href: `${base}guides/desktop-patterns/`},
+  {label: 'Accessibility', href: `${base}guides/accessibility/`},
+  {label: 'Brand assets', href: `${base}brand/assets/`},
+];
 ---
 <ThemeSync />
 <div class="workspace">
+  <header class="docs-header">
+    <SiteTitle />
+    <div class="header-links"><nav aria-label="Primary">{navigation.map((item, index) => <a href={item.href} aria-current={index === 0 ? 'location' : undefined}>{item.label}</a>)}</nav><ThemeSelect /><a class="docs-source" href="https://gitlab.com/hyugin/primer">GitLab ↗</a></div>
+    {hasSidebar && <button class="workspace-toggle" type="button" aria-controls="workspace-sidebar" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M1 3h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"/></svg></button>}
+  </header>
   {hasSidebar && <>
-    <button class="workspace-toggle" type="button" aria-controls="workspace-sidebar" aria-expanded="true" aria-label="Hide sidebar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
     <div class="workspace-backdrop" hidden></div>
     <aside id="workspace-sidebar" class="workspace-sidebar" aria-label="Documentation navigation">
-      <div class="workspace-heading"><SiteTitle /><button class="workspace-close" type="button" aria-label="Hide sidebar"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button></div>
-      <nav id="starlight__sidebar" class="workspace-nav" aria-label="Documentation"><slot name="sidebar" /></nav>
-      <div class="workspace-footer"><Search /><details class="workspace-settings"><summary>Settings</summary><div class="workspace-settings-panel"><ThemeSelect /></div></details></div>
+      <div class="drawer-top"><ThemeSelect /><a class="docs-source" href="https://gitlab.com/hyugin/primer">GitLab ↗</a><button class="workspace-close" type="button" aria-label="Close navigation"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="m3.7 3 4.3 4.3L12.3 3l.7.7L8.7 8l4.3 4.3-.7.7L8 8.7 3.7 13l-.7-.7L7.3 8 3 3.7z"/></svg></button></div>
+      <nav class="drawer-links" aria-label="Primary">{navigation.map((item, index) => <a href={item.href} aria-current={index === 0 ? 'location' : undefined}>{item.label}</a>)}</nav>
+      <div class="workspace-scroll"><a class="workspace-heading" href={base}>Product UI</a><div class="workspace-search"><label class="search-label" for="docs-search">Search documentation</label><input id="docs-search" type="search" placeholder="Search Product UI" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="docs-search-results" autocomplete="off" /><div id="docs-search-results" class="search-results" role="listbox" hidden></div><div class="search-message" role="status" aria-live="polite"></div></div><nav id="starlight__sidebar" class="workspace-nav" aria-label="Documentation"><slot name="sidebar" /></nav></div>
     </aside>
   </>}
   <div class="workspace-main"><slot /></div>
@@ -23,65 +34,82 @@ const { hasSidebar } = Astro.locals.starlightRoute;
   const toggle = document.querySelector<HTMLButtonElement>('.workspace-toggle');
   const close = document.querySelector<HTMLButtonElement>('.workspace-close');
   const backdrop = document.querySelector<HTMLElement>('.workspace-backdrop');
-  const mobile = matchMedia('(max-width: 49.999rem)');
+  const mobile = matchMedia('(max-width: 1024px)');
   if (sidebar && toggle && close && backdrop) {
-    let desktopOpen = true;
-    try { desktopOpen = localStorage.getItem('primer-sidebar') !== 'closed'; } catch {}
     let open = false;
-    const setOpen = (value: boolean, returnFocus = false) => {
+    const setOpen = (value: boolean, restore = false) => {
       open = value;
-      document.documentElement.classList.toggle('workspace-collapsed', !open);
-      sidebar.inert = !open;
-      const main = document.querySelector<HTMLElement>('.workspace-main');
+      sidebar.classList.toggle('is-open', value);
+      sidebar.inert = mobile.matches && !value;
+      backdrop.hidden = !mobile.matches || !value;
+      document.documentElement.classList.toggle('drawer-open', mobile.matches && value);
+      document.querySelector<HTMLElement>('.workspace-main')!.inert = mobile.matches && value;
+      document.querySelector<HTMLElement>('.docs-header')!.inert = mobile.matches && value;
       const skip = document.querySelector<HTMLElement>('.sl-skip-link');
-      if (main) main.inert = mobile.matches && open;
-      if (skip) skip.inert = mobile.matches && open;
-      sidebar.toggleAttribute('hidden', !open);
-      backdrop.hidden = !mobile.matches || !open;
-      if (mobile.matches && open) { sidebar.setAttribute('role', 'dialog'); sidebar.setAttribute('aria-modal', 'true'); }
+      if (skip) skip.inert = mobile.matches && value;
+      if (mobile.matches && value) { sidebar.setAttribute('role', 'dialog'); sidebar.setAttribute('aria-modal', 'true'); }
       else { sidebar.removeAttribute('role'); sidebar.removeAttribute('aria-modal'); }
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Hide sidebar' : 'Show sidebar');
-      if (returnFocus) toggle.focus();
+      toggle.setAttribute('aria-expanded', String(value));
+      if (restore) toggle.focus();
     };
-    const sync = () => {
-      const next = mobile.matches ? false : desktopOpen;
-      const search = sidebar.querySelector<HTMLDialogElement>('site-search dialog[open]');
-      // A modal must leave the top layer before its containing sidebar is hidden.
-      if (!next && search) {
-        search.addEventListener('close', () => { if (!open) toggle.focus(); }, {once: true});
-        search.close();
-      }
-      setOpen(next, Boolean(!next && search));
-    };
-    const hide = () => {
-      if (!mobile.matches) { desktopOpen = false; try { localStorage.setItem('primer-sidebar', 'closed'); } catch {} }
-      setOpen(false, true);
-    };
-    toggle.addEventListener('click', () => {
-      const next = !open;
-      if (!mobile.matches) { desktopOpen = next; try { localStorage.setItem('primer-sidebar', next ? 'open' : 'closed'); } catch {} }
-      setOpen(next);
-      if (next && mobile.matches) close.focus();
-    });
-    close.addEventListener('click', hide);
-    backdrop.addEventListener('click', hide);
-    mobile.addEventListener('change', sync);
+    toggle.addEventListener('click', () => { setOpen(true); close.focus(); });
+    close.addEventListener('click', () => setOpen(false, true));
+    backdrop.addEventListener('click', () => setOpen(false, true));
+    mobile.addEventListener('change', () => setOpen(false));
     document.addEventListener('keydown', event => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' && !open) {
-        setOpen(true);
-        sidebar.querySelector<HTMLButtonElement>('site-search button[data-open-modal]')?.focus();
-      }
-      if (!mobile.matches || !open || document.querySelector('site-search dialog[open]')) return;
-      if (event.key === 'Escape') { event.preventDefault(); hide(); return; }
+      if (!mobile.matches || !open) return;
+      if (event.key === 'Escape') { event.preventDefault(); setOpen(false, true); return; }
       if (event.key !== 'Tab') return;
-      const items = [...sidebar.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), select:not([disabled]), summary')].filter(item => item.getClientRects().length);
+      const items = [...sidebar.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]):not([type=hidden]), select:not([disabled]), textarea:not([disabled]), summary')].filter(item => item.getClientRects().length && item.tabIndex >= 0);
       if (!items.length) return;
-      event.preventDefault();
       const current = items.indexOf(document.activeElement as HTMLElement);
+      event.preventDefault();
       const next = current < 0 ? (event.shiftKey ? items.length - 1 : 0) : (current + (event.shiftKey ? -1 : 1) + items.length) % items.length;
       items[next].focus();
-    }, true);
-    sync();
+    });
+    setOpen(false);
+  }
+</script>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('#docs-search');
+  const results = document.querySelector<HTMLElement>('#docs-search-results');
+  if (input && results) {
+    let generation = 0; let selected = -1;
+    const message = document.querySelector<HTMLElement>('.search-message');
+    const hide = () => { generation++; if (message) message.textContent = ''; results.hidden = true; input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); selected = -1; };
+    const choose = (index: number) => { const links = [...results.querySelectorAll<HTMLAnchorElement>('a')]; if (!links.length) return; selected = (index + links.length) % links.length; links.forEach((link, i) => link.setAttribute('aria-selected', String(i === selected))); input.setAttribute('aria-activedescendant', links[selected].id); links[selected].scrollIntoView({block:'nearest'}); };
+    input.addEventListener('input', async () => {
+      const query = input.value.trim(); const current = ++generation; if (!query) { hide(); return; }
+      results.hidden = true;
+      selected = -1;
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+      if (message) message.textContent = 'Searching…';
+      try {
+        const url = `${import.meta.env.BASE_URL}pagefind/pagefind.js`;
+        const pagefind = await import(/* @vite-ignore */ url);
+        const response = await pagefind.search(query);
+        const items = await Promise.all(response.results.slice(0, 8).map((item: {data: () => Promise<{url:string, meta:{title?:string}, excerpt:string}>}) => item.data()));
+        if (current !== generation) return;
+        results.replaceChildren(); const count = document.createElement('div'); count.className = 'search-count'; count.textContent = `${response.results.length} results`; results.append(count);
+        items.forEach((item, i) => { const link = document.createElement('a'); link.href = item.url; link.id = `docs-result-${i}`; link.tabIndex = -1; link.setAttribute('role', 'option'); link.setAttribute('aria-selected', 'false'); const path = document.createElement('small'); path.textContent = new URL(item.url, location.href).pathname; const title = document.createElement('strong'); title.textContent = item.meta.title || item.url; const excerpt = document.createElement('span'); excerpt.innerHTML = item.excerpt; link.append(path, title, excerpt); results.append(link); });
+        results.hidden = false; input.setAttribute('aria-expanded', 'true'); selected = -1; if (message) message.textContent = `${response.results.length} results`;
+      } catch {
+        if (current !== generation) return;
+        hide();
+        const error = document.createElement('div');
+        error.className = 'search-count';
+        error.textContent = 'Search is temporarily unavailable. Try again.';
+        results.replaceChildren(error);
+        results.hidden = false;
+        input.setAttribute('aria-expanded', 'true');
+        if (message) message.textContent = error.textContent;
+      }
+    });
+    input.addEventListener('keydown', event => { if (event.key === 'Escape' && (!results.hidden || message?.textContent === 'Searching…')) { event.stopPropagation(); hide(); return; } if (results.hidden) return; if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); choose(selected < 0 && event.key === 'ArrowUp' ? results.querySelectorAll('a').length - 1 : selected + (event.key === 'ArrowDown' ? 1 : -1)); } else if (event.key === 'Enter' && selected >= 0) { event.preventDefault(); results.querySelectorAll<HTMLAnchorElement>('a')[selected]?.click(); } });
+    document.addEventListener('click', event => { if (!(event.target as Element).closest('.workspace-search')) hide(); });
+    input.addEventListener('focusout', event => { if (!(event.relatedTarget instanceof Element) || !event.relatedTarget.closest('.workspace-search')) hide(); });
+    document.addEventListener('keydown', event => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); if (matchMedia('(max-width: 1024px)').matches && !document.querySelector('.workspace-sidebar.is-open')) document.querySelector<HTMLButtonElement>('.workspace-toggle')?.click(); input.focus(); } });
   }
 </script>

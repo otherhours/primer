@@ -1,0 +1,24 @@
+---
+import { Code } from 'astro:components';
+interface Props { shortCode: string; fullCode: string; id?: string }
+const { shortCode, fullCode, id = `example-${crypto.randomUUID()}` } = Astro.props;
+const themes = { light: 'github-light', dark: 'github-dark' } as const;
+---
+<div class="badge-example">
+  <div class="badge-preview primer-components" data-primer-theme="light"><slot /></div>
+  <div class="example-toolbar"><span>HTML</span><button type="button" class="example-copy">Copy code</button><span class="example-status" role="status" aria-live="polite"></span></div>
+  <div class="example-code" id={id}><div class="short-code"><Code code={shortCode} lang="html" themes={themes} /></div><div class="full-code" hidden><Code code={fullCode} lang="html" themes={themes} /></div></div>
+  <button type="button" class="example-expand" aria-controls={id} aria-expanded="false">Show full code <span aria-hidden="true">⌄</span></button>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('.badge-example').forEach(example => {
+    const scope = example.querySelector<HTMLElement>('.primer-components');
+    const sync = () => { if (scope) scope.dataset.primerTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; };
+    sync(); new MutationObserver(sync).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
+    const copy = example.querySelector<HTMLButtonElement>('.example-copy');
+    const status = example.querySelector<HTMLElement>('.example-status');
+    copy?.addEventListener('click', async () => { try { const code = example.querySelector<HTMLElement>('.full-code:not([hidden]) code, .short-code:not([hidden]) code'); await navigator.clipboard.writeText(code?.textContent || ''); if (status) status.textContent = 'Code copied'; copy.textContent = 'Copied'; setTimeout(() => { copy.textContent = 'Copy code'; if (status) status.textContent = ''; }, 2000); } catch { if (status) status.textContent = 'Could not copy code'; } });
+    const expand = example.querySelector<HTMLButtonElement>('.example-expand');
+    expand?.addEventListener('click', () => { const expanded = expand.getAttribute('aria-expanded') !== 'true'; expand.setAttribute('aria-expanded', String(expanded)); expand.textContent = expanded ? 'Show less code' : 'Show full code'; example.querySelector<HTMLElement>('.short-code')!.hidden = expanded; example.querySelector<HTMLElement>('.full-code')!.hidden = !expanded; });
+  });
+</script>

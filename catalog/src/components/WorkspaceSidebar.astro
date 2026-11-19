@@ -1,4 +1,7 @@
 ---
-import Sidebar from '@astrojs/starlight/components/Sidebar.astro';
+const { sidebar, id } = Astro.locals.starlightRoute;
+const isCurrent = (item: {href: string; isCurrent: boolean}) => item.isCurrent || (id.startsWith('components/badge') && /\/components\/badge\/?$/.test(item.href));
 ---
-<Sidebar />
+<ul class="docs-sidebar-list">
+  {sidebar.map(entry => <li>{entry.type === 'group' ? <><div class="docs-group-label">{entry.label}</div><ul>{entry.entries.map(item => item.type === 'link' ? <li><a href={item.href} aria-current={isCurrent(item) ? 'page' : undefined}>{item.label}</a></li> : <li><details open><summary>{item.label}</summary><ul>{item.entries.map(child => child.type === 'link' && <li><a href={child.href} aria-current={child.isCurrent ? 'page' : undefined}>{child.label}</a></li>)}</ul></details></li>)}</ul></> : <a href={entry.href} aria-current={entry.isCurrent ? 'page' : undefined}>{entry.label}</a>}</li>)}
+</ul>

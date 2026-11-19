@@ -1,6 +1,21 @@
----
-import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
-import ThemeSync from './ThemeSync.astro';
----
-<ThemeSync />
-<ThemeSelect />
+<button class="docs-theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+  <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+  <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z"/></svg>
+</button>
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.docs-theme-toggle');
+  const updateLabels = () => buttons.forEach(button => {
+    const label = `Switch to ${document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'} mode`;
+    button.setAttribute('aria-label', label);
+    button.title = label;
+  });
+  updateLabels();
+  new MutationObserver(updateLabels).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('starlight-theme', next); } catch {}
+    });
+  });
+</script>
