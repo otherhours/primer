@@ -3,7 +3,7 @@ import {readdir, stat} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 function sync() {
-  for (const script of ['build.mjs','build-elements.mjs','build-releases.mjs','prototypes.mjs','site-assets.mjs']) {
+  for (const script of ['build.mjs','build-elements.mjs','build-releases.mjs','site-assets.mjs']) {
     const result = spawnSync(process.execPath, [`scripts/${script}`], {cwd:root, stdio:'inherit'});
     if (result.status !== 0) return false;
   }
@@ -12,7 +12,7 @@ function sync() {
 if (!sync()) process.exit(1);
 // Poll canonical inputs: avoids consuming OS watcher limits and works on mounted repos.
 async function signature() {
-  const files = ['styles/type.css','index.html','release-channels.json','package.json'];
+  const files = ['styles/type.css','release-channels.json','package.json'];
   async function collect(dir) {
     for (const entry of await readdir(new URL(`../${dir}/`,import.meta.url), {withFileTypes:true})) {
       const name = `${dir}/${entry.name}`;
@@ -20,7 +20,7 @@ async function signature() {
       else if (/\.(md|mjs|html|css|js|ts|json|svg|png|jpe?g|webp|woff2|yaml|yml)$/.test(entry.name)) files.push(name);
     }
   }
-  for (const dir of ['tokens','docs','src/elements','examples','assets/brand','prototypes','packages/brand','output/imagegen']) await collect(dir);
+  for (const dir of ['tokens','docs','src/elements','examples','assets/brand','packages/brand']) await collect(dir);
   return Promise.all(files.map(async file => `${file}:${(await stat(new URL(`../${file}`,import.meta.url))).mtimeMs}`)).then(values=>values.join('|'));
 }
 let previous = await signature();

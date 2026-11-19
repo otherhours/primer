@@ -1,7 +1,6 @@
 import {cp, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
-import {buildStudyAssets} from './study-assets.mjs';
 import {copyReleaseAssets} from './releases.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const base = (process.env.PRIMER_SITE_BASE || '/').replace(/\/$/, '') + '/';
@@ -19,7 +18,7 @@ for (const item of ['dist','styles/type.css','styles/desktop.css','assets/fonts'
 await cp(path.join(root,'assets/brand/favicon.svg'), path.join(target,'favicon.svg'));
 const distribution = await copyReleaseAssets({root, outputDirectory: target});
 await mkdir(path.join(target,'examples'), {recursive:true});
-const example = (await readFile(path.join(root,'examples/basic-app.html'),'utf8')).replace('href="../index.html"', `href="${base}"`);
+const example = (await readFile(path.join(root,'examples/basic-app.html'),'utf8')).replace('href="https://primer-opal.vercel.app/"', `href="${base}"`);
 await writeFile(path.join(target,'examples/basic-app.html'),example);
 for (const filename of ['elements.html', 'elements-offline.html']) {
   let source = await readFile(path.join(root, 'examples', filename), 'utf8');
@@ -42,5 +41,4 @@ for (const name of documents) {
   const body = text.replace(/^# .+\n/, '').replace(/\]\((?:\.\/)?([\w.-]+?)\.md(#[^)]*)?\)/g, (_,slug,anchor='') => `](${base}guides/${slugOf(slug)}/${anchor})`);
   await writeFile(path.join(guides,`${slugOf(name)}.md`), `---\ntitle: ${JSON.stringify(title)}\neditUrl: https://gitlab.com/hyugin/primer/-/edit/main/docs/${name}\n---\n${body}`);
 }
-const studyAssets = await buildStudyAssets();
-console.log(`Synced guides, ${studyAssets} study files, ${distribution.releases.length} releases, and ${distribution.development ? 'a development component distribution' : 'no development distribution'}.`);
+console.log(`Synced guides, ${distribution.releases.length} releases, and ${distribution.development ? 'a development component distribution' : 'no development distribution'}.`);

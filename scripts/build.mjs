@@ -3,9 +3,7 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {compile, repoRoot} from './tokens/index.mjs';
 
-export {cssName} from './tokens/css-name.mjs';
-export {compile} from './tokens/index.mjs';
-export const root = repoRoot;
+const root = repoRoot;
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const {files} = compile();

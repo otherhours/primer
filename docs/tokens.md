@@ -55,7 +55,7 @@ Desktop profiles compose independently: `data-primer-density="comfortable"` rema
 
 ## Checks
 
-`npm run tokens:check` fails on unknown `--primer-*` variables, internal tokens used from app code, and theme variables defined outside the generated adapter. Deprecated names warn. Tailwind palette classes, hex colors, and raw pixel sizes are reported and do not fail the check. Prototypes still fail correctness errors.
+`npm run tokens:check` fails on unknown `--primer-*` variables, internal tokens used from app code, and theme variables defined outside the generated adapter. Deprecated names warn. Tailwind palette classes, hex colors, and raw pixel sizes are reported and do not fail the check.
 
 `npm run tokens:migrate -- --write` rewrites deprecated variables, JSON keys, and classes. Without `--write` it only prints the files it would change.
 

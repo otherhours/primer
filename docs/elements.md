@@ -62,7 +62,7 @@ For a hosted preview containing only the component assets and smoke page, run:
 npm run components:preview
 ```
 
-This creates `work/component-preview/.vercel/output/` with seven static files and the matching cache configuration. It excludes the documentation, prototypes, brand assets, application source, and environment files. If the repository already has a Vercel project link, the packager copies only its project/team identifiers into the preview directory. Packaging does not create a project or upload files.
+This creates `work/component-preview/.vercel/output/` with seven static files and the matching cache configuration. It excludes the documentation, brand assets, application source, and environment files. If the repository already has a Vercel project link, the packager copies only its project/team identifiers into the preview directory. Packaging does not create a project or upload files.
 
 After checking the intended account and project from that directory, a preview can be deployed with:
 
@@ -71,7 +71,7 @@ vercel project inspect --cwd work/component-preview --scope hyugin1 --non-intera
 vercel deploy --cwd work/component-preview --prebuilt --target preview --project primer --scope hyugin1 --non-interactive
 ```
 
-Use this component-only package when the task is to verify browser distribution. The separate `site:deploy` command publishes the full documentation and study site. Preserve deployment protection on previews and verify actual hosted response headers after upload.
+Use this component-only package when the task is to verify browser distribution. The separate `site:deploy` command publishes the full documentation site. Preserve deployment protection on previews and verify actual hosted response headers after upload.
 
 ## Hosted loading
 
