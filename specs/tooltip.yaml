@@ -14,3 +14,4 @@ variants:
         background: color.background.strong
         color: color.text.base
         radius: radius.small-100
+status: outline

@@ -1,4 +1,4 @@
-# Alternate accents. Brown is the default and stays in color.yaml.
+# Alternate accents. The default is authored in color.yaml.
 # One accent is active at a time: [data-primer-accent="green"]
 # Red stays reserved for critical; the build rejects an accent fill that matches color.critical.fill.
 violet:
@@ -69,3 +69,21 @@ blue:
     color.accent.on-fill: palette.white
     color.focus: palette.blue.700
     color.chart.series-1: palette.blue.700
+
+brown:
+  dark:
+    color.accent.base: palette.brown.300
+    color.accent.strong: palette.brown.400
+    color.accent.fill: palette.brown.600
+    color.accent.fill-hover: palette.brown.700
+    color.accent.on-fill: palette.white
+    color.focus: palette.brown.300
+    color.chart.series-1: palette.brown.300
+  light:
+    color.accent.base: palette.brown.800
+    color.accent.strong: palette.brown.900
+    color.accent.fill: palette.brown.600
+    color.accent.fill-hover: palette.brown.700
+    color.accent.on-fill: palette.white
+    color.focus: palette.brown.800
+    color.chart.series-1: palette.brown.800

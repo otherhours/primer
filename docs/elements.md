@@ -1,6 +1,6 @@
 # Web Components and delivery
 
-Primer's first Web Component milestone provides a passive `<primer-badge>` and the build, loading, and local-copy paths needed for later controls. The shared select, Fable migration, and broader component catalog remain [planned work](web-component-plan.md). Existing token, type, and terminal interfaces remain available independently.
+The existing passive `<primer-badge>` and its hosted/local delivery remain supported compatibility surfaces. Primer's current work is [primitives and guidance](component-guidance.md); the previous shared-control roadmap is [superseded](web-component-plan.md). Existing token, type, and terminal interfaces remain available independently.
 
 This milestone produces a **development distribution**. A local build does not create a stable release, advance a channel, or deploy files to the production host. The paths below describe build output; they do not establish that an endpoint has been published.
 
@@ -125,4 +125,4 @@ After release publication, channel loaders revalidate and immutable release file
 
 ## Verification limits
 
-Browser smoke checks exercise hosted readiness and failures, duplicate registration, local loading, and an offline sandbox. Public declarations are checked without consumer-installed Lit. These are delivery checks, not certification of the future select, Fable adoption, screen-reader behavior, or every macOS webview. Record actual browser versions and any installed-app checks with the implementation result.
+Browser smoke checks exercise hosted readiness and failures, duplicate registration, local loading, and an offline sandbox. Public declarations are checked without consumer-installed Lit. These are delivery checks, not certification of application adoption, screen-reader behavior, or every macOS webview. Record actual browser versions and any installed-app checks with the implementation result.

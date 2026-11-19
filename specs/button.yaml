@@ -11,13 +11,16 @@ states:
   - hover
   - focus
   - disabled
+  - pressed
+  - loading
 variants:
   default:
     parts:
       root:
         background: color.accent.fill
         color: color.accent.on-fill
-        radius: radius.base
+        radius: shell-radius.control
+        minimum-touch-target: workspace.touch-target
   destructive:
     parts:
       root:
@@ -42,3 +45,9 @@ variants:
     parts:
       root:
         color: color.accent.base
+composition:
+  core-anatomy: control, label, optional icon.
+  core-behavior: Native Enter and Space activate; disabled and loading actions must not activate. Keep icon decoration
+    hidden from assistive technology and expose loading status.
+  core-responsive: Preserve reading order, visible focus, labels and usable touch targets when space narrows.
+status: guidance

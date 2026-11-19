@@ -9,6 +9,8 @@ states:
   - focus
   - disabled
   - invalid
+  - hover
+  - read-only
 variants:
   default:
     parts:
@@ -17,3 +19,11 @@ variants:
         color: color.text.base
         border: color.border.base
         focus: color.focus
+        radius: shell-radius.control
+        minimum-touch-target: workspace.touch-target
+composition:
+  core-anatomy: label, field, help, error.
+  core-behavior: Keep a visible associated label. Tab reaches the field; associate specific validation feedback and set
+    aria-invalid when invalid.
+  core-responsive: Preserve reading order, visible focus, labels and usable touch targets when space narrows.
+status: guidance

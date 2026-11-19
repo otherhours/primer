@@ -293,7 +293,6 @@ function parseAccents(directory, filename, themes) {
   const accents = [];
   for (const entry of root.entries) {
     if (!/^[a-z][a-z0-9-]*$/.test(entry.key)) throw new TokenError(`Invalid accent name: ${entry.key}`, filename, entry.line);
-    if (entry.key === 'brown') throw new TokenError('Brown is the default accent. Do not list it here.', filename, entry.line);
     if (entry.value?.kind !== 'map') throw new TokenError('An accent maps each theme to roles', filename, entry.line);
     const themesOf = new Map(entry.value.entries.map(item => [item.key, item]));
     const values = {};
@@ -351,6 +350,10 @@ export function loadTokens(directory) {
   const pipelinesName = fields.has('pipelines') ? scalarString(fields.get('pipelines').value, 'primer.yaml', 'a file name') : 'pipelines.yaml';
   const pipelinesFile = path.join(directory, pipelinesName);
   const pipelinesYaml = readYaml(pipelinesFile);
+  const defaultAccent = fields.has('defaultAccent') ? scalarString(fields.get('defaultAccent').value, 'primer.yaml', 'defaultAccent') : 'brown';
+  if (!/^[a-z][a-z0-9-]*$/.test(defaultAccent)) throw new TokenError(`Invalid default accent name: ${defaultAccent}`, 'primer.yaml', fields.get('defaultAccent')?.line);
+  const accents = parseAccents(directory, fields.has('accents') ? scalarString(fields.get('accents').value, 'primer.yaml', 'a file name') : null, themes);
+  if (accents.some(accent => accent.name === defaultAccent)) throw new TokenError(`Default accent ${defaultAccent} must not also be listed as an alternate`, 'primer.yaml', fields.get('defaultAccent')?.line);
   return {
     directory,
     prefix,
@@ -361,8 +364,8 @@ export function loadTokens(directory) {
     symbolAliases: parseSymbolAliases(fields.get('symbolAliases')?.value, 'primer.yaml', parseSymbols(fields.get('symbols')?.value, 'primer.yaml')),
     tokens,
     guarantees: parseGuarantees(fields.get('guarantees')?.value, 'primer.yaml'),
-    defaultAccent: fields.has('defaultAccent') ? scalarString(fields.get('defaultAccent').value, 'primer.yaml', 'defaultAccent') : 'brown',
-    accents: parseAccents(directory, fields.has('accents') ? scalarString(fields.get('accents').value, 'primer.yaml', 'a file name') : null, themes),
+    defaultAccent,
+    accents,
     pipelines: parsePipelines(pipelinesYaml.root, pipelinesName),
   };
 }

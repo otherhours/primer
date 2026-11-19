@@ -22,7 +22,7 @@ const result = await build({
 });
 const output = Array.isArray(result) ? result.flatMap(item => item.output) : result.output;
 const reactScript = output.find(item => item.type === 'chunk').code;
-const types = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8'};
+const types = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2'};
 
 function locationFor(urlPath) {
   const routes = [
@@ -37,6 +37,10 @@ function locationFor(urlPath) {
     const filename = path.resolve(directory, decodeURIComponent(urlPath.slice(prefix.length)));
     if (filename.startsWith(directory + path.sep)) return filename;
   }
+  const directory = path.join(root, 'site');
+  const relative = decodeURIComponent(urlPath).replace(/^\/+/, '');
+  const filename = path.resolve(directory, relative || 'index.html');
+  if (filename.startsWith(directory + path.sep)) return path.extname(filename) ? filename : path.join(filename, 'index.html');
 }
 
 async function respond(request, response) {

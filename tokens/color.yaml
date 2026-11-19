@@ -14,6 +14,15 @@ palette:
     "800": "#1c1b19"
     "850": "#2a2a28"
     "950": "#111110"
+  orange:
+    "300": "#fa9858"
+    "400": "#ffb27e"
+    "600": "#ad4200"
+    "700": "#9b3b00"
+    "800": "#903700"
+    "900": "#7f3000"
+    vivid-light: "#f97015"
+    vivid-dark: "#fa8638"
   brown:
     "300": "#dbb594"
     "400": "#e7cdb6"
@@ -43,6 +52,22 @@ palette:
     "800": "#5c38db"
     "950": "#39344f"
   neutral:
+    "75": "#f8f9fa"
+    "875": "#18191d"
+    "925": "#141415"
+    "975": "#0c0c0d"
+    ink-light: "#15171d"
+    ink-dark: "#edeef0"
+    muted-light: "#606675"
+    muted-dark: "#b6b9c0"
+    subtle-light: "#656a79"
+    subtle-dark: "#9a9ea8"
+    boundary: "#747780"
+    line-light: "#e8e6f1"
+    line-dark: "#25262a"
+    shell-canvas-dark: "#08090b"
+    shell-light: "#f1f0f8"
+    shell-dark: "#101114"
     "50": "#f6f6f8"
     "100": "#f4f4f7"
     "200": "#e9e9ef"
@@ -55,71 +80,89 @@ palette:
     "900": "#202124"
     "950": "#171624"
   white: "#ffffff"
+  black: "#000000"
 color:
   type: color
+  overlay:
+    dark: palette.black
+    light: palette.black
+    use: "Modal scrim color; compose with opacity.overlay."
   background:
     subdued:
-      dark: palette.sand.950
-      light: palette.sand.50
+      dark: palette.neutral.975
+      light: palette.neutral.75
       use: "The page behind cards."
     base:
-      dark: palette.sand.950
+      dark: palette.neutral.925
       light: palette.white
       use: "Cards and panels. Same tier as the canvas; a hairline border separates them."
     strong:
-      dark: palette.sand.800
-      light: palette.sand.100
+      dark: palette.neutral.875
+      light: palette.neutral.100
       use: "Hover fills and raised rows."
+  shell:
+    canvas:
+      dark: palette.neutral.shell-canvas-dark
+      light: palette.neutral.shell-light
+      use: "Shell canvas behind navigation and panels."
+    panel:
+      dark: palette.neutral.shell-dark
+      light: palette.white
+      use: "Sidebar, panel and sheet surface."
+    raised:
+      dark: palette.neutral.875
+      light: palette.white
+      use: "Raised shell surface."
   text:
     base:
-      dark: palette.sand.25
-      light: palette.sand.950
+      dark: palette.neutral.ink-dark
+      light: palette.neutral.ink-light
       use: "Primary reading text."
     subdued:
-      dark: palette.sand.300
-      light: palette.sand.600
+      dark: palette.neutral.muted-dark
+      light: palette.neutral.muted-light
       use: "Secondary readable text, never disabled text."
     subtle:
-      dark: palette.sand.400
-      light: palette.sand.600
+      dark: palette.neutral.subtle-dark
+      light: palette.neutral.subtle-light
       use: "Tertiary text. Quieter than subdued, still readable."
   border:
     base:
-      dark: palette.sand.500
-      light: palette.sand.500
+      dark: palette.neutral.boundary
+      light: palette.neutral.boundary
       use: "Control boundaries. Must clear 3:1 on every surface."
     subdued:
-      dark: palette.sand.850
-      light: palette.sand.200
+      dark: palette.neutral.line-dark
+      light: palette.neutral.line-light
       use: "Hairline separators. Not a control boundary."
   accent:
     base:
-      dark: palette.brown.300
-      light: palette.brown.800
+      dark: palette.orange.300
+      light: palette.orange.800
       use:
         dark: "Accent-toned text on dark fills. Rare: selection and quiet actions."
         light: "Accent-toned text on light fills."
     strong:
-      dark: palette.brown.400
-      light: palette.brown.900
+      dark: palette.orange.400
+      light: palette.orange.900
       use: "Stronger accent text for emphasis."
     fill:
-      dark: palette.brown.600
-      light: palette.brown.600
+      dark: palette.orange.600
+      light: palette.orange.600
       use:
-        dark: "Primary action fill. White text. Darkened from brown.900 so labels clear 4.5:1."
+        dark: "Primary action fill. White text; darkened to maintain label contrast."
         light: "Primary action fill. White text."
     fill-hover:
-      dark: palette.brown.700
-      light: palette.brown.700
+      dark: palette.orange.700
+      light: palette.orange.700
       use: "Accent fill while the pointer is over it."
     on-fill:
       dark: palette.white
       light: palette.white
       use: "Text on accent fills."
   focus:
-    dark: palette.brown.300
-    light: palette.brown.800
+    dark: palette.orange.300
+    light: palette.orange.800
     use: "Keyboard focus indicator."
   success:
     base:

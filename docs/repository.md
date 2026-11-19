@@ -1,6 +1,6 @@
 # Repository map
 
-Primer owns foundations and shipped Web Components. Applications own their data, persistence, validation, and composition. Browse the catalog for the supported system and see [elements](elements.md) for the delivery boundary.
+Primer defines foundations, component guidance, and working specimens. Applications own their components, interactions, data, persistence, validation, and composition. Existing badge delivery remains supported. Browse the catalog for the supported system and see [elements](elements.md) for the delivery boundary.
 
 | Path | Purpose |
 | --- | --- |
@@ -17,3 +17,5 @@ Primer owns foundations and shipped Web Components. Applications own their data,
 | `dist/` | Committed generated foundations; ignored component development outputs |
 
 `npm run build` generates tokens, elements, and a development distribution. `npm run site:build` copies guides and release assets, then builds the catalog into ignored `site/`. Edit guides in `docs/`, not generated `catalog/src/content/docs/guides/`. See [contributing](contributing.md) for validation and [deployment](deployment.md) for publishing.
+
+The curated native icon timelines, resting previews, license and provenance live under catalog/src/assets/icon-motion/. Its player is private to the catalog. See [icon motion](icon-motion.md), [component guidance](component-guidance.md), and [Fable-derived foundations](fable-foundations.md).

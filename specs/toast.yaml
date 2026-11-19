@@ -19,3 +19,4 @@ variants:
       root:
         background: color.background.base
         color: color.critical.base
+status: outline

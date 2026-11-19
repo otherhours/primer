@@ -4,7 +4,6 @@ import {mkdtempSync, cpSync, readFileSync, writeFileSync, rmSync} from 'node:fs'
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {readFile} from 'node:fs/promises';
-import {execFileSync} from 'node:child_process';
 import {compile, contrast} from '../scripts/tokens/index.mjs';
 import {cssName} from '../scripts/tokens/css-name.mjs';
 
@@ -32,16 +31,16 @@ test('both themes resolve the same semantic contract', () => {
 });
 
 test('palette edits propagate through semantic aliases and all generated themes', () => {
-  const changed = withTokens(dir => replace(dir, 'color.yaml', '"#dbb594"', '"#eeeeff"'));
+  const changed = withTokens(dir => replace(dir, 'color.yaml', '"#fa9858"', '"#eeeeff"'));
   assert.equal(JSON.parse(changed.files['dist/themes.json']).dark['color.accent.base'], '#eeeeff');
-  assert.match(changed.files['dist/tokens.css'], /--primer-palette-brown-300: #eeeeff/);
-  assert.equal(JSON.parse(changed.files['dist/tokens.dtcg.json']).global.palette.brown['300'].$value.components[2], 1);
+  assert.match(changed.files['dist/tokens.css'], /--primer-palette-orange-300: #eeeeff/);
+  assert.equal(JSON.parse(changed.files['dist/tokens.dtcg.json']).global.palette.orange['300'].$value.components[2], 1);
 });
 
 test('authored references, missing targets, cycles and type mismatches are rejected', () => {
-  assert.throws(() => withTokens(dir => replace(dir, 'color.yaml', 'dark: palette.sand.950', 'dark: palette.missing')), /color\.yaml:\d+: Missing reference/);
+  assert.throws(() => withTokens(dir => replace(dir, 'color.yaml', 'dark: palette.neutral.975', 'dark: palette.missing')), /color\.yaml:\d+: Missing reference/);
   assert.throws(() => withTokens(dir => writeFileSync(path.join(dir, 'color.yaml'), 'color:\n  type: color\n  a:\n    value: color.b\n  b:\n    value: color.a\n')), /Circular reference/);
-  assert.throws(() => withTokens(dir => replace(dir, 'color.yaml', 'dark: palette.sand.950', 'dark: space.small-300')), /Type mismatch/);
+  assert.throws(() => withTokens(dir => replace(dir, 'color.yaml', 'dark: palette.neutral.975', 'dark: space.small-300')), /Type mismatch/);
   assert.throws(() => withTokens(dir => replace(dir, 'color.yaml', '"#eeeeec"', '"red"')), /color\.yaml:\d+: Expected a #rrggbb/);
 });
 
@@ -65,14 +64,14 @@ test('DTCG dimensions, aliases and terminal symbols survive the YAML round trip'
   const dtcg = JSON.parse(built.files['dist/tokens.dtcg.json']);
   assert.deepEqual(dtcg.global.space['small-300'].$value, {value: 4, unit: 'px'});
   assert.equal(dtcg.global.space['1'].$value, '{global.space.small-300}');
-  assert.equal(dtcg.dark.color.accent.base.$value, '{global.palette.brown.300}');
+  assert.equal(dtcg.dark.color.accent.base.$value, '{global.palette.orange.300}');
   assert.equal(dtcg.dark.color.accent.$value, '{dark.color.accent.base}');
-  assert.equal(dtcg.dark.color.accent.fill.$value, '{global.palette.brown.600}');
+  assert.equal(dtcg.dark.color.accent.fill.$value, '{global.palette.orange.600}');
   assert.equal(dtcg.$extensions['io.primer'].specVersion, '2025.10');
   assert.ok(dtcg.$extensions['io.primer.terminalSymbols']);
   assert.equal(dtcg.global.font.body.$type, 'fontFamily');
-  assert.deepEqual(dtcg.global.font.body.$value, ['Outfit', 'ui-sans-serif', 'system-ui', 'sans-serif']);
-  assert.equal(dtcg.global.layout.sidebar.$value.value, 240);
+  assert.deepEqual(dtcg.global.font.body.$value, ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif']);
+  assert.equal(dtcg.global.layout.sidebar.$value.value, 272);
   assert.equal(dtcg.global.layout.rail.$value.value, 320);
 });
 
@@ -83,9 +82,9 @@ test('all artifacts on disk match the compiler output', async () => {
 test('unit values, font stacks and named weights translate to CSS and JSON', () => {
   const changed = withTokens(dir => {
     replace(dir, 'space.yaml', 'small-300: 4px', 'small-300: 0.25rem');
-    replace(dir, 'motion.yaml', 'small-100: 120ms', 'small-100: 0.12s');
+    replace(dir, 'motion.yaml', 'small-100: 150ms', 'small-100: 0.12s');
     replace(dir, 'type.yaml', 'bold: 600', 'bold: bold');
-    replace(dir, 'type.yaml', 'value: [Outfit, ui-sans-serif, system-ui, sans-serif]', 'value: ["A Font", system-ui]');
+    replace(dir, 'type.yaml', '  body:\n    type: fontFamily\n    value: [Geist, ui-sans-serif, system-ui, sans-serif]', '  body:\n    type: fontFamily\n    value: ["A Font", system-ui]');
   });
   const theme = JSON.parse(changed.files['dist/themes.json']).dark;
   assert.equal(theme['space.small-300'], '0.25rem');
@@ -97,7 +96,7 @@ test('unit values, font stacks and named weights translate to CSS and JSON', () 
 
 test('missing themes, invalid cell values and CSS-name collisions are rejected', () => {
   assert.throws(() => withTokens(dir => replace(dir, 'primer.yaml', 'themes: [dark, light]', 'themes: [dark]')), /Primer themes must be dark and light/);
-  assert.throws(() => withTokens(dir => replace(dir, 'color.yaml', '    subdued:\n      dark: palette.sand.950\n      light: palette.sand.50\n', '    subdued:\n      dark: palette.sand.950\n')), /must set both dark and light/);
+  assert.throws(() => withTokens(dir => replace(dir, 'color.yaml', '    subdued:\n      dark: palette.neutral.975\n      light: palette.neutral.75\n', '    subdued:\n      dark: palette.neutral.975\n')), /must set both dark and light/);
   assert.throws(() => withTokens(dir => replace(dir, 'terminal.yaml', 'base: 2', 'base: 1.5')), /positive integer/);
   assert.throws(() => withTokens(dir => replace(dir, 'color.yaml', '  focus:\n', '  accent-strong:\n    dark: palette.brown.400\n    light: palette.brown.900\n    use: "Collision probe."\n  focus:\n')), /collision/);
 });
@@ -114,35 +113,40 @@ test('unusual names generate safe CSS and do not pollute object prototypes', () 
   assert.equal(cssName('extra.$root'), '--primer-extra');
 });
 
-let baseline = null;
-try { baseline = JSON.parse(execFileSync('git', ['show', 'v0.1.0:dist/themes.json'], {cwd: new URL('..', import.meta.url), encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']})); }
-catch { /* shallow clones may not have the tag */ }
-test('every 0.1.0 name still resolves to its 0.1.0 value', {skip: baseline ? false : 'v0.1.0 is not available'}, () => {
-  for (const theme of ['dark', 'light']) {
-    for (const [key, value] of Object.entries(baseline[theme])) assert.deepEqual(themes[theme][key], value, `${theme} ${key}`);
+test('existing public contracts and legacy aliases survive intentional value changes', async () => {
+  const baseline = JSON.parse(await readFile(new URL('./fixtures/public-contract-0.3.json', import.meta.url), 'utf8'));
+  const current = JSON.parse(built.files['dist/contract.json']);
+  const byName = new Map(current.tokens.map(token => [token.name, token]));
+  for (const previous of baseline.tokens) {
+    const token = byName.get(previous.name);
+    assert.ok(token, previous.name);
+    for (const field of ['name', 'type', 'css', 'json', 'deprecated', 'replacedBy']) assert.deepEqual(token[field], previous[field], `${previous.name}: ${field}`);
+    if (previous.replacedBy) for (const theme of ['dark', 'light']) assert.deepEqual(themes[theme][previous.name], themes[theme][previous.replacedBy], `${theme}: ${previous.name}`);
   }
+  for (const entry of baseline.classes) assert.deepEqual(current.classes.find(candidate => candidate.name === entry.name), entry);
+  assert.deepEqual(current.terminalRoles, baseline.terminalRoles);
 });
 
 test('each accent overrides only the accent roles and keeps the default theme values', () => {
   const css = built.files['dist/tokens.css'];
   const accentRoles = ['color.accent.base', 'color.accent.strong', 'color.accent.fill', 'color.accent.fill-hover', 'color.accent.on-fill', 'color.focus', 'color.chart.series-1'];
-  assert.deepEqual(built.model.accents.map(accent => accent.name), ['violet', 'green', 'amber', 'blue']);
+  assert.deepEqual(built.model.accents.map(accent => accent.name), ['violet', 'green', 'amber', 'blue', 'brown']);
   for (const accent of built.model.accents) {
     for (const theme of ['dark', 'light']) assert.deepEqual(Object.keys(accent.hex[theme]).sort(), [...accentRoles].sort());
     assert.match(css, new RegExp(`\\[data-primer-theme="light"\\]\\[data-primer-accent="${accent.name}"\\] \\{`));
   }
-  assert.equal(themes.dark['color.accent.base'], themes.dark['palette.brown.300']);
+  assert.equal(themes.dark['color.accent.base'], themes.dark['palette.orange.300']);
   assert.throws(() => withTokens(dir => writeFileSync(path.join(dir, 'accents.yaml'), readFileSync(path.join(dir, 'accents.yaml'), 'utf8').replaceAll('palette.blue.700', 'palette.red.800'))), /matches color.critical.fill/);
 });
 
 test('desktop foreground guarantees reject unreadable selection and surface edits', () => {
   assert.throws(() => withTokens(dir => replace(dir, 'desktop.yaml', '    value: color.text.base\n    use: "Readable text on the desktop selection fill."', '    value: color.text.subtle\n    use: "Readable text on the desktop selection fill."')), /desktop.selection-text on desktop.selection.*below 4.5/);
-  assert.throws(() => withTokens(dir => replace(dir, 'desktop.yaml', '    dark: palette.sand.800\n    light: palette.white', '    dark: palette.sand.400\n    light: palette.white')), /on desktop.surface.*below 4.5/);
+  assert.throws(() => withTokens(dir => replace(dir, 'desktop.yaml', '    value: color.shell.raised\n    use: "Paper-like', '    value: palette.sand.400\n    use: "Paper-like')), /on desktop.surface.*below 4.5/);
   const contract = JSON.parse(built.files['dist/contract.json']);
   assert.ok(contract.classes.some(entry => entry.name === 'primer-desktop'));
   assert.ok(contract.specs.some(spec => spec.name === 'desktop-shell'));
-  assert.equal(themes.light['font.interface'], 'system-ui, "-apple-system", BlinkMacSystemFont, "Segoe UI", sans-serif');
-  assert.equal(themes.light['font.body'], 'Outfit, ui-sans-serif, system-ui, sans-serif');
+  assert.equal(themes.light['font.interface'], 'Geist, ui-sans-serif, system-ui, sans-serif');
+  assert.equal(themes.light['font.body'], 'Geist, ui-sans-serif, system-ui, sans-serif');
 });
 
 test('system theme serializes complete light overrides and all alternate accents', () => {
@@ -163,8 +167,8 @@ test('system theme serializes complete light overrides and all alternate accents
 
 test('comfortable desktop density stays opt-in and generates validated semantic aliases', () => {
   const css = built.files['dist/tokens.css'];
-  assert.equal(themes.light['desktop.font-size'], '13px', 'the base profile remains compatible');
-  assert.equal(themes.light['font.size.base'], '16px', 'prose type is independent of interface density');
+  assert.equal(themes.light['desktop.font-size'], '15px', 'the base profile remains compatible');
+  assert.equal(themes.light['font.size.base'], '15px', 'prose type is independent of interface density');
   assert.match(css, /\.primer-desktop\[data-primer-density="comfortable"\] \{\n  --primer-desktop-font-size: var\(--primer-desktop-density-comfortable-font-size\)/);
   assert.match(css, /@media \(max-width: 1050px\) \{\n\.primer-desktop\[data-primer-density="comfortable"\]/);
   assert.throws(() => withTokens(dir => replace(dir, 'desktop.yaml', '      row-height:\n        type: dimension', '      row-height:\n        type: space')), /Comfortable density needs matching desktop.row-height/);
@@ -175,7 +179,7 @@ test('comfortable desktop density stays opt-in and generates validated semantic 
 test('open-canvas foundations are opt-in, compose with density and reject invalid pairs', () => {
   const css = built.files['dist/tokens.css'];
   const selector = '.primer-desktop[data-primer-layout="open-canvas"]';
-  assert.equal(themes.dark['desktop.canvas'], '#111110', 'the sand desktop default stays stable');
+  assert.equal(themes.dark['desktop.canvas'], '#0c0c0d', 'the sand desktop default stays stable');
   assert.equal(themes.light['desktop.content-width'], '1120px');
   assert.equal(themes.dark['desktop.layout.open-canvas.canvas'], '#202124');
   assert.equal(themes.light['desktop.layout.open-canvas.canvas'], '#ffffff');
@@ -192,4 +196,14 @@ test('open-canvas foundations are opt-in, compose with density and reject invali
   assert.throws(() => withTokens(dir => replace(dir, 'desktop.yaml', '        dark: palette.neutral.300', '        dark: palette.neutral.700')), /desktop.layout.open-canvas.muted on .*below 4.5/);
   assert.throws(() => withTokens(dir => replace(dir, 'desktop.yaml', '        light: palette.violet.800', '        light: palette.violet.300')), /desktop.layout.open-canvas.selection-text on .*below 4.5/);
   assert.throws(() => withTokens(dir => replace(dir, 'desktop.yaml', '        value: desktop.layout.open-canvas.toolbar', '        value: palette.neutral.500')), /on desktop.layout.open-canvas.sidebar.*below 4.5/, 'new navigation surfaces are covered by contrast guarantees');
+});
+
+ test('default accent name is configurable and cannot overlap an alternate', () => {
+  const changed = withTokens(dir => replace(dir, 'primer.yaml', 'defaultAccent: orange', 'defaultAccent: coral'));
+  const contract = JSON.parse(changed.files['dist/contract.json']);
+  assert.equal(contract.defaultAccent, 'coral');
+  assert.deepEqual(contract.accents, ['coral', 'violet', 'green', 'amber', 'blue', 'brown']);
+  assert.match(changed.files['dist/adapters/shadcn.css'], /Accent is coral/);
+  assert.throws(() => withTokens(dir => replace(dir, 'primer.yaml', 'defaultAccent: orange', 'defaultAccent: brown')), /must not also be listed/);
+  assert.throws(() => withTokens(dir => replace(dir, 'primer.yaml', 'defaultAccent: orange', 'defaultAccent: Bad_Name')), /Invalid default accent name/);
 });

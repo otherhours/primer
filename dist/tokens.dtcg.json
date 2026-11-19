@@ -207,6 +207,144 @@
           }
         }
       },
+      "orange": {
+        "300": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9803921568627451,
+              0.596078431372549,
+              0.34509803921568627
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "400": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              0.6980392156862745,
+              0.49411764705882355
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "600": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6784313725490196,
+              0.25882352941176473,
+              0
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "700": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6078431372549019,
+              0.23137254901960785,
+              0
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "800": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5647058823529412,
+              0.21568627450980393,
+              0
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "900": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4980392156862745,
+              0.18823529411764706,
+              0
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "vivid-light": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9764705882352941,
+              0.4392156862745098,
+              0.08235294117647059
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "vivid-dark": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9803921568627451,
+              0.5254901960784314,
+              0.2196078431372549
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        }
+      },
       "brown": {
         "300": {
           "$type": "color",
@@ -611,6 +749,23 @@
             }
           }
         },
+        "75": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9725490196078431,
+              0.9764705882352941,
+              0.9803921568627451
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
         "100": {
           "$type": "color",
           "$value": {
@@ -747,6 +902,23 @@
             }
           }
         },
+        "875": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.09411764705882353,
+              0.09803921568627451,
+              0.11372549019607843
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
         "900": {
           "$type": "color",
           "$value": {
@@ -755,6 +927,23 @@
               0.12549019607843137,
               0.12941176470588237,
               0.1411764705882353
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "925": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0784313725490196,
+              0.0784313725490196,
+              0.08235294117647059
             ],
             "alpha": 1
           },
@@ -780,6 +969,227 @@
               "deprecated": "Internal from 1.0.0. Use a color role."
             }
           }
+        },
+        "975": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.047058823529411764,
+              0.047058823529411764,
+              0.050980392156862744
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "ink-light": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.08235294117647059,
+              0.09019607843137255,
+              0.11372549019607843
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "ink-dark": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9294117647058824,
+              0.9333333333333333,
+              0.9411764705882353
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "muted-light": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3764705882352941,
+              0.4,
+              0.4588235294117647
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "muted-dark": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7137254901960784,
+              0.7254901960784313,
+              0.7529411764705882
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "subtle-light": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.396078431372549,
+              0.41568627450980394,
+              0.4745098039215686
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "subtle-dark": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6039215686274509,
+              0.6196078431372549,
+              0.6588235294117647
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "boundary": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4549019607843137,
+              0.4666666666666667,
+              0.5019607843137255
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "line-light": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9098039215686274,
+              0.9019607843137255,
+              0.9450980392156862
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "line-dark": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1450980392156863,
+              0.14901960784313725,
+              0.16470588235294117
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "shell-canvas-dark": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.03137254901960784,
+              0.03529411764705882,
+              0.043137254901960784
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "shell-light": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9450980392156862,
+              0.9411764705882353,
+              0.9725490196078431
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
+        },
+        "shell-dark": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.06274509803921569,
+              0.06666666666666667,
+              0.0784313725490196
+            ],
+            "alpha": 1
+          },
+          "$extensions": {
+            "io.primer": {
+              "deprecated": "Internal from 1.0.0. Use a color role."
+            }
+          }
         }
       },
       "white": {
@@ -790,6 +1200,23 @@
             1,
             1,
             1
+          ],
+          "alpha": 1
+        },
+        "$extensions": {
+          "io.primer": {
+            "deprecated": "Internal from 1.0.0. Use a color role."
+          }
+        }
+      },
+      "black": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
           ],
           "alpha": 1
         },
@@ -1025,26 +1452,73 @@
         }
       }
     },
+    "shell-radius": {
+      "control": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      }
+    },
+    "focus-ring": {
+      "width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        }
+      }
+    },
+    "opacity": {
+      "disabled": {
+        "$type": "number",
+        "$value": 0.5
+      },
+      "subtle-layer": {
+        "$type": "number",
+        "$value": 0.08
+      }
+    },
     "font": {
       "interface": {
         "$type": "fontFamily",
         "$value": [
+          "Geist",
+          "ui-sans-serif",
           "system-ui",
-          "-apple-system",
-          "BlinkMacSystemFont",
-          "Segoe UI",
           "sans-serif"
         ],
-        "$description": "Native interface typography for the opt-in desktop profile. Outfit remains the reading and brand face."
+        "$description": "Shared interface typography."
       },
       "body": {
         "$type": "fontFamily",
         "$value": [
-          "Outfit",
+          "Geist",
           "ui-sans-serif",
           "system-ui",
           "sans-serif"
         ]
+      },
+      "reading-size": {
+        "$type": "dimension",
+        "$value": {
+          "value": 17,
+          "unit": "px"
+        },
+        "$description": "Long-form reading, independent of interface text."
+      },
+      "page-weight": {
+        "$type": "fontWeight",
+        "$value": 650,
+        "$description": "Compact folio page titles, independent of the display scale."
       },
       "mono": {
         "$type": "fontFamily",
@@ -1068,14 +1542,14 @@
         "base": {
           "$type": "dimension",
           "$value": {
-            "value": 16,
+            "value": 15,
             "unit": "px"
           }
         },
         "large-100": {
           "$type": "dimension",
           "$value": {
-            "value": 18,
+            "value": 17,
             "unit": "px"
           }
         },
@@ -1089,7 +1563,7 @@
         "large-300": {
           "$type": "dimension",
           "$value": {
-            "value": 60,
+            "value": 36,
             "unit": "px"
           }
         },
@@ -1184,7 +1658,7 @@
         "display": {
           "$type": "dimension",
           "$value": {
-            "value": -1.8,
+            "value": -1.08,
             "unit": "px"
           },
           "$description": "Display tracking."
@@ -1200,7 +1674,7 @@
         "title": {
           "$type": "dimension",
           "$value": {
-            "value": -0.36,
+            "value": -0.34,
             "unit": "px"
           },
           "$description": "Title tracking."
@@ -1212,14 +1686,28 @@
         "small-100": {
           "$type": "duration",
           "$value": {
-            "value": 120,
+            "value": 150,
             "unit": "ms"
           }
         },
         "base": {
           "$type": "duration",
           "$value": {
-            "value": 160,
+            "value": 200,
+            "unit": "ms"
+          }
+        },
+        "slow": {
+          "$type": "duration",
+          "$value": {
+            "value": 300,
+            "unit": "ms"
+          }
+        },
+        "spring": {
+          "$type": "duration",
+          "$value": {
+            "value": 500,
             "unit": "ms"
           }
         }
@@ -1228,9 +1716,18 @@
         "base": {
           "$type": "cubicBezier",
           "$value": [
+            0.4,
+            0,
             0.2,
-            0,
-            0,
+            1
+          ]
+        },
+        "spring": {
+          "$type": "cubicBezier",
+          "$value": [
+            0.34,
+            1.56,
+            0.64,
             1
           ]
         }
@@ -1277,7 +1774,7 @@
       "sidebar": {
         "$type": "dimension",
         "$value": {
-          "value": 240,
+          "value": 272,
           "unit": "px"
         }
       },
@@ -1289,12 +1786,126 @@
         }
       }
     },
+    "workspace": {
+      "touch-target": {
+        "$type": "dimension",
+        "$value": {
+          "value": 44,
+          "unit": "px"
+        }
+      },
+      "icon": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      },
+      "compact-control": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        }
+      },
+      "compact-row": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        }
+      },
+      "sidebar": {
+        "$type": "dimension",
+        "$value": {
+          "value": 272,
+          "unit": "px"
+        }
+      },
+      "drawer-breakpoint": {
+        "$type": "dimension",
+        "$value": {
+          "value": 860,
+          "unit": "px"
+        }
+      },
+      "drawer-max": {
+        "$type": "dimension",
+        "$value": {
+          "value": 304,
+          "unit": "px"
+        }
+      },
+      "reading-measure": {
+        "$type": "dimension",
+        "$value": {
+          "value": 660,
+          "unit": "px"
+        }
+      },
+      "desktop-art": {
+        "$type": "dimension",
+        "$value": {
+          "value": 112,
+          "unit": "px"
+        }
+      },
+      "phone-art-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 68,
+          "unit": "px"
+        }
+      },
+      "phone-art-height": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        }
+      },
+      "title-desktop": {
+        "$type": "dimension",
+        "$value": {
+          "value": 36,
+          "unit": "px"
+        }
+      },
+      "title-mobile": {
+        "$type": "dimension",
+        "$value": {
+          "value": 27,
+          "unit": "px"
+        }
+      },
+      "inset-desktop": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        }
+      },
+      "inset-mobile": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      }
+    },
+    "drawer": {
+      "width-viewport-fraction": {
+        "$type": "number",
+        "$value": 0.86,
+        "$description": "Use with workspace.drawer-max as min(304px, 86vw)."
+      }
+    },
     "desktop": {
       "workspace": {
         "title-size": {
           "$type": "dimension",
           "$value": {
-            "value": 30,
+            "value": 36,
             "unit": "px"
           },
           "$description": "Working page title; one per view, distinct from section and item headings."
@@ -1330,7 +1941,10 @@
         },
         "page-inset-narrow": {
           "$type": "dimension",
-          "$value": "{global.space.large-100}"
+          "$value": {
+            "value": 20,
+            "unit": "px"
+          }
         }
       },
       "radius": {
@@ -1358,7 +1972,7 @@
       },
       "font-size": {
         "$type": "dimension",
-        "$value": "{global.font.size.small-100}",
+        "$value": "{global.font.size.base}",
         "$description": "Working interface text. Comfortable density increases it without changing the prose scale."
       },
       "supporting-size": {
@@ -1683,37 +2297,59 @@
   },
   "dark": {
     "color": {
+      "overlay": {
+        "$type": "color",
+        "$value": "{global.palette.black}",
+        "$description": "Modal scrim color; compose with opacity.overlay."
+      },
       "background": {
         "subdued": {
           "$type": "color",
-          "$value": "{global.palette.sand.950}",
+          "$value": "{global.palette.neutral.975}",
           "$description": "The page behind cards."
         },
         "base": {
           "$type": "color",
-          "$value": "{global.palette.sand.950}",
+          "$value": "{global.palette.neutral.925}",
           "$description": "Cards and panels. Same tier as the canvas; a hairline border separates them."
         },
         "strong": {
           "$type": "color",
-          "$value": "{global.palette.sand.800}",
+          "$value": "{global.palette.neutral.875}",
           "$description": "Hover fills and raised rows."
+        }
+      },
+      "shell": {
+        "canvas": {
+          "$type": "color",
+          "$value": "{global.palette.neutral.shell-canvas-dark}",
+          "$description": "Shell canvas behind navigation and panels."
+        },
+        "panel": {
+          "$type": "color",
+          "$value": "{global.palette.neutral.shell-dark}",
+          "$description": "Sidebar, panel and sheet surface."
+        },
+        "raised": {
+          "$type": "color",
+          "$value": "{global.palette.neutral.875}",
+          "$description": "Raised shell surface."
         }
       },
       "text": {
         "base": {
           "$type": "color",
-          "$value": "{global.palette.sand.25}",
+          "$value": "{global.palette.neutral.ink-dark}",
           "$description": "Primary reading text."
         },
         "subdued": {
           "$type": "color",
-          "$value": "{global.palette.sand.300}",
+          "$value": "{global.palette.neutral.muted-dark}",
           "$description": "Secondary readable text, never disabled text."
         },
         "subtle": {
           "$type": "color",
-          "$value": "{global.palette.sand.400}",
+          "$value": "{global.palette.neutral.subtle-dark}",
           "$description": "Tertiary text. Quieter than subdued, still readable."
         },
         "$type": "color",
@@ -1728,12 +2364,12 @@
       "border": {
         "base": {
           "$type": "color",
-          "$value": "{global.palette.sand.500}",
+          "$value": "{global.palette.neutral.boundary}",
           "$description": "Control boundaries. Must clear 3:1 on every surface."
         },
         "subdued": {
           "$type": "color",
-          "$value": "{global.palette.sand.850}",
+          "$value": "{global.palette.neutral.line-dark}",
           "$description": "Hairline separators. Not a control boundary."
         },
         "$type": "color",
@@ -1748,22 +2384,22 @@
       "accent": {
         "base": {
           "$type": "color",
-          "$value": "{global.palette.brown.300}",
+          "$value": "{global.palette.orange.300}",
           "$description": "Accent-toned text on dark fills. Rare: selection and quiet actions."
         },
         "strong": {
           "$type": "color",
-          "$value": "{global.palette.brown.400}",
+          "$value": "{global.palette.orange.400}",
           "$description": "Stronger accent text for emphasis."
         },
         "fill": {
           "$type": "color",
-          "$value": "{global.palette.brown.600}",
-          "$description": "Primary action fill. White text. Darkened from brown.900 so labels clear 4.5:1."
+          "$value": "{global.palette.orange.600}",
+          "$description": "Primary action fill. White text; darkened to maintain label contrast."
         },
         "fill-hover": {
           "$type": "color",
-          "$value": "{global.palette.brown.700}",
+          "$value": "{global.palette.orange.700}",
           "$description": "Accent fill while the pointer is over it."
         },
         "on-fill": {
@@ -1782,7 +2418,7 @@
       },
       "focus": {
         "$type": "color",
-        "$value": "{global.palette.brown.300}",
+        "$value": "{global.palette.orange.300}",
         "$description": "Keyboard focus indicator."
       },
       "success": {
@@ -1985,6 +2621,30 @@
         }
       }
     },
+    "shell-radius": {
+      "panel": {
+        "$type": "dimension",
+        "$value": {
+          "value": 10,
+          "unit": "px"
+        }
+      }
+    },
+    "opacity": {
+      "overlay": {
+        "$type": "number",
+        "$value": 0.6
+      }
+    },
+    "workspace": {
+      "shell-gap": {
+        "$type": "dimension",
+        "$value": {
+          "value": 6,
+          "unit": "px"
+        }
+      }
+    },
     "desktop": {
       "canvas": {
         "$type": "color",
@@ -1993,12 +2653,12 @@
       },
       "sidebar": {
         "$type": "color",
-        "$value": "{dark.color.background.strong}",
+        "$value": "{dark.color.shell.panel}",
         "$description": "Recessive navigation surface. Use text and spacing before dividers."
       },
       "surface": {
         "$type": "color",
-        "$value": "{global.palette.sand.800}",
+        "$value": "{dark.color.shell.raised}",
         "$description": "Paper-like grouped content above the desktop canvas."
       },
       "inset": {
@@ -2201,10 +2861,15 @@
   },
   "light": {
     "color": {
+      "overlay": {
+        "$type": "color",
+        "$value": "{global.palette.black}",
+        "$description": "Modal scrim color; compose with opacity.overlay."
+      },
       "background": {
         "subdued": {
           "$type": "color",
-          "$value": "{global.palette.sand.50}",
+          "$value": "{global.palette.neutral.75}",
           "$description": "The page behind cards."
         },
         "base": {
@@ -2214,24 +2879,41 @@
         },
         "strong": {
           "$type": "color",
-          "$value": "{global.palette.sand.100}",
+          "$value": "{global.palette.neutral.100}",
           "$description": "Hover fills and raised rows."
+        }
+      },
+      "shell": {
+        "canvas": {
+          "$type": "color",
+          "$value": "{global.palette.neutral.shell-light}",
+          "$description": "Shell canvas behind navigation and panels."
+        },
+        "panel": {
+          "$type": "color",
+          "$value": "{global.palette.white}",
+          "$description": "Sidebar, panel and sheet surface."
+        },
+        "raised": {
+          "$type": "color",
+          "$value": "{global.palette.white}",
+          "$description": "Raised shell surface."
         }
       },
       "text": {
         "base": {
           "$type": "color",
-          "$value": "{global.palette.sand.950}",
+          "$value": "{global.palette.neutral.ink-light}",
           "$description": "Primary reading text."
         },
         "subdued": {
           "$type": "color",
-          "$value": "{global.palette.sand.600}",
+          "$value": "{global.palette.neutral.muted-light}",
           "$description": "Secondary readable text, never disabled text."
         },
         "subtle": {
           "$type": "color",
-          "$value": "{global.palette.sand.600}",
+          "$value": "{global.palette.neutral.subtle-light}",
           "$description": "Tertiary text. Quieter than subdued, still readable."
         },
         "$type": "color",
@@ -2246,12 +2928,12 @@
       "border": {
         "base": {
           "$type": "color",
-          "$value": "{global.palette.sand.500}",
+          "$value": "{global.palette.neutral.boundary}",
           "$description": "Control boundaries. Must clear 3:1 on every surface."
         },
         "subdued": {
           "$type": "color",
-          "$value": "{global.palette.sand.200}",
+          "$value": "{global.palette.neutral.line-light}",
           "$description": "Hairline separators. Not a control boundary."
         },
         "$type": "color",
@@ -2266,22 +2948,22 @@
       "accent": {
         "base": {
           "$type": "color",
-          "$value": "{global.palette.brown.800}",
+          "$value": "{global.palette.orange.800}",
           "$description": "Accent-toned text on light fills."
         },
         "strong": {
           "$type": "color",
-          "$value": "{global.palette.brown.900}",
+          "$value": "{global.palette.orange.900}",
           "$description": "Stronger accent text for emphasis."
         },
         "fill": {
           "$type": "color",
-          "$value": "{global.palette.brown.600}",
+          "$value": "{global.palette.orange.600}",
           "$description": "Primary action fill. White text."
         },
         "fill-hover": {
           "$type": "color",
-          "$value": "{global.palette.brown.700}",
+          "$value": "{global.palette.orange.700}",
           "$description": "Accent fill while the pointer is over it."
         },
         "on-fill": {
@@ -2300,7 +2982,7 @@
       },
       "focus": {
         "$type": "color",
-        "$value": "{global.palette.brown.800}",
+        "$value": "{global.palette.orange.800}",
         "$description": "Keyboard focus indicator."
       },
       "success": {
@@ -2503,6 +3185,30 @@
         }
       }
     },
+    "shell-radius": {
+      "panel": {
+        "$type": "dimension",
+        "$value": {
+          "value": 20,
+          "unit": "px"
+        }
+      }
+    },
+    "opacity": {
+      "overlay": {
+        "$type": "number",
+        "$value": 0.32
+      }
+    },
+    "workspace": {
+      "shell-gap": {
+        "$type": "dimension",
+        "$value": {
+          "value": 12,
+          "unit": "px"
+        }
+      }
+    },
     "desktop": {
       "canvas": {
         "$type": "color",
@@ -2511,12 +3217,12 @@
       },
       "sidebar": {
         "$type": "color",
-        "$value": "{light.color.background.strong}",
+        "$value": "{light.color.shell.panel}",
         "$description": "Recessive navigation surface. Use text and spacing before dividers."
       },
       "surface": {
         "$type": "color",
-        "$value": "{global.palette.white}",
+        "$value": "{light.color.shell.raised}",
         "$description": "Paper-like grouped content above the desktop canvas."
       },
       "inset": {

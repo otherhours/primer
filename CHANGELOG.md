@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### 0.4.0 development
+
+- Adopt the selected Fable-derived default: Geist, neutral paper layers, orange, and contrast-safe semantic action pairs. Preserve public token names and aliases; retain brown as an explicit alternate.
+- Add workspace, focus, opacity and motion roles, component behavior guidance, native-control specimens, and six authored icon motion examples with local artwork provenance and static fallbacks.
+- Clarify Primer's guidance-first ownership. Applications retain their components; existing badge delivery remains compatible. The previous broad component roadmap is superseded.
+
+
 - Add desktop navigation roles and a left-navigation spec: labeled 240px/220px navigation, a 64px compact reference, 44px targets, and shared icon, label, and grouping dimensions. Open-canvas navigation now shares the quiet neutral toolbar surface. Preserve the earlier profile and toolbar-only composition.
 - Document desktop patterns and source evidence from Tally and Fable before adopting them in Wick. Publish the pattern handbook, reference audit, Fable guide, and side-rail specimen; render composition guidance in the spec catalog. Applications retain their own themes, components, and behavior.
 - Add an opt-in open-canvas desktop profile and violet accent: white or charcoal workspace, lavender selection, a 64px toolbar, a 1040px content measure, and responsive contextual-column roles. Document open Home, People, and Tools compositions for reuse across Wick, Tally, and Fable without changing existing themes.

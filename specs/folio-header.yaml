@@ -1,0 +1,36 @@
+name: folio-header
+summary: A page title and context with optional actions.
+element: header
+keyboard: Tab reaches actions in visual order with a visible focus indicator.
+sizes:
+  - base
+states:
+  - rest
+  - focus
+variants:
+  default:
+    parts:
+      root:
+        background: color.background.base
+        color: color.text.base
+        reading-measure: workspace.reading-measure
+      supporting:
+        color: color.text.subdued
+      action:
+        focus: color.focus
+      title:
+        size: workspace.title-desktop
+        narrow-size: workspace.title-mobile
+        weight: font.page-weight
+      artwork:
+        width: workspace.desktop-art
+        height: workspace.desktop-art
+        narrow-width: workspace.phone-art-width
+        narrow-height: workspace.phone-art-height
+composition:
+  anatomy: Group a page title, optional context or artwork, and related actions in a header.
+  behavior: Give icon actions names and use native buttons or links. Keep actions reachable by keyboard and touch with
+    44px targets.
+  responsive: On desktop place 112px artwork beside the heading. At 640px and below use 68×40px artwork before a
+    full-width 27px title, then wrap actions below. Preserve reading order and focus.
+status: guidance

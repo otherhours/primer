@@ -17,7 +17,7 @@ DTCG is an output for other tools. It is not the file people edit. Supernova and
 | `tokens/desktop.yaml` | Opt-in native desktop surfaces, comfortable density, open-canvas composition roles, shape, and elevation |
 | `tokens/terminal.yaml` | Terminal cell counts |
 | `tokens/deprecated.yaml` | Old public names, removed in 1.0.0 |
-| `tokens/accents.yaml` | Alternate accents. Brown is the default |
+| `tokens/accents.yaml` | Alternate accents. Orange is the default; brown is an explicit alternate |
 | `tokens/pipelines.yaml` | Which files the build writes |
 | `tokens/destinations.yaml` | Where `npm run deliver` would copy a release. Not used yet |
 
@@ -33,7 +33,7 @@ The palette is public but deprecated. Product CSS uses color roles. `color.chart
 
 ## Themes and accents
 
-Dark is the default. Light overrides it with `[data-primer-theme="light"]`. `[data-primer-theme="system"]` follows the operating system through a media query; it chooses one of the same two themes. One accent is active at a time. Brown is the default. Another accent is `[data-primer-accent="green"]` and the other names in `tokens/accents.yaml`.
+Dark is the default. Light overrides it with `[data-primer-theme="light"]`. `[data-primer-theme="system"]` follows the operating system through a media query; it chooses one of the same two themes. One accent is active at a time. Orange is the default; brown is an explicit alternate. Another accent is `[data-primer-accent="green"]` and the other names in `tokens/accents.yaml`.
 
 Desktop profiles compose independently: `data-primer-density="comfortable"` remaps sizing, while `data-primer-layout="open-canvas"` remaps surfaces, selection, and composition measures on `.primer-desktop`. The generated CSS validates every remapped token's type. The underlying `desktop.density.comfortable.*` and `desktop.layout.open-canvas.*` roles are also available directly. See [desktop foundations](desktop.md) for adoption and application ownership.
 

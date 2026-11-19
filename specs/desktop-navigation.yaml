@@ -1,7 +1,9 @@
 name: desktop-navigation
 summary: Stable left navigation beside a spacious workspace, with labeled and compact rail compositions.
 element: nav
-keyboard: Give the navigation a name. Tab follows the visual order; Enter activates a destination. Use aria-current for the active destination, not tablist semantics. Every icon-only control has an accessible name and a tooltip on hover and focus. Menus, search, and narrow navigation return focus to their opener when dismissed.
+keyboard: Give the navigation a name. Tab follows the visual order; Enter activates a destination. Use aria-current for
+  the active destination, not tablist semantics. Every icon-only control has an accessible name and a tooltip on hover
+  and focus. Menus, search, and narrow navigation return focus to their opener when dismissed.
 sizes:
   - labeled
   - compact
@@ -60,12 +62,34 @@ variants:
       focus:
         outline: desktop.focus
 composition:
-  anatomy: Place application identity and global search first, a short stable set of primary destinations next, and global utilities at the bottom. Keep the navigation body independently scrollable when needed. Do not repeat global destinations in a second top navigation row.
-  hierarchy: Use labels by default when destinations are unfamiliar or numerous. A compact rail is appropriate for a few familiar destinations with stable icons. Product collections, saved views, and selected-item detail are contextual content, not reasons to fill every available rail slot.
-  current: Current location remains visible even when it is reached through search or More. Pair a quiet selected fill with a persistent shape, icon weight, indicator, or text weight; do not rely on hue alone. Use aria-current on destinations and aria-expanded only on controls that open a menu or navigation layer.
-  groups: Use spacing to separate meaningful groups. Group labels are optional and should describe the contents. Avoid decorative categories, full-width accent panels, and a divider between every item.
-  utilities: Settings, activity, and account controls keep stable positions. Badges represent actionable or ongoing state, not decorative scores. Include the badge meaning in the accessible name. Keep urgent errors in the relevant content and a retrievable activity record.
-  responsive: Reduce page margins and labeled navigation width before changing text or target sizes. Choose a compact rail only when icons remain understandable; otherwise use a named navigation button that opens a focus-managed layer. Preserve destination, drafts, selection, and scroll state across changes. Native traffic lights need their own clearance, including when the rail narrows.
-  actions: Navigation changes location; a creation action creates content. Keep those roles visually and semantically distinct. Local search and page-specific actions belong with their content. Secondary row actions must work by keyboard and touch as well as hover.
-  density: Rail density and content density are independent. The shared navigation reference uses 44px targets, 20px icons, and 14px labels. Tally's existing 48px rail and 36px targets are documented product evidence, not the comfortable cross-app target contract.
-  scope: This spec defines shared decisions and review criteria. Applications own their navigation components, routing, persistence, native window regions, tooltips, and responsive behavior; Primer does not render a rail.
+  anatomy: Place application identity and global search first, a short stable set of primary destinations next, and global
+    utilities at the bottom. Keep the navigation body independently scrollable when needed. Do not repeat global
+    destinations in a second top navigation row.
+  hierarchy: Use labels by default when destinations are unfamiliar or numerous. A compact rail is appropriate for a few
+    familiar destinations with stable icons. Product collections, saved views, and selected-item detail are contextual
+    content, not reasons to fill every available rail slot.
+  current: Current location remains visible even when it is reached through search or More. Pair a quiet selected fill
+    with a persistent shape, icon weight, indicator, or text weight; do not rely on hue alone. Use aria-current on
+    destinations and aria-expanded only on controls that open a menu or navigation layer.
+  groups: Use spacing to separate meaningful groups. Group labels are optional and should describe the contents. Avoid
+    decorative categories, full-width accent panels, and a divider between every item.
+  utilities: Settings, activity, and account controls keep stable positions. Badges represent actionable or ongoing state,
+    not decorative scores. Include the badge meaning in the accessible name. Keep urgent errors in the relevant content
+    and a retrievable activity record.
+  responsive: Reduce page margins and labeled navigation width before changing text or target sizes. Choose a compact rail
+    only when icons remain understandable; otherwise use a named navigation button that opens a focus-managed layer.
+    Preserve destination, drafts, selection, and scroll state across changes. Native traffic lights need their own
+    clearance, including when the rail narrows.
+  actions: Navigation changes location; a creation action creates content. Keep those roles visually and semantically
+    distinct. Local search and page-specific actions belong with their content. Secondary row actions must work by
+    keyboard and touch as well as hover.
+  density: Rail density and content density are independent. The shared navigation reference uses 44px targets, 20px
+    icons, and 14px labels. Tally's existing 48px rail and 36px targets are documented product evidence, not the
+    comfortable cross-app target contract.
+  scope: This spec defines shared decisions and review criteria. Applications own their navigation components, routing,
+    persistence, native window regions, tooltips, and responsive behavior; Primer does not render a rail.
+  core-anatomy: navigation landmark, destinations, current indicator, utilities.
+  core-behavior: Use aria-current for location, names for icon actions, and 44px touch targets. On narrow screens use a
+    named focus-managed drawer and restore focus.
+  core-responsive: Preserve reading order, visible focus, labels and usable touch targets when space narrows.
+status: guidance

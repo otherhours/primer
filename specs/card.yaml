@@ -15,3 +15,9 @@ variants:
         color: color.text.base
         border: color.border.subdued
         radius: radius.base
+composition:
+  core-anatomy: surface, heading, content, optional independent action.
+  core-behavior: Keep secondary actions visible to keyboard and touch. Do not nest controls inside a link; preserve
+    readable order and 44px action targets.
+  core-responsive: Preserve reading order, visible focus, labels and usable touch targets when space narrows.
+status: guidance
