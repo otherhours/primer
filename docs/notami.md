@@ -40,24 +40,9 @@ The web, mobile, iOS, Android, and Electron entries all import `@affine/componen
 
 These stay AFFiNE's: modal scrims (`--affine-v2-layer-background-modal` is translucent black), tooltips (black in both themes on purpose), translucent hover overlays such as `--affine-v2-layer-background-hoverOverlay`, and the edgeless, note, callout, highlight, and tag colors. Those are content colors or deliberate AFFiNE choices, not interface roles.
 
-## What would change
+## Current Primer target
 
-| Variable | AFFiNE light | Primer light | AFFiNE dark | Primer dark |
-| --- | --- | --- | --- | --- |
-| `--affine-background-primary-color` | `#ffffff` | `#ffffff` | `#141414` | `#111110` |
-| `--affine-background-secondary-color` | `#f4f4f5` | `#f7f6f3` | `#252525` | `#111110` |
-| `--affine-text-primary-color` | `#121212` | `#111110` | `#eaeaea` | `#eeeeec` |
-| `--affine-text-secondary-color` | `#8e8d91` | `#5c5a54` | `#9c9ca0` | `#b5b3ad` |
-| `--affine-primary-color` | `#1e96eb` | `#976e4d` | `#1c9ee4` | `#976e4d` |
-| `--affine-link-color` | `#1e67af` | `#6b4a32` | `#78beff` | `#dbb594` |
-| `--affine-border-color` | `#e3e2e4` | `#e4e2db` | `#2e2e2e` | `#2a2a28` |
-| `--affine-warning-color` | `#eb4335` | `#7a5610` | `#bc362a` | `#b8933c` |
-
-- AFFiNE blue becomes Primer brown for primary actions, links, and emphasis.
-- In dark, AFFiNE's secondary layer is lighter than its primary layer. Primer's `subdued` and `base` are the same color in dark and separate panels with a hairline. Sidebars and secondary panels would lose their fill. Settle the layering at the design gate.
-- Secondary text gets darker in light. AFFiNE's is 3.3:1 on white, and Primer's is 6.9:1.
-- Warnings turn from red to amber. AFFiNE uses the same red for warnings and errors.
-- The font becomes Outfit instead of Inter. Notami would need to ship the Outfit file from Primer's `assets/fonts/`.
+The variable mapping above remains structural. Primer 0.4 now targets neutral paper layers, Geist and orange. Use current generated adapter values rather than the earlier sand/brown comparison snapshots. Keep AFFiNE-owned overlays, content colors, saved custom themes, editor behavior and existing design gate independent. See [Fable-derived foundations](fable-foundations.md) for the new shared direction; it does not establish that Notami has adopted it.
 
 ## Adoption, when requested
 

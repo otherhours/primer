@@ -1,0 +1,115 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+<div class="interaction-demo">
+  <nav aria-label="Example navigation">
+    <a href="#example-home" aria-current="page">Home</a><a href="#example-notes">Notes</a>
+    <button type="button" data-search-examples aria-label="Search examples"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></button>
+  </nav>
+  <div class="demo-content">
+    <header class="folio">
+      <img class="folio-cover" src={`${base}assets/brand/primer-mark.svg`} alt="" width="112" height="112" />
+      <div class="folio-copy"><span class="demo-eyebrow">EXAMPLE COLLECTION</span><h2 id="example-home">A quiet workspace</h2><p>A flexible header with room for context and actions.</p></div>
+      <button type="button" data-open-dialog>New item</button>
+    </header>
+    <section aria-labelledby="demo-controls">
+      <h3 id="demo-controls">Controls</h3>
+      <div class="demo-actions">
+        <button type="button" class="primary" data-save>Save</button><button type="button" disabled>Unavailable</button><button type="button" aria-busy="true" disabled>Saving…</button>
+        <div class="demo-menu-wrap"><button type="button" data-menu-button aria-haspopup="menu" aria-expanded="false">More actions</button><div role="menu" data-menu hidden><button role="menuitem" tabindex="-1" type="button">Duplicate</button><button role="menuitem" tabindex="-1" type="button">Archive</button></div></div>
+        <details class="demo-popover"><summary>More information</summary><div>Helpful context in a nonmodal popover. Escape or click outside to dismiss.</div></details>
+      </div>
+      <p role="status" data-status></p>
+      <form data-form novalidate>
+        <label for="demo-name">Name</label><input id="demo-name" name="name" aria-describedby="demo-help demo-error" required />
+        <small id="demo-help">Give this example a name.</small><small id="demo-error" class="demo-error" aria-live="polite"></small><button type="submit">Validate</button>
+      </form>
+    </section>
+    <section aria-labelledby="example-notes">
+      <h3 id="example-notes">Example items</h3>
+      <label class="demo-filter" data-example-filter hidden>Find an item<input type="search" data-filter placeholder="Search examples" /></label>
+      {['Reading list', 'Notes'].map((name, index) => <article class={index === 0 ? 'demo-card' : 'demo-row'} data-example-item={name}>
+        <button type="button" class="item-primary" data-select-item={name} aria-pressed="false"><strong>{name}</strong><small>{index === 0 ? 'A card with its own secondary action.' : 'Updated today'}</small></button>
+        <div class="demo-menu-wrap"><button type="button" data-menu-button aria-haspopup="menu" aria-expanded="false" aria-label={`More options for ${name}`}>•••</button><div role="menu" data-menu data-context={name} hidden><button role="menuitem" tabindex="-1" type="button">Duplicate</button><button role="menuitem" tabindex="-1" type="button">Archive</button></div></div>
+      </article>)}
+    </section>
+  </div>
+  <dialog data-dialog aria-labelledby="dialog-title"><form method="dialog"><h3 id="dialog-title">Create an item</h3><p>This example keeps focus in the dialog until it closes.</p><label for="dialog-name">Name</label><input id="dialog-name" autofocus /><div class="demo-actions"><button value="cancel">Cancel</button><button value="create" class="primary">Create</button></div></form></dialog>
+</div>
+<script>
+const root = document.querySelector<HTMLElement>('.interaction-demo');
+if (root) {
+  const status = root.querySelector<HTMLElement>('[data-status]')!;
+  root.querySelectorAll<HTMLAnchorElement>('nav a').forEach(link => link.addEventListener('click', () => {
+    root.querySelectorAll('nav a').forEach(item => item.removeAttribute('aria-current'));
+    link.setAttribute('aria-current', 'page');
+  }));
+  root.querySelectorAll<HTMLElement>('.demo-menu-wrap').forEach(wrap => {
+    const trigger = wrap.querySelector<HTMLButtonElement>('[data-menu-button]')!;
+    const menu = wrap.querySelector<HTMLElement>('[data-menu]')!;
+    const items = [...menu.querySelectorAll<HTMLButtonElement>('[role=menuitem]')];
+    const close = (restore = false) => { menu.hidden = true; trigger.setAttribute('aria-expanded', 'false'); if (restore) trigger.focus(); };
+    const open = (last = false) => { menu.hidden = false; trigger.setAttribute('aria-expanded', 'true'); (last ? items.at(-1) : items[0])?.focus(); };
+    trigger.addEventListener('click', () => menu.hidden ? open() : close());
+    trigger.addEventListener('keydown', event => { if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); open(event.key === 'ArrowUp'); } });
+    menu.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { event.preventDefault(); close(true); }
+      else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+        event.preventDefault();
+        const current = items.indexOf(document.activeElement as HTMLButtonElement);
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 : (current + (event.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length;
+        items[next].focus();
+      } else if (event.key === 'Tab') {
+        event.preventDefault();
+        const candidates = [...document.querySelectorAll<HTMLElement>('a[href],button,input,select,summary,[tabindex="0"]')].filter(item => !menu.contains(item) && item.tabIndex >= 0 && !item.matches(':disabled') && item.getClientRects().length);
+        const index = candidates.indexOf(trigger);
+        close();
+        candidates[index + (event.shiftKey ? -1 : 1)]?.focus();
+      }
+    });
+    menu.addEventListener('click', event => {
+      const item = (event.target as HTMLElement).closest('[role=menuitem]');
+      if (item) { status.textContent = `${item.textContent}${menu.dataset.context ? `: ${menu.dataset.context}` : ''} selected.`; close(true); }
+    });
+    document.addEventListener('click', event => { if (!wrap.contains(event.target as Node)) close(); });
+    wrap.addEventListener('focusout', event => { if (!wrap.contains(event.relatedTarget as Node)) close(); });
+  });
+  const popover = root.querySelector<HTMLDetailsElement>('.demo-popover')!;
+  document.addEventListener('click', event => { if (!popover.contains(event.target as Node)) popover.open = false; });
+  popover.addEventListener('keydown', event => { if (event.key === 'Escape' && popover.open) { event.preventDefault(); popover.open = false; popover.querySelector('summary')!.focus(); } });
+  const save = root.querySelector<HTMLButtonElement>('[data-save]')!;
+  save.addEventListener('click', () => {
+    save.disabled = true; save.setAttribute('aria-busy', 'true'); save.textContent = 'Saving…';
+    setTimeout(() => { save.disabled = false; save.removeAttribute('aria-busy'); save.textContent = 'Save'; status.textContent = 'Saved for this example.'; }, 350);
+  });
+  const filter = root.querySelector<HTMLInputElement>('[data-filter]')!;
+  root.querySelector('[data-search-examples]')!.addEventListener('click', () => { root.querySelector<HTMLElement>('[data-example-filter]')!.hidden = false; filter.focus(); });
+  filter.addEventListener('input', () => {
+    let count = 0;
+    root.querySelectorAll<HTMLElement>('[data-example-item]').forEach(item => { item.hidden = !item.dataset.exampleItem!.toLowerCase().includes(filter.value.toLowerCase()); if (!item.hidden) count++; });
+    status.textContent = `${count} example ${count === 1 ? 'item' : 'items'}.`;
+  });
+  root.querySelectorAll<HTMLButtonElement>('[data-select-item]').forEach(button => button.addEventListener('click', () => {
+    root.querySelectorAll('[data-select-item]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    status.textContent = `${button.dataset.selectItem} selected.`;
+  }));
+  root.querySelector('[data-form]')!.addEventListener('submit', event => {
+    event.preventDefault(); const input = root.querySelector<HTMLInputElement>('#demo-name')!, error = root.querySelector('#demo-error')!;
+    const valid = input.value.trim().length > 0; input.setAttribute('aria-invalid', String(!valid)); error.textContent = valid ? '' : 'Enter a name.';
+    if (!valid) input.focus(); else status.textContent = 'Name accepted.';
+  });
+  const dialog = root.querySelector<HTMLDialogElement>('[data-dialog]')!, opener = root.querySelector<HTMLButtonElement>('[data-open-dialog]')!;
+  opener.addEventListener('click', () => dialog.showModal());
+  dialog.addEventListener('close', () => opener.focus());
+  dialog.addEventListener('keydown', event => {
+    if (event.key !== 'Tab') return;
+    const controls = [...dialog.querySelectorAll<HTMLElement>('input,button,a[href],select,[tabindex="0"]')].filter(item => !item.matches(':disabled') && item.getClientRects().length);
+    if (!controls.length) return;
+    event.preventDefault();
+    const index = controls.indexOf(document.activeElement as HTMLElement);
+    const next = index < 0 ? 0 : (index + (event.shiftKey ? -1 : 1) + controls.length) % controls.length;
+    controls[next].focus();
+  });
+  dialog.addEventListener('click', event => { if (event.target === dialog) { const box = dialog.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close(); } });
+}
+</script>

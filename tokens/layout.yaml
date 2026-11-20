@@ -2,5 +2,33 @@
 layout:
   type: dimension
   content: 1120px
-  sidebar: 240px
+  sidebar: 272px
   rail: 320px
+
+# Application composition measurements; applications own the layout.
+workspace:
+  type: dimension
+  shell-gap:
+    dark: 6px
+    light: 12px
+  touch-target: 44px
+  icon: 20px
+  compact-control: 36px
+  compact-row: 36px
+  sidebar: 272px
+  drawer-breakpoint: 860px
+  drawer-max: 304px
+  reading-measure: 660px
+  desktop-art: 112px
+  phone-art-width: 68px
+  phone-art-height: 40px
+  title-desktop: 36px
+  title-mobile: 27px
+  inset-desktop: 48px
+  inset-mobile: 20px
+
+drawer:
+  width-viewport-fraction:
+    type: number
+    value: 0.86
+    use: "Use with workspace.drawer-max as min(304px, 86vw)."

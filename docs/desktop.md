@@ -2,7 +2,7 @@
 
 The opt-in desktop foundations give Wick a calmer native shell and provide the same roles for Tally, Fable, or another desktop client. The [desktop patterns](desktop-patterns.md) document shared decisions grounded in Tally and Fable: stable left navigation, quiet surfaces, focused actions, and content that has room to breathe. The [reference audit](desktop-reference-audit.md) distinguishes inspected application behavior from the new shared contract. Things and Craft remain earlier composition references; the two local applications now provide the concrete cross-app evidence.
 
-The open-canvas profile supplies white or charcoal surfaces, lavender selection, and generous content measures. It supports left navigation as well as a toolbar-only shell. The original sand and brown desktop profile, `.primer` typography, and previous token values remain unchanged.
+The open-canvas profile supplies white or charcoal surfaces, lavender selection, and generous content measures. It supports left navigation as well as a toolbar-only shell. The default now uses Fable-derived neutral foundations, Geist, and orange. Existing desktop profile attributes and role names remain supported; the open-canvas profile remains an explicit composition choice.
 
 Applications still own React components, navigation, layouts, keyboard behavior, and native window chrome. This profile is a stylesheet and a token contract, not a component library.
 
@@ -21,9 +21,9 @@ import '@hyugin/primer/desktop.css';
       data-primer-accent="violet">
 ```
 
-Set `data-primer-theme` to `light`, `dark`, or `system`. System follows the operating system without JavaScript; an app may resolve its persisted appearance preference explicitly before mounting. Put the accent on the same element as the theme. Violet complements the open-canvas profile; green, amber, and blue are also available, and brown remains the default when the attribute is omitted. Theme attributes may also scope a subtree.
+Set `data-primer-theme` to `light`, `dark`, or `system`. System follows the operating system without JavaScript; an app may resolve its persisted appearance preference explicitly before mounting. Put the accent on the same element as the theme. Violet complements the open-canvas profile; green, amber, and blue are also available, and orange is the default when the attribute is omitted; brown is an explicit alternative. Theme attributes may also scope a subtree.
 
-For offline apps, copy generated `dist/tokens.css` and authored `styles/desktop.css` together and record the source revision and content checksums in the consumer. Keep that foundation snapshot distinct from any independently delivered component bundle. The profile has no external font or network dependency: `font.interface` uses the native system stack. Outfit remains available through the existing type stylesheet for applications that want it for prose or brand moments.
+For offline apps, copy generated `dist/tokens.css` and authored `styles/desktop.css` together and record the source revision and content checksums in the consumer. Keep that foundation snapshot distinct from any independently delivered component bundle. Geist is bundled locally by the type stylesheet. Copy its font file and notice when using that font; system fallbacks remain available. Existing Outfit files remain for compatibility.
 
 ## Left navigation
 
@@ -212,3 +212,7 @@ For decorative page covers and consistent library icons, see
 [Desktop artwork and interface icons](desktop-artwork-icons.md).
 
 For reusable operational page composition, see [Workspace hierarchy and rhythm](desktop-workspace-rhythm.md). The hooks work with an open canvas and do not require a page card.
+
+## Current Fable recipe
+
+The newer workspace.* roles capture the selected 272px navigation, narrow drawer, touch targets, and Compact folio proportions independently of the earlier desktop density recipes. See [Fable-derived foundations](fable-foundations.md) and [component guidance](component-guidance.md).

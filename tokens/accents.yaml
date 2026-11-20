@@ -1,8 +1,9 @@
-# Alternate accents. Brown is the default and stays in color.yaml.
+# Alternate accents. The default is authored in color.yaml.
 # One accent is active at a time: [data-primer-accent="green"]
 # Red stays reserved for critical; the build rejects an accent fill that matches color.critical.fill.
 violet:
   dark:
+    color.accent.vivid: palette.violet.300
     color.accent.base: palette.violet.300
     color.accent.strong: palette.violet.200
     color.accent.fill: palette.violet.600
@@ -11,6 +12,7 @@ violet:
     color.focus: palette.violet.300
     color.chart.series-1: palette.violet.300
   light:
+    color.accent.vivid: palette.violet.300
     color.accent.base: palette.violet.800
     color.accent.strong: palette.violet.800
     color.accent.fill: palette.violet.600
@@ -20,6 +22,7 @@ violet:
     color.chart.series-1: palette.violet.800
 green:
   dark:
+    color.accent.vivid: palette.green.300
     color.accent.base: palette.green.300
     color.accent.strong: palette.green.300
     color.accent.fill: palette.green.700
@@ -28,6 +31,7 @@ green:
     color.focus: palette.green.300
     color.chart.series-1: palette.green.300
   light:
+    color.accent.vivid: palette.green.300
     color.accent.base: palette.green.700
     color.accent.strong: palette.green.700
     color.accent.fill: palette.green.700
@@ -37,6 +41,7 @@ green:
     color.chart.series-1: palette.green.700
 amber:
   dark:
+    color.accent.vivid: palette.amber.300
     color.accent.base: palette.amber.300
     color.accent.strong: palette.amber.300
     color.accent.fill: palette.amber.700
@@ -45,6 +50,7 @@ amber:
     color.focus: palette.amber.300
     color.chart.series-1: palette.amber.300
   light:
+    color.accent.vivid: palette.amber.300
     color.accent.base: palette.amber.700
     color.accent.strong: palette.amber.700
     color.accent.fill: palette.amber.700
@@ -54,6 +60,7 @@ amber:
     color.chart.series-1: palette.amber.700
 blue:
   dark:
+    color.accent.vivid: palette.blue.300
     color.accent.base: palette.blue.300
     color.accent.strong: palette.blue.300
     color.accent.fill: palette.blue.700
@@ -62,6 +69,7 @@ blue:
     color.focus: palette.blue.300
     color.chart.series-1: palette.blue.300
   light:
+    color.accent.vivid: palette.blue.300
     color.accent.base: palette.blue.700
     color.accent.strong: palette.blue.700
     color.accent.fill: palette.blue.700
@@ -69,3 +77,23 @@ blue:
     color.accent.on-fill: palette.white
     color.focus: palette.blue.700
     color.chart.series-1: palette.blue.700
+
+brown:
+  dark:
+    color.accent.vivid: palette.brown.300
+    color.accent.base: palette.brown.300
+    color.accent.strong: palette.brown.400
+    color.accent.fill: palette.brown.600
+    color.accent.fill-hover: palette.brown.700
+    color.accent.on-fill: palette.white
+    color.focus: palette.brown.300
+    color.chart.series-1: palette.brown.300
+  light:
+    color.accent.vivid: palette.brown.300
+    color.accent.base: palette.brown.800
+    color.accent.strong: palette.brown.900
+    color.accent.fill: palette.brown.600
+    color.accent.fill-hover: palette.brown.700
+    color.accent.on-fill: palette.white
+    color.focus: palette.brown.800
+    color.chart.series-1: palette.brown.800

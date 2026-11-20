@@ -1,10 +1,10 @@
 # Token procedures
 
-Primer owns shared tokens, guarantees, component specs, and the public API and behavior of its shipped Web Components. Applications own domain data, persistence, and page composition. Tally and Notami remain reference integrations and keep their current components and themes until adoption is requested.
+Primer defines shared primitives, semantic roles, guarantees, component guidance, and inspectable recipes. Applications own their components, interactions, domain data, persistence, and composition. Existing badge APIs remain compatibility surfaces. Tally and Notami remain reference integrations and keep their current components and themes until adoption is requested.
 
 ## Levels of freedom
 
-- **Standard.** Use a documented Primer element or an app-owned component that follows a Primer spec.
+- **Standard.** Use an app-owned component that follows Primer guidance, or the existing documented badge.
 - **Composition.** Build a layout from those components and public tokens.
 - **Extension.** A new component, variant, or visual style. Change the spec or the tokens in Primer first, then the app.
 
@@ -12,7 +12,7 @@ A composition rebuilt three times becomes a candidate shared pattern. Record the
 
 ## Who owns accessibility
 
-Primer owns keyboard behavior, focus, and semantics for its shipped elements. Applications supply content and labels through those APIs and own the accessibility of their compositions and app-owned controls. Radix components in Tally and AFFiNE components in Notami retain their existing responsibilities. Primer's token contrast guarantees cover the declared color pairs.
+Component guidance defines the expected keyboard behavior, focus and semantics. Applications implement and verify them in context. Existing badge semantics remain documented in its compatibility API. Radix components in Tally and AFFiNE components in Notami retain their existing responsibilities. Primer's token contrast guarantees cover the declared color pairs.
 
 ## Exceptions
 
@@ -39,3 +39,7 @@ Tally, Fable, and Notami remain reference consumers until their owner requests a
 ## What stays out
 
 No Figma file or Supernova project is required. Applications keep their framework and workflows; a Web Component is consumed through browser APIs. Stylelint is not installed. Add it only after the dependency is approved. Custom properties and component styling hooks are added for a demonstrated consumer need and documented as public contracts.
+
+## Current visual baseline
+
+The 0.4 development baseline intentionally changes default values to the selected Fable direction while preserving existing token names, types, and aliases. Orange is the default; brown remains an explicit alternate. Catalog specimens and copyable recipes do not become consumer component APIs.

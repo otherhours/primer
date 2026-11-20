@@ -11,7 +11,13 @@ variants:
   default:
     parts:
       panel:
-        background: color.background.base
+        background: color.shell.raised
         color: color.text.base
         border: color.border.subdued
         radius: radius.base
+composition:
+  core-anatomy: trigger, anchored surface, content.
+  core-behavior: Expose expanded state and dismiss on Escape or outside interaction as appropriate. Restore focus when
+    dismissal moves it; do not trap focus in a nonmodal popover.
+  core-responsive: Preserve reading order, visible focus, labels and usable touch targets when space narrows.
+status: guidance

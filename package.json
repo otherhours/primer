@@ -1,6 +1,6 @@
 {
   "name": "@hyugin/primer",
-  "version": "0.3.0-dev.0",
+  "version": "0.4.0-dev.0",
   "private": true,
   "description": "Primer foundations and browser components, delivered without a package registry.",
   "type": "module",
@@ -48,6 +48,7 @@
     "@astrojs/starlight": "^0.42.5",
     "@playwright/test": "1.63.0",
     "astro": "^7.3.6",
+    "lottie-web": "5.13.0",
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "typescript": "5.9.3",

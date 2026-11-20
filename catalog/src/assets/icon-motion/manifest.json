@@ -1,0 +1,89 @@
+{
+  "commit": "1cc0ad00af2cad7ca109cbafa621a7693f0654f7",
+  "assets": [
+    {
+      "asset": "document",
+      "source": "prototype/icons/06/assets/document-strong.json",
+      "rest": 21,
+      "action": {
+        "cm": "action",
+        "tm": 0,
+        "dr": 18
+      },
+      "label": "Document",
+      "description": "Ink writes left to right, with the second line following the first; the completed document holds.",
+      "upstreamSha256": "67d2e00893d607d133cc156d4092e046fbeb5a17f5f461efb928b59edd25a6ad",
+      "localSha256": "1b0827f354641fdf2a4a65d6e76c22cbe2b870c26e079c16178aa3fe49820a7e"
+    },
+    {
+      "asset": "calendar",
+      "source": "prototype/icons/05/assets/calendar-strong.json",
+      "rest": 25,
+      "action": {
+        "cm": "action",
+        "tm": 0,
+        "dr": 22.2
+      },
+      "label": "Calendar",
+      "description": "A complete date leaf lifts, flips fast over the binding line and lands; its date mark stays on the paper and the next page is exposed.",
+      "upstreamSha256": "8e724e4f02c949b314b3480c2ab5116ff49277c53e7c822ee5718161a9fcdb04",
+      "localSha256": "f301d1c460e86a887004c6c1e77236af63a93bee294433baaf611a43a9dac63f"
+    },
+    {
+      "asset": "settings",
+      "source": "prototype/icons/05/assets/settings-strong.json",
+      "rest": 34,
+      "action": {
+        "cm": "action",
+        "tm": 0,
+        "dr": 31.200000000000003
+      },
+      "label": "Settings",
+      "description": "The rigid gear sweeps through two detents in one movement and springs into its final index.",
+      "upstreamSha256": "1333d4f479eaecc152e5495327a5c266dfd46aaaa99ad6bab902c32a503e5cc7",
+      "localSha256": "d7a4e749739e08b64842398823b9f18e3fbab5059b54176992133ffe6d9f289b"
+    },
+    {
+      "asset": "user",
+      "source": "prototype/icons/06/assets/user-strong.json",
+      "rest": 40,
+      "action": {
+        "cm": "action",
+        "tm": 0,
+        "dr": 37.2
+      },
+      "label": "User",
+      "description": "The person perks up to say hello. Light: the shoulders crouch, the head pops up and lands back with a small bounce, and the shoulders stretch up with it and squash as it lands. Strong: a deeper crouch, a higher pop and a firmer landing, then a second, smaller hop before it settles. The head stays round.",
+      "upstreamSha256": "34fc75098a8ce755481b9fba0f8d14246bdb630b779d734748f0eb4379b1f670",
+      "localSha256": "9356209044a41366eacdfb98cbf5a8067054dd9e59da27e853a5efa4009d864c"
+    },
+    {
+      "asset": "star",
+      "source": "prototype/icons/03/assets/star-strong.json",
+      "rest": 37,
+      "action": {
+        "cm": "action",
+        "tm": 0,
+        "dr": 33.6
+      },
+      "label": "Star",
+      "description": "The star is awarded and shines. Light: it gathers in, pops out with a rebound, and as it comes down from the pop five sparks flash out between its points and fade as they fly. Strong: a deeper gather with a counter-twist, then the star pops harder with a twist the other way, swings back through two decaying beats, and the sparks fly further.",
+      "upstreamSha256": "96dafe2d5bfcfc0e3a71b30e534eba107665ef24f51724aba3cf231726c87035",
+      "localSha256": "595403317c9ce5e1704eb0033bd84f66ae40fbc297343cddbe06142b2d9b11f7"
+    },
+    {
+      "asset": "sticky-note",
+      "source": "prototype/icons/03/assets/sticky-note-strong.json",
+      "rest": 37,
+      "action": {
+        "cm": "action",
+        "tm": 0,
+        "dr": 33.6
+      },
+      "label": "Sticky note",
+      "description": "A sticky note is jotted down. Light: the two lines of writing are written out across the note from the left, and the note dips under the pen and comes back. Strong: the note is slapped on first, swinging in from a tilt about its top corner and landing with a hit and a small bounce, then the two lines are written out.",
+      "upstreamSha256": "dd2be529bfa8e10d3821c9f498761a79f285ae13ce1967644c53dc5782da6186",
+      "localSha256": "0407a44a3eb35bf0949122ae20e3c2d00dae85ff57850ed9994ec6698c43974b"
+    }
+  ]
+}

@@ -36,7 +36,7 @@ function specs(directory) {
 
 function assertRoles(spec, model) {
   const walk = value => {
-    if (typeof value === 'string' && /^(color|space|radius|font|motion|layout|desktop)\./.test(value) && !model.byPath.has(value)) {
+    if (typeof value === 'string' && /^(color|space|radius|font|motion|layout|desktop|workspace|drawer|shell-radius|focus-ring|opacity)\./.test(value) && !model.byPath.has(value)) {
       throw new Error(`Spec ${spec.name} uses an unknown token: ${value}`);
     }
     if (value && typeof value === 'object') for (const child of Object.values(value)) walk(child);
@@ -68,7 +68,7 @@ export function contract(model) {
     classes: classes(model.directory),
     terminalRoles,
     defaultAccent: model.defaultAccent,
-    accents: ['brown', ...(model.accents ?? []).map(accent => accent.name)],
+    accents: [model.defaultAccent, ...(model.accents ?? []).map(accent => accent.name)],
     guarantees: model.guarantees,
     specs: specs(model.directory),
   };

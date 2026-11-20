@@ -18,3 +18,4 @@ variants:
         border: color.accent.base
       panel:
         color: color.text.base
+status: outline

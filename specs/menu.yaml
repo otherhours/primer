@@ -11,8 +11,14 @@ variants:
   default:
     parts:
       panel:
-        background: color.background.base
+        background: color.shell.raised
         color: color.text.base
         border: color.border.subdued
       item:
         color: color.text.base
+composition:
+  core-anatomy: trigger, menu, menu items.
+  core-behavior: Expose expanded state. Arrow keys move between items; Escape closes and restores focus. Pointer and touch
+    can reach every item.
+  core-responsive: Preserve reading order, visible focus, labels and usable touch targets when space narrows.
+status: guidance

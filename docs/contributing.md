@@ -10,7 +10,7 @@
 
 When reviewing an existing checkout, run `npm run build:elements` and `npm run build:distribution`, then `npm run verify` before a full build. This prepares ignored component output without overwriting committed foundations before their freshness check.
 
-For element and delivery changes, follow [elements](elements.md) for the build, public declarations, browser checks, immutable release checks, and hosted/local loading paths. Keep the existing foundation and terminal interfaces compatible. The initial badge milestone does not imply a shipped select or a Fable migration.
+For element and delivery changes, follow [elements](elements.md) for the build, public declarations, browser checks, immutable release checks, and hosted/local loading paths. Keep the existing foundation and terminal interfaces compatible. The existing badge is a compatibility surface; guidance specimens do not add shared controls or migrate Fable.
 
 For design decisions, use [design review](design-review.md) to distinguish foundation or shared element defects from application-owned patterns. The [design skills](design-skills.md) guide explains the imported Brad Frost workflows and Primer's scope. Keep imported skill files unchanged; maintain local guidance in `skills/primer-design/`, `skills/primer-tally/`, and `skills/primer-notami/`, and run `npm run skills:check` after skill-library changes. Run `npm run docs:build` for guide or navigation changes.
 

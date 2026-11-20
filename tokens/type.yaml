@@ -1,22 +1,30 @@
-# Outfit for reading, monospace for code and terminal text.
+# Geist for interface and reading; system monospace for code.
 font:
   interface:
     type: fontFamily
-    value: [system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif]
-    use: "Native interface typography for the opt-in desktop profile. Outfit remains the reading and brand face."
+    value: [Geist, ui-sans-serif, system-ui, sans-serif]
+    use: "Shared interface typography."
   body:
     type: fontFamily
-    value: [Outfit, ui-sans-serif, system-ui, sans-serif]
+    value: [Geist, ui-sans-serif, system-ui, sans-serif]
+  reading-size:
+    type: fontSize
+    value: 17px
+    use: "Long-form reading, independent of interface text."
+  page-weight:
+    type: fontWeight
+    value: 650
+    use: "Compact folio page titles, independent of the display scale."
   mono:
     type: fontFamily
     value: [ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace]
   size:
     type: fontSize
     small-100: 13px
-    base: 16px
-    large-100: 18px
+    base: 15px
+    large-100: 17px
     large-200: 24px
-    large-300: 60px
+    large-300: 36px
   weight:
     type: fontWeight
     regular: 400

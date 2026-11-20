@@ -11,8 +11,15 @@ variants:
   default:
     parts:
       overlay:
-        background: color.background.strong
+        background: color.overlay
+        opacity: opacity.overlay
       panel:
-        background: color.background.base
+        background: color.shell.raised
         color: color.text.base
-        radius: radius.base
+        radius: shell-radius.panel
+composition:
+  core-anatomy: trigger, named dialog, content, actions.
+  core-behavior: Contain focus while modal, support Escape and restore focus to the opener. Keep primary and secondary
+    actions reachable on narrow screens.
+  core-responsive: Preserve reading order, visible focus, labels and usable touch targets when space narrows.
+status: guidance

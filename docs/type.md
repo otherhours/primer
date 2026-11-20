@@ -1,44 +1,35 @@
 # Type
 
-These foundation type rules work independently of Primer's Web Components. Applications own their page markup and layout; shipped elements own their internal markup, appearance, and interaction. See [elements](elements.md) for the implemented component APIs and hosted/local loading paths.
-
-Import both stylesheets. Put the theme on `<html>` so it covers the page.
+Geist is Primer's interface and reading face, shipped locally with its SIL Open Font License. Applications own page markup and composition. Load tokens before the foundation type stylesheet, preserving relative font paths.
 
 ```html
 <link rel="stylesheet" href="/dist/tokens.css">
 <link rel="stylesheet" href="/styles/type.css">
-<html lang="en" data-primer-theme="dark">
-  <body class="primer">
-    <h1>Companies</h1>
-    <p>Body copy stays in Outfit at 16px.</p>
-    <p class="primer-small primer-subdued">Metadata uses the small size and subdued color.</p>
-    <p class="primer-mono">CT600 · 2025</p>
-  </body>
-</html>
 ```
 
-From a bundler:
+Use data-primer-theme="system" on the document root for system appearance and class="primer" on the application root. Explicit light and dark values remain available.
 
-```js
-import '@hyugin/primer/tokens.css';
-import '@hyugin/primer/type.css';
-```
-
-## Rules
-
-| Rule | What it sets |
+| Rule or role | Purpose |
 | --- | --- |
-| `.primer` | Canvas, text color, Outfit, body size, body line height, tabular numerals |
-| `h1`, `.primer-display` | 60px, weight 800, tracking `-0.03em`, line height 1 |
-| `h2`, `.primer-heading` | Heading size, weight 800, tight tracking |
-| `h3`, `.primer-title` | Large size, weight 600 |
-| `p`, `.primer-body` | Body size and line height |
-| `small`, `.primer-small` | Small size |
-| `.primer-subdued`, `.primer-subtle` | Secondary and hint color |
-| `.primer-accent` | Accent-colored text. Not a fill. |
-| `.primer-success`, `.primer-warning`, `.primer-critical`, `.primer-info` | Status color on text |
-| `code`, `kbd`, `.primer-mono` | Mono stack at the small size |
+| .primer / font.body | Geist, 15px interface text, normal body line height, tabular figures |
+| .primer-display | 36px display role; applications choose the semantic heading element |
+| .primer-heading | Section heading role |
+| .primer-title | Item title role |
+| .primer-small | 13px metadata |
+| font.reading-size | 17px long-form reading, independent of interface density |
+| workspace.reading-measure | 660px focused prose width |
+| .primer-mono / font.mono | System monospace for code, shortcuts, and figures |
+| .primer-subdued / .primer-subtle | Supporting readable text |
+| .primer-accent | Accent text; use the separate fill/on-fill pair for actions |
 
-`.primer-muted` and `.primer-error` still work until 1.0.0. Tracking and line heights come from `font.letterSpacing.*` and `font.lineHeight.*`.
+Tracking, weight, and line height come from font.* roles. The folio recipe uses workspace.title-desktop and workspace.title-mobile rather than turning every page heading into a large display.
 
-Color, space, radius, and motion stay as custom properties (`--primer-color-background-subdued`, `--primer-space-base`, and the rest). Use them in the app's own CSS. This stylesheet does not supply button, list, dialog, or shell classes and does not style inside shadow roots. Component specifications in `specs/` describe decisions; only elements documented in [elements](elements.md) have shipped implementations.
+```css
+.application-prose {
+  max-inline-size: var(--primer-workspace-reading-measure);
+  font-size: var(--primer-font-reading-size);
+  line-height: var(--primer-font-line-height-body);
+}
+```
+
+The earlier .primer-muted and .primer-error names remain compatibility aliases. Old Outfit font files remain available for existing consumers. The stylesheet supplies typography and focus foundations; it does not implement buttons, dialogs, navigation, or editor behavior. See [component guidance](component-guidance.md).

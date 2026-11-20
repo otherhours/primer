@@ -111,10 +111,24 @@ test('mobile drawer contains focus, supports search, and restores focus on Escap
   await expect(open).toBeFocused();
 });
 
+test('incoming foundation specimens keep Geist inside the reference documentation shell', async ({page}) => {
+  for (const [path, selector] of [
+    ['/patterns/interactions/', '.interaction-demo'],
+    ['/foundations/icon-motion/', '.motion-example'],
+    ['/foundations/type/', '.type-specimens'],
+  ]) {
+    await page.goto(path);
+    await expect(page.locator(selector).first()).toHaveCSS('font-family', /Geist/);
+    expect(await page.locator('body').evaluate(el => getComputedStyle(el).fontFamily)).not.toContain('Geist');
+    await page.evaluate(() => document.fonts.ready);
+    expect(await page.evaluate(() => [...document.fonts].some(font => font.family === 'Geist' && font.status === 'loaded'))).toBe(true);
+  }
+});
+
 test('landing, long guide and existing interactive routes fit narrow and intermediate widths', async ({page}) => {
   for (const width of [390, 768, 1024, 1280]) {
     await page.setViewportSize({width, height: 900});
-    for (const path of ['/', '/components/badge/', '/components/badge/guidelines/', '/guides/elements/', '/tokens/explorer/', '/dashboards/']) {
+    for (const path of ['/', '/components/badge/', '/components/badge/guidelines/', '/guides/elements/', '/tokens/explorer/', '/dashboards/', '/patterns/interactions/', '/foundations/icon-motion/']) {
       await page.goto(path);
       await expect(page.locator('h1')).toBeVisible();
       const extra = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

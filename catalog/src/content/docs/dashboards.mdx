@@ -1,6 +1,6 @@
 ---
 title: Dashboards
-description: Visual rules for Vite dashboard pages. Sand surfaces, one brown series, status color only for status.
+description: Visual rules for Vite dashboard pages. Semantic surfaces, one accent series, status color only for status.
 ---
 import DashboardSpecimens from '../../components/DashboardSpecimens.astro';
 
@@ -24,7 +24,7 @@ Notion databases become tables first. Add a chart only after the table can answe
 | Section gap | `space.large-200` (32px). |
 | Panel | `color.background.base`, 1px `color.border.subdued`, `radius.base`, padding `space.base` or `space.large-100`. |
 | Filter row | Text and a bottom edge on the active filter. No filled chips. |
-| Figure | The value in Outfit, weight 800. Unit and comparison in `.primer-small` and `color.text.subdued`. |
+| Figure | The value in Geist, weight 800. Unit and comparison in `.primer-small` and `color.text.subdued`. |
 | Missing | An em dash in `color.text.subdued`. Never `0` for unknown. |
 
 Show two to four figures. A fifth figure is another table row. Do not paint the tile to match the delta. Color the comparison words only when the direction has a meaning, and repeat that meaning in text.
@@ -41,12 +41,12 @@ Position carries the value. Color names the series or the status. Bars start at 
 | Change over time, two or three measures | Lines, labeled at the last point. | A legend far from the lines. |
 | Rank | Horizontal bars, sorted. | Vertical bars with rotated labels. |
 | Part of a whole, up to four parts | One stacked bar, or the table. | Pie, donut, gauge. |
-| Distribution | Histogram in sand, one brown threshold. | A smoothed curve with no bins. |
+| Distribution | Histogram in a comparison role, one accent threshold. | A smoothed curve with no bins. |
 | One row against a target | The number, then a short bar from zero. | A radial gauge. |
 
 ## Series color
 
-The same measure keeps the same slot on every page. Palette steps do not follow the theme, so choose the sand step from `[data-primer-theme]`. Accent and status roles already resolve.
+The same measure keeps the same slot on every page. Use the themed chart, accent, and status roles so each theme resolves consistently.
 
 <DashboardSpecimens kind="series" />
 
@@ -59,7 +59,7 @@ The same measure keeps the same slot on every page. Palette steps do not follow 
 
 Marks clear about 3:1 against `color.background.subdued`. Labels use `color.text.base` or `color.text.subdued` and clear 4.5:1. Do not invent a hue per Notion select, tag, or Supabase enum.
 
-A diverging scale is only for a signed deviation from a stated midpoint: `color.critical.base`, sand, `color.success.base`. Label the midpoint, as the strip above does.
+A diverging scale is only for a signed deviation from a stated midpoint: `color.critical.base`, `color.chart.series-2`, `color.success.base`. Label the midpoint, as the strip above does.
 
 ## Axes, grids, labels
 
@@ -86,7 +86,7 @@ Put the source table on the page. When a bar chart cannot show every row, the la
 
 ## Motion and keyboard
 
-A filter change may fade in `motion.duration.small-100` (120ms). No path-draw intro. Chart code follows `.primer` and drops animation under reduced motion.
+A filter change may fade in `motion.duration.small-100` (150ms). No path-draw intro. Chart code follows `.primer` and drops animation under reduced motion.
 
 Interactive marks are buttons or links with a 2px `color.focus` outline and no glow. The focused point in the line specimen is that outline. The table stays in the same tab order.
 

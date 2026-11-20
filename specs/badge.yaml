@@ -22,3 +22,4 @@ variants:
       root:
         background: color.critical.fill
         color: color.critical.on-fill
+status: outline

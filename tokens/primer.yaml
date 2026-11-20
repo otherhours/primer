@@ -3,7 +3,7 @@ prefix: primer
 specVersion: "2025.10"
 themes: [dark, light]
 defaultTheme: dark
-defaultAccent: brown
+defaultAccent: orange
 accents: accents.yaml
 files:
   - color.yaml
@@ -63,4 +63,10 @@ guarantees:
   - contrast: 3
     foreground: [color.focus]
     background: [desktop.layout.open-canvas.selection]
+  - contrast: 4.5
+    foreground: [color.text.base, color.text.subdued, color.text.subtle, color.accent.base]
+    background: [color.shell.canvas, color.shell.panel, color.shell.raised]
+  - contrast: 3
+    foreground: [color.border.base, color.focus]
+    background: [color.shell.canvas, color.shell.panel, color.shell.raised]
   - ascending: [space, radius, font.size, font.weight]

@@ -1,13 +1,11 @@
 # Working on Primer
 
-Primer supplies shared tokens, typography, terminal text adapters, component specs, and an initial Web Component runtime. Primer owns each shipped element's markup, appearance, interaction, and public API. Applications own data, persistence, business validation, and page composition. See `docs/elements.md` for the implemented component and delivery boundary; `docs/web-component-plan.md` describes later work.
+Primer supplies shared primitives, semantic tokens, typography, terminal text adapters, component guidance, and working catalog specimens. Applications own their component markup, interactions, routing, data, persistence, and validation. Catalog specimens are inspectable examples and copyable recipes, not a component library or application dependency. See docs/component-guidance.md and docs/fable-foundations.md.
 
-Online consumers use a hosted browser bundle; Wick copies the matching immutable release for local, offline use. Do not introduce npm publishing or a consumer dependency on Primer's source checkout. Existing foundation and terminal entry points remain supported. Catalog specimens and prototypes are not component APIs.
+The existing primer-badge browser runtime and its hosted/offline delivery remain supported compatibility surfaces. This does not authorize adding shared controls or migrating applications. Preserve existing foundation and terminal entry points; do not introduce npm publishing or require consumers to depend on Primer's source checkout.
 
-Levels of freedom are Standard, Composition, and Extension. An extension changes Primer's spec or tokens first. A composition rebuilt three times becomes a pattern. See `docs/token-procedures.md`.
+Use primitives → semantic roles → component guidance. New visual decisions start in tokens/*.yaml or specs/*.yaml. Standard follows a documented recipe, Composition combines app-owned controls, and Extension updates the guidance first. See docs/token-procedures.md.
 
-For Tally or Notami, read `skills/primer-tally/SKILL.md` or `skills/primer-notami/SKILL.md`. Both apps keep their own themes; treat work on them as reference work unless the user asks to adopt Primer in that app.
+The current default is Geist, neutral paper surfaces, orange, and light/dark/system appearance derived from selected Fable decisions. Applications keep their own implementations and appearance until adoption is explicitly requested. Read skills/primer-design/SKILL.md for design work; use primer-tally or primer-notami for those reference integrations. Keep imported Brad Frost skills and their notices unchanged.
 
-For design work or use of the imported Brad Frost skills, read `skills/primer-design/SKILL.md` first for Primer's sources, scope, and review conventions. Read the selected upstream skill and its relevant supporting files when that workflow is needed. The imported files are reference material until their skill is invoked; importing them does not authorize running their setup or changing account settings.
-
-Maintain canonical guides in `docs/`, not generated `catalog/src/content/docs/guides/`. Maintain tokens in `tokens/*.yaml`, not generated `dist/` files. Follow the validation instructions in `docs/contributing.md` for the changes made.
+Maintain canonical guides in docs/, not generated catalog/src/content/docs/guides/. Maintain tokens in tokens/*.yaml, not generated dist/. Follow docs/contributing.md for validation. Keep catalog-only player code and artwork separate from supported consumer runtime exports.

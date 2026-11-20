@@ -26,7 +26,7 @@ export default defineConfig({
   },
   projects,
   webServer: {
-    command: 'npm run build && node tests/browser/server.mjs',
+    command: 'npm run site:build && node tests/browser/server.mjs',
     url: 'http://127.0.0.1:4391/health',
     reuseExistingServer: false,
     timeout: 120_000,
