@@ -155,6 +155,35 @@ test('stable source builds can preview without creating a stable release', async
   await assert.rejects(access(path.join(root, 'releases')));
 });
 
+test('Vercel source snapshots retain commit identity without claiming a clean checkout', async t => {
+  const {root} = await fixture(t);
+  const commit = git(root, ['rev-parse', 'HEAD']);
+  await rm(path.join(root, '.git'), {recursive: true});
+  const environment = {VERCEL: '1', VERCEL_GIT_COMMIT_SHA: commit};
+  const result = await assembleDevelopment({root, environment});
+  assert.deepEqual(result.manifest.source, {commit, dirty: null, development: true});
+  await verifyRelease(result.directory, {allowDevelopment: true});
+  await assert.rejects(verifyRelease(result.directory), /explicit opt-in/);
+  await assert.rejects(assembleRelease({root, verifyBuild: async () => {}}));
+  await assert.rejects(access(path.join(root, 'releases')));
+});
+
+test('source snapshots require valid Vercel commit metadata', async t => {
+  const {root} = await fixture(t);
+  await rm(path.join(root, '.git'), {recursive: true});
+  for (const environment of [{}, {VERCEL_GIT_COMMIT_SHA: 'a'.repeat(40)}, {VERCEL: '1'}, {VERCEL: '1', VERCEL_GIT_COMMIT_SHA: 'main'}]) {
+    await assert.rejects(assembleDevelopment({root, environment}), /Git checkout or valid Vercel commit metadata/);
+  }
+});
+
+test('local Git provenance takes precedence over Vercel metadata', async t => {
+  const {root} = await fixture(t);
+  const commit = git(root, ['rev-parse', 'HEAD']);
+  await writeFile(path.join(root, 'draft.txt'), 'local change');
+  const result = await assembleDevelopment({root, environment: {VERCEL: '1', VERCEL_GIT_COMMIT_SHA: 'a'.repeat(40)}});
+  assert.deepEqual(result.manifest.source, {commit, dirty: true, development: true});
+});
+
 test('release assembly requires a clean exact tag, package agreement and checked build', async t => {
   const {root} = await fixture(t, {version: '0.3.0', development: false});
   await assert.rejects(assembleRelease({root, verifyBuild: async () => {}}));

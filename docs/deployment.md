@@ -25,9 +25,19 @@ The complete build generates tokens and components, copies canonical guides and 
 
 `PRIMER_SITE_URL` overrides the canonical origin. On Vercel, the build otherwise uses `VERCEL_PROJECT_PRODUCTION_URL` for production or `VERCEL_URL` for previews. Local builds default to the existing production origin, `https://primer-opal.vercel.app`, so CLI deployments generate correct canonical links. Keep `PRIMER_SITE_BASE=/` for this deployment; subdirectory builds remain available for other static hosts.
 
-## Deploy with your local Vercel CLI
+## Automatic deployments after merging
 
-The local CLI is the selected deployment workflow. From the repository root:
+The Vercel project is connected to the GitLab repository `hyugin/primer`, with `main` as its production branch. A push or merged MR on `main` starts a production build and updates [the documentation URL](https://primer-opal.vercel.app/) after the build succeeds. Other branches receive preview deployments. Share the stable documentation URL for an address that follows future deployments; a deployment's unique URL always retains that particular build.
+
+The GitLab integration sends push events to Vercel. Keep the repository connection and its GitLab webhook enabled, the production branch set to `main`, and automatic domain assignment enabled. Keep Vercel's system environment variables exposed: exported source snapshots use `VERCEL_GIT_COMMIT_SHA` to record the development distribution's source commit when `.git` is unavailable. These snapshots keep `development: true` and `dirty: null`, because the exported source cannot be inspected for local changes. Immutable releases still require a real clean checkout and its exact version tag.
+
+After merging, check that the Vercel production deployment is **Ready**, corresponds to the new `main` commit, and owns the documentation domain. A failed build leaves the last successful site live. Check the build log and fix the failure before considering that merge published.
+
+Automatic deployments run independently of GitLab's checks; the Git connection alone does not make a production deployment wait for GitLab CI. Protect `main` and require successful pipelines before merging if that gate is desired.
+
+## Manual deployment fallback
+
+The local CLI remains available for an explicitly requested deployment. From a verified checkout of the intended commit:
 
 ```sh
 npm run site:deploy
@@ -35,7 +45,7 @@ npm run site:deploy
 
 This builds and verifies the complete site, packages `site/` as Vercel Build Output API v3 static files, and deploys to the existing `hyugin1/primer` project. Only the verified site files are uploaded. Application source, uncommitted repository material outside the build, and environment files stay outside the deployment package. The command updates the production URL when Vercel reports the deployment ready.
 
-The Vercel CLI is a separate installed tool, not a runtime dependency of Primer. It uses the local authenticated account and the explicit `--scope hyugin1 --project primer` target. No Vercel plugin, Git repository connection, GitLab browser sign-in, or production environment download is required to publish the site.
+The Vercel CLI is a separate installed tool, not a runtime dependency of Primer. It uses the local authenticated account and the explicit `--scope hyugin1 --project primer` target. No production environment download is required to publish the prebuilt site.
 
 On a new machine, authenticate the CLI and link the existing project before deploying:
 
@@ -49,17 +59,11 @@ Local `.vercel/` linkage and environment files are ignored. `scripts/vercel-outp
 
 The former manifesto addresses are permanent redirects to their new home on `hyugin.com`. The exact-path redirects in `vercel.json` also generate Astro's static redirect pages and the prebuilt package's HTTP routing rules, so both deployment workflows preserve old bookmarks.
 
-## Optional automatic deployments
-
-A Git connection is optional. To use it later, first commit and push the complete migration, including all required source and release assets. Then explicitly authorize connecting Vercel to `hyugin/primer`, with `main` as the production branch. Branches and merge requests can create preview deployments.
-
 ## GitLab's role
 
 `.gitlab-ci.yml` retains the `checks` job for pushes and merge requests without a runner tag requirement. The shell runner must accept untagged jobs and provide `mise`. The job installs the lockfile dependencies with Node 24 and Python 3.12 through `mise.toml`, checks generated tokens and Node/Python adapters, builds the complete site, and runs the terminal example.
 
 The GitLab Pages deployment job, `/primer/` hosting defaults, and Pages-specific script have been removed. Push those changes to stop the old pipeline publishing Pages. A previously published Pages deployment is separate remote state: remove it in **Deploy > Pages** after verifying the Vercel URL. The repository's GitLab origin and validation pipeline remain useful independently of hosting.
-
-If automatic Git deployments are enabled later, they run independently of GitLab's checks; the Git connection alone does not make a production deployment wait for GitLab CI. Protect `main` and require successful pipelines before merging if that gate is desired.
 
 ## Validate locally
 

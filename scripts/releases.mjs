@@ -83,6 +83,21 @@ function git(root, args) {
   return execFileSync('git', args, {cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe']}).trim();
 }
 
+function developmentSource(root, environment) {
+  let commit;
+  try {
+    commit = git(root, ['rev-parse', 'HEAD']);
+  } catch (cause) {
+    // Vercel exports source without .git. Its build metadata identifies that
+    // snapshot, but cannot attest to the working tree's cleanliness.
+    if (environment.VERCEL !== '1' || !/^[a-f0-9]{40}$/.test(environment.VERCEL_GIT_COMMIT_SHA ?? '')) {
+      throw new Error('Development assembly needs a Git checkout or valid Vercel commit metadata.', {cause});
+    }
+    return {commit: environment.VERCEL_GIT_COMMIT_SHA, dirty: null, development: true};
+  }
+  return {commit, dirty: !!git(root, ['status', '--porcelain', '--untracked-files=all']), development: true};
+}
+
 async function readBuild(root) {
   const directory = path.join(root, 'dist/elements');
   const build = JSON.parse(await readFile(path.join(directory, 'build.json'), 'utf8'));
@@ -157,13 +172,13 @@ async function assertManagedDestination(directory, {developmentOnly = false} = {
   }
 }
 
-export async function assembleDevelopment({root = defaultRoot, version, outputDirectory = path.join(root, 'dist/distribution/development/current')} = {}) {
+export async function assembleDevelopment({root = defaultRoot, version, outputDirectory = path.join(root, 'dist/distribution/development/current'), environment = process.env} = {}) {
   const {build, files} = await readBuild(root);
   if (version && version !== build.version) throw new Error('Requested development version does not match the element build.');
   // The route and manifest, rather than a fabricated version/tag, identify previews.
   // A stable source checkout can still build a documentation preview here.
   await assertManagedDestination(outputDirectory, {developmentOnly: true});
-  const source = {commit: git(root, ['rev-parse', 'HEAD']), dirty: !!git(root, ['status', '--porcelain', '--untracked-files=all']), development: true};
+  const source = developmentSource(root, environment);
   const {staging, manifest} = await writeSnapshot(outputDirectory, {kind: 'development', version: build.version, buildId: build.buildId, source, files, releasePath: '/development/current/'});
   await mkdir(path.dirname(outputDirectory), {recursive: true});
   await replaceDirectory(staging, outputDirectory);
