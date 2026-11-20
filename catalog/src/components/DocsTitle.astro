@@ -1,0 +1,21 @@
+---
+const { entry } = Astro.locals.starlightRoute;
+const id = entry.id.replace(/\/$/, '');
+const base = import.meta.env.BASE_URL;
+const home = id === 'index' || id === '';
+const badge = id.startsWith('components/badge');
+const badgeOverview = id === 'components/badge' || id === 'components/badge/index';
+const tab = id.endsWith('accessibility') ? 'Accessibility' : 'Guidelines';
+const groups: Record<string, string> = {guides: 'Guides', components: 'Components', foundations: 'Foundations', tokens: 'Tokens', brand: 'Brand', project: 'Project'};
+const group = groups[id.split('/')[0]];
+const crumbs: {label: string; href?: string}[] = [{label: 'Product UI', href: base}];
+if (group) crumbs.push({label: group, ...(badge ? {href: `${base}specs/`} : {})});
+if (badge) {
+  crumbs.push({label: 'Badge', ...(!badgeOverview ? {href: `${base}components/badge/`} : {})});
+  if (!badgeOverview) crumbs.push({label: tab});
+} else crumbs.push({label: entry.data.title});
+---
+{!home && <nav class="docs-breadcrumb" aria-label="Breadcrumbs"><ol>{crumbs.map(crumb => <li>{crumb.href ? <a href={crumb.href}>{crumb.label}</a> : <span>{crumb.label}</span>}</li>)}</ol></nav>}
+{!home && <h1 id="_top">{entry.data.title}</h1>}
+{!home && entry.data.description && <p class="docs-description">{entry.data.description}</p>}
+{badge && <nav class="docs-tabs" aria-label="Badge documentation"><a href={`${base}components/badge/`} aria-current={id === 'components/badge' || id === 'components/badge/index' ? 'page' : undefined}>Overview</a><a href={`${base}components/badge/guidelines/`} aria-current={id.endsWith('guidelines') ? 'page' : undefined}>Guidelines</a><a href={`${base}components/badge/accessibility/`} aria-current={id.endsWith('accessibility') ? 'page' : undefined}>Accessibility</a></nav>}

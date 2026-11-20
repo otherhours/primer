@@ -42,5 +42,6 @@ checks:
     - mise exec node python -- npx playwright install chromium webkit
     - mise exec node python -- npm run test:browser
     - mise exec node python -- npm run site:build
+    - mise exec node python -- npx playwright test --config playwright.docs.config.mjs
     - mise exec node python -- python3 -m unittest discover -s tests -p 'test_*.py'
     - mise exec node python -- npm run demo:terminal

@@ -1,0 +1,18 @@
+---
+const base = import.meta.env.BASE_URL;
+interface Resource { title: string; description?: string; status?: string; label: string; href: string }
+interface Props { resources?: Resource[] }
+const { resources = [
+  {title: 'Web component', status: 'Available', label: 'Loading and API', href: `${base}guides/elements/`},
+  {title: 'Guidelines', description: 'Use text to make status clear.', label: 'Read guidelines', href: `${base}components/badge/guidelines/`},
+  {title: 'Source', description: 'Inspect the component implementation.', label: 'View source', href: 'https://gitlab.com/hyugin/primer/-/tree/main/src/elements'},
+] } = Astro.props;
+---
+<div class="resource-cards">
+  {resources.map(resource => <div>
+    <strong>{resource.title}</strong>
+    {resource.status && <p><span class="resource-status">{resource.status}</span></p>}
+    {resource.description && <p>{resource.description}</p>}
+    <a href={resource.href}>{resource.label}</a>
+  </div>)}
+</div>

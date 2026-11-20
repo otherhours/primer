@@ -8,7 +8,7 @@ test('interaction examples support keyboard, validation, and focus return', asyn
   await expect(page.locator('#demo-name')).toHaveAttribute('aria-invalid', 'true');
   await page.locator('#demo-name').fill('Example');
   await page.getByRole('button', {name: 'Validate'}).click();
-  await expect(page.getByRole('status')).toHaveText('Name accepted.');
+  await expect(page.locator('.interaction-demo').getByRole('status')).toHaveText('Name accepted.');
   const trigger = page.getByRole('button', {name: 'More actions'});
   await trigger.click();
   await expect(page.getByRole('menuitem', {name: 'Duplicate'})).toBeFocused();
