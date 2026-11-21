@@ -10,9 +10,8 @@ const { resources = [
 ---
 <div class="resource-cards">
   {resources.map(resource => <div>
-    <strong>{resource.title}</strong>
-    {resource.status && <p><span class="resource-status">{resource.status}</span></p>}
-    {resource.description && <p>{resource.description}</p>}
+    <div class="resource-card-header"><strong>{resource.title}</strong></div>
+    {(resource.status || resource.description) && <div class="resource-card-body">{resource.status && <span class="resource-status">{resource.status}</span>}{resource.description && <span class="resource-description">{resource.description}</span>}</div>}
     <a href={resource.href}>{resource.label}</a>
   </div>)}
 </div>

@@ -2,18 +2,27 @@ import {test, expect} from '@playwright/test';
 
 test('overview matches the measured geometry and renders the real badge', async ({page}) => {
   await page.goto('/components/badge/');
+  await page.evaluate(() => document.fonts.ready);
   const geometry = await page.evaluate(() => {
     const rect = selector => {const r = document.querySelector(selector).getBoundingClientRect(); return {x: r.x, y: r.y, width: r.width, height: r.height};};
-    return {header: rect('.docs-header'), sidebar: rect('.workspace-sidebar'), title: rect('h1'), tabs: rect('.docs-tabs'), cards: [...document.querySelectorAll('.resource-cards > div')].map(el => el.getBoundingClientRect().y), preview: rect('.badge-preview'), background: getComputedStyle(document.body).backgroundColor};
+    return {header: rect('.docs-header'), sidebar: rect('.workspace-sidebar'), title: rect('h1'), description: rect('.docs-description'), tabs: rect('.docs-tabs'), cards: [...document.querySelectorAll('.resource-cards > div')].map(el => el.getBoundingClientRect().y), preview: rect('.badge-preview'), background: getComputedStyle(document.body).backgroundColor};
   });
   expect(geometry.header.height).toBe(65);
   expect(geometry.sidebar.width).toBe(300);
   expect(geometry.title.x).toBe(366);
   expect(geometry.title.y).toBe(161);
-  expect(geometry.tabs.y).toBe(276);
-  expect(geometry.cards).toEqual([348, 348, 348]);
+  expect(geometry.tabs.y).toBe(geometry.description.y + geometry.description.height + 24);
+  expect(geometry.cards).toEqual(Array(3).fill(geometry.tabs.y + geometry.tabs.height + 24));
   expect(geometry.preview.height).toBe(240);
   expect(geometry.background).toBe('rgb(255, 255, 255)');
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => [...document.fonts].some(font => font.family === 'Mona Sans' && font.status === 'loaded'))).toBe(true);
+  await expect(page.locator('h1')).toHaveCSS('font-family', /Mona Sans/);
+  await expect(page.locator('h1')).toHaveCSS('font-weight', '460');
+  await expect(page.locator('.sl-heading-wrapper h2').first()).toHaveCSS('color', 'rgb(0, 0, 0)');
+  await expect(page.locator('.docs-group-label').first()).toHaveCSS('font-size', '14px');
+  await expect(page.locator('.docs-tabs a[aria-current="page"]')).toHaveCSS('height', '32px');
+  await expect(page.locator('.short-code pre')).toHaveCSS('font-size', '13px');
   await expect(page.locator('primer-badge')).toHaveCount(3);
   await expect(page.locator('primer-badge[tone="accent"]')).toHaveText('Ready');
   await page.evaluate(() => customElements.whenDefined('primer-badge'));
@@ -27,6 +36,7 @@ test('tabs, anchors, theme persistence and code controls work together', async (
   await page.goto('/components/badge/');
   await page.getByRole('button', {name: 'Show full code'}).click();
   await expect(page.locator('.full-code')).toBeVisible();
+  await expect(page.getByRole('button', {name: 'Collapse code'}).locator('[aria-hidden]')).toBeVisible();
   await expect(page.locator('.full-code code')).toContainText('primer-elements.js');
   await page.getByRole('button', {name: 'Copy code', exact: true}).click();
   await expect(page.getByRole('status').filter({hasText: 'Code copied'})).toBeVisible();
