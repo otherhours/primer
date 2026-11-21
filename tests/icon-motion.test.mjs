@@ -16,6 +16,26 @@ test('motion assets preserve local hashes and upstream provenance', async () => 
     assert.ok(asset.rest > 0);
   }
 });
+test('Fable reference assets match the inspected snapshot and playback boundaries', async () => {
+  const folder = new URL('fable/', directory);
+  const manifest = JSON.parse(await readFile(new URL('manifest.json', folder)));
+  assert.equal(manifest.revision, '466f02cc003231be81c289f1a2bcf22cf4f0babb');
+  assert.equal(manifest.assets.length, 4);
+  for (const asset of manifest.assets) {
+    const bytes = await readFile(new URL(asset.file, folder));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), asset.sha256);
+    const data = JSON.parse(bytes);
+    if (asset.kind === 'fixed-navigation') {
+      assert.equal(asset.end, data.op - data.ip);
+      assert.equal(asset.rest, asset.end - 1);
+      const preview = await readFile(new URL(asset.preview, folder));
+      assert.equal(createHash('sha256').update(preview).digest('hex'), asset.previewSha256);
+    } else {
+      assert.equal(asset.rest, data.markers.find(marker => marker.cm === 'rest').tm);
+      assert.equal(asset.end, asset.rest);
+    }
+  }
+});
 test('normalization adds only missing defaults and handles constant tracks', () => {
   const value = {masksProperties: [{}, {x: {a: 0, k: 3}}], track: {a: 1, k: [{s: [4]}]}, path: {a: 1, k: [{s: [1]}, {s: [2]}]}};
   normalizeAnimation(value);
@@ -26,10 +46,11 @@ test('normalization adds only missing defaults and handles constant tracks', () 
 
 import {mountMotion} from '../catalog/src/scripts/icon-motion.js';
 const flush = async () => { for (let index = 0; index < 10; index++) await Promise.resolve(); };
-function motionFixture({failOnRest = false, mediaReduced = false, runtime, data} = {}) {
+function motionFixture({failOnRest = false, mediaReduced = false, runtime, data, end} = {}) {
   const fallback = {hidden: false}, container = {hidden: false};
   const button = new EventTarget();
   Object.assign(button, {dataset: {motion: 'document', rest: '21', url: '/document.json'}, isConnected: true, disabled: false});
+  if (end !== undefined) button.dataset.end = String(end);
   button.querySelector = selector => selector === '.motion-fallback' ? fallback : container;
   const attributes = new Map();
   button.getAttribute = name => attributes.get(name) ?? null;
@@ -114,4 +135,14 @@ test('initial reduced motion never queues playback and timeline input is isolate
   assert.equal(second.instance.data.shared.value, 1);
   assert.equal(original.shared.value, 1);
   first.cleanup(); second.cleanup();
+});
+
+test('catalog activation can play a fixed timeline through its endpoint once', async () => {
+  const fixture = motionFixture({end: 90});
+  await flush();
+  fixture.button.dispatchEvent(new Event('motion-activate'));
+  assert.deepEqual(fixture.instance.segments, [[0, 90]]);
+  fixture.cleanup();
+  fixture.button.dispatchEvent(new Event('motion-activate'));
+  assert.equal(fixture.instance.segments.length, 1);
 });

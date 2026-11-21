@@ -18,4 +18,4 @@ Primer defines foundations, component guidance, and working specimens. Applicati
 
 `npm run build` generates tokens, elements, and a development distribution. `npm run site:build` copies guides and release assets, then builds the catalog into ignored `site/`. Edit guides in `docs/`, not generated `catalog/src/content/docs/guides/`. See [contributing](contributing.md) for validation and [deployment](deployment.md) for publishing.
 
-The curated native icon timelines, resting previews, license and provenance live under catalog/src/assets/icon-motion/. Its player is private to the catalog. See [icon motion](icon-motion.md), [component guidance](component-guidance.md), and [Fable-derived foundations](fable-foundations.md).
+The curated Lottie timelines, resting previews, license and provenance live under catalog/src/assets/icon-motion/. Its fable/ directory records the pinned application samples and separate fixed-navigation source notice. The player is private to the catalog. See [icon motion](icon-motion.md), [component guidance](component-guidance.md), and [Fable-derived foundations](fable-foundations.md).

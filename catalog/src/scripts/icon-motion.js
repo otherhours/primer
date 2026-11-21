@@ -14,6 +14,7 @@ export function normalizeAnimation(value) {
 export function mountMotion(button, options = {}) {
   const fallback = button.querySelector('.motion-fallback');
   const container = button.querySelector('.motion-player');
+  const status = button.querySelector('.motion-state');
   const reduced = options.media ?? matchMedia('(prefers-reduced-motion: reduce)');
   const scheduleFrame = options.scheduleFrame ?? requestAnimationFrame;
   const loadRuntime = options.loadRuntime ?? (() => import('lottie-web/build/player/lottie_light'));
@@ -23,9 +24,15 @@ export function mountMotion(button, options = {}) {
     return response.json();
   });
   const rest = Number(button.dataset.rest);
+  const end = Number(button.dataset.end ?? rest);
   const name = button.dataset.motion;
   let player, pending = false, ready = false, failed = false, alive = true, generation = 0;
-  button.dataset.motionState = 'loading';
+  const stateLabels = {loading: 'Loading', resting: 'Resting', playing: 'Playing', failed: 'Static fallback'};
+  const setState = value => {
+    button.dataset.motionState = value;
+    if (status) status.textContent = stateLabels[value];
+  };
+  setState('loading');
   button.dataset.motionRuns = '0';
   container.hidden = true;
   const active = () => alive && button.isConnected && button.dataset.motion === name;
@@ -36,7 +43,7 @@ export function mountMotion(button, options = {}) {
     failed = true; pending = false; ready = false;
     button.dataset.motionError = 'true';
     button.dataset.motionReady = 'false';
-    button.dataset.motionState = 'failed';
+    setState('failed');
     fallback.hidden = false; container.hidden = true;
     const previous = player; player = undefined;
     previous?.destroy();
@@ -47,14 +54,14 @@ export function mountMotion(button, options = {}) {
     catch { fail(instance); }
     // Some renderer errors are emitted as events instead of thrown exceptions.
     if (!healthy(instance)) return false;
-    button.dataset.motionState = 'resting';
+    setState('resting');
     return true;
   }
   function replay() {
     if (!ready || !player || !healthy(player) || blocked() || reduced.matches) return;
     button.dataset.motionRuns = String(Number(button.dataset.motionRuns) + 1);
-    button.dataset.motionState = 'playing';
-    try { player.playSegments([0, rest], true); }
+    setState('playing');
+    try { player.playSegments([0, end], true); }
     catch { fail(); }
   }
   function loaded(instance) {
@@ -96,6 +103,7 @@ export function mountMotion(button, options = {}) {
     if (reduced.matches) { pending = false; if (ready) renderRest(); }
   }
   button.addEventListener('click', click);
+  button.addEventListener('motion-activate', click);
   reduced.addEventListener('change', motionChanged);
   const observe = options.observe ?? (callback => {
     const observer = new MutationObserver(callback);
@@ -108,6 +116,7 @@ export function mountMotion(button, options = {}) {
     alive = false; generation++; pending = false; ready = false;
     observer.disconnect();
     button.removeEventListener('click', click);
+    button.removeEventListener('motion-activate', click);
     reduced.removeEventListener('change', motionChanged);
     player?.destroy(); player = undefined;
     fallback.hidden = false; container.hidden = true;

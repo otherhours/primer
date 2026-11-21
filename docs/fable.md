@@ -10,9 +10,9 @@ See [Fable-derived foundations](fable-foundations.md) for the pinned source revi
 - A stable labeled sidebar with 272px desktop width and a focus-managed drawer at 860px and below. Preserve the active destination, content, and focus across layout changes.
 - Quiet selection and separate content layers, with orange emphasis inherited from Fable's preferences rather than the Dovli presets' accent values.
 - Compact folio: 112px desktop artwork beside the heading; 68×40px phone artwork before the full-width title; a 660px prose measure and compact disclosed properties.
-- [Authored icon motion](icon-motion.md): current native per-icon timelines, deliberate activation, replay, and reduced-motion handling.
+- [How Fable uses icon motion](icon-motion.md#how-fable-uses-icon-motion): fixed navigation and library-backed Lottie timelines, activation, replay, fallback, and reduced-motion handling.
 
-The application sources live under apps/client/src and packages/dovli-theme in the Tally repository. The current native artwork is under packages/icons/src/animations/library. Fable also owns its [sidebar and board study](https://tally-demo-hyugin1.vercel.app/studies/sidebar-board/index.html); it remains separate from Primer's guidance specimens.
+The application sources live under apps/client/src and packages/dovli-theme in the Tally repository. Fixed navigation artwork is under packages/icons/src/animations; object/custom timelines are under its library directory. Fable also owns its [sidebar and board study](https://tally-demo-hyugin1.vercel.app/studies/sidebar-board/index.html); it remains separate from Primer's guidance specimens.
 
 ## Application responsibilities
 

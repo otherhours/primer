@@ -1,0 +1,44 @@
+{
+  "repository": "hyugin/tally",
+  "revision": "466f02cc003231be81c289f1a2bcf22cf4f0babb",
+  "player": "lottie-web 5.13.0 (SVG)",
+  "preview": "Fixed previews rendered at their final frame. Library previews reuse the existing authored rest-marker SVGs.",
+  "assets": [
+    {
+      "file": "navigation-calendar.json",
+      "source": "packages/icons/src/animations/calendar.json",
+      "kind": "fixed-navigation",
+      "rest": 89,
+      "end": 90,
+      "sha256": "d283caa5b7849c2b0b08351faa64fc3bea5597d8220795a80166711b90aea0a9",
+      "preview": "navigation-calendar.svg",
+      "previewSha256": "f3a87e8db776b80e775914d6519a129179bb0d9238767da03e0ef6366966a8f6"
+    },
+    {
+      "file": "navigation-settings.json",
+      "source": "packages/icons/src/animations/settings.json",
+      "kind": "fixed-navigation",
+      "rest": 89,
+      "end": 90,
+      "sha256": "5e1bb4adfb3b0842be525749524e49d6a81650335548294d79baec59df885af2",
+      "preview": "navigation-settings.svg",
+      "previewSha256": "4168efe8ca17337c4eca3a60254ad63da89d1c34a911791825eb278406f26cb0"
+    },
+    {
+      "file": "../document.json",
+      "source": "packages/icons/src/animations/library/document.json",
+      "kind": "library",
+      "rest": 21,
+      "end": 21,
+      "sha256": "1b0827f354641fdf2a4a65d6e76c22cbe2b870c26e079c16178aa3fe49820a7e"
+    },
+    {
+      "file": "../star.json",
+      "source": "packages/icons/src/animations/library/star.json",
+      "kind": "library",
+      "rest": 37,
+      "end": 37,
+      "sha256": "595403317c9ce5e1704eb0033bd84f66ae40fbc297343cddbe06142b2d9b11f7"
+    }
+  ]
+}

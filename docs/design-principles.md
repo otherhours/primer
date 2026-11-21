@@ -27,7 +27,7 @@ The chosen shell is a composition recipe: 272px labeled navigation, with a named
 
 ## Motion
 
-Small transitions communicate state changes. Authored icon timelines acknowledge deliberate activation and return to their resting poses. They do not loop or play on hover, focus, or selection alone. Repeated activation restarts the action; reduced motion keeps a stable resting image. See [icon motion](icon-motion.md).
+Small transitions communicate state changes. Authored icon timelines acknowledge activation and return to their resting poses. Fable plays on activation and an inactive-to-active destination change; an initially selected item stays still. Hover and focus do not play an animation, and timelines do not loop. Repeated activation restarts the action; reduced motion keeps a stable resting image. See [icon motion](icon-motion.md) for the application behavior and catalog examples.
 
 ## Review the behavior
 

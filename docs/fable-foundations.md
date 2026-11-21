@@ -15,7 +15,7 @@ The authored source snapshot is Tally/Fable commit 1e1bb450fe9fb7e460dc9246007ec
 | Interface and touch geometry | packages/dovli-theme/src/tokens.ts; sidebar-frame.tsx | 4px spacing, 20px icons, 44px touch targets, 272px navigation; drawer width min(304px, 86vw) at 860px and below |
 | Compact folio | apps/client/src/components/library/library.css | 660px prose measure; 112px desktop artwork; 68×40px phone artwork; 36px desktop and 27px covered-phone titles |
 | Reading preferences | apps/client/src/components/library/reading-preferences.tsx | 17px reading role; reading settings remain separate from interface density |
-| Icon timelines | packages/icons/src/animations/library/ | Six current native strong variants; see icon motion and the curated asset manifest |
+| Icon timelines | packages/icons/src/animations/ and its library/ directory | Bundled Lottie timelines for 13 fixed navigation icons and a larger custom-icon library; the [motion reference](icon-motion.md) records its separately inspected revision |
 
 Dovli's optional Frost and Mica themes are not the default. Its violet/lime accents and system font definitions are overridden in Fable's runtime, so copying those presets wholesale would produce the wrong appearance. Old standalone Fable reference audits remain dated evidence rather than the current extraction baseline.
 
