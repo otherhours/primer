@@ -1891,6 +1891,14 @@
           "value": 20,
           "unit": "px"
         }
+      },
+      "folio-breakpoint": {
+        "$type": "dimension",
+        "$value": {
+          "value": 640,
+          "unit": "px"
+        },
+        "$description": "Folio artwork and title switch to the phone sizes. Recorded by the folio-header spec."
       }
     },
     "drawer": {
@@ -1898,6 +1906,111 @@
         "$type": "number",
         "$value": 0.86,
         "$description": "Use with workspace.drawer-max as min(304px, 86vw)."
+      }
+    },
+    "control": {
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{global.font.size.base}",
+        "$description": "Label size for buttons, fields, navigation, and row titles."
+      },
+      "font-size-small": {
+        "$type": "dimension",
+        "$value": "{global.font.size.small-100}",
+        "$description": "Small button label. The touch target stays control.min-height."
+      },
+      "font-size-large": {
+        "$type": "dimension",
+        "$value": "{global.font.size.large-100}",
+        "$description": "Large button label. The touch target stays control.min-height."
+      },
+      "meta-size": {
+        "$type": "dimension",
+        "$value": "{global.font.size.small-100}",
+        "$description": "Field labels, row metadata, and folio supporting copy."
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{global.font.weight.medium}",
+        "$description": "Button and navigation labels."
+      },
+      "padding-block": {
+        "$type": "dimension",
+        "$value": "{global.space.small-200}",
+        "$description": "Vertical padding inside a button or field. control.min-height keeps the touch target."
+      },
+      "padding-inline": {
+        "$type": "dimension",
+        "$value": "{global.space.small-100}",
+        "$description": "Horizontal padding inside a button or field."
+      },
+      "gap": {
+        "$type": "dimension",
+        "$value": "{global.space.small-200}",
+        "$description": "Space between an icon and its label, and between actions in a cluster."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{global.shell-radius.control}",
+        "$description": "Corner radius for buttons, fields, and navigation items."
+      },
+      "min-height": {
+        "$type": "dimension",
+        "$value": "{global.workspace.touch-target}",
+        "$description": "Minimum height of a button, field, navigation item, or list row."
+      },
+      "border-width": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        },
+        "$description": "Hairline for fields, outline buttons, and row boundaries."
+      },
+      "row-padding-block": {
+        "$type": "dimension",
+        "$value": "{global.space.none}",
+        "$description": "List rows carry the touch target as their own height, so vertical padding stays zero."
+      },
+      "row-padding-inline": {
+        "$type": "dimension",
+        "$value": "{global.space.base}",
+        "$description": "Horizontal padding of a list row."
+      },
+      "row-gap": {
+        "$type": "dimension",
+        "$value": "{global.space.small-100}",
+        "$description": "Space between a row title, its metadata, and its action."
+      },
+      "nav-gap": {
+        "$type": "dimension",
+        "$value": "{global.space.small-300}",
+        "$description": "Space between navigation destinations."
+      },
+      "section-gap": {
+        "$type": "dimension",
+        "$value": "{global.space.large-100}",
+        "$description": "Space between groups on a workspace or inbox."
+      },
+      "toolbar-gap": {
+        "$type": "dimension",
+        "$value": "{global.space.small-200}",
+        "$description": "Space between toolbar search, filters, and actions."
+      },
+      "stack-gap": {
+        "$type": "dimension",
+        "$value": "{global.space.small-200}",
+        "$description": "Space between a label and its field, and between stacked folio lines."
+      },
+      "page-inset": {
+        "$type": "dimension",
+        "$value": "{global.workspace.inset-desktop}",
+        "$description": "Padding of the working surface from the drawer breakpoint upward."
+      },
+      "page-inset-narrow": {
+        "$type": "dimension",
+        "$value": "{global.workspace.inset-mobile}",
+        "$description": "Padding of the navigation, and of the working surface below the drawer breakpoint."
       }
     },
     "desktop": {

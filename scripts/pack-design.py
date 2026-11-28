@@ -18,6 +18,11 @@ FILES = {
     "contract.json": "dist/contract.json",
     "tokens.css": "dist/tokens.css",
     "styles/type.css": "styles/type.css",
+    "styles/controls.css": "styles/controls.css",
+    "styles/controls.js": "styles/controls.js",
+    "screens/workspace.html": "examples/screens/workspace.html",
+    "screens/inbox.html": "examples/screens/inbox.html",
+    "screens/reading.html": "examples/screens/reading.html",
     "assets/fonts/Geist-Variable.woff2": "assets/fonts/Geist-Variable.woff2",
     "assets/fonts/GEIST-LICENSE.txt": "assets/fonts/GEIST-LICENSE.txt",
     "check.mjs": "scripts/tokens/check.mjs",
@@ -28,8 +33,18 @@ for recipe in ("board", "inbox", "page"):
         FILES[filename] = f"docs/{filename}"
 
 
+def load(name, source):
+    data = (ROOT / source).read_bytes()
+    if name.startswith("screens/") and name.endswith(".html"):
+        text = data.decode("utf-8")
+        text = text.replace('href="../../dist/tokens.css"', 'href="../tokens.css"')
+        text = text.replace("../../styles/", "../styles/")
+        data = text.encode("utf-8")
+    return data
+
+
 def pack(destination):
-    contents = {name: (ROOT / source).read_bytes() for name, source in FILES.items()}
+    contents = {name: load(name, source) for name, source in FILES.items()}
     checksums = {name: hashlib.sha256(data).hexdigest() for name, data in sorted(contents.items())}
     lock = {
         "name": "primer-design",

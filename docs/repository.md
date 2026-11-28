@@ -5,12 +5,12 @@ Primer defines foundations, component guidance, and working specimens. Applicati
 | Path | Purpose |
 | --- | --- |
 | `tokens/` | Canonical token definitions and aliases |
-| `styles/` | Typography and desktop foundations |
+| `styles/` | Typography, web control recipes, and desktop foundations |
 | `specs/` | Component specifications |
 | `docs/` | Canonical guides and application reference maps |
 | `catalog/` | Astro/Starlight documentation and specimens |
 | `assets/` | Font files, license notices, and the Primer mark and favicon. The site build stages `assets/brand/mark.svg` and `assets/brand/favicon.svg` under their public filenames. |
-| `examples/` | Web and desktop specimens |
+| `examples/` | Web screen specimens and desktop specimens |
 | `scripts/` and `tests/` | Build, validation, and automated checks |
 | `skills/` | Primer design skills |
 | `dist/` | Committed generated foundations |

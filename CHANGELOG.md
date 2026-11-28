@@ -4,6 +4,7 @@
 
 ### 0.4.0 development
 
+- Give the design kit copyable workspace, inbox, and reading screens, a control stylesheet, and resolved token values in the contract. The kit checker rejects raw colors, raw lengths, and unknown control classes so a consumer does not invent them.
 - Adopt the selected Fable-derived default: Geist, neutral paper layers, orange, and contrast-safe semantic action pairs. Preserve public token names and aliases; retain brown as an explicit alternate.
 - Add workspace, focus, opacity and motion roles, component behavior guidance, native-control specimens, and six authored icon motion examples with local artwork provenance and static fallbacks.
 - Clarify Primer's guidance-first ownership. Applications retain their components. The badge runtime, terminal renderer, framework CSS adapters, and development component distribution are removed. Terminal cell counts remain in `tokens/terminal.yaml`, and the badge remains a spec in `specs/badge.yaml`. The previous broad component roadmap is superseded.

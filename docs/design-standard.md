@@ -18,7 +18,16 @@ Start with the job someone opens the screen to do. Choose the closest Fable comp
 
 ## Apply the contract
 
-Search the bundle's `contract.json` by public role or component name. It maps roles to CSS variables and lists component anatomy and states. Load `tokens.css` followed by `styles/type.css` when building a web app, preserve the relative font path, set `data-primer-theme="system"` on the root, and use the `primer` class on the app. Support explicit light and dark as the product requires.
+Search the bundle's `contract.json` by public role or component name. Each token has a `css` variable and a resolved `value`. Specs name the control classes' roles. Copy the recipe's screen specimen and keep its classes. Load `tokens.css`, `styles/type.css`, and `styles/controls.css` in that order, then `styles/controls.js`. Preserve the relative font path, set `data-primer-theme="system"` on the root, and use the `primer` class on the app. Support explicit light and dark as the product requires. Do not write a raw color, a raw length, or a new `primer-` class.
+
+| Class | Use |
+| --- | --- |
+| `primer-workspace`, `primer-nav`, `primer-nav-toggle`, `primer-nav-backdrop` | Shell, destinations, and the narrow drawer |
+| `primer-main`, `primer-toolbar`, `primer-group` | Working surface, toolbar, and grouped sections |
+| `primer-button` | Primary action. Add `primer-button-secondary`, `primer-button-outline`, `primer-button-ghost`, `primer-button-link`, or `primer-button-destructive`. Add `primer-button-small` or `primer-button-large` for the label size. |
+| `primer-field`, `primer-input`, `primer-field-error` | Label, field, and validation message |
+| `primer-list`, `primer-row`, `primer-row-title`, `primer-row-meta` | Scannable row |
+| `primer-folio`, `primer-folio-art`, `primer-folio-copy`, `primer-folio-title`, `primer-reading` | Document header and reading column |
 
 | For this job | Use these roles |
 | --- | --- |
@@ -33,4 +42,4 @@ Use one accent at a time. Vivid orange is for decoration. Resolve color through 
 
 ## Look at the result
 
-Open a populated view and an empty or filtered view. Try a long title at desktop and phone widths. Tab to the primary and secondary actions, open one, dismiss it and check where focus returns. Check light and dark surfaces and reduced motion if anything animates. Compare the result with the screenshots in the chosen recipe. Name one decision carried over and any intentional difference. The token checker catches invalid names, while these checks catch hierarchy, clipping and interaction problems.
+Open a populated view and an empty or filtered view. Try a long title at desktop and phone widths. Tab to the primary and secondary actions, open one, dismiss it and check where focus returns. Check light and dark surfaces and reduced motion if anything animates. Compare the result with the screenshots in the chosen recipe. Name one decision carried over and any intentional difference. The kit checker rejects unknown names, raw colors, and raw lengths. These checks catch hierarchy, clipping, and interaction problems.

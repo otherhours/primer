@@ -12,6 +12,8 @@ Use this for a queue of similar items that someone needs to scan, filter and ope
 
 **Transfer.** Give a row one primary link or button and place independent actions alongside it. Make secondary actions keyboard- and touch-reachable. Use a native disclosure for a collapsed group. Preserve the selected filter or scroll location when returning from an item. For an empty search, show which filter can be cleared and a way to clear it.
 
-**Contract.** Use the `list-row`, `input` and `button` specs. Use `color.text.base` on titles, `color.text.subdued` on metadata and `color.focus` for keyboard focus. Check a two-line title, a missing metadata field and a group with zero matches. No horizontal scrolling should be necessary to open or act on a row.
+**Specimen.** Copy [the inbox screen](screens/inbox.html). Keep its classes. In a Primer checkout the same file is `examples/screens/inbox.html`.
+
+**Contract.** Use the `list-row`, `input` and `button` classes from the specimen. Their padding, gaps, type size, and target height are the `control.*` tokens. Use `color.text.base` on titles, `color.text.subdued` on metadata and `color.focus` for keyboard focus. Check a two-line title, a missing metadata field and a group with zero matches. No horizontal scrolling should be necessary to open or act on a row.
 
 **Source.** Fable's Inbox planning-controls study. Desktop uses a long fixture and phone uses a typical one. [Review and desktop capture](https://gitlab.com/hyugin/tally/-/merge_requests/205) · [Pinned implementation](https://gitlab.com/hyugin/tally/-/tree/e7a496ed45b693054f118fe06c438cc793ff1b15)

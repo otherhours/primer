@@ -1,6 +1,6 @@
 # Token contract
 
-YAML in `tokens/` is the source. `npm run build` writes CSS, `themes.json`, a DTCG exchange file, `contract.json`, and `tokens.d.ts`. Do not edit `dist/`.
+YAML in `tokens/` is the source. `npm run build` writes CSS, `themes.json`, a DTCG exchange file, `contract.json`, and `tokens.d.ts`. Do not edit `dist/`. `contract.json` includes each public token's resolved `value`, so a consumer can see the decided length or color without inventing one.
 
 DTCG is an output for other tools. It is not the file people edit. Supernova and Tokens Studio are not part of this pipeline.
 
@@ -14,6 +14,7 @@ DTCG is an output for other tools. It is not the file people edit. Supernova and
 | `tokens/type.yaml` | Font families, sizes, weights, line height |
 | `tokens/motion.yaml` | Duration and easing |
 | `tokens/layout.yaml` | Page measurements |
+| `tokens/control.yaml` | Web control metrics for the screen specimens. Values point at existing tokens. |
 | `tokens/desktop.yaml` | Opt-in native desktop surfaces, comfortable density, open-canvas composition roles, shape, and elevation |
 | `tokens/terminal.yaml` | Terminal cell counts |
 | `tokens/deprecated.yaml` | Old public names, removed in 1.0.0 |

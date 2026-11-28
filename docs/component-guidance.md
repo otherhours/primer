@@ -1,6 +1,6 @@
 # Component guidance
 
-Primer supplies tokens and review guidance. Applications own component markup, behavior, routing, validation and persistence. Catalog examples are ordinary HTML demonstrations. Specs in `specs/` are the review contract. See [elements](elements.md).
+Primer supplies tokens, review guidance, and copyable web controls for the three screen recipes. `styles/controls.css` implements the guidance-status button, field, row, navigation, and folio. Applications own behavior, routing, validation, and persistence, and they own the markup after copying `examples/screens/`. Catalog examples are ordinary HTML demonstrations. Specs in `specs/` are the review contract. See [elements](elements.md).
 
 The detailed core guidance covers navigation and icon actions, buttons and fields, menus and popovers, dialogs, cards and list rows, and folio headers. Other specifications remain outlines for further application review. Interaction specimens live in `catalog/src/content/docs/patterns/interactions.mdx`. Component specs live in `specs/`.
 

@@ -1,6 +1,6 @@
 # Use Primer in another app
 
-The goal is for an agent in a fresh project to build a recognizable Primer workspace, inbox or reading page using local files. The kit includes the design standard, three illustrated recipes, a skill, public token contract, web foundations, Geist and its license, and a standalone token checker. The app owns its implementation.
+The goal is for an agent in a fresh project to build a recognizable Primer workspace, inbox or reading page using local files. The kit includes the design standard, three illustrated recipes, a copyable screen for each recipe, the control stylesheet those screens use, a skill, the public token contract with resolved values, web foundations, Geist and its license, and a standalone checker. The app owns its content and behavior. It copies the screen and links the control stylesheet instead of inventing spacing or controls.
 
 ## Adopt a snapshot
 
@@ -14,7 +14,7 @@ node .agents/skills/primer-design/check.mjs --verify
 
 Commit the extracted folder with the app to pin it for offline use. Add this line to the app's `AGENTS.md`, or to the instruction file your editor reads.
 
-> For interface work, read .agents/skills/primer-design/SKILL.md. Choose the relevant recipe and compare the rendered screen with its desktop and phone references.
+> For interface work, read .agents/skills/primer-design/SKILL.md. Copy the recipe's screen specimen, keep its control classes, and compare the rendered screen with its desktop and phone references.
 
 Try “Build a news inbox and article view using this project's design standard.” A tool that only reads Markdown can start directly at `.agents/skills/primer-design/DESIGN.md`. Search `contract.json` for an exact token or control. Example HTML and Fable source are optional references outside the kit.
 

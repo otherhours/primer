@@ -26,6 +26,9 @@ workspace:
   title-mobile: 27px
   inset-desktop: 48px
   inset-mobile: 20px
+  folio-breakpoint:
+    value: 640px
+    use: "Folio artwork and title switch to the phone sizes. Recorded by the folio-header spec."
 
 drawer:
   width-viewport-fraction:

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-primer-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reading</title>
+  <link rel="stylesheet" href="../../dist/tokens.css">
+  <link rel="stylesheet" href="../../styles/type.css">
+  <link rel="stylesheet" href="../../styles/controls.css">
+</head>
+<body>
+  <div class="primer">
+    <div class="primer-workspace">
+      <button class="primer-button primer-nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <button class="primer-nav-backdrop" type="button" aria-label="Close menu" tabindex="-1"></button>
+      <nav class="primer-nav" id="nav" aria-label="Destinations">
+        <a href="workspace.html">Board</a>
+        <a href="inbox.html">Inbox</a>
+        <a href="reading.html" aria-current="page">Reading</a>
+      </nav>
+      <main class="primer-main">
+        <a class="primer-button primer-button-ghost" href="inbox.html">Back</a>
+        <header class="primer-folio">
+          <div class="primer-folio-art" aria-hidden="true"></div>
+          <div class="primer-folio-copy">
+            <p class="primer-subdued">Notes · Today</p>
+            <h1 class="primer-folio-title">A long title wraps inside the reading measure</h1>
+            <div class="primer-toolbar">
+              <button class="primer-button" type="button">Save</button>
+              <button class="primer-button primer-button-secondary" type="button">Share</button>
+            </div>
+          </div>
+        </header>
+        <div class="primer-reading">
+          <p>The first paragraph starts in the reading column. A page without artwork omits the art slot and begins with the title.</p>
+          <p>The second paragraph stays inside the same measure when the window is much wider. Tools remain with the document, and the way back returns focus to the list.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="../../styles/controls.js"></script>
+</body>
+</html>

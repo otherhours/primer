@@ -10,6 +10,7 @@ Resolve this repository from the location of this file, not the caller's working
 | Accessibility and visual proof | `docs/accessibility.md`, `docs/design-review.md` |
 | Terminal roles | `docs/terminal.md`, `tokens/terminal.yaml`, `dist/contract.json` |
 | Component variants, states, and roles | `specs/*.yaml` |
+| Web control metrics and the copyable screens | `tokens/control.yaml`, `styles/controls.css`, `examples/screens/` |
 | Tally or Notami mapping | `skills/primer-tally/SKILL.md`, `skills/primer-notami/SKILL.md`, `docs/tally.md`, `docs/notami.md` |
 | Actual product components | The target application's authored source |
 

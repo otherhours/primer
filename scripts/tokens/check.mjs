@@ -68,7 +68,7 @@ function lineOf(text, index) {
 
 const shadcnVars = ['background', 'foreground', 'card', 'card-foreground', 'popover', 'popover-foreground', 'primary', 'primary-foreground', 'secondary', 'secondary-foreground', 'muted', 'muted-foreground', 'accent', 'accent-foreground', 'destructive', 'destructive-foreground', 'border', 'input', 'ring', 'radius', 'canvas', 'surface', 'surface-hover'];
 
-function checkFile(file, contract, exceptions, adapter, profile) {
+function checkFile(file, contract, exceptions, adapter, profile, strict) {
   const text = readFileSync(file, 'utf8');
   const errors = [];
   const warnings = [];
@@ -122,6 +122,37 @@ function checkFile(file, contract, exceptions, adapter, profile) {
   coverage.palette = [...text.matchAll(/\b(?:bg|text|border|ring|fill|stroke)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b/g)].length;
   coverage.hex = [...text.matchAll(/#[0-9a-fA-F]{6}\b|\[#[0-9a-fA-F]{3,8}\]/g)].length;
   coverage.px = [...text.matchAll(/\[\d+(?:\.\d+)?px\]|(?<![\w-])\d+px\b/g)].length;
+  if (strict) {
+    const knownClasses = new Set(contract.classes.map(entry => entry.name));
+    const rawColor = (index, raw) => {
+      if (suppressed(index) || fileException) return;
+      errors.push({line: lineOf(text, index), message: `Raw color ${raw}. Use a Primer color variable.`});
+    };
+    const fragment = index => {
+      const before = text.slice(Math.max(0, index - 16), index);
+      return /(?:href|src)\s*=\s*["']$/.test(before) || before.endsWith('(');
+    };
+    for (const match of text.matchAll(/#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})\b/g)) {
+      if (!fragment(match.index)) rawColor(match.index, match[0]);
+    }
+    for (const match of text.matchAll(/\b(?:rgb|rgba|hsl|hsla|oklch|oklab)\(/g)) rawColor(match.index, match[0]);
+    for (const match of text.matchAll(/(?<![\w-])\d*\.?\d+(?:px|rem|em)\b/g)) {
+      if (suppressed(match.index) || fileException) continue;
+      errors.push({line: lineOf(text, match.index), message: `Raw length ${match[0]}. Use a Primer variable.`});
+    }
+    for (const match of text.matchAll(/\b(?:bg|text|border|ring|fill|stroke)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d{2,3}\b/g)) {
+      if (suppressed(match.index) || fileException) continue;
+      errors.push({line: lineOf(text, match.index), message: `Palette utility ${match[0]}. Use a Primer color variable.`});
+    }
+    for (const match of text.matchAll(/class(?:Name)?\s*=\s*["']([^"']+)["']/g)) {
+      if (suppressed(match.index) || fileException) continue;
+      for (const name of match[1].split(/\s+/)) {
+        if (name.startsWith('primer-') && !knownClasses.has(name)) {
+          errors.push({line: lineOf(text, match.index), message: `Unknown Primer control ${name}. Copy a class from styles/controls.css.`});
+        }
+      }
+    }
+  }
   return {errors, warnings, coverage};
 }
 
@@ -227,7 +258,7 @@ let warnings = 0;
 const coverage = {palette: 0, hex: 0, px: 0};
 for (const file of files) {
   if (path.resolve(file) === path.resolve(adapter)) continue;
-  const result = checkFile(file, contract, exceptions, adapter, profile);
+  const result = checkFile(file, contract, exceptions, adapter, profile, standaloneDesignKit);
   const relative = path.relative(dir, file);
   for (const item of result.errors) { errors += 1; console.error(`${relative}:${item.line}: ${item.message}`); }
   for (const item of result.warnings) { warnings += 1; console.log(`${relative}:${item.line}: ${item.message}`); }

@@ -10,7 +10,9 @@ Use this when someone opens one object to read or edit. Start with the title, me
 
 **Read the phone capture.** Artwork moves into the metadata row. The title spans the next row, so a long name can use the full width. Utilities wrap underneath and the first paragraph is visible early. An article without a cover starts with its title and metadata and reserves no artwork space.
 
-**Transfer.** Use the `folio-header` spec. Size prose with `font.reading-size` and `workspace.reading-measure` (17px and 660px in this baseline). Use `workspace.desktop-art` for a covered desktop folio and `workspace.phone-art-width` and `workspace.phone-art-height` on phones. Match each with its title role. Keep small UI controls on the interface scale. Use native headings and paragraphs. Where an article opens from an inbox, provide a way back and restore the reader's place.
+**Specimen.** Copy [the reading screen](screens/reading.html). Keep its classes. In a Primer checkout the same file is `examples/screens/reading.html`.
+
+**Transfer.** Use the `folio-header` classes in the specimen. Size prose with `font.reading-size` and `workspace.reading-measure` (17px and 660px in this baseline). Use `workspace.desktop-art` for a covered desktop folio and `workspace.phone-art-width` and `workspace.phone-art-height` on phones. The phone switch is `workspace.folio-breakpoint`. Match each with its title role. Keep small UI controls on the interface scale. Use native headings and paragraphs. Where an article opens from an inbox, provide a way back and restore the reader's place.
 
 **Check.** Compare a covered page, one without artwork and a long title. Look for a distinct reading column, useful first-screen content, reachable tools and stable focus on return. Check paragraph contrast and measure again in dark appearance.
 

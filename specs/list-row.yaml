@@ -9,6 +9,14 @@ states:
   - hover
   - focus
   - selected
+metrics:
+  padding-block: control.row-padding-block
+  padding-inline: control.row-padding-inline
+  gap: control.row-gap
+  min-height: control.min-height
+  title-size: control.font-size
+  meta-size: control.meta-size
+  border-width: control.border-width
 variants:
   default:
     parts:
@@ -16,6 +24,16 @@ variants:
         background: color.background.base
         color: color.text.base
         border: color.border.subdued
+      title:
+        font-size: control.font-size
+      meta:
+        color: color.text.subdued
+        font-size: control.meta-size
+      hover:
+        background: color.background.strong
+      selected:
+        background: color.background.strong
+        weight: font.weight.bold
       action:
         color: color.text.subdued
         focus: color.focus

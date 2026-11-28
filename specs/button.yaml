@@ -13,38 +13,63 @@ states:
   - disabled
   - pressed
   - loading
+metrics:
+  padding-block: control.padding-block
+  padding-inline: control.padding-inline
+  gap: control.gap
+  font-size: control.font-size
+  font-size-small: control.font-size-small
+  font-size-large: control.font-size-large
+  font-weight: control.font-weight
+  min-height: control.min-height
+  radius: control.radius
+  border-width: control.border-width
 variants:
   default:
     parts:
       root:
         background: color.accent.fill
         color: color.accent.on-fill
-        radius: shell-radius.control
-        minimum-touch-target: workspace.touch-target
+        radius: control.radius
+        min-height: control.min-height
+      hover:
+        background: color.accent.fill-hover
+      disabled:
+        opacity: opacity.disabled
   destructive:
     parts:
       root:
         background: color.critical.fill
         color: color.critical.on-fill
+      hover:
+        background: color.critical.fill
   outline:
     parts:
       root:
         background: color.background.base
         color: color.text.base
         border: color.border.base
+      hover:
+        background: color.background.strong
   secondary:
     parts:
       root:
         background: color.background.strong
         color: color.text.base
+      hover:
+        background: color.background.strong
   ghost:
     parts:
       root:
         color: color.text.base
+      hover:
+        background: color.background.strong
   link:
     parts:
       root:
         color: color.accent.base
+      hover:
+        background: color.background.strong
 composition:
   core-anatomy: control, label, optional icon.
   core-behavior: Native Enter and Space activate; disabled and loading actions must not activate. Keep icon decoration

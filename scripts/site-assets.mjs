@@ -7,7 +7,7 @@ const base = (process.env.PRIMER_SITE_BASE || '/').replace(/\/$/, '') + '/';
 const target = path.join(root, 'catalog/public');
 await rm(target, {recursive:true, force:true});
 await mkdir(target, {recursive:true});
-for (const item of ['dist','styles/type.css','styles/desktop.css','assets/fonts']) {
+for (const item of ['dist','styles/type.css','styles/desktop.css','styles/controls.css','styles/controls.js','assets/fonts']) {
   await mkdir(path.dirname(path.join(target,item)), {recursive:true});
   await cp(path.join(root,item), path.join(target,item), {recursive: true});
 }
@@ -26,6 +26,7 @@ await writeFile(path.join(target,'examples/basic-app.html'),example);
 await cp(path.join(root,'examples/desktop-density.html'), path.join(target,'examples/desktop-density.html'));
 await cp(path.join(root,'examples/desktop-open-canvas.html'), path.join(target,'examples/desktop-open-canvas.html'));
 await cp(path.join(root,'examples/desktop-side-rail.html'), path.join(target,'examples/desktop-side-rail.html'));
+await cp(path.join(root,'examples/screens'), path.join(target,'examples/screens'), {recursive:true});
 const kitDirectory = path.join(target, 'design');
 const kitArchive = execFileSync('python3', [
   path.join(root, 'scripts/pack-design.py'), '--output', kitDirectory,
@@ -45,6 +46,7 @@ for (const name of documents) {
   const body = text
     .replaceAll('](/examples/', `](${base}examples/`)
     .replaceAll('](design-screens/', `](${base}design-screens/`)
+    .replaceAll('](screens/', `](${base}examples/screens/`)
     .replace(/^# .+\n/, '')
     .replace(/\]\((?:\.\/)?([\w.-]+?)\.md(#[^)]*)?\)/g, (_,slug,anchor='') => `](${base}guides/${slugOf(slug)}/${anchor})`);
   await writeFile(path.join(guides,`${slugOf(name)}.md`), `---\ntitle: ${JSON.stringify(title)}\neditUrl: https://gitlab.com/hyugin/primer/-/edit/main/docs/${name}\n---\n${body}`);
