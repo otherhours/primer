@@ -8,13 +8,11 @@ import {themes} from './exporters/json.mjs';
 import {dtcg} from './exporters/dtcg.mjs';
 import {contract} from './exporters/contract.mjs';
 import {dts} from './exporters/dts.mjs';
-import {shadcn} from './exporters/shadcn.mjs';
-import {affine} from './exporters/affine.mjs';
 export {cssName} from './css-name.mjs';
 export {contrast} from './model.mjs';
 export {loadTokens} from './load.mjs';
 
-const exporters = {css, json: themes, dtcg, contract, dts, shadcn, affine};
+const exporters = {css, json: themes, dtcg, contract, dts};
 export const tokensDirectory = fileURLToPath(new URL('../../tokens/', import.meta.url));
 
 export function compile(directory = tokensDirectory) {

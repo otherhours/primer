@@ -2,7 +2,7 @@
   "name": "@hyugin/primer",
   "version": "0.4.0-dev.0",
   "private": true,
-  "description": "Primer foundations and browser components, delivered without a package registry.",
+  "description": "Primer foundations and a design kit, delivered without a package registry.",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
@@ -12,54 +12,38 @@
     "./tokens.css": "./dist/tokens.css",
     "./type.css": "./styles/type.css",
     "./desktop.css": "./styles/desktop.css",
-    "./terminal": "./src/terminal.mjs",
     "./themes": "./dist/themes.json",
     "./contract.json": "./dist/contract.json",
     "./tokens.d.ts": "./dist/tokens.d.ts"
   },
   "scripts": {
-    "build": "npm run build:tokens && npm run build:elements && npm run build:distribution",
+    "build": "npm run build:tokens",
     "build:tokens": "node scripts/build.mjs",
-    "build:elements": "node scripts/build-elements.mjs",
-    "build:distribution": "node scripts/build-releases.mjs --development",
-    "components:preview": "npm run build:elements && npm run build:distribution && node scripts/component-preview.mjs",
-    "check": "node scripts/build.mjs --check && npm run check:elements",
-    "check:elements": "tsc --project tsconfig.elements.json && node scripts/build-elements.mjs --check",
+    "check": "node scripts/build.mjs --check",
     "design:pack": "python3 scripts/pack-design.py",
     "skills:check": "node scripts/check-skills.mjs",
     "test": "node --test tests/*.test.mjs",
-    "test:browser": "playwright test --config playwright.elements.config.mjs",
     "verify": "npm run check && npm test",
     "dev": "node scripts/dev.mjs",
     "site:build": "npm run docs:build",
     "site:preview": "astro preview --ignore-lock --root catalog --host 127.0.0.1",
     "site:deploy": "npm run site:build && node scripts/vercel-output.mjs && vercel deploy --prebuilt --prod --scope hyugin1 --project primer",
-    "demo:terminal": "node examples/terminal.mjs",
     "tokens:check": "node scripts/tokens/check.mjs",
     "tokens:migrate": "node scripts/tokens/migrate.mjs",
     "tokens:diff": "node scripts/tokens/diff.mjs",
     "release:check": "node scripts/tokens/release-check.mjs",
-    "deliver": "node scripts/deliver.mjs",
-    "deliver:wick": "npm run build:elements && node scripts/build-releases.mjs --development --deliver-wick ../wick/tools/cover-studio/vendor/primer",
-    "release:assemble": "node scripts/build-releases.mjs --release",
     "docs:build": "npm run build && node scripts/site-assets.mjs && astro build --root catalog && node scripts/check-site.mjs",
     "docs:preview": "astro preview --ignore-lock --root catalog --host 127.0.0.1"
   },
   "devDependencies": {
     "@astrojs/starlight": "^0.42.5",
-    "@playwright/test": "1.63.0",
     "astro": "^7.3.6",
     "lottie-web": "5.13.0",
-    "react": "19.2.0",
-    "react-dom": "19.2.0",
     "typescript": "5.9.3",
     "vite": "8.3.3",
     "yaml": "2.9.1"
   },
   "overrides": {
     "postcss-selector-parser": "^7.1.6"
-  },
-  "dependencies": {
-    "lit": "3.3.3"
   }
 }

@@ -2,7 +2,6 @@ import {cp, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import path from 'node:path';
-import {copyReleaseAssets} from './releases.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const base = (process.env.PRIMER_SITE_BASE || '/').replace(/\/$/, '') + '/';
 const target = path.join(root, 'catalog/public');
@@ -10,12 +9,9 @@ await rm(target, {recursive:true, force:true});
 await mkdir(target, {recursive:true});
 for (const item of ['dist','styles/type.css','styles/desktop.css','assets/fonts']) {
   await mkdir(path.dirname(path.join(target,item)), {recursive:true});
-  const options = item === 'dist'
-    ? {recursive: true, filter: source => !['elements', 'distribution'].includes(path.relative(path.join(root, 'dist'), source).split(path.sep)[0])}
-    : {recursive: true};
-  await cp(path.join(root,item), path.join(target,item), options);
+  await cp(path.join(root,item), path.join(target,item), {recursive: true});
 }
-const brandSource = path.join(root, 'packages/brand/assets/primer');
+const brandSource = path.join(root, 'assets/brand');
 const publicBrand = path.join(target, 'assets/brand');
 await mkdir(publicBrand, {recursive: true});
 for (const name of ['primer-mark.svg', 'primer-mark-light.svg', 'primer-mark-dark.svg']) {
@@ -24,15 +20,9 @@ for (const name of ['primer-mark.svg', 'primer-mark-light.svg', 'primer-mark-dar
 for (const directory of [target, publicBrand]) {
   await cp(path.join(brandSource, 'favicon.svg'), path.join(directory, 'favicon.svg'));
 }
-const distribution = await copyReleaseAssets({root, outputDirectory: target});
 await mkdir(path.join(target,'examples'), {recursive:true});
 const example = (await readFile(path.join(root,'examples/basic-app.html'),'utf8')).replace('href="https://primer-opal.vercel.app/"', `href="${base}"`);
 await writeFile(path.join(target,'examples/basic-app.html'),example);
-for (const filename of ['elements.html', 'elements-offline.html']) {
-  let source = await readFile(path.join(root, 'examples', filename), 'utf8');
-  if (filename === 'elements-offline.html') source = source.replaceAll('../dist/distribution/development/current/', '../development/current/');
-  await writeFile(path.join(target, 'examples', filename), source);
-}
 await cp(path.join(root,'examples/desktop-density.html'), path.join(target,'examples/desktop-density.html'));
 await cp(path.join(root,'examples/desktop-open-canvas.html'), path.join(target,'examples/desktop-open-canvas.html'));
 await cp(path.join(root,'examples/desktop-side-rail.html'), path.join(target,'examples/desktop-side-rail.html'));
@@ -59,4 +49,4 @@ for (const name of documents) {
     .replace(/\]\((?:\.\/)?([\w.-]+?)\.md(#[^)]*)?\)/g, (_,slug,anchor='') => `](${base}guides/${slugOf(slug)}/${anchor})`);
   await writeFile(path.join(guides,`${slugOf(name)}.md`), `---\ntitle: ${JSON.stringify(title)}\neditUrl: https://gitlab.com/hyugin/primer/-/edit/main/docs/${name}\n---\n${body}`);
 }
-console.log(`Synced guides, ${distribution.releases.length} releases, and ${distribution.development ? 'a development component distribution' : 'no development distribution'}.`);
+console.log(`Synced ${documents.length} guides.`);

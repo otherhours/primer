@@ -1,6 +1,6 @@
 # Notami reference
 
-This [design history](design-history.md) page records a proposed mapping between AFFiNE and Primer for the Notami fork. At the time of the study, Notami used AFFiNE’s theme. The `primer-notami` skill references the mapping, and Primer supplies it in `dist/adapters/affine.css`.
+This [design history](design-history.md) page records a proposed mapping between AFFiNE and Primer for the Notami fork. At the time of the study, Notami used AFFiNE’s theme. Compare current values with `dist/themes.json`.
 
 Notami's design gate is open. Its `docs/NOTAMI-FOUNDATION.md` (item 8) says Craft references have not been inspected and no colors, spacing, or fidelity claims are established. This mapping is structural. It does not claim Craft fidelity.
 
@@ -42,14 +42,8 @@ These stay AFFiNE's: modal scrims (`--affine-v2-layer-background-modal` is trans
 
 ## Current Primer target
 
-The variable mapping above remains structural. Primer 0.4 now targets neutral paper layers, Geist and orange. Use current generated adapter values rather than the earlier sand/brown comparison snapshots. Keep AFFiNE-owned overlays, content colors, saved custom themes, editor behavior and existing design gate independent. See [Fable-derived foundations](fable-foundations.md) for the new shared direction; it does not establish that Notami has adopted it.
+The variable mapping above remains structural. Primer 0.4 now targets neutral paper layers, Geist and orange. Use current role values in `dist/themes.json` rather than the earlier sand/brown comparison snapshots. Keep AFFiNE-owned overlays, content colors, saved custom themes, editor behavior and existing design gate independent. See [Fable-derived foundations](fable-foundations.md) for the new shared direction; it does not establish that Notami has adopted it.
 
 ## Adoption, when requested
 
-Nothing below has been done. It waits for the design gate and an explicit request.
-
-1. Cut a Primer release tag. From a clean checkout of that tag, `npm run deliver -- notami` writes `affine.css`, `tokens.css`, `contract.json`, `check.mjs`, and `primer.lock.json` into `packages/frontend/component/src/primer/`.
-2. Add `import './primer/affine.css';` after `import './theme.css';` in `packages/frontend/component/src/theme/index.ts`. The selectors tie with AFFiNE's on specificity, so the import order decides.
-3. Leave `package.json` and `yarn.lock` unchanged. The fork's diff stays one folder plus one line.
-4. Name the Notami-owned paths, then run `check.mjs --verify` on them. Primer 1.0 waits until those paths pass.
-5. Review the page and edgeless editors, the sidebar, settings, and mobile in both themes. Confirm a saved custom theme still wins.
+Nothing below has been done. It waits for the design gate and an explicit request. Map Notami-owned variables to Primer roles from `dist/contract.json`. Do not add a dependency on this checkout. Review the page and edgeless editors, the sidebar, settings, and mobile in both themes. Confirm a saved custom theme still wins.

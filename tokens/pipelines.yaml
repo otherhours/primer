@@ -14,10 +14,3 @@ contract:
 types:
   exporter: dts
   output: dist/tokens.d.ts
-# Reference adapters. Neither app imports these yet.
-tally:
-  exporter: shadcn
-  output: dist/adapters/shadcn.css
-notami:
-  exporter: affine
-  output: dist/adapters/affine.css

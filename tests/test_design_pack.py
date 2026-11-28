@@ -1,10 +1,12 @@
 import hashlib
 import json
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import re
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 from zipfile import ZipFile
 
@@ -42,3 +44,71 @@ class DesignPackTest(unittest.TestCase):
             self.assertNotEqual(subprocess.run(check, capture_output=True).returncode, 0)
             (kit / "DESIGN.md").write_text("tampered")
             self.assertIn("does not match", subprocess.run(check, capture_output=True, text=True).stderr)
+
+    def test_upstream_comparison_reports_and_keeps_the_kit(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp)
+            archive = Path(subprocess.check_output(
+                [sys.executable, str(ROOT / "scripts/pack-design.py"), "--output", str(output)],
+                text=True,
+            ).strip())
+            with ZipFile(archive) as bundle:
+                lock_bytes = bundle.read("primer-design/primer.lock.json")
+                bundle.extractall(output / "consumer")
+            kit = output / "consumer" / "primer-design"
+            current_path = output / "current.json"
+            current = json.loads(current_path.read_text())
+            self.assertEqual(current["revision"], hashlib.sha256(lock_bytes).hexdigest())
+            self.assertEqual(current["archive"], "primer-design.zip")
+            self.assertEqual(current["files"], json.loads(lock_bytes)["files"])
+            design = (kit / "DESIGN.md").read_bytes()
+            server = serve(output)
+            try:
+                base = f"http://127.0.0.1:{server.server_address[1]}"
+                matched = subprocess.run(
+                    ["node", str(kit / "check.mjs"), "--upstream", f"{base}/current.json"],
+                    capture_output=True, text=True,
+                )
+                self.assertEqual(matched.returncode, 0, matched.stderr)
+                self.assertIn(current["revision"], matched.stdout)
+                waiting = json.loads(current_path.read_text())
+                waiting["revision"] = "f" * 64
+                waiting["version"] = "9.9.9"
+                waiting["files"] = dict(waiting["files"])
+                waiting["files"]["DESIGN.md"] = "0" * 64
+                waiting["files"]["notes.md"] = "1" * 64
+                del waiting["files"]["inbox-recipe.md"]
+                current_path.write_text(json.dumps(waiting))
+                differed = subprocess.run(
+                    ["node", str(kit / "check.mjs"), "--upstream", f"{base}/current.json"],
+                    capture_output=True, text=True,
+                )
+                self.assertEqual(differed.returncode, 1, differed.stdout)
+                self.assertIn("9.9.9", differed.stderr)
+                self.assertIn("changed DESIGN.md", differed.stderr)
+                self.assertIn("added notes.md", differed.stderr)
+                self.assertIn("removed inbox-recipe.md", differed.stderr)
+                self.assertIn("Do not replace this kit", differed.stderr)
+                self.assertEqual((kit / "DESIGN.md").read_bytes(), design)
+                missing = subprocess.run(
+                    ["node", str(kit / "check.mjs"), "--upstream", f"{base}/missing.json"],
+                    capture_output=True, text=True,
+                )
+                self.assertEqual(missing.returncode, 0, missing.stderr)
+                self.assertIn("was not read", missing.stderr)
+            finally:
+                server.shutdown()
+                server.server_close()
+
+
+def serve(directory):
+    class Quiet(SimpleHTTPRequestHandler):
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, directory=str(directory), **kwargs)
+
+        def log_message(self, format, *args):
+            return
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Quiet)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    return server

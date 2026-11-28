@@ -55,6 +55,14 @@ def pack(destination):
         os.replace(temp_path, archive)
     finally:
         temp_path.unlink(missing_ok=True)
+    current = {
+        "name": lock["name"],
+        "version": lock["version"],
+        "revision": revision,
+        "archive": "primer-design.zip",
+        "files": lock["files"],
+    }
+    (destination / "current.json").write_text(json.dumps(current, indent=2) + "\n", encoding="utf-8")
     return archive
 
 

@@ -32,4 +32,4 @@ Tracking, weight, and line height come from font.* roles. The folio recipe uses 
 }
 ```
 
-The earlier .primer-muted and .primer-error names remain compatibility aliases. Old Outfit font files remain available for existing consumers. The stylesheet supplies typography and focus foundations; it does not implement buttons, dialogs, navigation, or editor behavior. See [component guidance](component-guidance.md).
+The earlier .primer-muted and .primer-error names remain compatibility aliases. The stylesheet supplies typography and focus foundations; it does not implement buttons, dialogs, navigation, or editor behavior. See [component guidance](component-guidance.md).
