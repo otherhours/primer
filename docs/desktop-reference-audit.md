@@ -1,6 +1,6 @@
 # Desktop reference audit
 
-Audit date: **November 1, 2026**. Scope: navigation, window/page hierarchy, density, surface roles, contextual detail, and interaction conventions in the local Tally and Fable checkouts. Purpose: establish the [desktop patterns](desktop-patterns.md) before applying the labeled-navigation composition to Wick.
+This [design history](design-history.md) audit was recorded on **November 1, 2026**. Scope: navigation, window/page hierarchy, density, surface roles, contextual detail, and interaction conventions in the local Tally and Fable checkouts. Purpose: establish the [desktop patterns](desktop-patterns.md) before applying the labeled-navigation composition to Wick.
 
 This is a source and existing-image audit, not a claim of production acceptance. `[verified: source]` identifies inspected authored implementation; `[verified: image]` identifies an inspected stored screenshot. The images are not fresh captures of the audited revisions. Live Tally and Fable interactions, native app chrome, assistive-technology behavior, and production data were **not inspected** in this audit. No changes were made to Tally or Fable.
 

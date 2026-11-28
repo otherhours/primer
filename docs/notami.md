@@ -1,6 +1,6 @@
 # Notami reference
 
-Notami keeps AFFiNE's theme. This page and the generated `dist/adapters/affine.css` show how Primer's roles map onto it. Notami does not import anything from Primer yet. The `primer-notami` skill works from this page.
+This [design history](design-history.md) page records a proposed mapping between AFFiNE and Primer for the Notami fork. At the time of the study, Notami used AFFiNE’s theme. The `primer-notami` skill references the mapping, and Primer supplies it in `dist/adapters/affine.css`.
 
 Notami's design gate is open. Its `docs/NOTAMI-FOUNDATION.md` (item 8) says Craft references have not been inspected and no colors, spacing, or fidelity claims are established. This mapping is structural. It does not claim Craft fidelity.
 

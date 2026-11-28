@@ -1,6 +1,6 @@
 # Fable reference
 
-Fable's selected visual direction now informs Primer's default foundations. Applications continue to own their implementations, state, and appearance preferences. This extraction changes Primer; it does not install Primer in Fable.
+This [design history](design-history.md) page records the Fable decisions that shaped Primer 0.4, including the sidebar, reading layout and icon motion.
 
 See [Fable-derived foundations](fable-foundations.md) for the pinned source revision, winning runtime mappings, actual values, and intentional contrast adjustments. The older [desktop reference audit](desktop-reference-audit.md) records a different, dated standalone application and must not be used as the current implementation map.
 

@@ -24,7 +24,7 @@ For the catalog development server, run `npm run dev`. See [contributing](docs/c
 - [Tokens](docs/tokens.md), [web](docs/web.md), [type](docs/type.md), and [terminal](docs/terminal.md)
 - [Elements and delivery](docs/elements.md), [component specifications](specs/), and [desktop patterns](docs/desktop-patterns.md)
 - [Design principles](docs/design-principles.md), [design review](docs/design-review.md), and [design skills](docs/design-skills.md)
-- [Tally](docs/tally.md), [Notami](docs/notami.md), and [Fable](docs/fable.md) reference maps
+- [Design history](docs/design-history.md) records the app studies behind Primer’s foundations and desktop patterns.
 
 Tokens are authored in `tokens/*.yaml`; generated foundation artifacts are committed. Component development outputs are ignored, and immutable releases follow the documented release workflow. The package remains private; no license has been selected for Primer as a whole. Imported material retains its own notices.
 
