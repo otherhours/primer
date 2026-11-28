@@ -61,15 +61,13 @@ The former manifesto addresses are permanent redirects to their new home on `hyu
 
 ## GitLab's role
 
-`.gitlab-ci.yml` retains the `checks` job for pushes and merge requests without a runner tag requirement. The shell runner must accept untagged jobs and provide `mise`. The job installs the lockfile dependencies with Node 24 and Python 3.12 through `mise.toml`, checks generated tokens and Node/Python adapters, builds the complete site, and runs the terminal example.
+`.gitlab-ci.yml` retains the `checks` job for pushes and merge requests without a runner tag requirement. The shell runner must accept untagged jobs and provide `mise`. The job installs the lockfile dependencies with Node 24 and Python 3.12 through `mise.toml`, checks generated tokens, and builds the complete site.
 
 The GitLab Pages deployment job, `/primer/` hosting defaults, and Pages-specific script have been removed. Push those changes to stop the old pipeline publishing Pages. A previously published Pages deployment is separate remote state: remove it in **Deploy > Pages** after verifying the Vercel URL. The repository's GitLab origin and validation pipeline remain useful independently of hosting.
 
 ## Validate locally
 
 ```sh
-npm run build:elements
-npm run build:distribution
 npm run verify
 python3 -m unittest discover -s tests -p 'test_*.py'
 PRIMER_SITE_URL=https://primer-opal.vercel.app npm run site:build

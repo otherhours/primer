@@ -32,9 +32,9 @@ Review public element properties, attributes, events, styling hooks, and behavio
 
 ## Releases
 
-Tag `v*` and do not move a published tag. Protecting those tags is a GitLab setting. Primer does not publish npm packages. Online Web Component consumers load a hosted browser release; offline consumers copy the matching immutable release. See [elements](elements.md) for component release commands, archive retention, and channels. The existing `npm run deliver -- <app>` foundation path continues to write a checksummed bundle from a clean checkout of a release tag.
+Tag `v*` and do not move a published tag. Protecting those tags is a GitLab setting. Primer does not publish npm packages. Another project adopts a design-kit snapshot, described in [agent kit](agent-kit.md).
 
-Tally, Fable, and Notami remain reference consumers until their owner requests adoption. `dist/adapters/` and their app guides do not imply integration. Wick currently records a development snapshot of `tokens.css` and `desktop.css` with source provenance and checksums; that checkout-local workflow is distinct from a release-tag delivery. Keep the original source and snapshot verification explicit, and regenerate rather than editing a delivered copy.
+Tally, Fable, and Notami remain reference consumers until their owner requests adoption. Wick may keep a checkout-local snapshot of `tokens.css` and `desktop.css` with source provenance and checksums. Keep the original source and snapshot verification explicit, and regenerate rather than editing a delivered copy.
 
 ## What stays out
 

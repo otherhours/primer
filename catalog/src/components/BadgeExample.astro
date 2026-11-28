@@ -1,9 +1,0 @@
----
-import DocsExample from './DocsExample.astro';
-const base = import.meta.env.BASE_URL;
-const shortCode = `<primer-badge>Neutral</primer-badge>\n<primer-badge tone="accent">Ready</primer-badge>\n<primer-badge tone="critical">Attention</primer-badge>`;
-const fullCode = `<link rel="stylesheet" href="./primer-components.css">\n<script src="./primer-elements.js"><\/script>\n\n<div class="primer-components" data-primer-theme="light">\n  ${shortCode.replaceAll('\n', '\n  ')}\n</div>`;
----
-<link rel="stylesheet" href={`${base}development/current/primer-components.css`} />
-<script is:inline src={`${base}development/current/primer-elements.js`}></script>
-<DocsExample {shortCode} {fullCode}><primer-badge>Neutral</primer-badge><primer-badge tone="accent">Ready</primer-badge><primer-badge tone="critical">Attention</primer-badge></DocsExample>

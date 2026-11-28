@@ -19,7 +19,6 @@ DTCG is an output for other tools. It is not the file people edit. Supernova and
 | `tokens/deprecated.yaml` | Old public names, removed in 1.0.0 |
 | `tokens/accents.yaml` | Alternate accents. Orange is the default; brown is an explicit alternate |
 | `tokens/pipelines.yaml` | Which files the build writes |
-| `tokens/destinations.yaml` | Where `npm run deliver` would copy a release. Not used yet |
 
 Quote hex colors. In YAML, `#` starts a comment.
 
@@ -49,9 +48,7 @@ Desktop profiles compose independently: `data-primer-density="comfortable"` rema
 
 ## Public outputs
 
-`dist/contract.json` lists public names, CSS variables, JSON keys, types, deprecations, classes, terminal roles, accents, guarantees, and the component specs from `specs/`. It has no values. `dist/tokens.css` is the web variables. `dist/themes.json` is the resolved values for apps and terminals. Deprecated CSS names that match their replacement are written once.
-
-`dist/adapters/shadcn.css` and `dist/adapters/affine.css` map Primer roles onto Tally's shadcn variables and Notami's AFFiNE variables. They are reference outputs; see the [Tally](tally.md) and [Notami](notami.md) guides.
+`dist/contract.json` lists public names, CSS variables, JSON keys, types, deprecations, classes, terminal roles, accents, guarantees, and the component specs from `specs/`. It has no values. `dist/tokens.css` is the web variables. `dist/themes.json` is the resolved values. Deprecated CSS names that match their replacement are written once.
 
 ## Checks
 

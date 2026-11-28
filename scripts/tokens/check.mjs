@@ -7,8 +7,26 @@ import {fileURLToPath} from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
-const verify = args.includes('--verify');
-const paths = args.filter(arg => !arg.startsWith('--'));
+const defaultUpstream = 'https://primer-opal.vercel.app/design/current.json';
+
+function parseArgs(argv) {
+  let verify = false;
+  let upstream = null;
+  const paths = [];
+  for (let index = 0; index < argv.length; index += 1) {
+    const arg = argv[index];
+    if (arg === '--verify') verify = true;
+    else if (arg === '--upstream') {
+      const next = argv[index + 1];
+      if (next && !next.startsWith('--')) { upstream = next; index += 1; }
+      else upstream = defaultUpstream;
+    } else if (arg.startsWith('--upstream=')) upstream = arg.slice('--upstream='.length);
+    else if (!arg.startsWith('--')) paths.push(arg);
+  }
+  return {verify, upstream, paths};
+}
+
+const {verify, upstream, paths} = parseArgs(args);
 const textExtensions = new Set(['.css', '.html', '.mjs', '.js', '.cjs', '.astro', '.ts', '.tsx', '.py', '.vue', '.svelte']);
 const skipDirs = new Set(['node_modules', 'dist', 'site', '.astro', '.git']);
 
@@ -107,6 +125,61 @@ function checkFile(file, contract, exceptions, adapter, profile) {
   return {errors, warnings, coverage};
 }
 
+function kitChanges(localFiles, remoteFiles) {
+  if (!remoteFiles || typeof remoteFiles !== 'object' || Array.isArray(remoteFiles)) return ['Published kit has no file list.'];
+  const lines = [];
+  const names = [...new Set([...Object.keys(localFiles ?? {}), ...Object.keys(remoteFiles)])].sort();
+  for (const name of names) {
+    const localHash = localFiles?.[name];
+    const remoteHash = remoteFiles[name];
+    if (typeof localHash === 'string' && typeof remoteHash === 'string' && localHash !== remoteHash) lines.push(`changed ${name}`);
+    else if (remoteHash !== undefined && localHash === undefined) lines.push(`added ${name}`);
+    else if (localHash !== undefined && remoteHash === undefined) lines.push(`removed ${name}`);
+  }
+  return lines;
+}
+
+async function compareUpstream(dir, url) {
+  const lockPath = path.join(dir, 'primer.lock.json');
+  let lockBytes;
+  try { lockBytes = readFileSync(lockPath); }
+  catch {
+    console.error('No primer.lock.json beside the checker. Compare from an adopted kit.');
+    process.exit(1);
+  }
+  const local = JSON.parse(lockBytes.toString('utf8'));
+  const localRevision = createHash('sha256').update(lockBytes).digest('hex');
+  let response;
+  try { response = await fetch(url, {signal: AbortSignal.timeout(5000)}); }
+  catch (error) {
+    console.error(`Primer kit status was not read at ${url}. This check did not prove the kit is current. ${error.message}`);
+    return;
+  }
+  if (!response.ok) {
+    console.error(`Primer kit status was not read at ${url}. This check did not prove the kit is current. HTTP ${response.status}`);
+    return;
+  }
+  let current;
+  try { current = await response.json(); }
+  catch {
+    console.error(`Primer kit status was not read at ${url}. This check did not prove the kit is current. The response was not JSON.`);
+    return;
+  }
+  if (!current || current.revision === localRevision) {
+    if (!current?.revision) {
+      console.error(`Primer kit status was not read at ${url}. This check did not prove the kit is current. The response has no revision.`);
+      return;
+    }
+    console.log(`Kit matches Primer ${current.version} (${current.revision}).`);
+    return;
+  }
+  const changes = kitChanges(local.files, current.files);
+  console.error(`Primer kit ${current.version ?? 'unknown'} (${current.revision}) is waiting. This kit is ${local.version} (${localRevision}).`);
+  console.error('Do not replace this kit until that revision is reviewed.');
+  console.error(changes.length ? changes.join('\n') : 'No file hashes differ.');
+  process.exit(1);
+}
+
 function verifyBundle(dir) {
   const lock = JSON.parse(readFileSync(path.join(dir, 'primer.lock.json'), 'utf8'));
   const failures = [];
@@ -119,6 +192,7 @@ function verifyBundle(dir) {
 }
 
 const {dir, contract} = findContract();
+if (upstream) await compareUpstream(dir, upstream);
 if (verify) verifyBundle(dir);
 const lockPath = path.join(dir, 'primer.lock.json');
 let profile = 'primer';

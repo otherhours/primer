@@ -29,7 +29,3 @@ Orange is the default accent. Set data-primer-accent to brown, violet, green, am
 The document/card and inner canvas use color.background.*. The outer workspace uses color.shell.*. Use necessary borders and decorative separators deliberately. [Fable-derived foundations](fable-foundations.md) records the source choices and contrast adjustments.
 
 Use [type rules](type.md), [desktop foundations](desktop.md), and [component guidance](component-guidance.md) for layout and behavior. A component recipe specifies states and interactions; applications implement it. [Icon motion](icon-motion.md) includes a copyable activation recipe with application-owned artwork loading.
-
-## Existing badge compatibility
-
-The existing primer-badge browser runtime and hosted/offline delivery remain supported. It supplies no new control library and is independent of the catalog's animation player. See [elements](elements.md) for its API, readiness, and release paths.

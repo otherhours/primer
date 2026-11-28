@@ -9,7 +9,7 @@ export default defineConfig({
   redirects: Object.fromEntries(redirects.map(({source, destination, statusCode}) => [source, {destination, status: statusCode}])),
   vite: {server: {watch: {usePolling:true, interval:500}}},
   integrations: [starlight({title: 'Primer', description: 'One visual vocabulary for web and terminal.',
-    logo: {src: '../packages/brand/assets/primer/mark.svg', alt: 'Primer printing plate'},
+    logo: {src: '../assets/brand/mark.svg', alt: 'Primer printing plate'},
     customCss: ['./src/styles/custom.css', './src/styles/docs.css'],
     components: {PageFrame: './src/components/WorkspaceFrame.astro', Sidebar: './src/components/WorkspaceSidebar.astro', ThemeSelect: './src/components/PrimerThemeSelect.astro', PageTitle: './src/components/DocsTitle.astro'},
     sidebar: [

@@ -215,7 +215,6 @@ test('open-canvas foundations are opt-in, compose with density and reject invali
   const contract = JSON.parse(changed.files['dist/contract.json']);
   assert.equal(contract.defaultAccent, 'coral');
   assert.deepEqual(contract.accents, ['coral', 'violet', 'green', 'amber', 'blue', 'brown']);
-  assert.match(changed.files['dist/adapters/shadcn.css'], /Accent is coral/);
   assert.throws(() => withTokens(dir => replace(dir, 'primer.yaml', 'defaultAccent: orange', 'defaultAccent: brown')), /must not also be listed/);
   assert.throws(() => withTokens(dir => replace(dir, 'primer.yaml', 'defaultAccent: orange', 'defaultAccent: Bad_Name')), /Invalid default accent name/);
 });

@@ -44,6 +44,14 @@ The revised inbox used a 272px sidebar. Its article had a 660px reading column o
 
 From Primer, run `npm run design:pack`. The command writes a ZIP in `work/design-packs/`. Its filename contains the SHA-256 of the enclosed `primer.lock.json`. The lock records the Primer version and an individual hash for every payload file. Two builds from identical inputs produce the same archive. Each catalog build also offers its snapshot at a convenient download URL. Retain the copy used by an app for future reproduction.
 
+Each catalog build also publishes the current lock at [design/current.json](../../design/current.json), beside the zip. From an adopted kit, compare without replacing anything:
+
+```sh
+node .agents/skills/primer-design/check.mjs --upstream
+```
+
+The default status address is `https://primer-opal.vercel.app/design/current.json`. A matching revision leaves the local kit in place. A different revision names the waiting Primer version and every file whose hash changed, then stops. The command does not download the zip or edit the kit. If the status cannot be read, the check says so and the local kit remains the one in use.
+
 For an upgrade, extract the new ZIP into an empty directory, compare the two locks and guides, replace only the adopted kit directory, and verify it against the app. Review affected views before committing. A kit upgrade and a product-wide redesign are independent decisions.
 
 Maintain the standard and recipes in `docs/`, Fable reference images in `docs/design-screens/`, tokens in `tokens/`, and component guidance in `specs/`. Record the reference revision, fixture, viewport and visual decision when replacing an image. Build and exercise a fresh consumer when the guidance changes.

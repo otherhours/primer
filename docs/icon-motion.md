@@ -65,7 +65,7 @@ To refresh this Primer reference:
 
 1. Select an immutable Fable revision and inspect both components, the mapping and the loader. Update this guide's source links and any changed behavior together.
 2. Copy representative JSON bytes and render matching resting previews. Record the source path, revision, SHA-256, rest frame and playback endpoint in `catalog/src/assets/icon-motion/fable/manifest.json`; preserve the source notices. Reuse existing identical library assets rather than duplicating them. Update the catalog component when its sample names or frame numbers change.
-3. Run `node --test tests/icon-motion.test.mjs`, `npm run docs:build`, and `npx playwright test --config playwright.docs.config.mjs`. Check initial rest, click, active-state transition, repeat, keyboard, delayed/failed loading, live reduced-motion changes and narrow layouts in both appearances.
+3. Run `node --test tests/icon-motion.test.mjs` and `npm run docs:build`. In the catalog preview, check initial rest, click, active-state transition, repeat, keyboard, delayed or failed loading, live reduced-motion changes, and narrow layouts in both appearances.
 
 Primer does not import Fable's source checkout or expose the catalog player as a supported component API.
 
