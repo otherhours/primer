@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-primer-theme="system">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Inbox · Fieldpost</title>
+    <link rel="stylesheet" href="../../dist/tokens.css" />
+    <link rel="stylesheet" href="../../styles/type.css" />
+    <link rel="stylesheet" href="fieldpost.css" />
+    <script defer src="stories.js"></script>
+    <script defer src="fieldpost.js"></script>
+  </head>
+  <body class="primer">
+    <a class="skip" href="#main">Skip to content</a>
+    <aside class="rail">
+      <a class="brand" href="#inbox" aria-label="Fieldpost inbox"
+        ><span aria-hidden="true" class="postmark">F</span>Fieldpost</a
+      >
+      <nav aria-label="Reading views">
+        <a id="nav-inbox" href="#inbox"
+          ><span class="inbox-glyph" aria-hidden="true"></span>Inbox</a
+        >
+        <a id="nav-saved" href="#saved"
+          ><span class="bookmark" aria-hidden="true"></span>Saved
+          <span id="saved-count"></span
+        ></a>
+      </nav>
+    </aside>
+    <main id="main" tabindex="-1">
+      <section id="inbox" class="list-page">
+        <header class="page-heading">
+          <h1 id="list-title" tabindex="-1">Inbox</h1>
+          <span id="result-count" role="status"></span>
+        </header>
+        <div class="filters">
+          <label for="search"
+            >Search
+            <input
+              id="search"
+              type="search"
+              placeholder="Find a story"
+              autocomplete="off"
+          /></label>
+          <label for="section"
+            >Section
+            <select id="section">
+              <option value="">All sections</option>
+            </select></label
+          >
+        </div>
+        <div id="groups"></div>
+        <div class="empty" id="empty" hidden>
+          <h2 id="empty-heading"></h2>
+          <p id="empty-hint"></p>
+          <button type="button" id="reset">Clear filters</button>
+        </div>
+      </section>
+      <section id="reader" class="reader" hidden>
+        <a id="back" href="#inbox"
+          ><span aria-hidden="true">←</span>
+          <span id="back-label">Inbox</span></a
+        >
+        <article>
+          <header class="folio">
+            <div class="cover" aria-hidden="true" hidden><span></span></div>
+            <div id="article-section" class="section-name"></div>
+            <h1 id="article-title" tabindex="-1"></h1>
+            <div class="byline" id="byline"></div>
+            <button id="article-save" class="reader-save" type="button">
+              <span class="bookmark" aria-hidden="true"></span>
+              <span id="save-label">Save</span>
+            </button>
+          </header>
+          <div id="prose"></div>
+        </article>
+      </section>
+    </main>
+    <noscript
+      >Open Fieldpost with JavaScript enabled to browse the local
+      stories.</noscript
+    >
+  </body>
+</html>

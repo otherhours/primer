@@ -4,6 +4,10 @@ Primer is a shared design system for web and terminal applications: tokens, typo
 
 Primer defines primitives, semantic roles, and component behavior guidance. Applications own their components, interactions, data, persistence, validation, and composition. The existing badge retains its compatibility API. See [elements and delivery](docs/elements.md) for what is shipped and how to use hosted or offline bundles. Consumers do not need a source checkout or a registry installation.
 
+## Design an application screen
+
+Start with the [design standard](docs/design-standard.md) and its illustrated workspace, inbox and reading recipes. The [portable kit](docs/agent-kit.md) packages the guidance, skill and foundations for use in another repository.
+
 ## Develop
 
 Use Node 24 and Python 3.12 as configured in `mise.toml`.
