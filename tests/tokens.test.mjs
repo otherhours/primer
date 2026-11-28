@@ -127,6 +127,28 @@ test('existing public contracts and legacy aliases survive intentional value cha
   assert.deepEqual(current.terminalRoles, baseline.terminalRoles);
 });
 
+test('the contract publishes resolved values and the screen controls', () => {
+  const contract = JSON.parse(built.files['dist/contract.json']);
+  const value = name => contract.tokens.find(token => token.name === name);
+  assert.equal(value('workspace.sidebar').value, '272px');
+  assert.equal(value('workspace.reading-measure').value, '660px');
+  assert.equal(value('control.padding-inline').value, '12px');
+  assert.equal(value('control.min-height').value, '44px');
+  assert.equal(value('control.border-width').value, '1px');
+  assert.deepEqual(value('workspace.shell-gap').value, {dark: '6px', light: '12px'});
+  const button = contract.specs.find(spec => spec.name === 'button');
+  assert.equal(button.metrics['padding-inline'], 'control.padding-inline');
+  assert.equal(button.status, 'guidance');
+  assert.ok(contract.classes.some(entry => entry.name === 'primer-button'));
+  assert.ok(contract.classes.some(entry => entry.name === 'primer-row'));
+  const css = readFileSync(new URL('../styles/controls.css', import.meta.url), 'utf8');
+  assert.equal(css.includes('#'), false);
+  const lengths = [...css.matchAll(/(?<![\w-])\d*\.?\d+(?:px|rem|em)\b/g)].map(match => match[0]);
+  assert.deepEqual([...new Set(lengths)].sort(), ['640px', '860px']);
+  assert.equal(value('workspace.folio-breakpoint').value, '640px');
+  assert.equal(value('workspace.drawer-breakpoint').value, '860px');
+});
+
 test('each accent overrides only the accent roles and keeps the default theme values', () => {
   const css = built.files['dist/tokens.css'];
   const accentRoles = ['color.accent.vivid', 'color.accent.base', 'color.accent.strong', 'color.accent.fill', 'color.accent.fill-hover', 'color.accent.on-fill', 'color.focus', 'color.chart.series-1'];

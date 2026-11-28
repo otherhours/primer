@@ -11,6 +11,7 @@ files:
   - type.yaml
   - motion.yaml
   - layout.yaml
+  - control.yaml
   - desktop.yaml
   - terminal.yaml
 deprecated: deprecated.yaml

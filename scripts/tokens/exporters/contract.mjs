@@ -11,7 +11,7 @@ const terminalRoles = {
 
 function classes(directory) {
   let text = '';
-  for (const file of ['type.css', 'desktop.css']) {
+  for (const file of ['type.css', 'desktop.css', 'controls.css']) {
     try { text += readFileSync(path.join(directory, '..', 'styles', file), 'utf8'); }
     catch { /* A copied token fixture does not include the optional styles. */ }
   }
@@ -36,12 +36,18 @@ function specs(directory) {
 
 function assertRoles(spec, model) {
   const walk = value => {
-    if (typeof value === 'string' && /^(color|space|radius|font|motion|layout|desktop|workspace|drawer|shell-radius|focus-ring|opacity)\./.test(value) && !model.byPath.has(value)) {
+    if (typeof value === 'string' && /^(color|space|radius|font|motion|layout|desktop|workspace|drawer|shell-radius|focus-ring|opacity|control)\./.test(value) && !model.byPath.has(value)) {
       throw new Error(`Spec ${spec.name} uses an unknown token: ${value}`);
     }
     if (value && typeof value === 'object') for (const child of Object.values(value)) walk(child);
   };
   walk(spec);
+}
+
+function publishedValue(token, themes) {
+  const values = themes.map(theme => token.json[theme]);
+  if (values.every(value => JSON.stringify(value) === JSON.stringify(values[0]))) return values[0];
+  return Object.fromEntries(themes.map(theme => [theme, token.json[theme]]));
 }
 
 export function contract(model) {
@@ -52,7 +58,9 @@ export function contract(model) {
       json: token.path,
       type: token.type,
       themed: token.themed,
+      value: publishedValue(token, model.themes),
     };
+    if (token.use?.shared) entry.use = token.use.shared;
     if (token.deprecated) entry.deprecated = token.deprecated;
     if (token.replacedBy) entry.replacedBy = token.replacedBy;
     return entry;

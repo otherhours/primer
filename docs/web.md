@@ -9,7 +9,11 @@ Serve the generated tokens, authored type styles, and bundled fonts with their r
 ```html
 <link rel="stylesheet" href="/dist/tokens.css">
 <link rel="stylesheet" href="/styles/type.css">
+<link rel="stylesheet" href="/styles/controls.css">
+<script src="/styles/controls.js"></script>
 ```
+
+`styles/controls.css` is the button, field, row, navigation, folio, and reading-column implementation. Copy `examples/screens/` and keep those classes. Do not restate their padding, gaps, or colors.
 
 Set data-primer-theme="system" on the document root and class="primer" on the application root. Explicit light and dark appearances remain available. Bare package exports remain supported for existing bundler consumers; new consumers can use hosted static files or a delivered foundation copy without depending on Primer's checkout.
 

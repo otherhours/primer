@@ -1,0 +1,83 @@
+# Web control metrics for the screen specimens. Values point at existing tokens.
+# The hairline is the one shared boundary width.
+control:
+  font-size:
+    type: fontSize
+    value: font.size.base
+    use: "Label size for buttons, fields, navigation, and row titles."
+  font-size-small:
+    type: fontSize
+    value: font.size.small-100
+    use: "Small button label. The touch target stays control.min-height."
+  font-size-large:
+    type: fontSize
+    value: font.size.large-100
+    use: "Large button label. The touch target stays control.min-height."
+  meta-size:
+    type: fontSize
+    value: font.size.small-100
+    use: "Field labels, row metadata, and folio supporting copy."
+  font-weight:
+    type: fontWeight
+    value: font.weight.medium
+    use: "Button and navigation labels."
+  padding-block:
+    type: space
+    value: space.small-200
+    use: "Vertical padding inside a button or field. control.min-height keeps the touch target."
+  padding-inline:
+    type: space
+    value: space.small-100
+    use: "Horizontal padding inside a button or field."
+  gap:
+    type: space
+    value: space.small-200
+    use: "Space between an icon and its label, and between actions in a cluster."
+  radius:
+    type: radius
+    value: shell-radius.control
+    use: "Corner radius for buttons, fields, and navigation items."
+  min-height:
+    type: dimension
+    value: workspace.touch-target
+    use: "Minimum height of a button, field, navigation item, or list row."
+  border-width:
+    type: dimension
+    value: 1px
+    use: "Hairline for fields, outline buttons, and row boundaries."
+  row-padding-block:
+    type: space
+    value: space.none
+    use: "List rows carry the touch target as their own height, so vertical padding stays zero."
+  row-padding-inline:
+    type: space
+    value: space.base
+    use: "Horizontal padding of a list row."
+  row-gap:
+    type: space
+    value: space.small-100
+    use: "Space between a row title, its metadata, and its action."
+  nav-gap:
+    type: space
+    value: space.small-300
+    use: "Space between navigation destinations."
+  section-gap:
+    type: space
+    value: space.large-100
+    use: "Space between groups on a workspace or inbox."
+  toolbar-gap:
+    type: space
+    value: space.small-200
+    use: "Space between toolbar search, filters, and actions."
+  stack-gap:
+    type: space
+    value: space.small-200
+    use: "Space between a label and its field, and between stacked folio lines."
+  page-inset:
+    type: dimension
+    value: workspace.inset-desktop
+    use: "Padding of the working surface from the drawer breakpoint upward."
+  page-inset-narrow:
+    type: dimension
+    value: workspace.inset-mobile
+    use: "Padding of the navigation, and of the working surface below the drawer breakpoint."

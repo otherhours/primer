@@ -11,6 +11,15 @@ states:
   - invalid
   - hover
   - read-only
+metrics:
+  padding-block: control.padding-block
+  padding-inline: control.padding-inline
+  font-size: control.font-size
+  label-size: control.meta-size
+  stack-gap: control.stack-gap
+  min-height: control.min-height
+  radius: control.radius
+  border-width: control.border-width
 variants:
   default:
     parts:
@@ -19,8 +28,15 @@ variants:
         color: color.text.base
         border: color.border.base
         focus: color.focus
-        radius: shell-radius.control
-        minimum-touch-target: workspace.touch-target
+        radius: control.radius
+        min-height: control.min-height
+      invalid:
+        border: color.critical.base
+        message: color.critical.base
+      read-only:
+        background: color.background.strong
+      disabled:
+        opacity: opacity.disabled
 composition:
   core-anatomy: label, field, help, error.
   core-behavior: Keep a visible associated label. Tab reaches the field; associate specific validation feedback and set

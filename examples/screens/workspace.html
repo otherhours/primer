@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-primer-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workspace</title>
+  <link rel="stylesheet" href="../../dist/tokens.css">
+  <link rel="stylesheet" href="../../styles/type.css">
+  <link rel="stylesheet" href="../../styles/controls.css">
+</head>
+<body>
+  <div class="primer">
+    <div class="primer-workspace">
+      <button class="primer-button primer-nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+      <button class="primer-nav-backdrop" type="button" aria-label="Close menu" tabindex="-1"></button>
+      <nav class="primer-nav" id="nav" aria-label="Destinations">
+        <a href="workspace.html" aria-current="page">Board</a>
+        <a href="inbox.html">Inbox</a>
+        <a href="reading.html">Reading</a>
+      </nav>
+      <main class="primer-main">
+        <div class="primer-toolbar">
+          <h1 class="primer-display">Board</h1>
+          <button class="primer-button" type="button">Add</button>
+        </div>
+        <section class="primer-group">
+          <h2 class="primer-heading">Today</h2>
+          <ul class="primer-list">
+            <li class="primer-row">
+              <a class="primer-row-title" href="reading.html">A long title wraps onto a second line before the metadata gives up its place</a>
+              <span class="primer-row-meta">Note</span>
+              <button class="primer-button primer-button-ghost" type="button">Open</button>
+            </li>
+            <li class="primer-row">
+              <a class="primer-row-title" href="reading.html">Short title</a>
+              <span class="primer-row-meta">Note</span>
+              <button class="primer-button primer-button-ghost" type="button">Open</button>
+            </li>
+          </ul>
+        </section>
+        <section class="primer-group">
+          <h2 class="primer-heading">Empty</h2>
+          <p class="primer-subdued">Nothing in this group.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="../../styles/controls.js"></script>
+</body>
+</html>

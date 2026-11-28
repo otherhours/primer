@@ -36,10 +36,31 @@ class DesignPackTest(unittest.TestCase):
             self.assertEqual(len(list((kit / "design-screens").glob("*.jpg"))), 6)
             for url in re.findall(r'url\("([^"]+)"\)', (kit / "styles/type.css").read_text()):
                 self.assertTrue((kit / "styles" / url).is_file())
+            screen = (kit / "screens" / "workspace.html").read_text()
+            self.assertIn('href="../tokens.css"', screen)
+            self.assertNotIn("dist/tokens.css", screen)
+            self.assertIn("../styles/controls.css", screen)
+            contract = json.loads((kit / "contract.json").read_text())
+            sidebar = next(token for token in contract["tokens"] if token["name"] == "workspace.sidebar")
+            self.assertEqual(sidebar["value"], "272px")
+            padding = next(token for token in contract["tokens"] if token["name"] == "control.padding-inline")
+            self.assertEqual(padding["value"], "12px")
             source = consumer / "app.css"
-            source.write_text("article { color: var(--primer-color-text-base); }")
+            source.write_text("article { color: var(--primer-color-text-base); padding: var(--primer-control-padding-inline); }")
             check = ["node", str(kit / "check.mjs"), "--verify", str(source)]
             subprocess.run(check, check=True, capture_output=True)
+            for specimen in ("workspace.html", "inbox.html", "reading.html"):
+                scanned = subprocess.run(
+                    ["node", str(kit / "check.mjs"), "--verify", str(kit / "screens" / specimen)],
+                    capture_output=True, text=True,
+                )
+                self.assertEqual(scanned.returncode, 0, scanned.stderr)
+            source.write_text('article { color: #112233; padding: 13px; }\n<button class="primer-invented">Go</button>')
+            rejected = subprocess.run(check, capture_output=True, text=True)
+            self.assertNotEqual(rejected.returncode, 0)
+            self.assertIn("Raw color", rejected.stderr)
+            self.assertIn("Raw length", rejected.stderr)
+            self.assertIn("Unknown Primer control", rejected.stderr)
             source.write_text("article { color: var(--primer-made-up); }")
             self.assertNotEqual(subprocess.run(check, capture_output=True).returncode, 0)
             (kit / "DESIGN.md").write_text("tampered")

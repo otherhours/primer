@@ -7,6 +7,12 @@ sizes:
 states:
   - rest
   - focus
+metrics:
+  stack-gap: control.stack-gap
+  action-gap: control.gap
+  reading-measure: workspace.reading-measure
+  reading-size: font.reading-size
+  breakpoint: workspace.folio-breakpoint
 variants:
   default:
     parts:
@@ -31,6 +37,7 @@ composition:
   anatomy: Group a page title, optional context or artwork, and related actions in a header.
   behavior: Give icon actions names and use native buttons or links. Keep actions reachable by keyboard and touch with
     44px targets.
-  responsive: On desktop place 112px artwork beside the heading. At 640px and below use 68×40px artwork before a
-    full-width 27px title, then wrap actions below. Preserve reading order and focus.
+  responsive: On desktop place workspace.desktop-art beside the heading. At workspace.folio-breakpoint and below
+    use workspace.phone-art-width by workspace.phone-art-height before a full-width workspace.title-mobile title,
+    then wrap actions below. Preserve reading order and focus.
 status: guidance

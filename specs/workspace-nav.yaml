@@ -1,0 +1,48 @@
+name: workspace-nav
+summary: Web navigation beside the working surface. Below the drawer breakpoint it becomes a focus-managed drawer.
+element: nav
+keyboard: Name the navigation. Tab follows visual order. Enter activates a destination. aria-current marks the active destination. Escape closes the drawer and focus returns to the opener.
+sizes:
+  - base
+states:
+  - rest
+  - hover
+  - current
+  - focus
+variants:
+  default:
+    parts:
+      rail:
+        width: workspace.sidebar
+        background: color.shell.panel
+        padding: control.page-inset-narrow
+        gap: control.nav-gap
+        section-gap: control.section-gap
+      item:
+        min-height: control.min-height
+        padding-block: control.padding-block
+        padding-inline: control.padding-inline
+        gap: control.gap
+        radius: control.radius
+        color: color.text.base
+        font-size: control.font-size
+        font-weight: control.font-weight
+      current:
+        background: color.background.strong
+      hover:
+        background: color.background.strong
+      canvas:
+        background: color.shell.canvas
+        gap: workspace.shell-gap
+      drawer:
+        max: workspace.drawer-max
+        fraction: drawer.width-viewport-fraction
+        breakpoint: workspace.drawer-breakpoint
+metrics:
+  page-inset: control.page-inset
+  page-inset-narrow: control.page-inset-narrow
+composition:
+  core-anatomy: navigation landmark, destinations, current item, menu button, dismiss layer.
+  core-behavior: Use aria-current for the active destination. The menu button opens the drawer, moves focus into it, and Escape returns focus to that button.
+  core-responsive: At workspace.drawer-breakpoint and below, the rail becomes a drawer of min(workspace.drawer-max, drawer.width-viewport-fraction of the viewport). The working surface uses control.page-inset, then control.page-inset-narrow.
+status: guidance
