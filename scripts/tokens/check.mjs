@@ -122,10 +122,12 @@ const {dir, contract} = findContract();
 if (verify) verifyBundle(dir);
 const lockPath = path.join(dir, 'primer.lock.json');
 let profile = 'primer';
+let standaloneDesignKit = false;
 let adapter = path.join(dir, 'dist', 'tokens.css');
 try {
   const lock = JSON.parse(readFileSync(lockPath, 'utf8'));
   profile = lock.profile ?? profile;
+  standaloneDesignKit = lock.name === 'primer-design';
   if (lock.adapter) adapter = path.join(dir, lock.adapter);
 } catch { /* Primer's own tree has no delivery lock. */ }
 const exceptions = parseExceptions(path.join(dir, 'primer-exceptions.yaml'));
@@ -136,12 +138,15 @@ for (const entry of exceptions) {
   }
 }
 const files = [];
-const roots = paths.length ? paths.map(item => path.resolve(item)) : ['src', 'styles', 'catalog/src', 'examples', 'tests'].map(item => path.join(dir, item));
+const defaultRoots = standaloneDesignKit ? [] : ['src', 'styles', 'catalog/src', 'examples', 'tests'];
+const roots = paths.length ? paths.map(item => path.resolve(item)) : defaultRoots.map(item => path.join(dir, item));
 for (const root of roots) {
   try {
     if (statSync(root).isDirectory()) walk(root, files);
     else if (textExtensions.has(path.extname(root))) files.push(root);
-  } catch { /* optional default path */ }
+  } catch (error) {
+    if (paths.length || error.code !== 'ENOENT') throw error;
+  }
 }
 let errors = 0;
 let warnings = 0;
