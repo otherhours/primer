@@ -19,7 +19,6 @@ for (const item of ['dist','styles/type.css','styles/desktop.css','assets/fonts'
 await cp(path.join(root,'assets/brand/favicon.svg'), path.join(target,'favicon.svg'));
 const distribution = await copyReleaseAssets({root, outputDirectory: target});
 await mkdir(path.join(target,'examples'), {recursive:true});
-await cp(path.join(root, 'examples/news-reader'), path.join(target, 'examples/news-reader'), {recursive: true});
 const example = (await readFile(path.join(root,'examples/basic-app.html'),'utf8')).replace('href="https://primer-opal.vercel.app/"', `href="${base}"`);
 await writeFile(path.join(target,'examples/basic-app.html'),example);
 for (const filename of ['elements.html', 'elements-offline.html']) {

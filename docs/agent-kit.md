@@ -30,11 +30,13 @@ node .agents/skills/primer-design/check.mjs --verify ./src
 
 Verification checks the snapshot's files against its lock. The source scan checks names and deprecated usage, and reports literal colors and sizes. Complete the visual and interaction checks in the selected recipe.
 
-## Fresh-project trial
+## What the Fieldpost trial taught us
 
-[Open Fieldpost](../../examples/news-reader/index.html) to try a news inbox and article reader built by a fresh agent. Its design inputs were the extracted kit and a one-line project instruction. Eight sample stories, search, section filtering and local bookmarks exercise two connected views. The app uses ordinary HTML, CSS and JavaScript. The catalog copy resolves its two foundation stylesheets from the catalog.
+Fieldpost was a one-time test of the kit. A fresh project used the extracted files and a one-line instruction to build a news inbox and an article view. [Browse the original source at the trial revision](https://gitlab.com/hyugin/primer/-/tree/ffcf5e26b4da8579f66a5dc1299bee340da3acb0/examples/news-reader).
 
-The trial exposed an ambiguous choice between the native desktop profile and the web workspace. The standard now identifies the web shell roles explicitly. The reviewed example uses the 272px web sidebar and its theme-specific gap. A desktop browser check found a 660px reading column. At a 390px phone width, the same article had a 350px reading column, a full-width title below the artwork, and no horizontal overflow. Search recovery, bookmarking and keyboard focus on return were exercised in the running app.
+The first pass showed that the instructions left room to choose the native desktop layout for a wide browser window. The [design standard](design-standard.md) now specifies the web workspace roles for browsers at every width.
+
+The revised inbox used a 272px sidebar. Its article had a 660px reading column on desktop and a 350px column on a 390px phone. On the phone, the title wrapped below the artwork without horizontal scrolling. The trial also checked search recovery, saved stories and keyboard focus when returning to the list.
 
 ![Fieldpost trial showing the desktop inbox and a phone article](design-screens/fieldpost-trial.jpg)
 
