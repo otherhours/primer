@@ -1,8 +1,8 @@
 # Tally and Fable integration reference
 
-Tally is the repository name for the current Fable application. Primer 0.4 extracts selected Fable decisions into shared tokens and guidance; it does not replace the application's components or install a new theme. See [the source record](fable-foundations.md).
+Fable lived in the Tally repository when Primer 0.4 adopted its theme. This [design history](design-history.md) page records how Fable’s application code mapped to Primer’s semantic roles. The [foundation source record](fable-foundations.md) identifies the revision used.
 
-## Current source layers
+## Source layers at extraction
 
 | Area | Application source |
 | --- | --- |

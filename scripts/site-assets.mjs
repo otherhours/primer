@@ -5,7 +5,6 @@ import {copyReleaseAssets} from './releases.mjs';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const base = (process.env.PRIMER_SITE_BASE || '/').replace(/\/$/, '') + '/';
 const target = path.join(root, 'catalog/public');
-for (const mode of ['dark','light']) await cp(path.join(root,`assets/brand/primer-mark-${mode}.svg`),path.join(root,`catalog/src/assets/primer-mark-${mode}.svg`));
 await rm(target, {recursive:true, force:true});
 await mkdir(target, {recursive:true});
 for (const item of ['dist','styles/type.css','styles/desktop.css','assets/fonts','assets/brand/primer-mark.svg','assets/brand/primer-mark-dark.svg','assets/brand/primer-mark-light.svg','assets/brand/favicon.svg']) {
