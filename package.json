@@ -25,6 +25,7 @@
     "components:preview": "npm run build:elements && npm run build:distribution && node scripts/component-preview.mjs",
     "check": "node scripts/build.mjs --check && npm run check:elements",
     "check:elements": "tsc --project tsconfig.elements.json && node scripts/build-elements.mjs --check",
+    "design:pack": "python3 scripts/pack-design.py",
     "skills:check": "node scripts/check-skills.mjs",
     "test": "node --test tests/*.test.mjs",
     "test:browser": "playwright test --config playwright.elements.config.mjs",

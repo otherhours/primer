@@ -49,7 +49,7 @@ Use $primer-notami and $ds-adoption-plan to list what Notami would need
 before adopting Primer. Keep the design gate open.
 ```
 
-Agents that do not support project skill discovery can read `skills/primer-design/SKILL.md` and the selected `skills/<name>/SKILL.md` directly. These are repository-local skills; they are not installed globally, and they are not copied into Tally or Notami.
+Agents that do not support project skill discovery can read `skills/primer-design/SKILL.md` and the selected `skills/<name>/SKILL.md` directly. For cross-app design work, use the [portable design kit](agent-kit.md). Its self-contained skill and screen recipes are available to projects that opt in. The imported workflows and app-specific skills live in Primer.
 
 ## Source and maintenance
 

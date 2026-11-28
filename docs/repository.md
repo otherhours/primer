@@ -10,7 +10,8 @@ Primer defines foundations, component guidance, and working specimens. Applicati
 | `specs/` | Component specifications |
 | `docs/` | Canonical guides and application reference maps |
 | `catalog/` | Astro/Starlight documentation and specimens |
-| `assets/` and `packages/brand/` | Fonts, canonical brand assets and reference masters |
+| `assets/` | Font files and license notices |
+| `packages/brand/` | Brand artwork, reference masters and exports. The catalog uses the Primer mark and favicon from `packages/brand/assets/primer/` and stages their public filenames during the site build. |
 | `examples/` | Web, desktop, terminal, and element examples |
 | `scripts/` and `tests/` | Build, delivery, validation, and automated checks |
 | `skills/` | Primer-specific and imported design workflows and licenses |
