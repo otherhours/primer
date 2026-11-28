@@ -1,10 +1,10 @@
 # Token procedures
 
-Primer defines shared primitives, semantic roles, guarantees, component guidance, and inspectable recipes. Applications own their components, interactions, domain data, persistence, and composition. Existing badge APIs remain compatibility surfaces. Tally and Notami remain reference integrations and keep their current components and themes until adoption is requested.
+Primer defines shared primitives, semantic roles, guarantees, component guidance, and inspectable recipes. Applications own their components, interactions, domain data, persistence, and composition. Tally and Notami remain reference integrations and keep their current components and themes until adoption is requested.
 
 ## Levels of freedom
 
-- **Standard.** Use an app-owned component that follows Primer guidance, or the existing documented badge.
+- **Standard.** Use an app-owned component that follows a Primer spec.
 - **Composition.** Build a layout from those components and public tokens.
 - **Extension.** A new component, variant, or visual style. Change the spec or the tokens in Primer first, then the app.
 
@@ -12,7 +12,7 @@ A composition rebuilt three times becomes a candidate shared pattern. Record the
 
 ## Who owns accessibility
 
-Component guidance defines the expected keyboard behavior, focus and semantics. Applications implement and verify them in context. Existing badge semantics remain documented in its compatibility API. Radix components in Tally and AFFiNE components in Notami retain their existing responsibilities. Primer's token contrast guarantees cover the declared color pairs.
+Component guidance defines the expected keyboard behavior, focus and semantics. Applications implement and verify them in context. Radix components in Tally and AFFiNE components in Notami retain their existing responsibilities. Primer's token contrast guarantees cover the declared color pairs.
 
 ## Exceptions
 
@@ -22,13 +22,13 @@ An app may keep a `primer-exceptions.yaml` entry with an id, what, why, owner, a
 
 The public name is the identity. Before 1.0, a breaking change bumps the minor version.
 
-- **Major.** Remove or rename a public token, change a type, make a token internal, change the theme switch, remove a class, weaken a guarantee, remove a spec variant, or remove an adapter role.
-- **Minor.** Add a token, accent, class, guarantee, spec, or variant. Deprecate something, with a check warning and a migrate entry. Change a value or an adapter mapping when every guarantee still holds.
+- **Major.** Remove or rename a public token, change a type, make a token internal, change the theme switch, remove a class, weaken a guarantee, remove a spec variant, or remove a terminal role.
+- **Minor.** Add a token, accent, class, guarantee, spec, or variant. Deprecate something, with a check warning and a migrate entry. Change a value or a terminal role mapping when every guarantee still holds.
 - **Patch.** Fix a mistaken value, edit a description, or change something that is not public.
 
 `npm run release:check` compares the current contract with the last `v*` tag and rejects a version that does not match the change.
 
-Review public element properties, attributes, events, styling hooks, and behavior for compatibility as well as tokens. A token-contract diff alone does not establish component compatibility. See [elements](elements.md) for the implemented checks and release process.
+A token-contract diff covers public names and types. Review spec changes in `specs/`. See [elements](elements.md) for ownership and [agent kit](agent-kit.md) for the snapshot another project adopts.
 
 ## Releases
 
@@ -38,7 +38,7 @@ Tally, Fable, and Notami remain reference consumers until their owner requests a
 
 ## What stays out
 
-No Figma file or Supernova project is required. Applications keep their framework and workflows; a Web Component is consumed through browser APIs. Stylelint is not installed. Add it only after the dependency is approved. Custom properties and component styling hooks are added for a demonstrated consumer need and documented as public contracts.
+No Figma file or Supernova project is required. Applications keep their framework and workflows. Stylelint is not installed. Add it only after the dependency is approved. Custom properties and component styling hooks are added for a demonstrated consumer need and documented as public contracts.
 
 ## Current visual baseline
 

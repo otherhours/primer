@@ -1,4 +1,4 @@
-# Terminal cell counts. Adapters read these from themes.json.
+# Terminal cell counts. Applications read these from themes.json.
 terminal:
   space:
     type: cells

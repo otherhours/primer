@@ -1,6 +1,6 @@
 # Design principles
 
-Primer is a visual vocabulary and interaction reference. It supplies primitives, semantic roles, typography, terminal adapters, and component guidance. Applications own their controls and workflows. Working catalog specimens make the guidance inspectable; they are not exported components. The existing badge retains its documented compatibility contract in [elements](elements.md).
+Primer is a visual vocabulary and interaction reference. It supplies primitives, semantic roles, typography, terminal color roles, and component guidance. Applications own their controls and workflows. Working catalog specimens make the guidance inspectable. Component anatomy, including the badge, lives in `specs/`. See [elements](elements.md).
 
 ## The selected direction
 

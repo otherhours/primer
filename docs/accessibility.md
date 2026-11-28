@@ -8,6 +8,6 @@ A 20px icon is artwork, not a touch target. Keep touch targets at least 44px, wi
 
 The [icon recipe](icon-motion.md) makes artwork decorative, preserves a static fallback, and responds to reduced motion before loading and during playback. Native activation covers pointer, touch, Enter, and Space. Hover and focus do not trigger animation.
 
-The type stylesheet provides focus and reduced-motion foundations. Those selectors do not reach shadow roots. The existing primer-badge remains noninteractive status text with its documented semantics, no tab stop and no automatic live announcement; see [elements](elements.md).
+The type stylesheet provides focus and reduced-motion foundations. Those selectors do not reach shadow roots. A badge is noninteractive status text with no tab stop and no automatic live announcement. The application supplies the label and any live region. See `specs/badge.yaml`.
 
-Terminal output retains meaningful words and symbols and a plain-output fallback. Real application acceptance still includes keyboard workflows, content order, zoom, screen-reader output, touch and failure handling.
+Terminal output keeps meaningful words alongside the symbols in `tokens/primer.yaml`. The application provides a plain-text fallback. Real application acceptance still includes keyboard workflows, content order, zoom, screen-reader output, touch and failure handling.

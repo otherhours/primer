@@ -6,7 +6,7 @@ Primer is a static Astro/Starlight site hosted by the **Primer** project in the 
 
 The documentation lives at `/`. No server adapter, database, or deployment secret is needed by the application.
 
-The initial Web Component build also stages a development distribution at `/development/current/`. This is a build route, not a claim that the current production deployment contains it. Tagged archives and compatible channel loaders are assembled separately; the default build does not create a stable channel. See [elements and delivery](elements.md) for the badge API, loader readiness, release checks, and local Wick copies. No npm publishing is involved.
+The site publishes the catalog and the design kit at `/design/primer-design.zip`, with `/design/current.json` beside it. No npm publishing is involved. See [agent kit](agent-kit.md).
 
 ## Project configuration
 
@@ -21,7 +21,7 @@ The initial Web Component build also stages a development distribution at `/deve
 | Node | 24.x |
 | Hosting base | `/` |
 
-The complete build generates tokens and components, copies canonical guides and release assets, builds Astro and Pagefind, and checks local links.
+The complete build generates tokens, copies canonical guides, foundations, examples, and the design kit, builds Astro and Pagefind, and checks local links.
 
 `PRIMER_SITE_URL` overrides the canonical origin. On Vercel, the build otherwise uses `VERCEL_PROJECT_PRODUCTION_URL` for production or `VERCEL_URL` for previews. Local builds default to the existing production origin, `https://primer-opal.vercel.app`, so CLI deployments generate correct canonical links. Keep `PRIMER_SITE_BASE=/` for this deployment; subdirectory builds remain available for other static hosts.
 
@@ -29,7 +29,7 @@ The complete build generates tokens and components, copies canonical guides and 
 
 The Vercel project is connected to the GitLab repository `hyugin/primer`, with `main` as its production branch. A push or merged MR on `main` starts a production build and updates [the documentation URL](https://primer-opal.vercel.app/) after the build succeeds. Other branches receive preview deployments. Share the stable documentation URL for an address that follows future deployments; a deployment's unique URL always retains that particular build.
 
-The GitLab integration sends push events to Vercel. Keep the repository connection and its GitLab webhook enabled, the production branch set to `main`, and automatic domain assignment enabled. Keep Vercel's system environment variables exposed: exported source snapshots use `VERCEL_GIT_COMMIT_SHA` to record the development distribution's source commit when `.git` is unavailable. These snapshots keep `development: true` and `dirty: null`, because the exported source cannot be inspected for local changes. Immutable releases still require a real clean checkout and its exact version tag.
+The GitLab integration sends push events to Vercel. Keep the repository connection and its GitLab webhook enabled, the production branch set to `main`, and automatic domain assignment enabled. Immutable releases still require a real clean checkout and its exact version tag.
 
 After merging, check that the Vercel production deployment is **Ready**, corresponds to the new `main` commit, and owns the documentation domain. A failed build leaves the last successful site live. Check the build log and fix the failure before considering that merge published.
 
