@@ -16,7 +16,7 @@ Commit the extracted folder with the app to pin it for offline use. Add this lin
 
 > For interface work, read .agents/skills/primer-design/SKILL.md. Choose the relevant recipe and compare the rendered screen with its desktop and phone references.
 
-Try “Build a news inbox and article view using this project's design standard.” A tool that only reads Markdown can start directly at `.agents/skills/primer-design/DESIGN.md`. Search `contract.json` for an exact token or control. Example HTML, framework adapters and Fable source are optional references outside the kit.
+Try “Build a news inbox and article view using this project's design standard.” A tool that only reads Markdown can start directly at `.agents/skills/primer-design/DESIGN.md`. Search `contract.json` for an exact token or control. Example HTML and Fable source are optional references outside the kit.
 
 ## Use the web foundations
 

@@ -13,7 +13,7 @@
 
 1. `npm run tokens:migrate -- --write` in the app, or edit the matches it prints.
 2. `node <bundle>/check.mjs` and fix every error. Warnings name the replacement.
-3. Point terminal adapters at `color.text.base`, `color.text.subdued`, `color.critical.base`, and `terminal.space.base`. The public role arguments `muted` and `error` stay.
-4. Import the delivered adapter instead of hand-written theme variables.
+3. Map the application's terminal output to `color.text.base`, `color.text.subdued`, `color.critical.base`, and `terminal.space.base`. The role arguments `muted` and `error` stay, and select `color.text.subdued` and `color.critical.base`.
+4. Import the delivered `tokens.css` instead of hand-written theme variables.
 
 Values do not change when a guarantee still passes. The name does.

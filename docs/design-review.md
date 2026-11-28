@@ -1,6 +1,6 @@
 # Design review
 
-Review a named application surface against its purpose, Primer's semantic roles, and the relevant component guidance. Applications own their implementation; catalog specimens are evidence of a recipe, not imported controls. The existing badge has a separate compatibility contract in [elements](elements.md).
+Review a named application surface against its purpose, Primer's semantic roles, and the relevant component guidance. Applications own their implementation. Catalog specimens are evidence of a recipe. See [elements](elements.md).
 
 ## Establish evidence
 
@@ -23,4 +23,4 @@ Use the [component guidance](component-guidance.md), [icon motion](icon-motion.m
 
 For each finding provide the observable behavior, source or runtime evidence, user impact, smallest useful change, and priority. Separate confirmed defects from proposals and uninspected behavior. Do not infer a shared implementation or a production backend from a specimen.
 
-Run the relevant contributor checks and inspect the changed behavior in light/dark, desktop/phone, keyboard, touch, long-content and reduced-motion scenarios. Existing badge delivery changes also require its browser compatibility checks. Report passes and concrete limits; tests do not substitute for rendered review.
+Run the relevant contributor checks and inspect the changed behavior in light/dark, desktop/phone, keyboard, touch, long-content and reduced-motion scenarios. Report passes and concrete limits; tests do not substitute for rendered review.

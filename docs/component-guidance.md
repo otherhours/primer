@@ -1,8 +1,8 @@
 # Component guidance
 
-Primer supplies tokens and review guidance. Applications own component markup, behavior, routing, validation and persistence. The catalog examples are ordinary HTML demonstrations, not exported controls or a component API. Existing shipped elements retain their documented delivery boundary.
+Primer supplies tokens and review guidance. Applications own component markup, behavior, routing, validation and persistence. Catalog examples are ordinary HTML demonstrations. Specs in `specs/` are the review contract. See [elements](elements.md).
 
-The detailed core guidance covers navigation and icon actions, buttons and fields, menus and popovers, dialogs, cards and list rows, and folio headers. Other specifications remain outlines for further application review. The [interaction specimens](../../patterns/interactions/) demonstrate representative behavior and the [specification index](../../specs/) lists the roles and variants.
+The detailed core guidance covers navigation and icon actions, buttons and fields, menus and popovers, dialogs, cards and list rows, and folio headers. Other specifications remain outlines for further application review. Interaction specimens live in `catalog/src/content/docs/patterns/interactions.mdx`. Component specs live in `specs/`.
 
 ## Common review criteria
 

@@ -1,6 +1,6 @@
 # Guidance roadmap
 
-Primer's current scope is primitives, semantic tokens, typography, terminal adapters, component guidance, and working catalog specimens. Applications own their controls and workflows. The previous proposal to build a select and a broad shared Web Component library is superseded by this guidance-first direction.
+Primer's current scope is primitives, semantic tokens, typography, terminal color roles, component guidance, and working catalog specimens. Applications own their controls and workflows. The previous proposal to build a select and a broad shared Web Component library is superseded by this guidance-first direction.
 
 ## Current work
 
@@ -11,6 +11,6 @@ Primer's current scope is primitives, semantic tokens, typography, terminal adap
 
 ## Compatibility boundary
 
-The existing primer-badge implementation, public declarations, and hosted/offline loading paths remain supported as documented in [elements and delivery](elements.md). Existing foundation exports, terminal adapters, aliases, and release safeguards remain available. This roadmap does not add a select API or require an application migration.
+Foundation files are `dist/tokens.css`, `dist/themes.json`, and `dist/contract.json`. Terminal cell counts live in `tokens/terminal.yaml`. The badge is a spec in `specs/badge.yaml`. Aliases in `tokens/deprecated.yaml` remain until 1.0. This roadmap does not add a select API or require an application migration.
 
-Application adoption, stable releases, deployment, and any future change in ownership are separate decisions. Catalog specimens remain examples rather than consumer runtime APIs.
+Application adoption uses the design kit in [agent kit](agent-kit.md). Stable releases, deployment, and any future change in ownership are separate decisions. Catalog specimens remain examples. See [elements](elements.md).

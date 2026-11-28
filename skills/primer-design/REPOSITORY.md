@@ -8,7 +8,7 @@ Resolve this repository from the location of this file, not the caller's working
 | Token names, aliases, theme structure | `tokens/primer.yaml`, `tokens/color.yaml`, `docs/tokens.md`, `docs/token-procedures.md` |
 | Type rules and web integration | `styles/type.css`, `docs/type.md`, `docs/web.md` |
 | Accessibility and visual proof | `docs/accessibility.md`, `docs/design-review.md` |
-| Terminal color roles | `docs/terminal.md`, `tokens/terminal.yaml` |
+| Terminal roles | `docs/terminal.md`, `tokens/terminal.yaml`, `dist/contract.json` |
 | Component variants, states, and roles | `specs/*.yaml` |
 | Tally or Notami mapping | `skills/primer-tally/SKILL.md`, `skills/primer-notami/SKILL.md`, `docs/tally.md`, `docs/notami.md` |
 | Actual product components | The target application's authored source |
