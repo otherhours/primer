@@ -27,7 +27,7 @@ The complete build generates tokens, copies canonical guides, foundations, examp
 
 ## Automatic deployments after merging
 
-The Vercel project is connected to the GitLab repository `hyugin/primer`, with `main` as its production branch. A push or merged MR on `main` starts a production build and updates [the documentation URL](https://primer-opal.vercel.app/) after the build succeeds. Other branches receive preview deployments. Share the stable documentation URL for an address that follows future deployments; a deployment's unique URL always retains that particular build.
+In Vercel’s Git settings, use `otherhours/primer` as the connected repository and `main` as the production branch. Verify the connection by matching a Ready preview’s commit SHA to the source commit of a GitLab merge request. A push or merged MR on `main` starts a production build and updates [the documentation URL](https://primer-opal.vercel.app/) after the build succeeds. Other branches receive preview deployments. Share the stable documentation URL for an address that follows future deployments; a deployment's unique URL always retains that particular build.
 
 The GitLab integration sends push events to Vercel. Keep the repository connection and its GitLab webhook enabled, the production branch set to `main`, and automatic domain assignment enabled. Immutable releases still require a real clean checkout and its exact version tag.
 

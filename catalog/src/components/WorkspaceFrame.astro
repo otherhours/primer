@@ -16,13 +16,13 @@ const navigation = [
 <div class="workspace">
   <header class="docs-header">
     <SiteTitle />
-    <div class="header-links"><nav aria-label="Primary">{navigation.map((item, index) => <a href={item.href} aria-current={index === 0 ? 'location' : undefined}>{item.label}</a>)}</nav><ThemeSelect /><a class="docs-source" href="https://gitlab.com/hyugin/primer">GitLab ↗</a></div>
+    <div class="header-links"><nav aria-label="Primary">{navigation.map((item, index) => <a href={item.href} aria-current={index === 0 ? 'location' : undefined}>{item.label}</a>)}</nav><ThemeSelect /><a class="docs-source" href="https://gitlab.com/otherhours/primer">GitLab ↗</a></div>
     {hasSidebar && <button class="workspace-toggle" type="button" aria-controls="workspace-sidebar" aria-expanded="false" aria-label="Open navigation"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="M1 3h14v1H1zm0 4h14v1H1zm0 4h14v1H1z"/></svg></button>}
   </header>
   {hasSidebar && <>
     <div class="workspace-backdrop" hidden></div>
     <aside id="workspace-sidebar" class="workspace-sidebar" aria-label="Documentation navigation">
-      <div class="drawer-top"><ThemeSelect /><a class="docs-source" href="https://gitlab.com/hyugin/primer">GitLab ↗</a><button class="workspace-close" type="button" aria-label="Close navigation"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="m3.7 3 4.3 4.3L12.3 3l.7.7L8.7 8l4.3 4.3-.7.7L8 8.7 3.7 13l-.7-.7L7.3 8 3 3.7z"/></svg></button></div>
+      <div class="drawer-top"><ThemeSelect /><a class="docs-source" href="https://gitlab.com/otherhours/primer">GitLab ↗</a><button class="workspace-close" type="button" aria-label="Close navigation"><svg aria-hidden="true" viewBox="0 0 16 16" fill="currentColor"><path d="m3.7 3 4.3 4.3L12.3 3l.7.7L8.7 8l4.3 4.3-.7.7L8 8.7 3.7 13l-.7-.7L7.3 8 3 3.7z"/></svg></button></div>
       <nav class="drawer-links" aria-label="Primary">{navigation.map((item, index) => <a href={item.href} aria-current={index === 0 ? 'location' : undefined}>{item.label}</a>)}</nav>
       <div class="workspace-scroll"><a class="workspace-heading" href={base}>Product UI</a><div class="workspace-search"><label class="search-label" for="docs-search">Search documentation</label><input id="docs-search" type="search" placeholder="Search Product UI" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="docs-search-results" autocomplete="off" /><div id="docs-search-results" class="search-results" role="listbox" hidden></div><div class="search-message" role="status" aria-live="polite"></div></div><nav id="starlight__sidebar" class="workspace-nav" aria-label="Documentation"><slot name="sidebar" /></nav></div>
     </aside>

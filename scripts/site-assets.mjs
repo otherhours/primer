@@ -49,6 +49,6 @@ for (const name of documents) {
     .replaceAll('](screens/', `](${base}examples/screens/`)
     .replace(/^# .+\n/, '')
     .replace(/\]\((?:\.\/)?([\w.-]+?)\.md(#[^)]*)?\)/g, (_,slug,anchor='') => `](${base}guides/${slugOf(slug)}/${anchor})`);
-  await writeFile(path.join(guides,`${slugOf(name)}.md`), `---\ntitle: ${JSON.stringify(title)}\neditUrl: https://gitlab.com/hyugin/primer/-/edit/main/docs/${name}\n---\n${body}`);
+  await writeFile(path.join(guides,`${slugOf(name)}.md`), `---\ntitle: ${JSON.stringify(title)}\neditUrl: https://gitlab.com/otherhours/primer/-/edit/main/docs/${name}\n---\n${body}`);
 }
 console.log(`Synced ${documents.length} guides.`);
