@@ -1,4 +1,3 @@
-# Run on a shell runner that accepts untagged jobs and provides mise.
 workflow:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
@@ -10,6 +9,7 @@ workflow:
 
 stages:
   - test
+  - deploy
 
 variables:
   npm_config_cache: "$CI_PROJECT_DIR/.npm"
@@ -17,13 +17,8 @@ variables:
 
 default:
   interruptible: true
-  before_script:
-    # LaunchAgents may not inherit the interactive shell's Homebrew PATH.
-    - export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
-    - command -v mise
-    - mise trust mise.toml
-    - mise install node python
-    - mise exec node python -- npm ci
+  image: docker.io/library/node:24.21.0-bookworm@sha256:3d27e5c11e5786e309ec3e03f93ae536eb36e6e5eb3714d5eb3300a36157add0
+  tags: [saas-linux-small-amd64]
   cache:
     key:
       prefix: npm
@@ -36,6 +31,26 @@ checks:
   stage: test
   timeout: 20 minutes
   script:
-    - mise exec node python -- npm run verify
-    - mise exec node python -- npm run site:build
-    - mise exec node python -- python3 -m unittest discover -s tests -p 'test_*.py'
+    - npm ci
+    - npm run verify
+    - npm run site:build
+    - python3 -m unittest discover -s tests -p 'test_*.py'
+
+  artifacts:
+    paths: [site/]
+    expire_in: 1 week
+
+deploy-pages:
+  stage: deploy
+  rules:
+    - if: '$CI_PROJECT_PATH == "otherhours/primer" && $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true"'
+  needs:
+    - job: checks
+      artifacts: true
+  resource_group: primer-production
+  interruptible: false
+  environment:
+    name: production
+    url: https://otherhours-primer.pages.dev
+  script:
+    - npm exec --yes --package=wrangler@4.158.0 -- wrangler pages deploy site --project-name=otherhours-primer --branch="$CI_COMMIT_BRANCH" --commit-hash="$CI_COMMIT_SHA"

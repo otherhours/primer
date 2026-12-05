@@ -1,0 +1,6 @@
+/tally-manifesto https://hyugin.com/manifestos/tasks/ 301
+/tally-manifesto/ https://hyugin.com/manifestos/tasks/ 301
+/task-manifesto https://hyugin.com/manifestos/tasks/ 301
+/task-manifesto/ https://hyugin.com/manifestos/tasks/ 301
+/notes-manifesto https://hyugin.com/manifestos/notes/ 301
+/notes-manifesto/ https://hyugin.com/manifestos/notes/ 301

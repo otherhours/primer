@@ -8,9 +8,11 @@ Applications still own React components, navigation, layouts, keyboard behavior,
 
 ## Adopt the profile
 
+Copy `dist/tokens.css` and `styles/desktop.css` from the same Primer revision to `src/primer/tokens.css` and `src/primer/desktop.css` in your app. From an entry point in `src/`, load the tokens first.
+
 ```js
-import '@hyugin/primer/tokens.css';
-import '@hyugin/primer/desktop.css';
+import './primer/tokens.css';
+import './primer/desktop.css';
 ```
 
 ```html
@@ -23,7 +25,7 @@ import '@hyugin/primer/desktop.css';
 
 Set `data-primer-theme` to `light`, `dark`, or `system`. System follows the operating system without JavaScript; an app may resolve its persisted appearance preference explicitly before mounting. Put the accent on the same element as the theme. Violet complements the open-canvas profile; green, amber, and blue are also available, and orange is the default when the attribute is omitted; brown is an explicit alternative. Theme attributes may also scope a subtree.
 
-For offline apps, copy generated `dist/tokens.css` and authored `styles/desktop.css` together and record the source revision and content checksums in the consumer. Geist is bundled locally by the type stylesheet. Copy its font file and notice when using that font; system fallbacks remain available.
+Record the source revision and file checksums with the copied styles. Geist is bundled locally by the type stylesheet. Copy its font file and notice when using that font; system fallbacks remain available.
 
 ## Left navigation
 
