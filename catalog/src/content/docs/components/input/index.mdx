@@ -1,0 +1,28 @@
+---
+title: Text input
+description: A labeled field for a short, single-line value.
+---
+
+import InputSpecimen from '../../../../components/InputSpecimen.astro';
+
+A text input collects a short, free-form value. Use a multiline control for longer content and a selection control when the answer must come from a fixed set. This is guidance for application-owned markup and behavior; the [specification](../../specs/#input) carries its semantic roles into the design kit.
+
+<InputSpecimen />
+
+## Anatomy and semantics
+
+Use a native input with an explicitly associated, visible label. Choose a suitable `type`, `name`, and `autocomplete` when applicable. Mark required fields in the label and with `required`. Put format constraints in persistent instructions and associate them using `aria-describedby`. Placeholder text can illustrate an example but cannot replace a label or instructions.
+
+## Validation and recovery
+
+Validate on submission or at a helpful point after entry. Preserve what the person entered, identify the problem in text, and explain how to correct it. Set `aria-invalid` only after validation fails and associate the error with the input. On failed submission, move focus to the first invalid field. Clear the error and invalid state when the value is corrected, and communicate successful submission. Color alone does not identify an error. The specimen validates a required name and confirms the result without sending data.
+
+## States, keyboard and sizing
+
+Show rest, hover, keyboard focus, invalid, read-only and disabled states distinctly. Tab reaches enabled fields, and native editing and selection keys work as expected. Use the semantic focus ring. A `readonly` input remains focusable, selectable and included in form submission. A `disabled` input cannot be edited or focused and is omitted from submission; explain its unavailability nearby when useful.
+
+Primer specifies one base size with a 44px minimum height. Choose a width that suits the expected value and let it fit narrow screens without clipping the label, instructions or error.
+
+## References
+
+Primer's choices draw on [Carbon Text input guidelines](https://carbondesignsystem.com/components/text-input/usage/) and the W3C WAI Forms Tutorial on [labels](https://www.w3.org/WAI/tutorials/forms/labels/), [instructions](https://www.w3.org/WAI/tutorials/forms/instructions/), and [notifications](https://www.w3.org/WAI/tutorials/forms/notifications/).

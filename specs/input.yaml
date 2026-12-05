@@ -1,7 +1,7 @@
 name: input
 summary: A single-line text field.
 element: input
-keyboard: The field is in the tab order. The label is visible or named.
+keyboard: Tab reaches editable and read-only fields and skips disabled fields. Preserve native text selection and editing.
 sizes:
   - base
 states:
@@ -30,6 +30,8 @@ variants:
         focus: color.focus
         radius: control.radius
         min-height: control.min-height
+      hover:
+        border: color.text.subdued
       invalid:
         border: color.critical.base
         message: color.critical.base
@@ -42,4 +44,12 @@ composition:
   core-behavior: Keep a visible associated label. Tab reaches the field; associate specific validation feedback and set
     aria-invalid when invalid.
   core-responsive: Preserve reading order, visible focus, labels and usable touch targets when space narrows.
+  purpose: Use a single-line input for short free-form values; use a multiline control for longer text and a selection control for a fixed set of choices.
+  anatomy: Associate a visible label with the native input. Place optional instructions and a specific error near the field and associate them with aria-describedby. A placeholder is an example, not a label or persistent instruction.
+  semantics: Choose an appropriate input type, name and autocomplete where applicable. Mark required fields visibly and with required; explain constraints before entry. Do not use an input type that changes the expected value or keyboard behavior.
+  validation: Validate on submission or at a helpful point after entry. Preserve the value, identify the error in text, explain how to fix it, and set aria-invalid only when validation fails. Associate the error with the field and direct focus to the first invalid field after submission. Clear the error and invalid state when corrected and announce submission feedback.
+  states-and-focus: Provide rest, hover, focus-visible, invalid, read-only and disabled states. Use the semantic focus ring and do not convey an error by color alone. Tab moves focus to enabled fields; native editing and selection keys remain available.
+  availability: Use readonly for a value users can focus, select and submit but cannot edit. Use disabled only when unavailable; disabled fields are skipped in tab order and excluded from form submission. Explain the reason nearby when useful.
+  sizing: Use the base size and control.min-height. Set width to suit the expected value and available space, and let fields shrink to fit narrow screens without clipping labels or instructions.
+  references: Carbon Text input guidelines and W3C WAI Forms Tutorial. See the catalog input page for links and Primer decisions.
 status: guidance
