@@ -1,12 +1,9 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import {readFileSync} from 'node:fs';
-const {redirects} = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
 const base = (process.env.PRIMER_SITE_BASE || '/').replace(/\/$/, '') + '/';
 export default defineConfig({
-  site: process.env.PRIMER_SITE_URL || (process.env.VERCEL_ENV === 'production' && process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : 'https://primer-opal.vercel.app'),
+  site: process.env.PRIMER_SITE_URL || 'https://otherhours-primer.pages.dev',
   base, outDir: '../site',
-  redirects: Object.fromEntries(redirects.map(({source, destination, statusCode}) => [source, {destination, status: statusCode}])),
   vite: {server: {watch: {usePolling:true, interval:500}}},
   integrations: [starlight({title: 'Primer', description: 'One visual vocabulary for web and terminal.',
     logo: {src: '../assets/brand/mark.svg', alt: 'Primer printing plate'},

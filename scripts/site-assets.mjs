@@ -11,6 +11,7 @@ for (const item of ['dist','styles/type.css','styles/desktop.css','styles/contro
   await mkdir(path.dirname(path.join(target,item)), {recursive:true});
   await cp(path.join(root,item), path.join(target,item), {recursive: true});
 }
+await cp(path.join(root, 'catalog/redirects.txt'), path.join(target, '_redirects'));
 const brandSource = path.join(root, 'assets/brand');
 const publicBrand = path.join(target, 'assets/brand');
 await mkdir(publicBrand, {recursive: true});
@@ -21,7 +22,7 @@ for (const directory of [target, publicBrand]) {
   await cp(path.join(brandSource, 'favicon.svg'), path.join(directory, 'favicon.svg'));
 }
 await mkdir(path.join(target,'examples'), {recursive:true});
-const example = (await readFile(path.join(root,'examples/basic-app.html'),'utf8')).replace('href="https://primer-opal.vercel.app/"', `href="${base}"`);
+const example = (await readFile(path.join(root,'examples/basic-app.html'),'utf8')).replace('href="https://otherhours-primer.pages.dev/"', `href="${base}"`);
 await writeFile(path.join(target,'examples/basic-app.html'),example);
 await cp(path.join(root,'examples/desktop-density.html'), path.join(target,'examples/desktop-density.html'));
 await cp(path.join(root,'examples/desktop-open-canvas.html'), path.join(target,'examples/desktop-open-canvas.html'));

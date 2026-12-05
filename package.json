@@ -27,7 +27,6 @@
     "dev": "node scripts/dev.mjs",
     "site:build": "npm run docs:build",
     "site:preview": "astro preview --ignore-lock --root catalog --host 127.0.0.1",
-    "site:deploy": "npm run site:build && node scripts/vercel-output.mjs && vercel deploy --prebuilt --prod --scope hyugin1 --project primer",
     "tokens:check": "node scripts/tokens/check.mjs",
     "tokens:migrate": "node scripts/tokens/migrate.mjs",
     "tokens:diff": "node scripts/tokens/diff.mjs",
