@@ -159,6 +159,8 @@ body { margin: 0; }
   color: var(--primer-color-text-base);
 }
 
+.primer-input:where(:hover:read-write):not(:disabled, [aria-invalid="true"]) { border-color: var(--primer-color-text-subdued); }
+
 .primer-input[aria-invalid="true"] { border-color: var(--primer-color-critical-base); }
 
 .primer-input:read-only { background: var(--primer-color-background-strong); }
