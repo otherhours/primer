@@ -1,12 +1,24 @@
 # Primer
 
-Primer is a shared design system for web and terminal applications: tokens, typography, terminal color roles, component specifications, and working guidance specimens. Browse the [catalog](https://primer-opal.vercel.app/) for foundations, examples, and guides.
+Primer is a shared design system for web and terminal applications: tokens, typography, terminal color roles, component specifications, and working guidance specimens. Browse the [catalog](https://otherhours-primer.pages.dev/) for foundations, examples, and guides.
 
-Primer defines primitives, semantic roles, and component behavior guidance. Applications own their components, interactions, data, persistence, validation, and composition. Component anatomy lives in [`specs/`](specs/). See [elements](docs/elements.md). Another project adopts the design kit from [agent kit](docs/agent-kit.md). Consumers do not need a source checkout or a registry installation.
+Primer defines primitives, semantic roles, and component behavior guidance. Applications own their components, interactions, data, persistence, validation, and composition. Component anatomy lives in [`specs/`](specs/). See [elements](docs/elements.md).
 
-## Design an application screen
+## Use Primer in your app
 
-Start with the [design standard](docs/design-standard.md) and its illustrated workspace, inbox and reading recipes. The [portable kit](docs/agent-kit.md) packages the guidance, skill and foundations for use in another repository.
+[Download the design kit](https://otherhours-primer.pages.dev/design/primer-design.zip) and save the ZIP in your app’s root. From that directory, run the following commands.
+
+```sh
+mkdir -p .agents/skills
+unzip primer-design.zip -d .agents/skills
+node .agents/skills/primer-design/check.mjs --verify
+```
+
+Commit the extracted folder to pin the snapshot. Add this line to your app’s `AGENTS.md`.
+
+> For interface work, read .agents/skills/primer-design/SKILL.md. Copy the recipe's screen specimen, keep its control classes, and compare the rendered screen with its desktop and phone references.
+
+See the [design standard](docs/design-standard.md) for screen recipes and the [adoption guide](docs/agent-kit.md) for stylesheets and upgrades.
 
 ## Develop
 
