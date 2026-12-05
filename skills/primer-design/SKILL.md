@@ -12,3 +12,9 @@ description: Build or review an application screen in Primer's Fable-derived vis
 5. Render a populated view in both appearances and at desktop and phone widths. Open an item by keyboard, check long content, empty states and a return path. Compare the result to the selected recipe's screenshots. In a delivered kit, run `node <path-to-kit>/check.mjs --verify <application-source-path>` with the application source, not the kit directory. The checker rejects unknown Primer variables, unknown `primer-` classes, raw colors, and raw lengths.
 6. When reviewing a shared pattern, apply [Brad Frost’s Atomic Design principle](https://atomicdesign.bradfrost.com/chapter-2/). Test the pattern on a populated screen with representative content. If it fails, try the same content in a second screen that uses the pattern, when available. Use what you observe to identify the smallest change that addresses the cause: a semantic token, the shared component guidance, or the screen’s composition.
 7. Report the screen you verified, the reference decisions you carried over, the checks performed and anything you could only inspect in source.
+
+## Specify or review an atom
+
+Use the button as the worked example. In the source tree, read `specs/button.yaml` and open the catalog’s Button page at `/components/button/`. In a delivered kit, read the `button` entry in the `specs` array of `contract.json` alongside the [Button catalog example](https://otherhours-primer.pages.dev/components/button/).
+
+For another atom, document the choices someone building it must make: when to use it, its native semantics and accessible name, its parts and token roles, and how each supported variant and state behaves. Describe keyboard and focus behavior, then exercise those decisions in a working specimen with representative content at desktop and phone widths. Choose states and interactions that belong to the atom.

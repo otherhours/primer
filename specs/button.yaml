@@ -75,4 +75,14 @@ composition:
   core-behavior: Native Enter and Space activate; disabled and loading actions must not activate. Keep icon decoration
     hidden from assistive technology and expose loading status.
   core-responsive: Preserve reading order, visible focus, labels and usable touch targets when space narrows.
+  purpose: Use a button for an action and a link for navigation. Use a specific verb label that describes the result.
+  hierarchy: Use default for the principal action, secondary for a contained alternative, outline for an alternative that needs a quieter surface, ghost for low emphasis, and destructive for an irreversible or harmful action. Use link styling only for an action, not a destination. Avoid competing principal actions in one group.
+  anatomy: A button has a container and a visible text label, with an optional decorative leading or trailing icon. An icon-only button needs an accessible name and a discoverable explanation when the icon is ambiguous.
+  states-and-focus: Rest, hover, active press, focus-visible, disabled and loading are distinct. Focus uses the semantic focus ring and must remain visible against adjacent colors. Do not rely on color alone to communicate state. For an in-place action keep focus on the button; when an action opens a dialog move focus into it, and on close return focus to its opener when possible.
+  loading: Keep the action label and focus stable. Announce progress in a separate polite status, block repeat activation, and restore availability when complete. Use native disabled for unavailable actions; if retaining focus during loading with aria-disabled, guard every activation in application code.
+  form-actions: Set type to button for an in-place command and submit for the form submission action. Guard a pending submission in the form handler as well as in the control.
+  sizing: Select small, base or large label text for the surrounding content. All three retain the same minimum target height. Reserve room for status outside the button so progress does not shift adjacent actions.
+  toggle: For a persistent on-off action use aria-pressed with a stable label and expose the changed state. Pressed is distinct from the temporary active press state. Do not use aria-pressed for ordinary actions.
+  layout: Keep actions in reading and tab order, group related controls, wrap at narrow widths, and preserve a 44px touch target. Avoid truncating the action label.
+  references: Carbon Design System Button Usage and Style; W3C APG Button Pattern. See the catalog button page for links and Primer decisions.
 status: guidance
