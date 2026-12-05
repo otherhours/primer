@@ -11,7 +11,7 @@ export default defineConfig({
     components: {PageFrame: './src/components/WorkspaceFrame.astro', Sidebar: './src/components/WorkspaceSidebar.astro', ThemeSelect: './src/components/PrimerThemeSelect.astro', PageTitle: './src/components/DocsTitle.astro'},
     sidebar: [
       {label: 'Start here', items: [{label:'Overview', slug:''}, {label:'Task Manifesto ↗', link:'https://hyugin.com/manifestos/tasks/'}, {label:'Notes Manifesto ↗', link:'https://hyugin.com/manifestos/notes/'}, 'guides/agent-kit', 'guides/design-standard', 'guides/design-principles', 'guides/fable-foundations']},
-      {label: 'Components', items: ['components/badge', 'specs']},
+      {label: 'Components', items: ['components/badge', 'components/button', 'specs']},
       {label: 'Foundations', items: ['foundations/color','foundations/type','foundations/space','foundations/icon-motion','foundations/terminal','tokens/explorer']},
       {label: 'Use Primer', items: ['guides/web','guides/desktop','guides/elements','guides/terminal','guides/tokens','guides/token-procedures','guides/migrating-to-1-0','guides/accessibility','guides/design-review','guides/design-skills']},
       {label: 'Patterns', items: ['patterns/interactions', 'guides/component-guidance', 'guides/desktop-patterns', 'dashboards', 'specs']},

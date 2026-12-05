@@ -1,0 +1,32 @@
+---
+title: Button
+description: A focused action with a clear label, hierarchy, and feedback.
+---
+
+import ButtonSpecimen from '../../../../components/ButtonSpecimen.astro';
+
+A button starts an action. Use a link when the result is navigation. This model is guidance for application-owned markup and behavior; the [specification](../../specs/#button) carries its semantic roles into the design kit.
+
+<ButtonSpecimen />
+
+## Choose a variant
+
+Use **default** for the principal action in a group. Use **secondary** for a contained alternative and **outline** when an alternative needs a quieter surface. Use **ghost** for low-emphasis actions, and **destructive** for actions with harmful or irreversible consequences. Reserve **link** styling for a lower-emphasis action; destinations remain links. Avoid multiple competing principal actions in the same group. Use the base label size by default, small for compact groups and large for prominent standalone actions. All three retain the same minimum target height through `control.min-height` (44px).
+
+## Anatomy and layout
+
+Use `type="button"` for an in-place command and `type="submit"` for the action that submits a form. Guard repeated submissions in the form handler while a request is pending.
+
+Use a native `button` with a concise verb label that describes the outcome. An optional leading or trailing icon supports the label and is hidden from assistive technology when decorative. Give an icon-only action an accessible name and provide a discoverable explanation when its meaning is ambiguous. Keep related actions together, in reading and keyboard order. Wrap groups on narrow screens without truncating labels or reducing touch targets.
+
+## States and behavior
+
+Show rest, hover, temporary active press, keyboard focus, disabled and loading states clearly. Use the semantic focus ring with enough contrast against adjacent surfaces. Do not communicate state by color alone. Native buttons activate with Enter and Space. For an in-place action, keep focus on the button. When an action opens a dialog, move focus into the dialog; when it closes, return focus to its opener when possible. A disabled button cannot activate; explain why an action is unavailable in nearby text when that is useful.
+
+For an asynchronous action, retain its label and focus, announce progress and completion in a separate polite status, and prevent repeated activation until it finishes. The example retains focus with `aria-disabled` and explicitly guards activation; unlike native `disabled`, that attribute does not block events on its own. Use native `disabled` for ordinary unavailable actions.
+
+A persistent on/off action is a toggle button: keep its label stable and expose its state with `aria-pressed`. This persistent state is different from the temporary pressed appearance during pointer or keyboard activation. Ordinary action buttons do not have `aria-pressed`.
+
+## References
+
+Primer's choices above draw on [Carbon Button usage](https://carbondesignsystem.com/components/button/usage/), [Carbon Button style](https://carbondesignsystem.com/components/button/style/), and the [W3C APG Button Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/).

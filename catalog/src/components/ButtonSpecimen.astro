@@ -1,0 +1,61 @@
+---
+import '../../../styles/controls.css';
+---
+<div class="button-specimen" data-button-specimen>
+  <p class="specimen-label">Document actions</p>
+  <p>Save the draft to enable publishing.</p>
+  <div class="specimen-actions">
+    <button type="button" class="primer-button" data-save>Save changes</button>
+    <button type="button" class="primer-button primer-button-secondary" data-toggle aria-pressed="false">Pin item</button>
+    <span class="toggle-state" data-toggle-state>Not pinned</span>
+    <button type="button" class="primer-button primer-button-outline" data-publish data-example="Document published in this example." disabled>Publish document</button>
+  </div>
+  <p class="specimen-status" role="status" aria-live="polite" data-status>Ready to save.</p>
+  <p class="specimen-label">Other variants</p>
+  <div class="specimen-actions">
+    <button type="button" class="primer-button primer-button-ghost" data-example="Document duplicated in this example.">Duplicate document</button>
+    <button type="button" class="primer-button primer-button-link" data-example="Document preview selected.">Preview document</button>
+    <button type="button" class="primer-button primer-button-destructive" data-example="Delete selected; this example changes nothing.">Delete document</button>
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-button-specimen]').forEach(root => {
+    const save = root.querySelector<HTMLButtonElement>('[data-save]')!;
+    const publish = root.querySelector<HTMLButtonElement>('[data-publish]')!;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const toggleState = root.querySelector<HTMLElement>('[data-toggle-state]')!;
+    save.addEventListener('click', () => {
+      if (save.getAttribute('aria-disabled') === 'true') return;
+      save.setAttribute('aria-disabled', 'true');
+      save.setAttribute('aria-busy', 'true');
+      status.textContent = 'Saving changes…';
+      window.setTimeout(() => {
+        save.removeAttribute('aria-disabled');
+        save.removeAttribute('aria-busy');
+        publish.disabled = false;
+        status.textContent = 'Changes saved. Ready to publish.';
+      }, 1500);
+    });
+    toggle.addEventListener('click', () => {
+      const pressed = toggle.getAttribute('aria-pressed') !== 'true';
+      toggle.setAttribute('aria-pressed', String(pressed));
+      toggleState.textContent = pressed ? 'Pinned' : 'Not pinned';
+      status.textContent = pressed ? 'Item pinned.' : 'Item unpinned.';
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-example]').forEach(button => button.addEventListener('click', () => {
+      status.textContent = button.dataset.example ?? '';
+    }));
+  });
+</script>
+<style>
+  .button-specimen { padding: 1.25rem; border: 1px solid var(--primer-color-border-subdued); border-radius: var(--primer-control-radius); background: var(--primer-color-background-subdued); color: var(--primer-color-text-base); }
+  .specimen-label { margin: 0 0 .75rem; font-weight: 600; }
+  .specimen-actions { display: flex; flex-wrap: wrap; gap: var(--primer-control-gap); }
+  .specimen-actions button:active:not(:disabled, [aria-disabled="true"]) { box-shadow: inset 0 0 0 var(--primer-control-border-width) currentColor; }
+  .toggle-state { align-self: center; font-size: var(--primer-control-meta-size); }
+  .specimen-actions button:focus-visible { outline: var(--primer-focus-ring-width) solid var(--primer-color-focus); outline-offset: var(--primer-focus-ring-offset); }
+  .specimen-actions [aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--primer-color-text-base); }
+  .specimen-actions [aria-busy="true"] { opacity: var(--primer-opacity-disabled); }
+  .specimen-status { min-height: 1.5em; margin: .75rem 0 1.25rem; }
+</style>
