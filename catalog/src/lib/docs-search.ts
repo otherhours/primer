@@ -1,3 +1,6 @@
+import { componentTerms, normalize } from './component-search';
+import type { Identifiers } from '../pages/identifiers.json';
+
 type Hit = { url: string; meta: { title?: string }; excerpt: string;
   sub_results?: { url: string; title: string; excerpt: string }[] };
 type Match = { href: string; group: string; title: string; excerpt?: string };
@@ -5,6 +8,41 @@ type Pagefind = { search: (query: string) => Promise<{ results: { data: () => Pr
 
 const base = import.meta.env.BASE_URL;
 const initialLimit = 8;
+
+// Fetch this small index once, and only for identifier-shaped searches. Pagefind
+// splits punctuation, so a CSS variable can otherwise match dozens of pages.
+let identifierIndex: Promise<Identifiers> | undefined;
+async function identifierMatch(query: string): Promise<Match | undefined> {
+  const key = query.toLowerCase().replace(/^var\((--[\w-]+)\)$/, '$1');
+  if (!key.startsWith('@primer') && !key.includes('.') && !key.includes('-primer-')) return;
+  identifierIndex ??= fetch(base + 'identifiers.json').then(response => {
+    if (!response.ok) throw new Error('Missing identifier index');
+    return response.json();
+  });
+  const { tokens, items } = await identifierIndex;
+  const item = items.find(entry => entry.id === key);
+  if (item) {
+    const slug = item.id.split('/')[1];
+    const web = item.id.startsWith('@primer-web/');
+    const url = new URL(base + (item.component ? 'components/' + encodeURIComponent(slug) + '/' : 'registry/'), location.href);
+    if (web || item.component) url.searchParams.set('implementation', web ? 'web' : 'react');
+    if (!item.component) url.searchParams.set('item', slug);
+    return { href: url.href, title: item.title + ' · ' + item.id, group: item.component ? 'Components' : 'Registry' };
+  }
+  // Some retired names share a CSS variable with the current role.
+  const token = tokens.find(t => t.name.toLowerCase() === key) ??
+    tokens.find(t => t.migration === undefined && (t.css === key || t.utility === key)) ??
+    tokens.find(t => t.css === key);
+  if (!token) return;
+  const url = new URL(base + 'tokens/explorer/', location.href);
+  url.searchParams.set('token', token.name);
+  const retired = token.migration !== undefined;
+  return {
+    href: url.href, group: 'Design tokens', title: token.name + (retired ? ' · Deprecated' : ''),
+    excerpt: retired ? (token.migration ? 'Use ' + token.migration : 'Choose a semantic role')
+      : [token.css, token.utility].filter(Boolean).join(' · '),
+  };
+}
 
 // Only offer same-site pages. Resolve previously visited URLs through the actual
 // sidebar so stale or edited storage cannot create links or labels.
@@ -85,8 +123,15 @@ export function initSearch(root: HTMLElement) {
     const group = link.closest<HTMLElement>('[data-doc-group]')!.dataset.docGroup!;
     pages.set(link.pathname, { href: link.href, title: link.textContent!.trim(), group });
   }
+  const components = new Map<string, Match>();
+  for (const [path, page] of pages) {
+    const slug = path.slice(base.length).match(/^components\/([\w-]+)\/$/)?.[1];
+    if (slug) for (const term of componentTerms(slug, page.title)) components.set(term, page);
+  }
   const recent = recentPages(pages);
   let generation = 0;
+  let openOnLoad = -1;
+  let loading = false;
   let links: HTMLAnchorElement[] = [];
   let selected = -1;
   function display(message: string, matches: Match[] = [], total = matches.length) {
@@ -117,6 +162,8 @@ export function initSearch(root: HTMLElement) {
     count.textContent = status.textContent = message;
     panel.hidden = !message;
     panel.scrollTop = 0;
+    loading = false;
+    if (openOnLoad === generation && document.activeElement === input) links[0]?.click();
   }
 
   function hide() {
@@ -128,7 +175,15 @@ export function initSearch(root: HTMLElement) {
     const query = input.value.trim();
     if (!query) return display(recent.length ? 'Recently visited' : '', recent);
     display('Searching…');
+    loading = true;
     try {
+      const exact = await identifierMatch(query).catch(() => {
+        identifierIndex = undefined; // Allow a later retry. Full-text search still works.
+        return undefined;
+      });
+      if (current !== generation) return;
+      if (exact) return display('1 result', [exact]);
+      const component = components.get(normalize(query));
       const url = base + 'pagefind/pagefind.js';
       const pagefind: Pagefind = await import(/* @vite-ignore */ url);
       const { results: hits } = await pagefind.search(query);
@@ -136,8 +191,23 @@ export function initSearch(root: HTMLElement) {
       const batch = all ? hits : hits.slice(0, initialLimit);
       const data = await Promise.all(batch.map(hit => hit.data()));
       if (current !== generation) return;
-      const options = data.flatMap(hit => match(hit, query, pages));
-      const total = options.length + hits.length - batch.length;
+      let options = data.flatMap(hit => match(hit, query, pages));
+      let remaining = hits.length - batch.length;
+      if (component) {
+        const path = new URL(component.href).pathname;
+        const isComponent = (option: Match) => new URL(option.href).pathname === path;
+        // An alias can match the component below the first page of prose.
+        // Resolve only that ambiguous case before reporting a deduplicated total.
+        if (remaining && !options.some(isComponent)) {
+          const tail = await Promise.all(hits.slice(initialLimit).map(hit => hit.data()));
+          if (current !== generation) return;
+          options.push(...tail.flatMap(hit => match(hit, query, pages)));
+          remaining = 0;
+        }
+        options = [component, ...options.filter(option => !isComponent(option))];
+      }
+      const total = options.length + remaining;
+      if (!all) options = options.slice(0, initialLimit);
       if (!total) display('No results. Try a different term.');
       else if (options.length < total) display('Showing ' + options.length + ' of ' + total + ' results', options, total);
       else display(total === 1 ? '1 result' : total + ' results', options);
@@ -170,6 +240,9 @@ export function initSearch(root: HTMLElement) {
       links.forEach((link, i) => link.setAttribute('aria-selected', String(i === selected)));
       input.setAttribute('aria-activedescendant', links[selected].id);
       links[selected].scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    } else if (loading && event.key === 'Enter') {
+      event.preventDefault();
+      openOnLoad = generation;
     } else if (links.length && event.key === 'Enter') {
       event.preventDefault();
       links[Math.max(0, selected)].click();

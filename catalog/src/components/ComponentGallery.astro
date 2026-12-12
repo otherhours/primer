@@ -60,7 +60,7 @@ function describe(name: string) {
         {names.map(name => {
           const { title, description, kinds } = describe(name);
           return (
-            <article data-kinds={kinds.join(' ')} aria-labelledby={`title-${name}`}>
+            <article data-slug={name} data-kinds={kinds.join(' ')} aria-labelledby={`title-${name}`}>
               <div class="stage" data-pagefind-ignore>
                 {elements.has(name) && <span class="fallback">Open {title} below for the markup and keyboard guide.</span>}
                 {name === 'button' &&
@@ -153,6 +153,7 @@ function describe(name: string) {
 </div>
 
 <script>
+  import { componentTerms, normalize, registryQuery } from '../lib/component-search';
   import '../../../registry/web/dialog.js';
   import '../../../registry/web/dropdown-menu.js';
   import '../../../registry/web/popover.js';
@@ -172,17 +173,25 @@ function describe(name: string) {
     return {
       card, link, href: link.getAttribute('href')!,
       kinds: card.dataset.kinds!.split(' '),
-      text: (link.textContent + ' ' + card.querySelector(':scope > p')!.textContent).toLowerCase(),
+      terms: componentTerms(card.dataset.slug!, link.textContent!),
+      purpose: normalize(card.querySelector(':scope > p')!.textContent!),
     };
   });
   function update() {
-    const query = input.value.trim().toLowerCase();
+    const { implementation, query } = registryQuery(input.value);
+    const target = implementation ?? filter;
+    const conflicting = implementation && (filter === 'web' || filter === 'react' || filter === 'native') && filter !== implementation;
+    const exact = (terms: string[]) => terms.includes(query);
+    const byName = cards.some(card => exact(card.terms));
     buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
-    const suffix = filter === 'native' ? '#native-html-example' :
-      filter === 'web' || filter === 'react' ? '?implementation=' + filter : '';
+    const suffix = target === 'native' ? '#native-html-example' :
+      target === 'web' || target === 'react' ? '?implementation=' + target : '';
     let shown = 0;
-    for (const { card, link, href, text, kinds } of cards) {
-      card.hidden = !(filter === 'all' || kinds.includes(filter)) || !text.includes(query);
+    for (const { card, link, href, terms, purpose, kinds } of cards) {
+      const matches = byName ? exact(terms)
+        : terms.some(term => term.includes(query)) || (!implementation && purpose.includes(query));
+      card.hidden = !!conflicting || !(filter === 'all' || kinds.includes(filter)) ||
+        (!!implementation && !kinds.includes(implementation)) || !matches;
       if (card.hidden) continue;
       link.setAttribute('href', href + suffix);
       shown++;
@@ -192,10 +201,10 @@ function describe(name: string) {
     }
     empty.hidden = shown > 0;
     count.textContent = `${shown} ${shown === 1 ? 'component' : 'components'}`;
-    registry.search = filter === 'web' ? '?implementation=web' : '';
+    registry.search = target === 'web' ? '?implementation=web' : '';
     if (filter === 'all') url.searchParams.delete('implementation');
     else url.searchParams.set('implementation', filter);
-    if (query) url.searchParams.set('q', input.value.trim());
+    if (input.value.trim()) url.searchParams.set('q', input.value.trim());
     else url.searchParams.delete('q');
     history.replaceState(history.state, '', url);
   }
