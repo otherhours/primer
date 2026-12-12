@@ -50,13 +50,21 @@ Now delete a row containing the opener. The app should focus the next row's acti
 
 Load `primer-web/foundation.css` once. If the React foundation is already present, add only `primer-web/elements.css` after it. In an existing app, start with a themed section.
 
-```html
-<section class="primer" data-primer-theme="system" aria-label="Saved views">
+```html wrap
+<section
+  class="primer"
+  data-primer-theme="system"
+  aria-label="Saved views"
+>
   <primer-popover>
-    <button type="button" class="primer-button">View details</button>
+    <button type="button" class="primer-button">
+      View details
+    </button>
     <div popover="auto" aria-label="View details">
       <p>Shared with Finance</p>
-      <button type="button" class="primer-button" data-primer-close>Done</button>
+      <button type="button" class="primer-button" data-primer-close>
+        Done
+      </button>
     </div>
   </primer-popover>
 </section>
