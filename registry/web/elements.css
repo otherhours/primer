@@ -39,6 +39,10 @@ primer-dropdown-menu > .primer-menu {
   inline-size: max-content;
 }
 
+primer-dropdown-menu .primer-menu-item[hidden] {
+  display: none;
+}
+
 primer-dropdown-menu .primer-menu-item {
   inline-size: 100%;
   border: 0;

@@ -3,7 +3,9 @@ import { defineFloating } from './floating.js'
 defineFloating('primer-dropdown-menu', 'menu', (trigger, panel, signal, close) => {
   const buttons = () => Array.from(panel.querySelectorAll(':scope > button'))
     .filter(item => item instanceof HTMLButtonElement)
-  const enabled = () => buttons().filter(item => !item.matches(':disabled') && item.getClientRects().length)
+  const enabled = () => buttons().filter(item =>
+    !item.matches(':disabled, [hidden], [inert]') && item.getClientRects().length &&
+    getComputedStyle(item).visibility === 'visible')
   const prepare = () => {
     for (const item of buttons()) {
       if (!item.hasAttribute('type')) item.type = 'button'
@@ -12,9 +14,19 @@ defineFloating('primer-dropdown-menu', 'menu', (trigger, panel, signal, close) =
       item.classList.add('primer-menu-item')
       item.toggleAttribute('data-disabled', item.matches(':disabled'))
     }
+    // A host update can remove the focused action without moving focus
+    // anywhere useful. Keep Escape and arrow navigation on the open menu.
+    if (!panel.matches(':popover-open')) return
+    const active = panel.ownerDocument.activeElement
+    const available = enabled()
+    if (active === panel.ownerDocument.body || active === panel ||
+        (active instanceof HTMLButtonElement && panel.contains(active) && !available.includes(active))) {
+      const target = available[0] ?? panel
+      target.focus()
+    }
   }
   const observer = new MutationObserver(prepare)
-  observer.observe(panel, { childList: true, subtree: true, attributeFilter: ['disabled'] })
+  observer.observe(panel, { childList: true, subtree: true, attributeFilter: ['disabled', 'hidden', 'inert'] })
   signal.addEventListener('abort', () => observer.disconnect())
   prepare()
 

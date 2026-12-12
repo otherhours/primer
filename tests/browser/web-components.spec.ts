@@ -215,3 +215,24 @@ test('Escape dismisses the topmost panel inside a modal first', async ({page}) =
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
 });
+
+test('menu updates keep hidden actions out of view and preserve keyboard navigation', async ({page}) => {
+  await page.goto('./web-preview/');
+  const trigger = page.locator('primer-dropdown-menu > button');
+  const panel = page.locator('primer-dropdown-menu > [popover]');
+  const pin = panel.getByText('Pin', {exact: true});
+  const duplicate = panel.getByText('Duplicate', {exact: true});
+  await pin.evaluate(item => item.setAttribute('hidden', ''));
+  await trigger.click();
+  await expect(pin).toBeHidden();
+  await expect(duplicate).toBeFocused();
+  await duplicate.evaluate(item => item.setAttribute('disabled', ''));
+  const archive = panel.getByRole('menuitem', {name: 'Archive'});
+  await expect(archive).toBeFocused();
+  await archive.evaluate(item => item.remove());
+  await expect(panel).toBeFocused();
+  await pin.evaluate(item => item.removeAttribute('hidden'));
+  await expect(pin).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+});
