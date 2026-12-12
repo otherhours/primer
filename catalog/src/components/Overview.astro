@@ -5,9 +5,15 @@ import { installCommand } from '../lib/install';
 const base = import.meta.env.BASE_URL;
 const routes = [
   {
+    title: 'Build an application', path: 'components/workspace/',
+    text: 'Explore the Atlas sample workspace. Filter expenses, edit a record and check the totals.',
+    links: [['Open live workspace', 'preview/?component=workspace'], ['Enterprise guide', 'guides/enterprise/']],
+    icon: 'M3 21h18M5 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M15 9h4v12M9 7h2M9 11h2M9 15h2',
+  },
+  {
     title: 'Use Primer', path: 'guides/',
-    text: 'Pick an installation path for your stack or start with HTML and CSS.',
-    links: [['Design principles', 'guides/design-principles/'], ['Portable design kit', 'guides/agent-kit/']],
+    text: 'Choose a setup guide for your stack or download the design kit.',
+    links: [['Design principles', 'guides/design-principles/'], ['Application patterns', 'patterns/'], ['Portable design kit', 'guides/agent-kit/']],
     icon: 'M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM3 9h18M9 9v11',
   },
   {
@@ -15,12 +21,6 @@ const routes = [
     text: 'Publish an expense status component and install it in a second app.',
     links: [['Explore registry', 'registry/'], ['Compare implementations', 'guides/web-component-tradeoffs/']],
     icon: 'm12 3 9 5-9 5-9-5z M3 12l9 5 9-5M3 16l9 5 9-5',
-  },
-  {
-    title: 'Build an application', path: 'components/workspace/',
-    text: 'Filter a table, edit an expense and check the totals in a working app.',
-    links: [['Application patterns', 'patterns/'], ['Enterprise guide', 'guides/enterprise/']],
-    icon: 'M3 21h18M5 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M15 9h4v12M9 7h2M9 11h2M9 15h2',
   },
 ];
 const examples = [
@@ -37,7 +37,7 @@ const demos = [
   <div class="intro-row">
     <div>
       <h1 id="_top">One design system. <span>Your source code.</span></h1>
-      <p>Install React or Web Components from Primer’s shadcn registry. Share design tokens across apps and adapt the code to each one.</p>
+      <p>Use Primer’s design tokens and <a href={base + 'guides/web/'}>plain CSS</a> in any app. Install React or Web Components from Primer’s shadcn registry and edit the source in your project.</p>
       <div class="actions">
         <a class="primary-action" href={base + 'guides/getting-started/'}>Get started <span aria-hidden="true">→</span></a>
         <a href={base + 'components/'}>Browse components</a>
@@ -76,9 +76,10 @@ const demos = [
       <iframe title="Dialog example" src={base + 'preview/?component=dialog'}></iframe>
       {demos.map(({id, guide, namespace}, index) =>
         <div class="instructions" data-demo={id} hidden={index !== 0}>
+          {id === 'web' && <p class="pilot">Web Component pilot · <a href={base + 'guides/web-component-tradeoffs/'}>Check app requirements</a></p>}
           <div class="links">
             <a href={base + 'guides/' + guide}>Configure {namespace}</a>
-            <a data-source={id} href={base + 'components/dialog/?implementation=' + id + '#example'}>View source <span aria-hidden="true">→</span></a>
+            <a data-usage={id} href={base + 'components/dialog/?implementation=' + id + '#example'}>View example <span aria-hidden="true">→</span></a>
           </div>
           {examples.map(({name}, i) =>
             <div data-example-command={name} hidden={i !== 0}>
@@ -128,8 +129,8 @@ const demos = [
     for (const command of demo.querySelectorAll<HTMLElement>('[data-example-command]')) {
       command.hidden = command.dataset.exampleCommand !== example.value;
     }
-    for (const link of demo.querySelectorAll<HTMLAnchorElement>('[data-source]')) {
-      link.href = import.meta.env.BASE_URL + 'components/' + example.value + '/?implementation=' + link.dataset.source + '#example';
+    for (const link of demo.querySelectorAll<HTMLAnchorElement>('[data-usage]')) {
+      link.href = import.meta.env.BASE_URL + 'components/' + example.value + '/?implementation=' + link.dataset.usage + '#example';
     }
     const option = example.selectedOptions[0];
     frame.title = option.text + ' example in ' + selected.textContent;
@@ -168,6 +169,8 @@ const demos = [
     max-inline-size: 52ch; margin-block-start: var(--primer-space-base); color: var(--sl-color-gray-2);
     font-size: clamp(1rem, 1.95cqw, 1.1875rem); line-height: var(--primer-font-line-height-body); text-wrap: pretty;
   }
+  .intro-row p a { color: var(--sl-color-accent); text-decoration: underline; text-underline-offset: .2em; }
+  .intro-row p a:hover { text-decoration-thickness: 2px; }
   /* The illustration continues the two inks of assets/brand/mark.svg. */
   .plates { --plate: #f2bf79; flex: 0 0 35%; width: 35%; max-width: 23rem; color: var(--sl-color-gray-2); }
   .actions { display: flex; gap: var(--primer-space-small-100); margin-top: var(--primer-space-large-100); flex-wrap: wrap; }
@@ -204,6 +207,8 @@ const demos = [
     display: block; width: 100%; height: 19.5rem;
     border: 0; border-block: 1px solid var(--sl-color-hairline); background: var(--sl-color-bg);
   }
+  .pilot { padding-block-start: var(--primer-space-small-100); font-size: var(--primer-control-meta-size); color: var(--sl-color-gray-2); }
+  .pilot a { color: var(--sl-color-accent); text-underline-offset: .2em; }
   .instructions { padding: 0 var(--primer-space-small-100) var(--primer-space-small-100); }
   .links { font-size: var(--primer-control-meta-size); font-weight: var(--primer-font-weight-medium); }
   .landing .links a {

@@ -49,10 +49,10 @@ test('installation, usage and source copy cleanly, and the spec links back', asy
   const clipboard = () => page.evaluate(() => navigator.clipboard.readText());
   await lab.getByRole('button', { name: 'Copy installation command' }).click();
   await expect.poll(clipboard).toBe('npx shadcn@4.21.1 add @primer/dropdown-menu @primer/button');
-  await lab.getByRole('tab', { name: 'Code' }).click();
+  await lab.getByRole('tab', { name: 'Usage' }).click();
   await lab.getByRole('button', { name: 'Copy example' }).click();
   await expect.poll(clipboard).toContain('@/components/ui/primer/dropdown-menu');
-  await lab.getByRole('tab', { name: 'Source' }).click();
+  await lab.getByRole('tab', { name: 'Implementation' }).click();
   await lab.getByRole('button', { name: 'Copy component source' }).click();
   await expect.poll(clipboard).toBe(readFileSync('registry/ui/dropdown-menu.tsx', 'utf8'));
 
@@ -63,4 +63,25 @@ test('installation, usage and source copy cleanly, and the spec links back', asy
   await expect(page).toHaveURL(/\/components\/dropdown-menu\/$/);
   await lab.getByRole('link', { name: 'See it in a workspace' }).click();
   await expect(page.locator('iframe').contentFrame().getByRole('button', { name: 'New record' })).toBeVisible();
+});
+
+test('component API rows stack at phone widths and retain their headers and desktop columns', async ({ page }) => {
+  for (const component of ['dialog', 'popover', 'dropdown-menu', 'data-table', 'command-palette', 'button']) {
+    await page.goto('./components/' + component + '/#react-api');
+    const reference = page.locator('.api-reference > table');
+    const columns = component === 'button' ? 3 : 2;
+    await expect(reference.getByRole('columnheader')).toHaveCount(columns);
+    for (const width of [320, 375, 1280]) {
+      await page.setViewportSize({width, height: 760});
+      await page.evaluate(() => document.fonts.ready);
+      const layout = await reference.evaluate(table => {
+        const rows = [...table.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+        const stacked = rows.every(row => [...row.cells].slice(1).every((cell, i) =>
+          cell.getBoundingClientRect().top >= row.cells[i].getBoundingClientRect().bottom - 1));
+        return { stacked, overflow: table.scrollWidth > table.clientWidth };
+      });
+      expect(layout, component + ' at ' + width).toEqual({stacked: width < 640, overflow: false});
+      await expect(reference.getByRole('columnheader')).toHaveCount(columns);
+    }
+  }
 });

@@ -6,7 +6,7 @@ Rename a saved view, then bring that same interaction into your app. Primer hand
 
 1. Open [Dialog in React](/components/dialog/). Choose **Rename view**, replace **Project expenses** with **Travel expenses** and select **Save name**.
 2. Open the dialog again, change the name and press Escape. Check that the saved name stays visible and focus returns to **Rename view**.
-3. Switch **Implementation** to [Web Component](/components/dialog/?implementation=web). Repeat the edit, then open **Code** to inspect the native form.
+3. Choose [Web Component](/components/dialog/?implementation=web) under **Implementation type**. Repeat the edit, then open **Usage** to inspect the native form. The **Implementation** tab shows the code that runs the dialog.
 
 Both demos keep changes in memory. Refresh to start over. To try an error, [submit a duplicate name](web-component-tradeoffs.md#forms).
 
@@ -26,7 +26,7 @@ Open the address printed by Vite. Rename the view and inspect `src/main.tsx`. Th
 
 ### Existing React project
 
-[Configure the React registry](react.md#add-to-an-existing-application) and import the foundation once. Open [Dialog → Code](/components/dialog/?implementation=react#example). Use the full example command and copy the example into your app. If you already have a button and an input, install just the dialog and use your controls instead.
+[Configure the React registry](react.md#add-to-an-existing-application) and import the foundation once. Open [Dialog → Usage](/components/dialog/?implementation=react#example). Use the full example command and copy the example into your app. If you already have a button and an input, install just the dialog and use your controls instead.
 
 ### HTML or Astro
 
@@ -36,7 +36,11 @@ Open the address printed by Vite. Rename the view and inspect `src/main.tsx`. Th
 npx shadcn@4.21.1 add @primer-web/dialog
 ```
 
-Copy [the HTML example](/components/dialog/?implementation=web#example) and adjust module paths to your UI folder. For CSS and fonts alone, [use the portable design kit](agent-kit.md).
+Copy [the HTML example](/components/dialog/?implementation=web#example) and adjust module paths to your UI folder. The [Web Component pilot](web-component-tradeoffs.md) covers dialogs, popovers and flat menus.
+
+### Plain HTML and CSS
+
+[Load the stylesheets](web.md#use-the-foundations) from the [portable design kit](agent-kit.md). Try a native [button](/components/button/#native-html-example), [text input](/components/input/#native-html-example) or [select](/components/select/#native-html-example). These controls use the browser’s built-in behavior and need no registry setup.
 
 ## Go further
 

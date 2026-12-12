@@ -17,4 +17,4 @@
   justify-content: center;
   text-align: start;
 }
-.stage[data-example="data-table"] > * { width: min(100%, var(--primer-workspace-reading-measure)); }
+.stage[data-example="data-table"] > * { width: min(100%, var(--primer-layout-content)); }

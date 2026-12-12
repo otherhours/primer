@@ -10,6 +10,8 @@ import Preview from '../../../../components/Preview.astro';
 
 `DataTable<T>` infers the row type from the supplied records.
 
+<div class="sl-markdown-content api-reference">
+
 | Prop | Behavior |
 | --- | --- |
 | `caption` | Accessible table name. Add a visible heading when context is unclear. |
@@ -17,6 +19,8 @@ import Preview from '../../../../components/Preview.astro';
 | `columns` | Each column needs an `id`, a `header` string and a `cell(row)` renderer. Add `compare(a, b)` to enable sorting or `align: 'end'` for numeric columns. |
 | `defaultSort` | Optional initial column `id` and `direction` of `ascending` or `descending`. |
 | `empty` | Content for a single spanning cell when no rows match. Include a clear-filters action for filtered views. |
+
+</div>
 
 ## Reading and sorting
 
