@@ -134,7 +134,8 @@ const demos = [
     const option = example.selectedOptions[0];
     frame.title = option.text + ' example in ' + selected.textContent;
     task.textContent = option.dataset.task!;
-    frame.src = selected.dataset.src + '?component=' + example.value;
+    // A preview change belongs to this page's history entry, like its URL below.
+    frame.contentWindow!.location.replace(selected.dataset.src + '?component=' + example.value);
     const url = new URL(location.href);
     url.searchParams.set('component', example.value);
     url.searchParams.set('implementation', implementation);

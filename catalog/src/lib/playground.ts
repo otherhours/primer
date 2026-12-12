@@ -123,7 +123,7 @@ export function setupPlayground(lab: HTMLElement) {
       if (control !== implementation && control !== width) url.searchParams.set(control.name, control.value);
     }
     open.href = url.href;
-    if (refreshFrame) frame.src = url.href;
+    if (refreshFrame) frame.contentWindow!.location.replace(url.href);
     else applyTheme();
     sizePreview();
     if (scope) {

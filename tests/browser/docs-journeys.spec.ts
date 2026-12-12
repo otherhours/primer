@@ -57,7 +57,7 @@ test('registry discovery resolves dependencies, filters by implementation and de
   await expect(example).toHaveAttribute('href', /components\/dialog\/\?implementation=web$/);
   await example.click();
   await expect(page.getByRole('combobox', { name: 'Implementation' })).toHaveValue('web');
-  await expect(page.locator('[data-lab] iframe')).toHaveAttribute('src', /\/web-preview\//);
+  await expect.poll(() => page.frames().some(frame => new URL(frame.url()).pathname.endsWith('/web-preview/'))).toBe(true);
   await page.getByRole('tab', { name: 'Code' }).click();
   await expect(page.getByRole('button', { name: 'Copy HTML example' })).toBeVisible();
 });

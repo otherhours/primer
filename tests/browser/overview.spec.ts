@@ -38,4 +38,9 @@ test('homepage example links restore the implementation and open its matching co
   await expect(source).toHaveAttribute('href', /\/components\/popover\/\?implementation=react#example$/);
   await source.click();
   await expect(page.getByRole('tab', { name: 'Code', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await page.getByRole('combobox', { name: 'Implementation' }).selectOption('web');
+  await expect.poll(() => page.frames().some(frame => new URL(frame.url()).pathname.endsWith('/web-preview/'))).toBe(true);
+  await page.goBack();
+  await expect(picker).toHaveValue('popover');
+  await expect(demo.getByRole('button', { name: 'React' })).toHaveAttribute('aria-pressed', 'true');
 });
