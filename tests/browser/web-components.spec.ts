@@ -34,6 +34,20 @@ for (const host of ['web-preview', 'web-react']) {
       await expect(trigger).toBeFocused();
     });
 
+    test('the native field contributes one enabled value and supports reset', async ({page}) => {
+      await page.locator('primer-dialog > button').click();
+      const form = page.locator('primer-dialog form');
+      const field = form.getByRole('textbox', {name: 'View name'});
+      const names = () => form.evaluate(el => new FormData(el as HTMLFormElement).getAll('name'));
+      await field.fill('April travel');
+      expect(await names()).toEqual(['April travel']);
+      await field.evaluate(el => (el as HTMLInputElement).disabled = true);
+      expect(await names()).toEqual([]);
+      await field.evaluate(el => (el as HTMLInputElement).disabled = false);
+      await form.evaluate(el => (el as HTMLFormElement).reset());
+      await expect(field).toHaveValue('Project expenses');
+    });
+
     test('details dismiss on Escape, explicit close or an outside interaction', async ({page}) => {
       const trigger = page.locator('primer-popover > button');
       const panel = page.locator('primer-popover > [popover]');

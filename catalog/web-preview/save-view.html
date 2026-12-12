@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-primer-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rename a saved view · Primer</title>
+  <link rel="stylesheet" href="../web/foundation.css">
+  <style>
+    main {
+      display: grid;
+      align-content: center;
+      justify-items: center;
+      min-block-size: 100dvh;
+      padding: var(--primer-control-page-inset-narrow);
+      background: var(--primer-color-background-subdued);
+    }
+    section {
+      inline-size: min(100%, var(--primer-workspace-reading-measure));
+      min-inline-size: 0;
+      overflow-wrap: anywhere;
+      padding: var(--primer-space-base);
+      background: var(--primer-color-shell-raised);
+      border: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+      border-radius: var(--primer-radius-base);
+    }
+    .primer h1 {
+      font-size: var(--primer-font-size-large-200);
+      letter-spacing: var(--primer-font-letter-spacing-heading);
+    }
+    section > .primer-toolbar {
+      justify-content: space-between;
+      padding-block-start: var(--primer-control-stack-gap);
+      border-block-start: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+    }
+    .primer-toolbar > strong { min-inline-size: 0; }
+  </style>
+</head>
+<body class="primer">
+  <main>
+    <section class="primer-group" aria-labelledby="views">
+      <h1 id="views">Saved views</h1>
+      <div class="primer-toolbar"><strong id="existing">Travel</strong><small class="primer-subdued">Shared</small></div>
+      <div class="primer-toolbar">
+        <strong id="saved">Project expenses</strong>
+        <primer-dialog>
+          <button type="button" class="primer-button" aria-describedby="saved">Rename view</button>
+          <dialog aria-labelledby="title">
+            <h2 id="title">Rename view</h2>
+            <form class="primer-group" method="dialog">
+              <div class="primer-field">
+                <label for="name">View name</label>
+                <input id="name" name="name" class="primer-input" required pattern=".*\S.*"
+                       value="Project expenses" aria-describedby="hint error" autofocus>
+                <small id="hint" class="primer-subdued">Use a unique name with at least one non-space character.</small>
+                <span class="primer-field-error" id="error" role="alert"></span>
+              </div>
+              <div class="primer-toolbar">
+                <button type="submit" class="primer-button">Save name</button>
+                <button type="button" class="primer-button primer-button-ghost" data-primer-close>Cancel</button>
+              </div>
+            </form>
+          </dialog>
+        </primer-dialog>
+      </div>
+      <output class="primer-subdued"></output>
+    </section>
+  </main>
+  <script type="module">
+    import '../web/dialog.js';
+
+    const dialog = document.querySelector('dialog');
+    const form = dialog.querySelector('form');
+    const field = form.querySelector('input');
+    const error = form.querySelector('[role="alert"]');
+    const saved = document.querySelector('#saved');
+    const existing = document.querySelector('#existing');
+    const status = document.querySelector('output');
+
+    function clearError() {
+      field.removeAttribute('aria-invalid');
+      error.textContent = '';
+    }
+
+    document.querySelector('primer-dialog > button').addEventListener('click', () => {
+      status.textContent = '';
+    });
+    field.addEventListener('input', clearError);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const name = new FormData(form).get('name').trim();
+
+      // This example checks locally. A real app also enforces uniqueness on the server.
+      if (name.toLowerCase() === existing.textContent.toLowerCase()) {
+        field.setAttribute('aria-invalid', 'true');
+        error.textContent = 'Travel already exists. Choose a different name.';
+        field.focus();
+        return;
+      }
+
+      field.defaultValue = name;
+      saved.textContent = name;
+      dialog.close();
+      status.textContent = 'Saved as ' + name + '.';
+    });
+
+    dialog.addEventListener('close', () => {
+      clearError();
+      form.reset();
+    });
+  </script>
+</body>
+</html>

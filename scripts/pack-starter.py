@@ -6,7 +6,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1] / "examples/react-vite"
 FILES = ["components.json", "index.html", "package.json", "src/index.css", "src/main.tsx", "tsconfig.json", "vite.config.ts"]
-WEB_FILES = ["web-preview/index.html", "web/dialog.js", "web/popover.js", "web/dropdown-menu.js",
+WEB_FILES = ["web-preview/index.html", "web-preview/save-view.html",
+             "web/dialog.js", "web/popover.js", "web/dropdown-menu.js",
              "web/floating.js", "web/elements.css", "web/foundation.css", "web/LICENSE.txt", "web/GEIST-LICENSE.txt"]
 
 
