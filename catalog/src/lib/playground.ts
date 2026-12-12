@@ -71,10 +71,15 @@ export function setupPlayground(lab: HTMLElement) {
     left.disabled = position === 0;
     right.disabled = position === 1;
   }
+  function panTo(offset: number) {
+    viewport.scrollLeft = offset;
+    // A settings change can precede the browser's next scroll event.
+    updatePan();
+  }
   viewport.addEventListener('scroll', updatePan);
-  left.addEventListener('click', () => { viewport.scrollLeft -= viewport.clientWidth / 2; });
-  right.addEventListener('click', () => { viewport.scrollLeft += viewport.clientWidth / 2; });
-  pan.querySelector('[data-origin]')!.addEventListener('click', () => { viewport.scrollLeft = origin * panRange(); });
+  left.addEventListener('click', () => panTo(viewport.scrollLeft - viewport.clientWidth / 2));
+  right.addEventListener('click', () => panTo(viewport.scrollLeft + viewport.clientWidth / 2));
+  pan.querySelector('[data-origin]')!.addEventListener('click', () => panTo(origin * panRange()));
 
   function sizePreview() {
     if (viewport.dataset.width !== width.value) position = origin;
@@ -93,8 +98,7 @@ export function setupPlayground(lab: HTMLElement) {
     pan.hidden = range === 0;
     viewport.tabIndex = range > 0 ? 0 : -1;
     // Keep a deliberate pan through changes of theme, tab, scale and size.
-    viewport.scrollLeft = position * range;
-    updatePan();
+    panTo(position * range);
   }
   new ResizeObserver(sizePreview).observe(viewport);
   expand.hidden = !document.fullscreenEnabled;
