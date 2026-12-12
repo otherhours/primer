@@ -6,9 +6,7 @@ import Preview from '../../../../components/Preview.astro';
 
 <Preview name="popover" />
 
-## Web Component API
-
-Choose **Web Component** in the preview to try `<primer-popover>`. Place a trigger button and a `<div popover>` directly inside it. Give the panel a name with `aria-label` or `aria-labelledby`. Add `data-primer-close` to a button inside the panel to offer a visible way out.
+<section class="sl-markdown-content" data-api="react">
 
 ## React API
 
@@ -18,6 +16,16 @@ Choose **Web Component** in the preview to try `<primer-popover>`. Place a trigg
 | `PopoverTrigger` | Use `asChild` to apply the trigger behavior to one button. |
 | `PopoverContent` | Pass an optional `container` element to host the portal in a themed subtree. Supply `aria-label` or `aria-labelledby`. Accepts Radix positioning props including `side` and `align`. Aligns to the start by default. |
 | `PopoverClose` | Use `asChild` with a visible dismissal action. |
+
+</section>
+
+<section class="sl-markdown-content" data-api="web">
+
+## Web Component API
+
+Place a trigger button and a `<div popover>` directly inside `<primer-popover>`. Give the panel a name with `aria-label` or `aria-labelledby`. Add `data-primer-close` to a button inside the panel to offer a visible way out.
+
+</section>
 
 ## Placement and keyboard
 

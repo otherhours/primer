@@ -15,3 +15,18 @@ import Preview from '../../../../components/Preview.astro';
 Tab to **Date range**. Try the platform's arrow keys and typeahead. Opening, confirming and dismissing the picker follow browser and operating system conventions, including on touch devices. Keep option names short enough to distinguish on a narrow screen.
 
 Disabled fields skip keyboard focus and form submission. If the choice is required, mark it visibly and set `required`. Associate an error with `aria-describedby` and set `aria-invalid` after validation fails. Avoid triggering a destructive action on selection. For immediate commands, use a [dropdown menu](../dropdown-menu/).
+
+## Native HTML example
+
+Use a labeled native select for the same interaction in plain HTML. Load [Primer CSS](../../guides/web/) and keep `name` on the control so the form submits the selected value.
+
+```html wrap
+<label class="primer-field">
+  Date range
+  <select class="primer-input primer-select" name="range">
+    <option value="week">Past week</option>
+    <option value="month" selected>Past month</option>
+    <option value="year">Past year</option>
+  </select>
+</label>
+```
