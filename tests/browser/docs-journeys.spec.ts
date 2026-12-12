@@ -79,10 +79,48 @@ test('the registry and enterprise walkthroughs use the same local element', asyn
   await expect(label).toHaveText('Pending review');
 });
 
+test('the tradeoffs guide preserves a rejected edit through a theme change and supports retry', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 680 });
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+  await page.goto('./guides/web-component-tradeoffs/');
+  const ownership = page.getByRole('table', { name: 'Web Component responsibilities' });
+  expect(await ownership.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await ownership.getByRole('link', { name: 'Forms' }).click();
+  const preview = page.frameLocator('iframe[data-guide-preview]');
+  const trigger = preview.getByRole('button', { name: 'Rename view' });
+  const dialog = preview.getByRole('dialog', { name: 'Rename view' });
+  const field = dialog.getByRole('textbox', { name: 'View name' });
+  await trigger.press('Enter');
+  await expect(field).toBeFocused();
+  await expect(dialog).toHaveCSS('color-scheme', 'light');
+  await field.fill('Travel');
+  await dialog.getByRole('button', { name: 'Save name' }).click();
+  await expect(field).toBeFocused();
+  await expect(field).toHaveAttribute('aria-invalid', 'true');
+  await expect(field).toHaveAccessibleDescription(/Travel already exists/);
+  await expect(dialog.getByRole('alert')).toBeVisible();
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await expect(dialog).toHaveCSS('color-scheme', 'dark');
+  await expect(field).toHaveValue('Travel');
+  expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+  await field.fill('Travel expenses');
+  await expect(field).not.toHaveAttribute('aria-invalid', 'true');
+  await field.press('Enter');
+  await expect(trigger).toBeFocused();
+  await expect(trigger).toHaveAccessibleDescription('Travel expenses');
+  await expect(preview.getByRole('status')).toHaveText('Saved as Travel expenses.');
+  await trigger.click();
+  await field.fill('Discard this');
+  await field.press('Escape');
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await expect(field).toHaveValue('Travel expenses');
+});
+
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`documentation reflows with accessible controls in ${colorScheme} mode`, async ({ page }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
-    for (const path of ['', 'registry/', 'guides/registry/', 'guides/enterprise/', 'guides/design-principles/', 'guides/getting-started/']) {
+    for (const path of ['', 'registry/', 'guides/registry/', 'guides/enterprise/', 'guides/design-principles/', 'guides/getting-started/', 'guides/web-component-tradeoffs/']) {
       await page.goto('./' + path);
       await expect(page.locator('html')).toHaveAttribute('data-primer-theme', colorScheme);
       await expect(page.locator('h1')).toHaveCount(1);
@@ -91,7 +129,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         await page.setViewportSize({ width, height: 780 });
         await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), {message: path + ' at ' + width}).toBe(true);
       }
-      if (path === '' || path === 'registry/' || path === 'guides/enterprise/') {
+      if (['', 'registry/', 'guides/enterprise/', 'guides/web-component-tradeoffs/'].includes(path)) {
         const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
         expect(result.violations.map(v => [path, v.id, v.nodes.map(n => [n.target, n.failureSummary])])).toEqual([]);
       }

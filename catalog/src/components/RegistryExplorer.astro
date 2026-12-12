@@ -52,6 +52,7 @@ const registries = [
       <div class="setup">
         <p>Add <code>{namespace}</code> to <code>components.json</code> alongside your existing registries.</p>
         <a href={`${base}guides/${guide}/`}>{label} setup</a>
+        {id === 'web' && <a href={`${base}guides/web-component-tradeoffs/`}>Web Component tradeoffs</a>}
       </div>
       <CopyCode code={config} label={`${namespace} configuration`} />
       <div class="meta">

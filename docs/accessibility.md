@@ -2,7 +2,7 @@
 
 Primer's published foreground/fill pairs retain 4.5:1 contrast for readable text and action labels, and 3:1 for necessary boundaries and focus indicators. Guarantees cover the declared canvas, content, shell, selection, and alternate-accent pairs in both themes. Decorative separators are not control boundaries.
 
-Applications own the accessibility of their controls and composition. [Component guidance](component-guidance.md) specifies native semantics, visible labels, keyboard and touch access, focus management, associated errors, and status announcements. An example is not certification of a consumer.
+Primer handles the documented keyboard and focus behavior of its controls. Applications supply names, accessible content and a focus path through the complete task. See [Web Component responsibilities](web-component-tradeoffs.md#accessibility). [Component guidance](component-guidance.md) specifies native semantics, visible labels, keyboard and touch access, focus management, associated errors, and status announcements. An example is not certification of a consumer.
 
 A 20px icon is artwork, not a touch target. Keep touch targets at least 44px, with visible focus and equivalent routes for secondary actions. Do not use color alone for current location or status.
 

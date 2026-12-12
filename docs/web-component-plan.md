@@ -1,6 +1,6 @@
 # Guidance roadmap
 
-The [Web Component pilot](web-components.md) covers Dialog, Popover and Dropdown Menu. It uses native markup, the shared CSS and the same behavior specs as the [React registry](react.md). The earlier proposal for a custom Select remains retired. Use a native select for single choices.
+The [Web Component pilot](web-components.md) covers Dialog, Popover and Dropdown Menu. It uses native markup, the shared CSS and the same behavior specs as the [React registry](react.md). The earlier proposal for a custom Select remains retired. Use a native select for single choices. See [when to add a second implementation](web-component-tradeoffs.md#maintenance).
 
 ## Current work
 
