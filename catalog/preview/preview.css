@@ -1,0 +1,20 @@
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: var(--primer-control-page-inset-narrow);
+  background: var(--primer-color-background-base);
+  text-align: center;
+}
+.stage > * { min-inline-size: 0; max-inline-size: 100%; }
+.stage > .primer-field {
+  width: min(100%, var(--primer-layout-rail));
+  text-align: start;
+}
+.stage[data-example="data-table"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: start;
+}
+.stage[data-example="data-table"] > * { width: min(100%, var(--primer-workspace-reading-measure)); }

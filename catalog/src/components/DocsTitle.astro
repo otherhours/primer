@@ -9,7 +9,7 @@ const tab = id.endsWith('accessibility') ? 'Accessibility' : 'Guidelines';
 const groups: Record<string, string> = {guides: 'Guides', components: 'Components', foundations: 'Foundations', tokens: 'Tokens', brand: 'Brand', project: 'Project'};
 const group = groups[id.split('/')[0]];
 const crumbs: {label: string; href?: string}[] = [{label: 'Product UI', href: base}];
-if (group) crumbs.push({label: group, ...(badge ? {href: `${base}specs/`} : {})});
+if (group) crumbs.push({label: group, ...(group === 'Components' ? {href: `${base}specs/`} : {})});
 if (badge) {
   crumbs.push({label: 'Badge', ...(!badgeOverview ? {href: `${base}components/badge/`} : {})});
   if (!badgeOverview) crumbs.push({label: tab});

@@ -1,6 +1,8 @@
 # Guidance roadmap
 
-Primer's current scope is primitives, semantic tokens, typography, terminal color roles, component guidance, and working catalog specimens. Applications own their controls and workflows. The previous proposal to build a select and a broad shared Web Component library is superseded by this guidance-first direction.
+Historical note. The [React source registry](react.md) now supplies an optional native Select. The earlier Web Component proposal below remains retired.
+
+The previous scope is primitives, semantic tokens, typography, terminal color roles, component guidance, and working catalog specimens. Applications own their controls and workflows. The previous proposal to build a select and a broad shared Web Component library is superseded by this guidance-first direction.
 
 ## Current work
 

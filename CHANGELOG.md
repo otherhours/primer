@@ -4,6 +4,9 @@
 
 ### 0.4.0 development
 
+- Add an opt-in React 19 source registry with Button, Input, Select, Dialog, Popover, Dropdown Menu, Data Table, Command Palette and an Atlas-inspired workspace. Existing consumers keep their CSS, snapshots and appearance. No consumer migration is required.
+- Add generated Tailwind v4 semantic utilities, interactive Astro examples, a Vite starter, installation checks and a [migration guide](docs/react.md). The Menu spec maps to `@primer/dropdown-menu`. Select now has guidance. Existing button sizes retain the same minimum target height.
+
 - Give the design kit copyable workspace, inbox, and reading screens, a control stylesheet, and resolved token values in the contract. The kit checker rejects raw colors, raw lengths, and unknown control classes so a consumer does not invent them.
 - Adopt the selected Fable-derived default: Geist, neutral paper layers, orange, and contrast-safe semantic action pairs. Preserve public token names and aliases; retain brown as an explicit alternate.
 - Add workspace, focus, opacity and motion roles, component behavior guidance, native-control specimens, and six authored icon motion examples with local artwork provenance and static fallbacks.

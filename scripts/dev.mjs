@@ -12,15 +12,16 @@ function sync() {
 if (!sync()) process.exit(1);
 // Poll canonical inputs: avoids consuming OS watcher limits and works on mounted repos.
 async function signature() {
-  const files = ['styles/type.css','package.json'];
+  const files = ['package.json'];
   async function collect(dir) {
     for (const entry of await readdir(new URL(`../${dir}/`,import.meta.url), {withFileTypes:true})) {
       const name = `${dir}/${entry.name}`;
+      if (name === 'registry/ui/foundation.css' || ['node_modules', 'dist'].includes(entry.name)) continue;
       if (entry.isDirectory()) await collect(name);
-      else if (/\.(md|mjs|html|css|js|ts|json|svg|png|jpe?g|webp|woff2|yaml|yml)$/.test(entry.name)) files.push(name);
+      else if (/\.(md|mjs|html|css|js|tsx?|json|svg|png|jpe?g|webp|woff2|yaml|yml)$/.test(entry.name)) files.push(name);
     }
   }
-  for (const dir of ['tokens','docs','examples','assets/brand']) await collect(dir);
+  for (const dir of ['tokens','docs','examples','assets/brand','styles','registry','specs','catalog/preview']) await collect(dir);
   return Promise.all(files.map(async file => `${file}:${(await stat(new URL(`../${file}`,import.meta.url))).mtimeMs}`)).then(values=>values.join('|'));
 }
 let previous = await signature();

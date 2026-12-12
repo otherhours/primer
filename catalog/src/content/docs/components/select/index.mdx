@@ -1,0 +1,17 @@
+---
+title: Select
+description: Choose a single value from a short, predictable set.
+---
+import Preview from '../../../../components/Preview.astro';
+
+<Preview name="select" />
+
+## React API
+
+`Select` accepts native select props except `multiple` and `size`. It forwards its ref and renders native `option` children. Use `defaultValue` to set an initial value, or pair `value` with `onChange`. Give the control an `id` and associate its label with `htmlFor`. Add `name` to include the value in a form.
+
+## Selection and validation
+
+Tab to **Date range**. Try the platform's arrow keys and typeahead. Opening, confirming and dismissing the picker follow browser and operating system conventions, including on touch devices. Keep option names short enough to distinguish on a narrow screen.
+
+Disabled fields skip keyboard focus and form submission. If the choice is required, mark it visibly and set `required`. Associate an error with `aria-describedby` and set `aria-invalid` after validation fails. Avoid triggering a destructive action on selection. For immediate commands, use a [dropdown menu](../dropdown-menu/).

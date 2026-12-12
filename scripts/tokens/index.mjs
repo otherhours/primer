@@ -3,6 +3,7 @@ import {fileURLToPath} from 'node:url';
 import {TokenError} from './error.mjs';
 import {loadTokens} from './load.mjs';
 import {resolveModel} from './model.mjs';
+import {tailwind} from './exporters/tailwind.mjs';
 import {css} from './exporters/css.mjs';
 import {themes} from './exporters/json.mjs';
 import {dtcg} from './exporters/dtcg.mjs';
@@ -12,7 +13,7 @@ export {cssName} from './css-name.mjs';
 export {contrast} from './model.mjs';
 export {loadTokens} from './load.mjs';
 
-const exporters = {css, json: themes, dtcg, contract, dts};
+const exporters = {css, tailwind, json: themes, dtcg, contract, dts};
 export const tokensDirectory = fileURLToPath(new URL('../../tokens/', import.meta.url));
 
 export function compile(directory = tokensDirectory) {

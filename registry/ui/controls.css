@@ -1,0 +1,140 @@
+/* Load after the shared type and web control rules. */
+.primer-button {
+  min-inline-size: var(--primer-control-min-height);
+  overflow-wrap: anywhere;
+}
+
+.primer-button:active:not(:disabled, [aria-disabled="true"]),
+.primer-button[aria-pressed="true"] {
+  text-decoration: underline;
+  text-underline-offset: var(--primer-focus-ring-offset);
+}
+
+.primer-input {
+  min-inline-size: 0;
+}
+
+.primer-input::placeholder {
+  color: var(--primer-color-text-subdued);
+  opacity: 1;
+}
+
+/* A native select also matches :read-only because its text cannot be edited. */
+.primer-input.primer-select {
+  background-color: var(--primer-color-background-base);
+}
+
+.primer-select:hover:not(:disabled, [aria-invalid="true"]) {
+  border-color: var(--primer-color-text-subdued);
+}
+
+/* Layers follow portal order above the mobile workspace drawer. */
+.primer-scrim,
+.primer-dialog,
+.primer-menu,
+.primer-popover {
+  z-index: 3;
+}
+
+.primer-scrim,
+.primer-dialog {
+  position: fixed;
+  inset: 0;
+}
+
+.primer-scrim {
+  background: var(--primer-color-overlay);
+  opacity: var(--primer-opacity-overlay);
+}
+
+.primer-dialog,
+.primer-menu,
+.primer-popover {
+  background: var(--primer-color-shell-raised);
+  color: var(--primer-color-text-base);
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+
+.primer-dialog,
+.primer-popover {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+
+.primer-dialog {
+  margin: auto;
+  inline-size: min(var(--primer-workspace-reading-measure), calc(100% - 2 * var(--primer-space-base)));
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 2 * var(--primer-space-base));
+  padding: var(--primer-control-page-inset-narrow);
+  gap: var(--primer-space-base);
+  border-radius: var(--primer-shell-radius-panel);
+}
+
+.primer-menu,
+.primer-popover {
+  border: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+  border-radius: var(--primer-radius-base);
+}
+
+.primer-popover {
+  gap: var(--primer-control-stack-gap);
+  padding: var(--primer-space-base);
+  inline-size: min(var(--primer-layout-rail), var(--radix-popover-content-available-width));
+  max-block-size: var(--radix-popover-content-available-height);
+}
+
+.primer-menu {
+  max-inline-size: min(var(--primer-layout-rail), var(--radix-dropdown-menu-content-available-width));
+  max-block-size: var(--radix-dropdown-menu-content-available-height);
+  padding: var(--primer-space-small-300);
+}
+
+.primer-menu-item,
+.primer-command-search [role="option"] {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--primer-control-min-height);
+  padding: var(--primer-control-padding-block) var(--primer-control-padding-inline);
+  border-radius: var(--primer-control-radius);
+  cursor: pointer;
+}
+
+.primer-menu-item[data-highlighted],
+.primer-command-search [aria-selected="true"] {
+  background: var(--primer-color-accent-fill);
+  color: var(--primer-color-accent-on-fill);
+}
+
+.primer-menu-item[data-disabled],
+.primer-command-search [aria-disabled="true"] {
+  opacity: var(--primer-opacity-disabled);
+  cursor: not-allowed;
+}
+
+.primer-command-search {
+  display: grid;
+  gap: var(--primer-control-stack-gap);
+  justify-self: stretch;
+}
+
+.primer-command-search [role="listbox"] {
+  margin: 0;
+  padding: 0;
+  max-block-size: var(--primer-layout-rail);
+  overflow: auto;
+}
+
+.primer-command-search [role="option"]:hover:not([aria-disabled="true"]) {
+  text-decoration: underline;
+}
+
+@media (forced-colors: active) {
+  .primer-command-search [aria-selected="true"] {
+    outline: var(--primer-focus-ring-width) solid Highlight;
+    outline-offset: calc(-1 * var(--primer-focus-ring-width));
+  }
+}

@@ -8,7 +8,7 @@ Primer defines shared primitives, semantic roles, guarantees, component guidance
 - **Composition.** Build a layout from those components and public tokens.
 - **Extension.** A new component, variant, or visual style. Change the spec or the tokens in Primer first, then the app.
 
-A composition rebuilt three times becomes a candidate shared pattern. Record the observed product evidence, use cases, intentional differences, states, keyboard behavior, and responsive behavior before promoting it. A pattern is guidance and a review contract, not a new shared React component. If it needs coordinated visual decisions, change the spec or tokens first. The [desktop patterns](desktop-patterns.md) and [reference audit](desktop-reference-audit.md) demonstrate this process for Tally, Fable, and Wick's left navigation.
+A composition rebuilt three times becomes a candidate shared pattern. Record the observed product evidence, use cases, intentional differences, states, keyboard behavior, and responsive behavior before promoting it. A pattern starts as guidance. Add a registry item only after specifying and testing its interaction in context. If it needs coordinated visual decisions, change the spec or tokens first. The [desktop patterns](desktop-patterns.md) and [reference audit](desktop-reference-audit.md) demonstrate this process for Tally, Fable, and Wick's left navigation.
 
 ## Who owns accessibility
 
@@ -42,4 +42,4 @@ No Figma file or Supernova project is required. Applications keep their framewor
 
 ## Current visual baseline
 
-The 0.4 development baseline intentionally changes default values to the selected Fable direction while preserving existing token names, types, and aliases. Orange is the default; brown remains an explicit alternate. Catalog specimens and copyable recipes do not become consumer component APIs.
+The 0.4 development baseline intentionally changes default values to the selected Fable direction while preserving existing token names, types, and aliases. Orange is the default; brown remains an explicit alternate. Only the [documented registry items](react.md) are supported React source. Catalog controls and preview tooling stay private.

@@ -33,11 +33,37 @@ checks:
   script:
     - npm ci
     - npm run verify
+    - npm run skills:check
+    - npm run tokens:check
     - npm run site:build
     - python3 -m unittest discover -s tests -p 'test_*.py'
 
   artifacts:
     paths: [site/]
+    expire_in: 1 week
+
+security:
+  stage: test
+  script:
+    - npm audit --audit-level=high
+
+registry-consumer:
+  stage: test
+  needs: [checks]
+  script:
+    - npm run registry:smoke
+
+browser:
+  stage: test
+  needs: [checks]
+  timeout: 20 minutes
+  script:
+    - npm ci
+    - npx --no-install playwright install --with-deps chromium --only-shell
+    - npm run test:browser
+  artifacts:
+    when: always
+    paths: [work/browser/]
     expire_in: 1 week
 
 deploy-pages:
@@ -47,6 +73,12 @@ deploy-pages:
   needs:
     - job: checks
       artifacts: true
+    - job: security
+      artifacts: false
+    - job: browser
+      artifacts: false
+    - job: registry-consumer
+      artifacts: false
   resource_group: primer-production
   interruptible: false
   environment:

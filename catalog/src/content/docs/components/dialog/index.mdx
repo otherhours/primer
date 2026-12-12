@@ -1,0 +1,23 @@
+---
+title: Dialog
+description: Give an edit or decision the full attention of the person working on it.
+---
+import Preview from '../../../../components/Preview.astro';
+
+<Preview name="dialog" />
+
+## React API
+
+| Part | Behavior |
+| --- | --- |
+| `Dialog` | Set `open` and `onOpenChange` for a controlled modal, or use `defaultOpen` for initial state. |
+| `DialogTrigger` | Use `asChild` with a single button so the trigger keeps its focus target. |
+| `DialogContent` | Pass an optional `container` element to host the portal in a themed subtree. Includes the portal and overlay. Accepts Radix content props such as `onOpenAutoFocus` and `onCloseAutoFocus`. |
+| `DialogTitle`, `DialogDescription` | Name the task and explain what will change. If omitting the description, set `aria-describedby={undefined}` on the content. |
+| `DialogClose` | Wrap a visible cancel or close button with `asChild`. |
+
+## Focus and dismissal
+
+Open **Rename view** and tab through the form. Tab and Shift+Tab stay in the dialog. Escape cancels the edit and restores focus to the trigger. If a successful action removes that trigger, move focus to the next record. The panel scrolls within small windows so the final action stays reachable.
+
+Avoid wrapping an asynchronous submit button in `DialogClose`. Keep the draft available after an error and close the dialog once the application confirms the save. For quick contextual information, use a [popover](../popover/).

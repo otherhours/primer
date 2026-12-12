@@ -14,3 +14,6 @@ contract:
 types:
   exporter: dts
   output: dist/tokens.d.ts
+tailwind:
+  exporter: tailwind
+  output: dist/tailwind.css

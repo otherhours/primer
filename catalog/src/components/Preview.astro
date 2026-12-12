@@ -1,0 +1,224 @@
+---
+import { Code } from 'astro:components';
+import contract from '../../../dist/contract.json';
+
+interface Props { name: string }
+const { name } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const specId = name === 'dropdown-menu' ? 'menu' : name;
+const spec = contract.specs.find(entry => entry.name === specId);
+if (!spec || spec.status !== 'guidance') throw new Error(`Missing guidance for ${name}`);
+
+const sources = import.meta.glob<string>(
+  ['../../../registry/ui/*.tsx', '../../preview/examples/*.tsx'],
+  { eager: true, query: '?raw', import: 'default' },
+);
+const source = sources[`../../../registry/ui/${name}.tsx`];
+const usage = sources[`../../preview/examples/${name}.tsx`]
+  .replaceAll('../../../registry/ui/', '@/components/ui/primer/');
+const preview = `${base}preview/?component=${name}&theme=system`;
+const command = `npx shadcn@latest add @primer/${name}`;
+const states: Record<string, string[]> = {
+  button: ['enabled', 'disabled', 'loading'],
+  input: ['editable', 'invalid', 'read-only', 'disabled'],
+  select: ['enabled', 'disabled'],
+  'data-table': ['populated', 'empty'],
+};
+const controls = {
+  Theme: ['system', 'light', 'dark'],
+  Width: ['auto', 'mobile', 'desktop'],
+  ...(name === 'button' && { Variant: Object.keys(spec.variants), Size: ['base', 'small', 'large'] }),
+  ...(states[name] && { State: states[name] }),
+};
+const references = new Set<string>();
+function collect(value: unknown) {
+  if (typeof value === 'string') references.add(value);
+  else if (value && typeof value === 'object') Object.values(value).forEach(collect);
+}
+collect(spec.variants);
+if ('metrics' in spec) collect(spec.metrics);
+const tokens = contract.tokens.filter(token => references.has(token.name));
+const themes = { light: 'github-light', dark: 'github-dark' } as const;
+---
+<div class="lab not-content" data-lab={name}>
+  <div class="options" role="group" aria-label="Preview controls">
+    {Object.entries(controls).map(([label, options]) =>
+      <label>{label}<select name={label.toLowerCase()}>
+        {options.map(option => <option value={option}>{option[0].toUpperCase() + option.slice(1)}</option>)}
+      </select></label>
+    )}
+    <a data-open href={preview} target="_blank" rel="noopener">Open preview <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="viewport">
+    <iframe title={`Interactive ${name.replaceAll('-', ' ')} preview`} src={preview}></iframe>
+  </div>
+  <div class="install" data-pagefind-ignore>
+    <code>{command}</code>
+    <button type="button" data-copy aria-label="Copy installation command">Copy</button>
+  </div>
+  <p class="hint"><a href={`${base}guides/react/`}>Configure @primer</a> before installing. {name !== 'workspace' && <a href={`${base}components/workspace/`}>See it in a workspace</a>}</p>
+  {['dialog', 'popover', 'dropdown-menu', 'command-palette'].includes(name) &&
+    <p class="hint">The example also uses <code>@primer/button</code>{name === 'dialog' && <> and <code>@primer/input</code></>}.</p>}
+  <div data-pagefind-ignore>
+    {['Example', 'Component source'].map((title, index) => (
+      <details>
+        <summary>{title}<span>{index ? name : 'example'}.tsx</span></summary>
+        <div class="snippet">
+          <button type="button" data-copy aria-label={`Copy ${title.toLowerCase()}`}>Copy</button>
+          <div class="code-scroll" tabindex={index ? "0" : undefined} role="region" aria-label={title}>
+            {index ? <pre><code>{source}</code></pre> : <Code code={usage} lang="tsx" themes={themes} />}
+          </div>
+        </div>
+      </details>
+    ))}
+  </div>
+  <details>
+    <summary>Design tokens<span>{tokens.length} roles</span></summary>
+    <p class="parts">{spec.composition?.['core-anatomy']}</p>
+    <div class="roles">
+      {tokens.map(token => <code title={token.css ?? token.name}>{token.name}</code>)}
+      <a href={`${base}specs/#${specId}`}>Match roles to parts and states</a>
+    </div>
+  </details>
+  <span class="example-status" role="status"></span>
+</div>
+<script>
+  for (const lab of document.querySelectorAll<HTMLElement>('[data-lab]')) {
+    const frame = lab.querySelector('iframe')!;
+    const viewport = frame.parentElement!;
+    const link = lab.querySelector<HTMLAnchorElement>('[data-open]')!;
+    const controls = lab.querySelectorAll('select');
+
+    // The documentation column is narrower than the workspace breakpoint.
+    // Size the browsing context first, then fit the rendered desktop into the column.
+    function fit() {
+      if (!viewport.clientWidth || !frame.offsetWidth) return;
+      const scale = Math.min(1, viewport.clientWidth / frame.offsetWidth);
+      frame.style.transform = `scale(${scale})`;
+      frame.style.height = `${viewport.clientHeight / scale}px`;
+    }
+    new ResizeObserver(fit).observe(viewport);
+
+    for (const control of controls) {
+      control.addEventListener('change', () => {
+        if (control.name === 'width') {
+          viewport.dataset.width = control.value;
+          fit();
+          return;
+        }
+        const url = new URL(link.href);
+        url.searchParams.set(control.name, control.value);
+        link.href = url.href;
+        if (control.name === 'theme' && frame.contentDocument?.readyState === 'complete') {
+          frame.contentDocument.documentElement.dataset.primerTheme = control.value;
+        } else {
+          frame.src = url.href;
+        }
+      });
+    }
+    for (const button of lab.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+      button.addEventListener('click', async () => {
+        const code = button.parentElement!.querySelector('code')!;
+        const status = lab.querySelector<HTMLElement>('[role="status"]')!;
+        try {
+          await navigator.clipboard.writeText(code.textContent ?? '');
+          button.textContent = 'Copied';
+          status.textContent = 'Copied to clipboard.';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(code);
+          getSelection()?.removeAllRanges();
+          getSelection()?.addRange(range);
+          button.textContent = 'Selected';
+          status.textContent = 'Use the Copy command to copy the selected text.';
+        }
+        setTimeout(() => { button.textContent = 'Copy'; status.textContent = ''; }, 2000);
+      });
+    }
+  }
+</script>
+<style>
+  .lab {
+    margin-block: var(--primer-control-section-gap);
+    border: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+    border-radius: var(--primer-radius-large-100);
+    background: var(--primer-color-background-base);
+    overflow: clip;
+    color: var(--primer-color-text-base);
+    font: var(--primer-control-font-size) / var(--primer-font-line-height-body) var(--primer-font-body);
+  }
+  .lab * { margin: 0; }
+  .lab :focus-visible { outline: var(--primer-focus-ring-width) solid var(--primer-color-focus); }
+  .lab summary:focus-visible { outline-offset: calc(-1 * var(--primer-focus-ring-width)); }
+  .lab .parts { padding: var(--primer-control-gap) var(--primer-space-base); }
+  .options, .install, .roles, summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--primer-control-gap);
+    padding: var(--primer-control-padding-block) var(--primer-space-base);
+  }
+  .options, .install, .snippet { background: var(--primer-color-background-subdued); }
+  .lab label, .lab .hint, .lab summary span {
+    font-size: var(--primer-control-meta-size);
+    color: var(--primer-color-text-subdued);
+  }
+  .lab label { display: grid; gap: var(--primer-control-nav-gap); flex: 1 0 max-content; }
+  .lab select, .lab button {
+    border: var(--primer-control-border-width) solid var(--primer-color-border-base);
+    border-radius: var(--primer-control-radius);
+    background: var(--primer-color-background-base);
+    padding-inline: var(--primer-control-gap);
+    min-height: var(--primer-control-min-height);
+    font: inherit;
+    font-weight: var(--primer-control-font-weight);
+    color: var(--primer-color-text-base);
+    cursor: pointer;
+  }
+  .lab button:hover, .lab select:hover, .lab summary:hover { background: var(--primer-color-background-strong); }
+  .lab a { color: var(--primer-color-accent-base); }
+  .options a, .roles a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--primer-control-nav-gap);
+    align-self: flex-end;
+    min-height: var(--primer-control-min-height);
+    font-size: var(--primer-control-meta-size);
+  }
+  .viewport {
+    overflow: clip;
+    background: var(--primer-color-shell-canvas);
+    height: var(--primer-layout-sidebar);
+    border-block: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+  }
+  .lab:is([data-lab="command-palette"],[data-lab="dialog"],[data-lab="data-table"],[data-lab="popover"],[data-lab="dropdown-menu"]) .viewport {
+    height: calc(var(--primer-layout-rail) + var(--primer-control-min-height) * 2);
+  }
+  .lab[data-lab="workspace"] .viewport { height: var(--primer-workspace-reading-measure); }
+  .viewport iframe {
+    display: block;
+    margin-inline: auto;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    border: 0;
+    transform-origin: top left;
+  }
+  .viewport[data-width="desktop"] iframe { width: var(--primer-layout-content); }
+  .viewport[data-width="mobile"] iframe { width: var(--primer-layout-rail); }
+  .install, .lab summary { justify-content: space-between; }
+  .lab code { font: var(--primer-control-meta-size) / var(--primer-font-line-height-body) var(--primer-font-mono); overflow-wrap: anywhere; }
+  .lab .hint { padding: var(--primer-control-gap) var(--primer-space-base); }
+  .lab summary {
+    min-height: var(--primer-control-min-height);
+    border-top: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+    cursor: pointer;
+  }
+  .lab summary::before { content: '+'; }
+  .lab details[open] summary::before { content: '−'; }
+  .lab summary span { margin-inline-start: auto; overflow-wrap: anywhere; }
+  .lab .snippet { display: flex; flex-direction: column; align-items: flex-end; padding: var(--primer-control-gap); }
+  .code-scroll { width: 100%; max-height: var(--primer-layout-rail); overflow: auto; }
+  .code-scroll pre, .code-scroll :global(.astro-code) { margin: 0; padding: var(--primer-control-padding-inline); border: 0; }
+  .roles code { border-radius: var(--primer-radius-base); background: var(--primer-color-background-strong); padding: var(--primer-control-nav-gap); }
+</style>

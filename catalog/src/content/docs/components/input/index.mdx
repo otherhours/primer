@@ -3,11 +3,16 @@ title: Text input
 description: A labeled field for a short, single-line value.
 ---
 
+import Preview from '../../../../components/Preview.astro';
 import InputSpecimen from '../../../../components/InputSpecimen.astro';
 
-A text input collects a short, free-form value. Use a multiline control for longer content and a selection control when the answer must come from a fixed set. This is guidance for application-owned markup and behavior; the [specification](../../specs/#input) carries its semantic roles into the design kit.
+A text input collects a short, free-form value. Use a multiline control for longer content and a selection control when the answer must come from a fixed set.
 
-<InputSpecimen />
+<Preview name="input" />
+
+## React API
+
+`Input` accepts native input props and forwards the ref. Use `defaultValue` for an initial value or pair `value` with `onChange` for a controlled field. `disabled`, `readOnly` and `required` use native semantics. Put the label, descriptions and validation in the surrounding form.
 
 ## Anatomy and semantics
 
@@ -22,6 +27,10 @@ Validate on submission or at a helpful point after entry. Preserve what the pers
 Show rest, hover, keyboard focus, invalid, read-only and disabled states distinctly. Tab reaches enabled fields, and native editing and selection keys work as expected. Use the semantic focus ring. A `readonly` input remains focusable, selectable and included in form submission. A `disabled` input cannot be edited or focused and is omitted from submission; explain its unavailability nearby when useful.
 
 Primer specifies one base size with a 44px minimum height. Choose a width that suits the expected value and let it fit narrow screens without clipping the label, instructions or error.
+
+## Native HTML example
+
+<InputSpecimen />
 
 ## References
 

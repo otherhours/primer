@@ -1,0 +1,25 @@
+---
+title: Data table
+description: Compare values across records and sort the complete result by column.
+---
+import Preview from '../../../../components/Preview.astro';
+
+<Preview name="data-table" />
+
+## React API
+
+`DataTable<T>` infers the row type from the supplied records.
+
+| Prop | Behavior |
+| --- | --- |
+| `caption` | Accessible table name. Add a visible heading when context is unclear. |
+| `rows`, `rowKey` | A read-only collection and a function returning a stable React key for each record. |
+| `columns` | Each column needs an `id`, a `header` string and a `cell(row)` renderer. Add `compare(a, b)` to enable sorting or `align: 'end'` for numeric columns. |
+| `defaultSort` | Optional initial column `id` and `direction` of `ascending` or `descending`. |
+| `empty` | Content for a single spanning cell when no rows match. Include a clear-filters action for filtered views. |
+
+## Reading and sorting
+
+Tab to **USD** and press Enter or Space twice. The direction arrow and `aria-sort` change while focus stays on the column header. On a narrow screen, labels move next to their values. Static cells stay out of the tab order. Give interactive cells their own named controls.
+
+Avoid sorting just one page of a larger dataset. For remote results, keep sorting and pagination together in the application and omit local comparators. Use a simple list when only the record name matters.

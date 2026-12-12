@@ -49,13 +49,15 @@ function desktopOpenCanvas(model, block) {
     `@media (max-width: ${breakpoint.css[model.defaultTheme]}) {\n${block(selector, narrow)}}\n`;
 }
 
-export function css(model) {
+export function css(model, {scoped = false} = {}) {
+  const root = scoped ? '[data-primer-theme]' : ':root';
+  const defaultRoot = scoped ? '' : ':root, ';
   const name = token => cssName(token.path, model.prefix);
   const lines = (tokens, theme) => tokens.map(token => `  ${name(token)}: ${token.css[theme]};`).join('\n');
   const block = (selector, body) => `${selector} {\n${body}\n}\n`;
   let output = '/* Generated from tokens/*.yaml. Run npm run build. */\n';
-  output += block(':root', lines(model.emitted.unthemed, model.defaultTheme));
-  output += block(`:root, [data-primer-theme="${model.defaultTheme}"], [data-primer-theme="system"]`, `  color-scheme: ${model.defaultTheme};\n${lines(model.emitted.themed, model.defaultTheme)}`);
+  output += block(root, lines(model.emitted.unthemed, model.defaultTheme));
+  output += block(`${defaultRoot}[data-primer-theme="${model.defaultTheme}"], [data-primer-theme="system"]`, `  color-scheme: ${model.defaultTheme};\n${lines(model.emitted.themed, model.defaultTheme)}`);
   for (const theme of model.themes) {
     if (theme === model.defaultTheme) continue;
     output += block(`[data-primer-theme="${theme}"]`, `  color-scheme: ${theme};\n${lines(model.emitted.themed, theme)}`);
@@ -66,7 +68,7 @@ export function css(model) {
   for (const accent of model.accents ?? []) {
     for (const theme of model.themes) {
       const body = Object.entries(accent.css[theme]).map(([variable, value]) => `  ${variable}: ${value};`).join('\n');
-      const selector = theme === model.defaultTheme
+      const selector = !scoped && theme === model.defaultTheme
         ? `:root[data-primer-accent="${accent.name}"], [data-primer-theme="${theme}"][data-primer-accent="${accent.name}"]`
         : `[data-primer-theme="${theme}"][data-primer-accent="${accent.name}"]`;
       output += block(selector, body);

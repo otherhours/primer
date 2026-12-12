@@ -10,6 +10,12 @@ After a push to protected `main`, `deploy-pages` uploads the checked artifact to
 
 Verify the production deployment by matching the commit in the Pages dashboard to the GitLab pipeline SHA and opening the design kit link above.
 
+## Registry releases
+
+The same artifact contains `r/registry.json`, individual JSON items, the preview under `preview/` and a standalone Vite starter. The `security`, `registry-consumer` and `browser` jobs must also succeed before deployment. An ordinary branch build publishes no changes to Pages.
+
+Run `npm run registry:build` for a local snapshot. The revision combines the package version with a digest of the generated index and item hashes. To prepare a lasting version, review the changelog, run `npm run registry:freeze` and commit that revision's `registry/releases/` directory before tagging through the normal release process. Never change an existing revision. The next build checks and serves frozen directories alongside the current output. Unfrozen development URLs are temporary. Consumers pin the namespace itself so nested dependencies use the same revision. See [upgrade and rollback guidance](react.md).
+
 ## Local review
 
 Run `npm ci`, `npm run verify`, `python3 -m unittest discover -s tests -p 'test_*.py'`, and `npm run site:build`. Use `npm run site:preview` to inspect the catalog. The build copies the manifesto redirects from `catalog/redirects.txt` to `site/_redirects` for Pages.

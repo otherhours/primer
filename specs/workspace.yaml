@@ -1,0 +1,48 @@
+name: workspace
+summary: Browse, filter and edit a collection of records within a persistent navigation shell.
+element: main
+keyboard: Tab follows visible controls. Control or Command plus K opens commands outside fields and overlays. Escape closes the active layer and returns focus. Enter submits the editor.
+sizes: [base]
+states: [populated, filtered, empty, editing, invalid, saved, archived]
+metrics:
+  gap: workspace.shell-gap
+  sidebar: workspace.sidebar
+  breakpoint: workspace.drawer-breakpoint
+  inset: control.page-inset
+  narrow-inset: control.page-inset-narrow
+  section-gap: control.section-gap
+  toolbar-gap: control.toolbar-gap
+variants:
+  default:
+    parts:
+      shell:
+        background: color.shell.canvas
+      navigation:
+        background: color.shell.panel
+        color: color.text.base
+        radius: shell-radius.panel
+      current:
+        background: color.background.strong
+      page:
+        background: color.background.base
+        color: color.text.base
+        radius: shell-radius.panel
+      title:
+        font-size: workspace.title-desktop
+        weight: font.page-weight
+      supporting:
+        color: color.text.subdued
+        font-size: control.meta-size
+      action:
+        background: color.accent.fill
+        color: color.accent.on-fill
+        focus: color.focus
+      invalid:
+        color: color.critical.base
+composition:
+  core-anatomy: Named destinations with a quiet current item, heading and primary action, scoped filters, totals popover, sortable records, action menus, editor dialog and command palette.
+  core-behavior: Keep commands reachable by pointer. Limit totals to matching records. Announce changes, restore focus to the opener or search when it disappears and offer a way back from empty views.
+  core-responsive: Replace the rail with a named modal drawer at the drawer breakpoint. Wrap the toolbar, keep visible labels and adapt the table to its available width.
+  purpose: Use when people switch between related record sets. Adapt storage, routing, validation and shortcuts to the host. Keep one working surface and one primary action.
+  appearance: Both themes use the shell and paper hierarchy. Use text alongside the star and signed amounts to convey meaning without color.
+status: guidance

@@ -1,13 +1,19 @@
 ---
 import contract from '../../../dist/contract.json';
+const examples = new Map<string, string>();
+for (const path of Object.keys(import.meta.glob('../../preview/examples/*.tsx', { query: '?raw' }))) {
+  const name = path.split('/').pop()!.replace(/\.tsx$/, '');
+  examples.set(name === 'dropdown-menu' ? 'menu' : name, name);
+}
 const specs = contract.specs ?? [];
 const roles = parts => Object.entries(parts).flatMap(([part, values]) => Object.entries(values).map(([property, role]) => ({part, property, role})));
 ---
-<p>Detailed core guidance covers navigation, buttons, fields, menus, popovers, dialogs and cards; remaining specs are outlines. Each spec names variants, sizes, states, keyboard behavior, composition guidance, and the public roles each part uses. Applications keep their components and behavior; these specs are what a review compares them against. Source: <code>specs/*.yaml</code>.</p>
+<p>Each specification records the parts, states, keyboard behavior and semantic roles of a component. Working React examples are linked where available. Use the same guidance when building with native HTML or another framework.</p>
 {specs.map(spec => (
   <section>
     <h2 id={spec.name}>{spec.name}</h2>
-    <p><strong>{spec.status === 'guidance' ? 'Core guidance' : 'Outline for application review'}</strong></p>
+    <p><strong>{spec.status === 'guidance' ? 'Core guidance' : 'Outline for application review'}</strong>
+      {examples.has(spec.name) && <> · <a href={`${import.meta.env.BASE_URL}components/${examples.get(spec.name)}/`}>Try the React example</a></>}</p>
     <p>{spec.summary} {spec.keyboard}</p>
     <p>Sizes: {spec.sizes.join(', ')}. States: {spec.states.join(', ')}.</p>
     <table>

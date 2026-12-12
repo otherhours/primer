@@ -1,0 +1,39 @@
+name: command-palette
+summary: Find and run a command by name or keyword.
+element: dialog
+keyboard: Type to filter. Up and Down cycle through available commands. Enter runs the highlighted command. Escape closes and restores focus.
+sizes: [base]
+states: [closed, open, filtered, highlighted, disabled, empty]
+metrics:
+  min-height: control.min-height
+  padding-inline: control.padding-inline
+  padding-block: control.padding-block
+  gap: control.stack-gap
+variants:
+  default:
+    parts:
+      panel:
+        background: color.shell.raised
+        color: color.text.base
+        radius: shell-radius.panel
+      search:
+        border: color.border.base
+        focus: color.focus
+      option:
+        color: color.text.base
+        radius: control.radius
+      highlighted:
+        background: color.accent.fill
+        color: color.accent.on-fill
+      disabled:
+        opacity: opacity.disabled
+      status:
+        color: color.text.subdued
+composition:
+  core-anatomy: Trigger, named dialog, labeled search combobox, listbox, result status and close action.
+  core-behavior: Keep focus on the text field and expose the active option with aria-activedescendant. Skip unavailable commands. Announce no matches and clear the query on close.
+  core-responsive: Keep the query and close control reachable. Scroll the list and reveal the active option as keyboard focus moves.
+  purpose: Offer a shortcut to existing actions. Keep a visible trigger and ordinary routes to those tasks.
+  ownership: Applications own shortcuts and action handlers. Supply stable unique IDs and descriptive labels. Confirm destructive operations separately.
+  search: Match text in labels and keywords. Preserve normal editing and input method composition. Never execute an empty or disabled result.
+status: guidance
