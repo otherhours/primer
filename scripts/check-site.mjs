@@ -31,19 +31,57 @@ for (const [index, rule] of rules.entries()) {
   }
 }
 
+function* attributes(html) {
+  // Check generated markup only. Keep script src, skip inline JS and CSS.
+  const markup = html.replace(/<!--[\s\S]*?-->|(<(script|style)\b[^>]*>)[\s\S]*?<\/\2>/gi, '$1');
+  for (const [tag, name] of markup.matchAll(/<([a-z][\w-]*)\b[^>]*>/gi)) {
+    for (const [, attr, , value] of tag.matchAll(/\s(id|href|src)=(["'])(.*?)\2/gs)) {
+      yield {name, attr, value};
+    }
+  }
+}
+
 let checked = 0;
+const ids = new Map();
+const fragments = [];
+const downloads = new Set();
 for (const file of published) {
   if (!file.endsWith('.html')) continue;
   const html = await readFile(path.join(root, file), 'utf8');
-  for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    const value=match[1];
-    if (/^(?:https?:|data:|mailto:|#)/.test(value)) continue;
+  const pageIds = new Set();
+  ids.set(file, pageIds);
+  for (const {name, attr, value} of attributes(html)) {
+    if (attr === 'id') {
+      pageIds.add(value);
+      continue;
+    }
+    if (/^(?:[a-z][\w+.-]*:|\/\/)/i.test(value)) continue;
     const url = new URL(value, `https://example.invalid${base}${file}`);
-    if (!url.pathname.startsWith(base)) {broken.add(`${file} → outside base: ${url.pathname}`);continue;}
+    if (!url.pathname.startsWith(base)) {
+      broken.add(`${file} → outside base: ${url.pathname}`);
+      continue;
+    }
     const target = decodeURIComponent(url.pathname.slice(base.length));
-    if (published.has(target) || published.has(path.join(target, 'index.html'))) checked++;
-    else broken.add(`${file} → ${url.pathname}`);
+    const output = published.has(target) ? target : path.join(target, 'index.html');
+    if (!published.has(output)) {
+      broken.add(`${file} → ${url.pathname}`);
+      continue;
+    }
+    checked++;
+    if (output.endsWith('.zip')) downloads.add(output);
+    // Preview frames and standalone examples can create their targets at runtime.
+    if (name === 'a' && url.hash && output.endsWith('.html') &&
+        !/^(?:examples|preview|web-preview|web-react)\//.test(output)) {
+      const id = decodeURIComponent(url.hash.slice(1).split(':~:')[0]);
+      if (id && !/^top$/i.test(id)) fragments.push({file, output, id, value});
+    }
   }
 }
+for (const {file, output, id, value} of fragments) {
+  if (!ids.get(output).has(id)) broken.add(`${file} → ${value} (missing fragment in ${output})`);
+}
+for (const file of downloads) {
+  if (!(await stat(path.join(root, file))).size) broken.add(`${file} → empty download`);
+}
 if (broken.size) throw new Error(`Broken site paths:\n${[...broken].join('\n')}`);
-console.log(`Verified ${checked} internal links and asset paths and ${rules.length} redirects under ${base}.`);
+console.log(`Verified ${checked} internal links and asset paths, ${fragments.length} fragments, ${downloads.size} downloads and ${rules.length} redirects under ${base}.`);

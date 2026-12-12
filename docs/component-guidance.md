@@ -1,17 +1,45 @@
 # Component guidance
 
-Primer supplies tokens, review guidance, and copyable web controls for the three screen recipes. `styles/controls.css` implements the guidance-status button, field, row, navigation, and folio. Applications own behavior, routing, validation, and persistence, and they own the markup after copying `examples/screens/`. The [React](react.md) and [Web Component](web-components.md) registries provide optional editable implementations. Specs in `specs/` are the review contract. See [elements](elements.md).
+A saved **Project expenses** view might have a category filter, a total, a list of commands and a form to rename the view. Each can open a panel. The right control depends on what the person expects to happen next.
 
-The detailed core guidance covers navigation and icon actions, buttons and fields, menus and popovers, dialogs, cards and list rows, and folio headers. Select, data table, command palette and workspace now have guidance. An outline still requires review before implementation. Interaction specimens live in `catalog/src/content/docs/patterns/interactions.mdx`. Component specs live in `specs/`.
+## Choose the interaction
 
-## Common review criteria
+| Task | Control | What to preserve |
+| --- | --- | --- |
+| Choose **Travel** as the active filter | [Select](/components/select/) | Keep the chosen value visible and preserve native selection keys. |
+| Check the total without leaving the table | [Popover](/components/popover/) | Let focus leave the panel and allow another click to dismiss it. |
+| Pick **Rename view** or **Archive view** | [Dropdown menu](/components/dropdown-menu/) | Give each command a verb. Skip disabled items during keyboard navigation. |
+| Change and save the view name | [Dialog](/components/dialog/) with an [input](/components/input/) | Move focus into the named editor and keep it there until the edit ends. |
+| Find a command by typing | [Command palette](/components/command-palette/) | Provide a visible trigger alongside any shortcut. |
+| Compare dates and amounts | [Data table](/components/data-table/) | Keep headers associated with cells and expose the active sort direction. |
 
-- **Anatomy and roles:** start with a native element, label, content and any supporting or secondary action. Use semantic background, text, border, focus and accent roles. Keep decoration out of the accessible name.
-- **States:** identify rest, hover, focus, pressed/current, disabled, loading, invalid and empty states where applicable. Disabled controls do not act; loading is announced and prevents repeated submission where appropriate.
-- **Pointer, keyboard and touch:** use native activation and preserve visual order in tab order. Make secondary actions reachable without hover and target at least 44px for touch. Do not nest interactive controls.
-- **Focus and accessibility:** retain a visible focus indicator; label controls and associate help and errors. Current location uses `aria-current`. Give icon-only controls accessible names. Status updates should be announced without stealing focus.
-- **Responsive behavior:** preserve labels, actions, reading order and target sizes as space narrows. Wrap actions or switch to a named, focus-managed navigation layer instead of shrinking touch targets.
+Open the [workspace](/components/workspace/) to try these controls together. Use [interaction examples](/patterns/interactions/) to inspect individual behaviors.
 
 ## Interaction details
 
-Buttons trigger actions and links navigate. Fields retain visible labels and show a specific associated error after validation. Menus expose their expanded state, move focus with arrow keys, dismiss on Escape and return focus; popovers dismiss when appropriate without trapping focus. Modal dialogs have an accessible name, contain focus, close on Escape and restore focus to their opener. Cards and rows keep independent actions as separate controls, available to keyboard and touch. A folio header groups title, context and actions, wrapping cleanly on narrow screens.
+### Navigation and actions
+
+Use links for destinations and [buttons](/components/button/) for actions. Mark the current destination with `aria-current`. Give each icon button a name that identifies its target, such as **Actions for Central Station**. Hide decorative glyphs from assistive technology.
+
+For a card or list row, keep the title link and secondary actions as separate controls. A row with a menu inside its link creates competing actions. Keep the menu reachable without hover. For a folio header, group the title, context and actions, then let the actions wrap on narrow screens.
+
+### Fields and feedback
+
+Give each field a visible label. Put constraints near the field before entry and associate supporting text with `aria-describedby`. If a name is already in use, keep the entered name, set `aria-invalid="true"` and associate a specific message such as **A view named Project expenses already exists. Choose another name.** Move focus to the first invalid field after submission and clear the error when corrected.
+
+Announce a pending save and guard against duplicate submissions. Keep the editor open if saving fails. After success, dismiss it and announce the change without moving focus to the status message. The application checks permissions, validates the name and persists the change.
+
+### Menus, popovers and dialogs
+
+- A menu trigger exposes whether the menu is expanded. Arrow keys move between commands. Escape dismisses the menu and restores focus to its trigger. If a command opens a dialog, let that dialog take focus.
+- A popover holds nonmodal details or controls. Escape returns focus to the trigger. Clicking another control should let the new action proceed.
+- A modal dialog needs a visible title and a close or cancel action. Keep Tab and Shift+Tab inside it. Treat Escape as cancellation and guard unsaved changes. Restore focus to the opener or a useful surviving control. In the sample workspace, archiving the last matching row removes its menu button, so focus moves to **Search records**.
+
+## Common review criteria
+
+1. **Anatomy.** Start with native elements. Match each part to a background, text, border, focus or accent role in the [component specs](/specs/). A spec marked `guidance` describes expected behavior. An `outline` still needs design review before implementation.
+2. **States.** Check rest, hover, visible focus, pressed or current, disabled, loading, invalid, empty and failure states where applicable. Confirm disabled controls cannot act.
+3. **Keyboard and touch.** Follow the visible order with Tab. Test native activation, dismissal and focus return. Keep touch targets at least 44px and make secondary actions available on touch.
+4. **Narrow screens.** Preserve labels, action order and reading order. Wrap controls or move navigation into a named drawer that manages focus. Check that a long label leaves the action reachable.
+
+Choose a [delivery option](elements.md) for your application. Whether you copy a screen or install source, use the same [design review](design-review.md) on the result.

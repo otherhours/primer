@@ -1,8 +1,13 @@
 # Primer
 
-Primer is a shared design system for web and terminal applications: tokens, typography, terminal color roles, component specifications, and working guidance specimens. Browse the [catalog](https://otherhours.gitlab.io/primer/) for foundations, examples, and guides.
+Primer is the Otherhours design system for web and terminal applications. Use its tokens and HTML recipes anywhere, or copy editable React controls and Web Components into your app with shadcn.
 
-Primer defines primitives, semantic roles, and component behavior guidance. Applications own their components, interactions, data, persistence, validation, and composition. Component anatomy lives in [`specs/`](specs/). See [elements](docs/elements.md).
+[Get started](docs/getting-started.md) · [Explore the registry](https://otherhours.gitlab.io/primer/registry/) · [Browse the catalog](https://otherhours.gitlab.io/primer/)
+
+## Share components across applications
+
+- [Build a registry](docs/registry.md) walks through publishing a Web Component, installing its shared dependency in a separate app and pinning a release on GitLab Pages.
+- [Use Primer in an enterprise application](docs/enterprise.md) connects a React table to a company registry, handles concurrent edits and rolls out to one team first.
 
 ## Choose an integration
 

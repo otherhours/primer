@@ -1,7 +1,34 @@
 ---
 const { sidebar, id } = Astro.locals.starlightRoute;
-const isCurrent = (item: {href: string; isCurrent: boolean}) => item.isCurrent || (id.startsWith('components/badge') && /\/components\/badge\/?$/.test(item.href));
+const isCurrent = (item: {href: string; isCurrent: boolean}) =>
+  item.isCurrent || (id.startsWith('components/badge/') && /\/components\/badge\/?$/.test(item.href));
 ---
 <ul class="docs-sidebar-list">
-  {sidebar.map(entry => <li>{entry.type === 'group' ? <><div class="docs-group-label">{entry.label}</div><ul>{entry.entries.map(item => item.type === 'link' ? <li><a href={item.href} aria-current={isCurrent(item) ? 'page' : undefined}>{item.label}</a></li> : <li><details open><summary>{item.label}</summary><ul>{item.entries.map(child => child.type === 'link' && <li><a href={child.href} aria-current={child.isCurrent ? 'page' : undefined}>{child.label}</a></li>)}</ul></details></li>)}</ul></> : <a href={entry.href} aria-current={entry.isCurrent ? 'page' : undefined}>{entry.label}</a>}</li>)}
+  {sidebar.map((entry, index) => <li>
+    {entry.type === 'group' ? <>
+      <div class="docs-group-label" id={`docs-group-${index}`}>{entry.label}</div>
+      <ul aria-labelledby={`docs-group-${index}`}>
+        {entry.entries.map(item => <li>
+          {item.type === 'link'
+            ? <a href={item.href} aria-current={isCurrent(item) ? 'page' : undefined}>{item.label}</a>
+            : <details open>
+                <summary>{item.label}</summary>
+                <ul>{item.entries.map(child => child.type === 'link' &&
+                  <li><a href={child.href} aria-current={isCurrent(child) ? 'page' : undefined}>{child.label}</a></li>
+                )}</ul>
+              </details>}
+        </li>)}
+      </ul>
+    </> : <a href={entry.href} aria-current={isCurrent(entry) ? 'page' : undefined}>{entry.label}</a>}
+  </li>)}
 </ul>
+<script>
+  // Keep the active page in view without scrolling the document or moving focus.
+  const currentPage = document.querySelector<HTMLElement>('.workspace-nav [aria-current=page]');
+  const menu = currentPage?.closest<HTMLElement>('.workspace-nav');
+  if (menu && currentPage) {
+    const target = currentPage.getBoundingClientRect();
+    const bounds = menu.getBoundingClientRect();
+    if (target.bottom > bounds.bottom) menu.scrollTop = target.top - bounds.top - bounds.height / 3;
+  }
+</script>

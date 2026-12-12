@@ -1,34 +1,54 @@
 # Design principles
 
-Primer is a visual vocabulary and interaction reference. It supplies primitives, semantic roles, typography, terminal color roles, and component guidance. Applications own their controls and workflows. Working catalog specimens make the guidance inspectable. Component anatomy, including the badge, lives in `specs/`. See [elements](elements.md).
+When someone scans a ledger, the amounts should line up. When they edit an expense, **Save record** should be easy to find. Primer uses the same neutral paper surfaces, Geist type and orange accent for both tasks. What changes is where you direct attention.
+
+## See it in the workspace
+
+Open the [Atlas sample workspace](/components/workspace/). The records are fictional and edits reset on reload.
+
+1. **Find the next action.** In **All records**, set **Category** to **Travel**. The current destination keeps a quiet background. The orange **New record** button stays easy to find, even when the list changes.
+2. **Follow the emphasis.** Choose **Central Station**. The editor gives **Save record** the accent while **Cancel** stays visible. Press Escape and check that focus returns to **Central Station**.
+3. **Keep a way back.** Open the row’s actions menu and choose **Archive**. The last matching row disappears. Focus moves to **Search records** and the empty table offers **Clear filters**. You can restore the expense from **Archived**.
+
+Now imagine adding a saved view called **Project expenses**. Put the view name alongside the other destinations and mark it current when selected. Keep the filters visible so someone can tell which expenses the total includes. The application decides [who can edit the data](enterprise.md) and where to save it.
 
 ## The selected direction
 
-The default follows the chosen Fable direction: Geist, neutral paper surfaces, orange emphasis, a quiet workspace, and Compact folio document proportions. [Source and extraction decisions](fable-foundations.md) distinguish actual runtime values from optional themes and intentional accessibility adjustments.
+Primer takes its visual language from Fable. The [source decisions](fable-foundations.md) explain which settings Fable used at runtime and where Primer adjusted contrast.
 
-- Use light, dark, or system appearance. System is recommended for new application setup.
-- Use one accent at a time. Orange is the default; brown, violet, green, amber, and blue remain explicit alternatives. Red communicates critical actions.
-- Build hierarchy with type, space, and grouping. Give separate layers distinct jobs: shell, canvas, document/card, and floating overlay.
-- Keep reading typography independent of compact interface density. Geist interface text is 15px; the reading role is 17px with a 660px measure.
+- **Group related information.** Start with one paper surface. Use a heading and space to separate groups. Give the outer shell, inner canvas, document and floating panels distinct jobs. A table can use alignment to group values without a card around each row.
+- **Choose one accent.** Orange is the default. Brown, violet, green, amber and blue are alternatives. Reserve red for critical meaning. Use a label or symbol to carry meaning when color is unavailable.
+- **Respect appearance settings.** Start new applications in system mode and support explicit light and dark choices. Keep the hierarchy legible in both appearances.
 
 ## Primitives and roles
 
-Primitives describe ingredients: colors, spacing, font sizes and weights, radii, durations, easing, opacity, and elevation. Semantic roles describe their jobs. Component guidance maps an anatomy and its states onto those roles.
+Primitives define available colors, sizes, weights, spacing, radii, durations, easing, opacity and elevation. A semantic role tells you when to use one. Start with the decision you need to make and find its role in the [token explorer](/tokens/explorer/).
 
-Use color.text.base for primary reading, color.text.subdued for supporting copy, and color.text.subtle for quieter readable text. Use color.accent.base for text and icons, and pair color.accent.fill with color.accent.on-fill for actions. Use color.accent.vivid for decoration; it is not a contrast-safe text, action, focus, control boundary, or chart color.
+| Decision | Role |
+| --- | --- |
+| Show a record name, supporting category or quieter detail | `color.text.base`, `color.text.subdued` or `color.text.subtle` |
+| Emphasize a label or icon | `color.accent.base` |
+| Fill the primary button and set its label color | `color.accent.fill` with `color.accent.on-fill` |
+| Draw a boundary needed to identify a field | `color.border.base` |
+| Separate rows that remain clear without a line | `color.border.subdued` |
+| Show keyboard focus | `color.focus` |
 
-Decorative separators and necessary control boundaries have separate roles. A hairline does not satisfy a focus or control-boundary requirement. Foreground/fill pair guarantees are checked in both themes and across supported accents.
+Primer checks foreground and fill pairs across supported accents in light and dark themes. Keep each pair together. Reserve Fable’s vivid orange, `color.accent.vivid`, for decoration such as the Atlas mark. It lacks the contrast guarantees needed for text, controls, focus indicators and charts.
 
 ## Space, shape, and density
 
-Use the 4px spacing scale. A 20px icon is a glyph size, not a hit target. Keep touch targets at least 44px while allowing compact desktop controls. Reduce margins and rearrange content before shrinking labels or touch targets.
+Use the 4px spacing scale. A 20px icon needs a touch target of at least 44px. On a phone, reduce outer margins and let controls wrap before giving up labels or touch area.
 
-The chosen shell is a composition recipe: 272px labeled navigation, with a named navigation drawer at narrow widths. Compact folio places 112px artwork beside a desktop heading; on phone its 68×40px artwork precedes a full-width heading. Applications adapt these arrangements to their content without changing the interaction contract.
+- The [workspace](workspace-recipe.md) uses 272px for labeled navigation. At 860px and below, the destinations move into a named drawer. Keep the current location clear when the drawer closes.
+- The [reading page](reading-recipe.md) uses Fable’s Compact folio. On desktop, 112px artwork sits beside the title. On a phone, 68×40px artwork sits above a full-width title. Omit the artwork slot when there is no cover.
+- Keep [reading type](type.md) independent of interface density. Geist starts at 15px for the interface. Prose uses the 17px reading role and a 660px measure. A ledger can use the full working width.
 
 ## Motion
 
-Small transitions communicate state changes. Authored icon timelines acknowledge activation and return to their resting poses. Fable plays on activation and an inactive-to-active destination change; an initially selected item stays still. Hover and focus do not play an animation, and timelines do not loop. Repeated activation restarts the action; reduced motion keeps a stable resting image. See [icon motion](icon-motion.md) for the application behavior and catalog examples.
+Use short transitions to show a change of state. Fable’s navigation icons play on activation or when an inactive destination becomes current. An initially selected item stays still. Hover and focus leave the icon at rest. Each activation restarts the timeline, which plays once and returns to rest. With reduced motion, keep the resting image throughout. See [icon motion](icon-motion.md).
 
 ## Review the behavior
 
-Use native semantics, visible labels, keyboard access, focus restoration, and equivalent touch routes. Inspect disabled, loading, validation, empty, and failure states where relevant. [Component guidance](component-guidance.md) and [design review](design-review.md) define the review boundary. Product state, persistence, and business validation belong to the application.
+Try the same task by keyboard and touch. Check visible labels, tab order and where focus lands after closing a panel. Inspect disabled, loading, invalid, empty and failure states. If a filter hides every record, offer a way to clear it. If saving fails, keep the edited values available.
+
+Use [component guidance](component-guidance.md) for interaction details and [design review](design-review.md) to test the finished screen. The [implementation options](elements.md) share these decisions across web stacks. [Terminal roles](terminal.md) carry them into text interfaces.

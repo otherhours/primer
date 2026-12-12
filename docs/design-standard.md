@@ -1,45 +1,65 @@
 # Design with Primer
 
-Start with the job someone opens the screen to do. Choose the closest Fable composition, then implement it with the application's own markup, controls and navigation. The selected Fable references describe visual intent. Primer's semantic roles and foreground pairs govern implementation.
+Choose a screen by what someone needs to do there. Open the closest recipe, compare its desktop and phone captures, then copy the matching HTML screen into your application. The Fable captures show how to arrange the content. Primer’s semantic roles give you the colors, type and spacing to use.
 
-| If the person is… | Start here | Decision to preserve |
+| Task | Recipe | Starting screen |
 | --- | --- | --- |
-| Moving between destinations or comparing groups | [Workspace](workspace-recipe.md) | Separate navigation from the working surface. Give each group a clear heading. |
-| Scanning many similar items and acting on one | [Inbox](inbox-recipe.md) | Align titles for scanning. Keep actions and metadata secondary. |
-| Reading or editing one item | [Reading page](reading-recipe.md) | Give the title and prose one column. Disclose supporting details. |
+| Switch destinations or compare groups | [Workspace](workspace-recipe.md) keeps navigation separate from the working surface. | [Workspace HTML](screens/workspace.html) |
+| Scan similar items and act on one | [Inbox](inbox-recipe.md) aligns titles and keeps metadata and secondary actions quieter. | [Inbox HTML](screens/inbox.html) |
+| Read or edit one item | [Reading page](reading-recipe.md) puts the title and prose in one column with supporting details available on demand. | [Reading HTML](screens/reading.html) |
+
+Combine recipes when the task spans screens. An inbox inside a workspace keeps the workspace navigation. When a reader returns from an article, restore their place in the inbox.
 
 ## Make a choice
 
-- **Surface.** Start with one paper surface. Separate sections with a heading and space. Draw a boundary when it identifies an independently actionable object, an input or a floating layer. On a feed, a flat row usually communicates its place through alignment alone.
-- **Emphasis.** Pick the one action or current context worth noticing first. Give it the accent when that helps. Give the current navigation item a quiet neutral fill and an accessible current state. Reserve critical colors for critical meaning.
-- **Typography.** Start with Geist and the interface roles. Use the reading size and measure for paragraphs. A task list or a table can use the space its contents need. Align titles and let long titles wrap before yielding space to optional metadata.
-- **Density.** Compact visuals and comfortable touch areas coexist. At narrow widths, change the arrangement, wrap controls and keep a route to secondary actions. An empty group can stay empty. Add explanatory copy when it tells someone what to do.
-- **Artwork.** A compact cover can identify a document. Omit the art slot when the item has no artwork. Keep short icon motion tied to a deliberate action, with a static resting state for reduced motion.
+**Start with one paper surface.** Separate sections with headings and space. Draw a boundary when it helps someone identify a field, an independently actionable object or a floating layer. Aligned rows can share one surface.
+
+**Give the accent one job.** In a saved view called **Project expenses**, give the current navigation item a quiet neutral fill and `aria-current="page"`. Use the accent for **New record**. In the editor, give that emphasis to **Save record**. Choose one accent at a time, keep vivid orange decorative and reserve critical colors for critical meaning.
+
+**Let the content set the width.** Start with Geist and the interface roles. A table can use the available width. Paragraphs use the reading size and measure. Let long titles wrap and move optional metadata to another line when space runs out.
+
+**Preserve the action on a phone.** Wrap controls and keep secondary actions reachable by touch. Compact icons still need the full touch target. An empty group can stay empty. When filters hide every result, explain how to clear them.
+
+**Use artwork to identify a document.** Omit the cover slot if there is no artwork. Tie brief icon motion to a deliberate action and keep a static resting image for reduced motion.
 
 ## Apply the contract
 
-Search the bundle's `contract.json` by public role or component name. Each token has a `css` variable and a resolved `value`. Specs name the control classes' roles. Copy the recipe's screen specimen and keep its classes. Load `tokens.css`, `styles/type.css`, and `styles/controls.css` in that order, then `styles/controls.js`. Preserve the relative font path, set `data-primer-theme="system"` on the root, and use the `primer` class on the app. Support explicit light and dark as the product requires. Do not write a raw color, a raw length, or a new `primer-` class.
+1. In the design kit, search `contract.json` for a public role or component name. Each token has a `css` variable and a resolved `value`. Each component spec maps its parts and states to roles. Use the variables so appearance changes carry through.
+2. Keep the screen’s classes. Load `tokens.css`, `styles/type.css` and `styles/controls.css` in that order. Preserve the path from the type stylesheet to `assets/fonts/` and keep both license notices. For a navigation drawer, load `styles/controls.js` after the markup or with `defer`.
+3. Set `data-primer-theme="system"` on the document root and `class="primer"` on the application. Support explicit `light` and `dark` as needed. Connect links, controls and forms to the application’s own routing, shortcuts, icons and data model.
+4. Use the web workspace roles at every browser width. A wide window still uses `workspace.sidebar`, `workspace.shell-gap`, `shell-radius.panel` and the `layout.*` content measures. Reserve `desktop.*` for applications that explicitly use the native desktop profile.
 
-| Class | Use |
+### Classes to keep
+
+| Screen part | Classes |
 | --- | --- |
-| `primer-workspace`, `primer-nav`, `primer-nav-toggle`, `primer-nav-backdrop` | Shell, destinations, and the narrow drawer |
-| `primer-main`, `primer-toolbar`, `primer-group` | Working surface, toolbar, and grouped sections |
-| `primer-button` | Primary action. Add `primer-button-secondary`, `primer-button-outline`, `primer-button-ghost`, `primer-button-link`, or `primer-button-destructive`. Add `primer-button-small` or `primer-button-large` for the label size. |
-| `primer-field`, `primer-input`, `primer-field-error` | Label, field, and validation message |
-| `primer-list`, `primer-row`, `primer-row-title`, `primer-row-meta` | Scannable row |
-| `primer-folio`, `primer-folio-art`, `primer-folio-copy`, `primer-folio-title`, `primer-reading` | Document header and reading column |
+| Shell and navigation drawer | `primer-workspace`, `primer-nav`, `primer-nav-toggle`, `primer-nav-backdrop` |
+| Working surface and sections | `primer-main`, `primer-toolbar`, `primer-group` |
+| Primary action | `primer-button` |
+| Alternate emphasis | Add `primer-button-secondary`, `primer-button-outline`, `primer-button-ghost`, `primer-button-link` or `primer-button-destructive` to the button. |
+| Smaller or larger button label | Add `primer-button-small` or `primer-button-large` to the button. |
+| Labeled field and error | `primer-field`, `primer-input`, `primer-field-error` |
+| List and row | `primer-list`, `primer-row`, `primer-row-title`, `primer-row-meta` |
+| Document header and reading column | `primer-folio`, `primer-folio-art`, `primer-folio-copy`, `primer-folio-title`, `primer-reading` |
 
-| For this job | Use these roles |
+### Roles to look up
+
+| Decision | Roles |
 | --- | --- |
-| Outer workspace and navigation | `color.shell.canvas`, `color.shell.panel` |
-| Document, raised state, supporting copy | `color.background.base`, `color.background.strong`, `color.text.subdued` |
-| Readable accent text, filled primary action | `color.accent.base`, or the pair `color.accent.fill` and `color.accent.on-fill` |
-| Keyboard focus | `color.focus` on a visible indicator around the active control |
+| Outer workspace and navigation | `color.shell.canvas` and `color.shell.panel` |
+| Document, raised state and supporting copy | `color.background.base`, `color.background.strong` and `color.text.subdued` |
+| Readable accent text | `color.accent.base` |
+| Filled primary action | Pair `color.accent.fill` with `color.accent.on-fill`. |
+| Visible keyboard focus | `color.focus` around the active control |
 
-For a web app, use the web workspace roles at every window size. A wide browser window still uses `workspace.sidebar`, `workspace.shell-gap`, `shell.radius.panel` and the `layout.*` content measures. The `desktop.*` roles belong to an explicitly chosen native desktop profile. Include the [workspace recipe](workspace-recipe.md) whenever a list or reader sits inside navigation.
-
-Use one accent at a time. Vivid orange is for decoration. Resolve color through roles in both appearances. Use the app's existing framework, icons, shortcuts and data model. A product with two views may only need two links. Add a shared token or change a spec in Primer when a new cross-app decision is necessary.
+Keep the application’s existing framework. Two destinations may need only two links. Avoid raw color and length values and keep the `primer-` class prefix for classes the kit supplies. If several applications need the same new decision, propose a token or spec change in Primer.
 
 ## Look at the result
 
-Open a populated view and an empty or filtered view. Try a long title at desktop and phone widths. Tab to the primary and secondary actions, open one, dismiss it and check where focus returns. Check light and dark surfaces and reduced motion if anything animates. Compare the result with the screenshots in the chosen recipe. Name one decision carried over and any intentional difference. The kit checker rejects unknown names, raw colors, and raw lengths. These checks catch hierarchy, clipping, and interaction problems.
+From the extracted kit, run `node check.mjs --verify` with a path to your application’s source directory. The checker verifies the snapshot and reports unknown names, raw colors and raw lengths. Then inspect the running application.
+
+- Compare a populated screen and an empty or filtered screen with the recipe’s screenshots. Try a long title at desktop and phone widths.
+- Reach primary and secondary actions with Tab and by touch. Open and dismiss a panel. Check where focus returns.
+- Check both light and dark appearances. If anything moves, test with reduced motion enabled.
+
+Record one design decision you carried over from the recipe and explain any intentional difference.

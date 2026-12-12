@@ -1,0 +1,37 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "acme",
+  "homepage": "https://ui.example.com",
+  "items": [
+    {
+      "name": "expense-labels",
+      "type": "registry:item",
+      "title": "Expense labels",
+      "files": [
+        {
+          "path": "expense-labels.js",
+          "type": "registry:file",
+          "target": "@ui/acme/expense-labels.js"
+        },
+        {
+          "path": "LICENSE",
+          "type": "registry:file",
+          "target": "@ui/acme/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "name": "expense-status",
+      "type": "registry:item",
+      "title": "Expense status",
+      "registryDependencies": ["@acme/expense-labels"],
+      "files": [
+        {
+          "path": "expense-status.js",
+          "type": "registry:file",
+          "target": "@ui/acme/expense-status.js"
+        }
+      ]
+    }
+  ]
+}

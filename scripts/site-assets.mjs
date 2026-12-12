@@ -39,6 +39,7 @@ await cp(path.join(root, 'catalog/web-preview'), path.join(target, 'web-preview'
 await webReactPreview(path.join(target, 'web-react'));
 execFileSync('python3', [path.join(root, 'scripts/pack-starter.py'), path.join(target, 'examples/primer-react-vite.zip'), site]);
 execFileSync('python3', [path.join(root, 'scripts/pack-starter.py'), path.join(target, 'examples/primer-web.zip'), site, target]);
+execFileSync('python3', [path.join(root, 'scripts/pack-starter.py'), '--registry', path.join(target, 'examples/acme-registry.zip')]);
 const kitDirectory = path.join(target, 'design');
 const kitArchive = execFileSync('python3', [
   path.join(root, 'scripts/pack-design.py'), '--output', kitDirectory,
@@ -57,12 +58,8 @@ for (const name of documents) {
   const title = text.match(/^# (.+)/)?.[1] || name;
   const body = text
     .replaceAll(canonical + 'r/', site + 'r/')
-    .replaceAll('](/design/', '](' + base + 'design/')
-    .replaceAll('](/r/', '](' + base + 'r/')
-    .replaceAll('](/dist/', '](' + base + 'dist/')
-    .replaceAll('](/web-preview/', '](' + base + 'web-preview/')
-    .replaceAll('](/web-react/', '](' + base + 'web-react/')
-    .replaceAll('](/examples/', `](${base}examples/`)
+    // Treat site-relative guide links consistently on root and project Pages.
+    .replace(/\]\(\/(?!\/)/g, '](' + base)
     .replaceAll('](design-screens/', `](${base}design-screens/`)
     .replaceAll('](screens/', `](${base}examples/screens/`)
     .replace(/^# .+\n/, '')
