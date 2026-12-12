@@ -43,3 +43,11 @@ test('registry CSS explicitly opts into appearance and retains notices', () => {
   assert.equal(mit.content, readFileSync('LICENSE', 'utf8'));
   assert.equal(geist.content, readFileSync('assets/fonts/GEIST-LICENSE.txt', 'utf8'));
 });
+
+test('component checks reject stale names, raw lengths, palette utilities and token redefinition', async () => {
+  const {check} = await import('../scripts/registry/check.mjs');
+  for (const value of ['var(--primer-no-such-role)', 'border-radius: 5px', 'bg-orange-400', 'p-[3rem]', '--primer-color-focus: red', 'color: #ccc']) {
+    assert.throws(() => check(value, 'fixture'), /fixture/);
+  }
+  check('color: var(--primer-color-text-base)', 'fixture');
+});

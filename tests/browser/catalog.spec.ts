@@ -7,12 +7,12 @@ test('preview width and appearance change without losing a draft or restyling th
   const frame = lab.locator('iframe').contentFrame();
   const field = frame.getByRole('textbox', { name: /View name/ });
   await field.fill('Unsaved edit');
-  const shell = await page.locator('html').getAttribute('data-primer-theme');
+  const shell = await page.locator('html').getAttribute('data-theme');
 
   for (const theme of ['dark', 'light', 'system']) {
     await lab.getByRole('combobox', { name: 'Theme' }).selectOption(theme);
     await expect(frame.locator('html')).toHaveAttribute('data-primer-theme', theme);
-    await expect(page.locator('html')).toHaveAttribute('data-primer-theme', shell!);
+    await expect(page.locator('html')).toHaveAttribute('data-theme', shell!);
   }
 
   for (const [width, token] of [['mobile', '--primer-layout-rail'], ['desktop', '--primer-layout-content']]) {

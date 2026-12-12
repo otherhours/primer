@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["registry/ui/**/*.tsx", "catalog/preview/**/*.tsx"]
+  "include": ["registry/ui/**/*.tsx", "catalog/preview/**/*.tsx", "playwright.config.ts", "tests/browser/**/*.ts"]
 }

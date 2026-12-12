@@ -23,7 +23,7 @@
     "design:pack": "python3 scripts/pack-design.py",
     "skills:check": "node scripts/check-skills.mjs",
     "test": "node --test tests/*.test.mjs",
-    "verify": "npm run check && npm test",
+    "verify": "npm run check && npm run typecheck && node scripts/registry/check.mjs && npm test",
     "dev": "node scripts/dev.mjs",
     "site:build": "npm run docs:build",
     "site:preview": "astro preview --ignore-lock --root catalog --host 127.0.0.1",
@@ -32,7 +32,12 @@
     "tokens:diff": "node scripts/tokens/diff.mjs",
     "release:check": "node scripts/tokens/release-check.mjs",
     "docs:build": "npm run build && node scripts/site-assets.mjs && astro build --root catalog && node scripts/check-site.mjs",
-    "docs:preview": "astro preview --ignore-lock --root catalog --host 127.0.0.1"
+    "docs:preview": "astro preview --ignore-lock --root catalog --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "registry:build": "npm run build && node scripts/registry.mjs",
+    "registry:freeze": "npm run registry:build -- --freeze",
+    "registry:smoke": "node scripts/registry/smoke.mjs",
+    "test:browser": "playwright test"
   },
   "devDependencies": {
     "@astrojs/starlight": "^0.42.5",
