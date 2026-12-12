@@ -1,6 +1,7 @@
 workflow:
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: &release_tag '$CI_PROJECT_PATH == "otherhours/primer" && $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_REF_PROTECTED == "true" && $CI_COMMIT_TAG =~ /^v[0-9]+[.][0-9]+[.][0-9]+$/'
     - if: '$CI_PIPELINE_SOURCE == "web"'
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push"'
     - if: '$CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS && $CI_PIPELINE_SOURCE == "push"'
@@ -10,10 +11,13 @@ workflow:
 stages:
   - test
   - deploy
+  - verify-live
 
 variables:
   npm_config_cache: "$CI_PROJECT_DIR/.npm"
   TZ: "UTC"
+  PRIMER_SITE_URL: "https://otherhours.gitlab.io"
+  PRIMER_SITE_BASE: "/primer/"
 
 default:
   interruptible: true
@@ -66,10 +70,8 @@ browser:
     paths: [work/browser/]
     expire_in: 1 week
 
-deploy-pages:
+.publish-checked:
   stage: deploy
-  rules:
-    - if: '$CI_PROJECT_PATH == "otherhours/primer" && $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true"'
   needs:
     - job: checks
       artifacts: true
@@ -79,10 +81,47 @@ deploy-pages:
       artifacts: false
     - job: registry-consumer
       artifacts: false
+
+deploy-pages:
+  extends: .publish-checked
+  rules: &production
+    - if: '$CI_PROJECT_PATH == "otherhours/primer" && $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true"'
+  when: manual
+  allow_failure: true
   resource_group: primer-production
   interruptible: false
   environment:
     name: production
-    url: https://otherhours-primer.pages.dev
+    url: https://otherhours.gitlab.io/primer/
+  pages:
+    publish: site
   script:
-    - npm exec --yes --package=wrangler@4.158.0 -- wrangler pages deploy site --project-name=otherhours-primer --branch="$CI_COMMIT_BRANCH" --commit-hash="$CI_COMMIT_SHA"
+    - test -s site/index.html
+    - test -s site/r/registry.json
+    - test -s site/design/primer-design.zip
+
+registry-live:
+  stage: verify-live
+  rules: *production
+  needs:
+    - job: checks
+      artifacts: true
+    - job: deploy-pages
+      artifacts: false
+  timeout: 10 minutes
+  script:
+    - PRIMER_REGISTRY_SITE="${PRIMER_SITE_URL}${PRIMER_SITE_BASE}" npm run registry:smoke
+
+publish-release:
+  extends: .publish-checked
+  rules:
+    - if: *release_tag
+  when: manual
+  allow_failure: false
+  resource_group: primer-releases
+  interruptible: false
+  variables:
+    GIT_DEPTH: "0"
+  script:
+    - npm run release:check
+    - python3 scripts/publish_release.py
