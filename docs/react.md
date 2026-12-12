@@ -16,7 +16,7 @@ npm run build
 npm run dev
 ```
 
-The starter has a minimal `components.json` and a TypeScript path mapping for `@/*` to `./src/*`. Components use sibling imports internally. You can use a custom UI alias. In Vite, resolve any application aliases in the bundler as well, or use a relative import as the starter does.
+The starter has a minimal `components.json` and a TypeScript path mapping for `@/*` to `./src/*`. Components use sibling imports internally. You can use a custom UI alias. In Vite, resolve any application aliases in the bundler as well, as the starter does via `resolve.tsconfigPaths`.
 
 ## Add to an existing application
 
@@ -49,7 +49,7 @@ export function SaveView() {
 }
 ```
 
-Use `<html data-primer-theme="system">` and `<body class="primer">` for a dedicated shell. Change the theme attribute to `light`, `dark` or `system` at runtime. Orange is the default. For a different approved accent, set `data-primer-accent` on the same element. The body scope includes portals so floating surfaces share type, focus and reduced-motion rules. In a mixed app, use a themed `.primer` wrapper for inline controls. Place portals within the same themed scope before using overlays there. Keep the original kit CSS and the React bundle on separate routes or choose one shared foundation per document. Do not load the vanilla drawer script for React-owned navigation.
+Use `<html data-primer-theme="system">` and `<body class="primer">` for a dedicated shell. Change the theme attribute to `light`, `dark` or `system` at runtime. Orange is the default. For a different approved accent, set `data-primer-accent` on the same element. The body scope includes portals so floating surfaces share type, focus and reduced-motion rules. In a mixed app, use a themed `.primer` wrapper for inline controls. Pass a descendant element as the `container` prop of DialogContent, PopoverContent, DropdownMenuContent and CommandPalette. Keep it outside clipping or transformed ancestors. The workspace block assumes a dedicated shell. Keep the original kit CSS and the React bundle on separate routes or choose one shared foundation per document. Do not load the vanilla drawer script for React-owned navigation.
 
 **Astro.** Keep content routes static. When React is already enabled, render a component with `client:load` for immediately interactive controls or `client:visible` for a lower section. Load the CSS in the layout. The Primer catalog embeds a separate Vite preview to give components their own viewport and theme.
 
@@ -62,7 +62,7 @@ For a project already compiling Tailwind v4, run `npx shadcn@4.21.1 add @primer/
 ```css
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme);
-@import "./components/ui/primer/foundation.css";
+@import "./components/ui/primer/foundation.css" layer(components);
 @import "./components/ui/primer/tailwind.css";
 @import "tailwindcss/utilities.css" layer(utilities);
 ```

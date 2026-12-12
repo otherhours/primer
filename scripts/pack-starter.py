@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1] / "examples/react-vite"
-FILES = ["components.json", "index.html", "package.json", "src/index.css", "src/main.tsx", "tsconfig.json"]
+FILES = ["components.json", "index.html", "package.json", "src/index.css", "src/main.tsx", "tsconfig.json", "vite.config.ts"]
 
 
 def pack(destination):

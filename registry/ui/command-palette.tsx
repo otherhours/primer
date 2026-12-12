@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useId, useRef, useState, type ReactElement } from "react"
-import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from "./dialog"
+import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger, type DialogContentProps } from "./dialog"
 import { Input } from "./input"
 
 export type Command = {
@@ -14,13 +14,14 @@ export type Command = {
 
 export type CommandPaletteProps = {
   commands: readonly Command[]
+  container?: DialogContentProps["container"]
   trigger: ReactElement
   title?: string
   open?: boolean
   onOpenChange?: (open: boolean) => void
 }
 
-export function CommandPalette({ commands, trigger, title = "Commands", open, onOpenChange }: CommandPaletteProps) {
+export function CommandPalette({ commands, trigger, container, title = "Commands", open, onOpenChange }: CommandPaletteProps) {
   const [localOpen, setLocalOpen] = useState(false)
 
   function changeOpen(next: boolean) {
@@ -31,7 +32,7 @@ export function CommandPalette({ commands, trigger, title = "Commands", open, on
   return (
     <Dialog open={open ?? localOpen} onOpenChange={changeOpen}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent onCloseAutoFocus={event => {
+      <DialogContent container={container} aria-describedby={undefined} onCloseAutoFocus={event => {
         // A command may already have moved focus into another dialog or page.
         if (document.activeElement !== document.body) event.preventDefault()
       }}>

@@ -2,6 +2,8 @@ import {createHash} from 'node:crypto';
 import {cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import ts from 'typescript';
+import {compile} from '../tokens/index.mjs';
+import {css} from '../tokens/exporters/css.mjs';
 
 const read = path => readFileSync(path, 'utf8');
 const json = value => JSON.stringify(value, null, 2) + '\n';
@@ -17,13 +19,12 @@ const items = {
 function foundation() {
   // Keep the canonical recipe intact. Only opt-in hosts receive a document
   // theme or margin reset. Body portals inherit the same system/accent choices.
-  const tokens = read('dist/tokens.css')
-    .replace(':root {', '[data-primer-theme] {')
-    .replaceAll(/:root(?:\[data-primer-accent="[^"]+"\])?, /g, '');
-  if (tokens.includes(':root')) throw new Error('Unscoped token selector in registry CSS');
+  const tokens = css(compile().model, {scoped: true});
   const font = readFileSync('assets/fonts/Geist-Variable.woff2').toString('base64');
   const type = read('styles/type.css').replace('../assets/fonts/Geist-Variable.woff2', 'data:font/woff2;base64,' + font);
-  const controls = read('styles/controls.css').replace('body { margin: 0; }', 'body.primer { margin: 0; }');
+  const controls = read('styles/controls.css')
+    .replace('  min-height: 100vh;', '')
+    .replace('body { margin: 0; }', 'body.primer { margin: 0; min-height: 100vh; }');
   return [tokens, type, controls, read('registry/ui/controls.css'), read('registry/ui/workspace.css')].join('\n');
 }
 
@@ -115,6 +116,10 @@ export function writeRegistry(out) {
       const manifest = JSON.parse(read(join(dir, 'manifest.json')));
       if (name !== manifest.revision || name !== manifest.version + '-' + digest(json(manifest.hashes)).slice(0, 16)) {
         throw new Error('Invalid frozen revision: ' + name);
+      }
+      const expected = new Set(['manifest.json', ...Object.keys(manifest.hashes)]);
+      for (const entry of readdirSync(dir, {withFileTypes: true})) {
+        if (!entry.isFile() || !expected.has(entry.name)) throw new Error('Unexpected release file: ' + entry.name);
       }
       for (const [key, hash] of Object.entries(manifest.hashes)) {
         if (!/^[a-z-]+\.json$/.test(key) || digest(read(join(dir, key))) !== hash) {

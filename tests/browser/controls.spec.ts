@@ -169,3 +169,23 @@ test('palette keeps focus on the query, filters by keyword and exposes the activ
   await expect(trigger).toBeFocused();
   await expect(page.getByRole('status')).toContainText('Starred');
 });
+
+test('a mixed app can theme a popover locally without resetting the document', async ({page}) => {
+  await preview(page, 'popover');
+  await page.evaluate(() => {
+    document.documentElement.removeAttribute('data-primer-theme');
+    document.body.classList.remove('primer');
+    const host = document.querySelector('main')!;
+    host.classList.add('primer');
+    host.dataset.primerTheme = 'dark';
+  });
+  const trigger = page.getByRole('button', {name: 'View details'});
+  await trigger.click();
+  const panel = page.getByRole('main').getByRole('dialog');
+  await expect(panel).toHaveCSS('color-scheme', 'dark');
+  await expect(page.locator('body')).toHaveCSS('color-scheme', 'normal');
+  await page.getByRole('main').evaluate(host => {host.dataset.primerTheme = 'light'});
+  await expect(panel).toHaveCSS('color-scheme', 'light');
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+});

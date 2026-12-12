@@ -12,7 +12,7 @@ import Preview from '../../../../components/Preview.astro';
 | --- | --- |
 | `Dialog` | Set `open` and `onOpenChange` for a controlled modal, or use `defaultOpen` for initial state. |
 | `DialogTrigger` | Use `asChild` with a single button so the trigger keeps its focus target. |
-| `DialogContent` | Includes the portal and overlay. Accepts Radix content props such as `onOpenAutoFocus` and `onCloseAutoFocus`. |
+| `DialogContent` | Pass an optional `container` element to host the portal in a themed subtree. Includes the portal and overlay. Accepts Radix content props such as `onOpenAutoFocus` and `onCloseAutoFocus`. |
 | `DialogTitle`, `DialogDescription` | Name the task and explain what will change. If omitting the description, set `aria-describedby={undefined}` on the content. |
 | `DialogClose` | Wrap a visible cancel or close button with `asChild`. |
 

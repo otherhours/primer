@@ -24,7 +24,9 @@ for (const theme of ['light', 'dark']) {
       await expect(page.getByRole('table')).toHaveAccessibleName('All records');
       const menu = page.getByRole('button', {name: 'Menu', exact: true});
       await expect(menu).toBeVisible({visible: width === 320});
-      const screenshot = await page.screenshot({fullPage: true, animations: 'disabled'});
+      const screenshot = await page.screenshot({
+        path: info.outputPath(`workspace-${theme}-${width}.png`), fullPage: true, animations: 'disabled',
+      });
       console.log(`Workspace ${theme} ${width} visual digest`, createHash('sha256').update(screenshot).digest('hex'));
       await info.attach('workspace', {body: screenshot, contentType: 'image/png'});
       await accessible(page);
