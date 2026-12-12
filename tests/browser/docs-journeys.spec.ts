@@ -53,10 +53,12 @@ test('registry discovery resolves dependencies, filters by implementation and de
   await dialog.locator('summary').click();
   await dialog.getByRole('button', { name: 'Copy @primer-web/dialog command' }).click();
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('npx shadcn@4.21.1 add @primer-web/dialog');
-  await dialog.getByRole('link', { name: 'Component playground' }).click();
+  const example = dialog.getByRole('link', { name: 'Try Dialog', exact: true });
+  await expect(example).toHaveAttribute('href', /components\/dialog\/\?implementation=web$/);
+  await example.click();
   await expect(page.getByRole('combobox', { name: 'Implementation' })).toHaveValue('web');
   await expect(page.locator('[data-lab] iframe')).toHaveAttribute('src', /\/web-preview\//);
-  await expect(page.getByText('HTML usage', { exact: false }).first()).toBeVisible();
+  await expect(page.locator('[data-implementation=web] summary').filter({ hasText: 'HTML usage' })).toBeVisible();
 });
 
 test('the registry and enterprise walkthroughs use the same local element', async ({ page }) => {
