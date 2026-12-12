@@ -9,6 +9,8 @@ import {basename, join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {promisify} from 'node:util';
 import {pathToFileURL} from 'node:url';
+import {verifyEnterpriseTutorial} from '../../tests/enterprise-tutorial.mjs';
+import {verifyTutorial} from '../../tests/registry-tutorial.mjs';
 
 const site = process.env.PRIMER_REGISTRY_SITE;
 if (site !== undefined) {
@@ -161,6 +163,7 @@ try {
   assert.equal(await read(join(web, 'src/index.css')), '');
   assert.ok(!(await readdir(web)).includes('node_modules'));
   console.log('Verified @primer-web in a dependency-free JavaScript project.');
+  if (!site) await verifyTutorial(dir, shadcn, web);
 
   await run(app, 'npm', ['install', '--no-audit', '--no-fund']);
   await shadcn(app, 'list', '@primer');
@@ -191,6 +194,7 @@ try {
   const css = await read(join(assets, (await readdir(assets)).find(name => name.endsWith('.css'))));
   assert.match(css, /\.bg-primer-primary\{[^}]*var\(--primer-color-accent-fill\)/);
   assert.match(css, /\.gap-primer-control-gap\{[^}]*var\(--primer-control-gap\)/);
+  if (!site) await verifyEnterpriseTutorial(app, web, run);
 } finally {
   if (server.listening) server.close();
   await rm(dir, {recursive: true, force: true});
