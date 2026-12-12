@@ -63,6 +63,12 @@ test('Web links keep the API, code, installer and related components together', 
   await page.goto('./components/dialog/#web-component-api');
   await expect(implementation).toHaveValue('web');
   await expect(page.locator('#web-component-api')).toBeVisible();
+  await implementation.selectOption('react');
+  await expect(page).toHaveURL(/\/components\/dialog\/$/);
+  await page.goto('./components/dialog/?implementation=web#react-api');
+  await expect(implementation).toHaveValue('react');
+  await expect(page.locator('#react-api')).toBeVisible();
+  await expect(page).toHaveURL(/\/components\/dialog\/#react-api$/);
 });
 
 test('small screens keep full-size controls and offer an explicit zoom choice', async ({page}) => {

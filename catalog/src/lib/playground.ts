@@ -144,26 +144,27 @@ export function setupPlayground(lab: HTMLElement) {
     }
     if (tab.id === 'preview') sizePreview();
   }
+  // Let the destination declare its implementation. Public API headings can
+  // change without keeping a parallel list of fragment names in this script.
+  const linkedElement = () => document.getElementById(location.hash.slice(1));
   function restore() {
+    const target = linkedElement();
+    const api = target?.closest<HTMLElement>('[data-api]')?.dataset.api;
     const params = new URLSearchParams(location.search);
+    if (implementation && api) params.set(implementation.name, api);
     let refresh = false;
     for (const control of [...controls, zoom, scope]) {
       if (!control) continue;
       const previous = control.value;
-      let value = params.get(control.name);
-      if (control === implementation) {
-        if (location.hash === '#react-api') value = 'react';
-        if (location.hash === '#web-component-api') value = 'web';
-      }
-      control.value = value ?? '';
+      control.value = params.get(control.name) ?? '';
       if (control.selectedIndex < 0) control.selectedIndex = 0;
       if (previous !== control.value && control !== theme && control !== width && control !== zoom && control !== scope) refresh = true;
     }
-    activate(tabs.find(tab => '#' + tab.id === location.hash) || tabs[0]);
+    activate(tabs.find(tab => tab === target) || tabs[0]);
     render(refresh);
     // Links into an API section can start without an implementation query.
     // Keep that choice when the reader visits a second heading on the page.
-    if (implementation && ['#react-api', '#web-component-api'].includes(location.hash)) syncUrl();
+    if (implementation && api) syncUrl();
   }
   restore();
   window.addEventListener('hashchange', restore);
@@ -187,7 +188,7 @@ export function setupPlayground(lab: HTMLElement) {
   }
   for (const control of [...controls, zoom, scope]) {
     control?.addEventListener('change', () => {
-      if (control === implementation && ['#react-api', '#web-component-api'].includes(location.hash)) {
+      if (control === implementation && linkedElement()?.closest('[data-api]')) {
         history.replaceState(history.state, '', location.pathname + location.search);
       }
       if (control === width && width.value === 'auto') zoom.selectedIndex = 0;
