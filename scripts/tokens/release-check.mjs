@@ -5,7 +5,16 @@ import {fileURLToPath} from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const version = JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')).version;
-const tag = execFileSync('git', ['describe', '--tags', '--abbrev=0', '--match', 'v*'], {cwd: root, encoding: 'utf8'}).trim();
+// Compare a tagged pipeline to its predecessor, never to itself.
+const tags = execFileSync('git', ['tag', '--merged', 'HEAD', '--list', 'v*'],
+  {cwd: root, encoding: 'utf8'}).trim().split('\n').filter(tag => tag && tag !== process.env.CI_COMMIT_TAG);
+if (!tags.length) {
+  console.log('release:check: no earlier version tag. Establishing the initial contract.');
+  process.exit(0);
+}
+const exclude = process.env.CI_COMMIT_TAG ? ['--exclude', process.env.CI_COMMIT_TAG] : [];
+const tag = execFileSync('git', ['describe', '--tags', '--abbrev=0', '--match', 'v*', ...exclude],
+  {cwd: root, encoding: 'utf8'}).trim();
 const tagVersion = tag.replace(/^v/, '');
 function at(file) {
   try { return JSON.parse(execFileSync('git', ['show', `${tag}:${file}`], {cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']})); }

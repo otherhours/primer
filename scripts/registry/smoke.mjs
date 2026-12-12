@@ -6,8 +6,40 @@ import {mkdtemp, readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
+import {setTimeout as delay} from 'node:timers/promises';
 import {promisify} from 'node:util';
 import {pathToFileURL} from 'node:url';
+
+const site = process.env.PRIMER_REGISTRY_SITE;
+if (site !== undefined) {
+  const url = new URL(site);
+  assert.ok(url.protocol === 'https:' && url.hostname.endsWith('.gitlab.io') &&
+    site === url.origin + url.pathname && site.endsWith('/'),
+    'PRIMER_REGISTRY_SITE must be an HTTPS GitLab Pages base URL ending in /');
+}
+
+// Pages may still be serving a previous pipeline. Trust only the matching
+// checks artifact, never a hash supplied by the deployment itself.
+async function published(path) {
+  const expected = await readFile(join('site', path));
+  const url = new URL(path, site);
+  for (let remaining = 12; remaining > 0; remaining--) {
+    try {
+      const response = await fetch(url, {redirect: 'error', signal: AbortSignal.timeout(10_000)});
+      if (response.status !== 200) {
+        await response.body?.cancel();
+        throw new Error(`${url} returned ${response.status}`);
+      }
+      const bytes = Buffer.from(await response.arrayBuffer());
+      assert.ok(bytes.equals(expected), `${url} differs from the checks artifact`);
+      return bytes;
+    } catch (error) {
+      if (remaining === 1) throw error;
+      console.warn('Waiting for Pages:', error.message);
+      await delay(5_000);
+    }
+  }
+}
 
 const dir = await mkdtemp(join(tmpdir(), 'primer-consumer-'));
 const cli = join(dir, 'cli');
@@ -37,6 +69,30 @@ const server = createServer(async (request, response) => {
   response.end(await read('site' + path));
 });
 try {
+  const starter = 'examples/primer-react-vite.zip';
+  let archive = join(process.cwd(), 'site', starter);
+  if (site) {
+    await published('r/manifest.json');
+    await Promise.all([
+      ...Object.keys(manifest.hashes).map(name => published('r/' + name)),
+      published('design/current.json'), published('design/primer-design.zip'),
+    ]);
+    archive = join(dir, 'starter.zip');
+    await writeFile(archive, await published(starter));
+    console.log('Verified deployed registry and starter at', site);
+  }
+  await run(dir, 'python3', ['-m', 'zipfile', '-e', archive, dir]);
+  const config = await parse(join(app, 'components.json'));
+  if (site) {
+    assert.equal(config.registries['@primer'], site + 'r/{name}.json');
+    // shadcn invokes npm for transitive dependencies. Avoid implicit lifecycle
+    // scripts during this external check. The explicit builds still run.
+    process.env.npm_config_ignore_scripts = 'true';
+  } else {
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    config.registries['@primer'] = `http://127.0.0.1:${server.address().port}/r/${manifest.revision}/{name}.json`;
+    await writeFile(join(app, 'components.json'), JSON.stringify(config, null, 2));
+  }
   await run(dir, 'npm', ['install', '--prefix', cli, '--ignore-scripts', '--no-audit', '--no-fund', 'shadcn@4.21.1']);
   const {registrySchema, registryItemSchema} = await import(pathToFileURL(join(cli, 'node_modules/shadcn/dist/schema/index.js')));
   const index = registrySchema.parse(await parse('site/r/registry.json'));
@@ -47,12 +103,6 @@ try {
     if (name !== 'registry.json') registryItemSchema.parse(JSON.parse(item));
   }
   console.log('Validated', index.items.length, 'items with shadcn.');
-  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-  const url = `http://127.0.0.1:${server.address().port}/r/${manifest.revision}/{name}.json`;
-  await run(dir, 'python3', ['-m', 'zipfile', '-e', join(process.cwd(), 'site/examples/primer-react-vite.zip'), dir]);
-  const config = await parse(join(app, 'components.json'));
-  config.registries['@primer'] = url;
-  await writeFile(join(app, 'components.json'), JSON.stringify(config, null, 2));
   await run(app, 'npm', ['install', '--no-audit', '--no-fund']);
   const shadcn = (...args) => run(app, process.execPath, [join(cli, 'node_modules/shadcn/dist/index.js'), ...args]);
   await shadcn('list', '@primer');
@@ -63,13 +113,14 @@ try {
   assert.ok(!Object.keys((await parse(join(app, 'package.json'))).dependencies).some(n => n.startsWith('@radix-ui/')));
   await add('@primer/workspace', '@primer/tailwind');
   for (const item of index.items) {
-    for (const file of item.files) {
+    const original = await parse('site/r/' + item.name + '.json');
+    for (const file of original.files) {
       const local = await read(join(installed, file.target.split('/').at(-1)));
-      assert.ok(local.trim().length > 0, file.target);
-      if (file.type === 'registry:file') {
-        const original = await parse('site/r/' + item.name + '.json');
-        assert.equal(local.trim(), original.files.find(f => f.target === file.target).content.trim());
-      }
+      // The CLI may drop the directive for non-RSC consumers. Check every
+      // installed source against the build again before invoking Vite.
+      const expected = file.content.trim();
+      assert.ok(local.trim() === expected || (file.type === 'registry:ui' &&
+        local.trim() === expected.replace(/^"use client"\n\n/, '')), file.target);
     }
   }
   await run(app, 'npm', ['run', 'build']);
@@ -93,6 +144,6 @@ try {
   assert.match(css, /\.bg-primer-primary\{[^}]*var\(--primer-color-accent-fill\)/);
   assert.match(css, /\.gap-primer-control-gap\{[^}]*var\(--primer-control-gap\)/);
 } finally {
-  server.close();
+  if (server.listening) server.close();
   await rm(dir, {recursive: true, force: true});
 }
