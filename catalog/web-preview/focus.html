@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en" data-primer-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Focus after deleting a saved view · Primer</title>
+  <link rel="stylesheet" href="../web/foundation.css">
+  <link rel="stylesheet" href="guide.css">
+  <style>
+    li.primer-toolbar {
+      padding-block: var(--primer-space-small-300);
+      border-block-start: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+    }
+  </style>
+</head>
+<body class="primer">
+  <main class="sheet primer-group">
+    <header class="primer-toolbar">
+      <h1>Saved views</h1>
+      <button type="button" class="primer-button primer-button-ghost" id="reset">Reset</button>
+    </header>
+    <ul class="primer-list" aria-label="Saved views"></ul>
+    <div id="empty" hidden>
+      <p>No saved views.</p>
+      <button type="button" class="primer-button">Add view</button>
+    </div>
+    <output class="primer-subdued primer-small"></output>
+  </main>
+  <template>
+    <li class="primer-toolbar">
+      <strong></strong>
+      <primer-dialog>
+        <button type="button" class="primer-button primer-button-outline">Delete</button>
+        <dialog>
+          <h2></h2>
+          <div class="primer-toolbar">
+            <button type="button" class="primer-button primer-button-secondary" data-primer-close autofocus>Cancel</button>
+            <primer-popover>
+              <button type="button" class="primer-button primer-button-link">What changes?</button>
+              <div popover aria-label="What changes?">
+                <p>Your records stay in the workspace.</p>
+                <button type="button" class="primer-button primer-button-outline" data-primer-close>Done</button>
+              </div>
+            </primer-popover>
+            <button type="button" class="primer-button primer-button-destructive">Delete view</button>
+          </div>
+        </dialog>
+      </primer-dialog>
+    </li>
+  </template>
+  <script type="module">
+    import '../web/dialog.js';
+    import '../web/popover.js';
+
+    const list = document.querySelector('ul');
+    const template = document.querySelector('template');
+    const empty = document.querySelector('#empty');
+    const add = empty.querySelector('button');
+    const status = document.querySelector('output');
+
+    function newRow(name, index) {
+      const row = template.content.firstElementChild.cloneNode(true);
+      const dialog = row.querySelector('dialog');
+      const title = row.querySelector('h2');
+      row.querySelector('strong').textContent = name;
+      row.querySelector('button').setAttribute('aria-label', 'Delete ' + name);
+      title.id = 'delete-view-' + index;
+      title.textContent = 'Delete ' + name + '?';
+      dialog.setAttribute('aria-labelledby', title.id);
+
+      row.querySelector('.primer-button-destructive').addEventListener('click', () => {
+        // The browser restores focus to the opener. The app knows what survives.
+        const neighbor = row.nextElementSibling || row.previousElementSibling;
+        dialog.close();
+        row.remove();
+        empty.hidden = Boolean(neighbor);
+        (neighbor?.querySelector('button') ?? add).focus();
+        status.textContent = 'Deleted ' + name + '.';
+      });
+      return row;
+    }
+
+    function reset() {
+      empty.hidden = true;
+      list.replaceChildren(...['Travel', 'Mileage', 'Meals'].map(newRow));
+      status.textContent = 'Changes stay in this example.';
+    }
+
+    add.addEventListener('click', () => {
+      const row = newRow('Travel', 0);
+      list.append(row);
+      empty.hidden = true;
+      row.querySelector('button').focus();
+      status.textContent = 'Added Travel.';
+    });
+    document.querySelector('#reset').addEventListener('click', reset);
+    reset();
+  </script>
+</body>
+</html>

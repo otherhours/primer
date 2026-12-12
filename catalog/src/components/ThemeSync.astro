@@ -1,13 +1,15 @@
 <script>
-  // Update the same-origin guide example in place so an open form keeps its draft.
-  const example = document.querySelector<HTMLIFrameElement>('iframe[data-guide-preview]');
+  // Change the document theme in place, preserving drafts and local section overrides.
+  const examples = document.querySelectorAll<HTMLIFrameElement>('iframe[data-guide-preview]');
   function syncTheme() {
     const theme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
     document.documentElement.dataset.primerTheme = theme;
-    const root = example?.contentDocument?.documentElement;
-    if (root) root.dataset.primerTheme = theme;
+    for (const example of examples) {
+      const root = example.contentDocument?.documentElement;
+      if (root) root.dataset.primerTheme = theme;
+    }
   }
-  example?.addEventListener('load', syncTheme);
+  examples.forEach(example => example.addEventListener('load', syncTheme));
   syncTheme();
   new MutationObserver(syncTheme).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
 </script>
