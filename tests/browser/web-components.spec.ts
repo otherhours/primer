@@ -155,8 +155,16 @@ test('the catalog switches the example and installer together while keeping the 
   const lab = page.locator('[data-lab="dialog"]');
   const implementation = lab.getByRole('combobox', {name: 'Implementation'});
   const frame = lab.locator('iframe').contentFrame();
-  await lab.getByRole('combobox', {name: 'Theme'}).selectOption('dark');
+  // Hold navigation until the second control changes, without relying on network latency.
+  let resume!: () => void;
+  const gate = new Promise<void>(resolve => { resume = resolve });
+  await page.route('**/web-preview/?*', async route => {
+    await gate;
+    await route.continue();
+  });
   await implementation.selectOption('web');
+  await lab.getByRole('combobox', {name: 'Theme'}).selectOption('dark');
+  resume();
   await expect(lab.getByText('npx shadcn@latest add @primer-web/dialog', {exact: true})).toBeVisible();
   await frame.locator('primer-dialog > button').press('Enter');
   await expect(frame.locator('dialog:modal')).toHaveCSS('color-scheme', 'dark');
@@ -164,6 +172,7 @@ test('the catalog switches the example and installer together while keeping the 
   await expect(lab.getByText('npx shadcn@latest add @primer/dialog', {exact: true})).toBeVisible();
   await expect(frame.getByRole('button', {name: 'Rename view'})).toBeVisible();
   await expect(frame.locator('primer-dialog')).toHaveCount(0);
+  await expect(frame.locator('html')).toHaveAttribute('data-primer-theme', 'dark');
 });
 
 test('the host owns validation, guarded cancellation and the saved view name', async ({page}) => {

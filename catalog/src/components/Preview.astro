@@ -126,6 +126,15 @@ const themes = { light: 'github-light', dark: 'github-dark' } as const;
     const viewport = frame.parentElement!;
     const link = lab.querySelector<HTMLAnchorElement>('[data-open]')!;
     const controls = lab.querySelectorAll('select');
+    const theme = lab.querySelector<HTMLSelectElement>('select[name="theme"]')!;
+
+    // A theme change can land on the outgoing document while the next
+    // implementation is loading. Reapply the latest choice after navigation.
+    function applyTheme() {
+      const root = frame.contentDocument?.documentElement;
+      if (root) root.dataset.primerTheme = theme.value;
+    }
+    frame.addEventListener('load', applyTheme);
 
     // The documentation column is narrower than the workspace breakpoint.
     // Size the browsing context first, then fit the rendered desktop into the column.
@@ -154,11 +163,8 @@ const themes = { light: 'github-light', dark: 'github-dark' } as const;
           url.searchParams.set(control.name, control.value);
         }
         link.href = url.href;
-        if (control.name === 'theme' && frame.contentDocument?.readyState === 'complete') {
-          frame.contentDocument.documentElement.dataset.primerTheme = control.value;
-        } else {
-          frame.src = url.href;
-        }
+        if (control === theme) applyTheme();
+        else frame.src = url.href;
       });
     }
     for (const button of lab.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
