@@ -1,34 +1,46 @@
 ---
 import CopyCode from './CopyCode.astro';
+import { installCommand } from '../lib/install';
+
 const base = import.meta.env.BASE_URL;
 const routes = [
-  {title: 'Build your own registry', text: 'Publish a shared expense status and install it in a second app.', path: 'guides/registry/',
-    icon: 'm12 3 9 5-9 5-9-5z M3 12l9 5 9-5M3 16l9 5 9-5'},
-  {title: 'Use Primer in an enterprise app', text: 'Add permissions and handle conflicting edits in a shared table.', path: 'guides/enterprise/',
-    icon: 'M3 21h18M5 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M15 9h4v12M9 7h2M9 11h2M9 15h2'},
-  {title: 'Explore the workspace', text: 'Filter records, edit a travel expense and check the total.', path: 'components/workspace/',
-    icon: 'M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM3 9h18M9 9v11'},
-  {title: 'Design with Primer', text: 'See how type, color and spacing guide the next action.', path: 'guides/design-principles/',
-    icon: 'M12 3a9 9 0 1 0 0 18 2 2 0 0 0 2-2c0-1-.8-1.5-.8-2.5 0-1.5 1-2.5 2.5-2.5h2c2 0 3.3-1.2 3.3-3.2C21 6.7 17 3 12 3ZM7 12h.2M10 8h.2M15 8h.2'},
+  {
+    title: 'Use Primer', path: 'guides/',
+    text: 'Pick an installation path for your stack or start with HTML and CSS.',
+    links: [['Design principles', 'guides/design-principles/'], ['Portable design kit', 'guides/agent-kit/']],
+    icon: 'M5 4h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM3 9h18M9 9v11',
+  },
+  {
+    title: 'Build your own registry', path: 'guides/registry/',
+    text: 'Publish an expense status component and install it in a second app.',
+    links: [['Explore registry', 'registry/'], ['Compare implementations', 'guides/web-component-tradeoffs/']],
+    icon: 'm12 3 9 5-9 5-9-5z M3 12l9 5 9-5M3 16l9 5 9-5',
+  },
+  {
+    title: 'Build an application', path: 'components/workspace/',
+    text: 'Filter a table, edit an expense and check the totals in a working app.',
+    links: [['Application patterns', 'patterns/'], ['Enterprise guide', 'guides/enterprise/']],
+    icon: 'M3 21h18M5 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17M15 9h4v12M9 7h2M9 11h2M9 15h2',
+  },
 ];
 const examples = [
-  {name:'dialog', title:'Dialog', helpers:' @primer/button @primer/input'},
-  {name:'popover', title:'Popover', helpers:' @primer/button'},
-  {name:'dropdown-menu', title:'Dropdown menu', helpers:' @primer/button'},
+  { name: 'dialog', title: 'Dialog', task: 'Rename the view, then try the same edit in the other implementation.' },
+  { name: 'popover', title: 'Popover', task: 'Open the details and press Escape to return to the button.' },
+  { name: 'dropdown-menu', title: 'Dropdown menu', task: 'Open the menu and use the arrow keys to pick an action.' },
 ];
 const demos = [
-  {id:'react', title:'React', route:'preview/', guide:'react', namespace:'@primer'},
-  {id:'web', title:'Web Components', route:'web-preview/', guide:'web-components', namespace:'@primer-web'},
+  { id: 'react', title: 'React', route: 'preview/', guide: 'react/#add-to-an-existing-application', namespace: '@primer' },
+  { id: 'web', title: 'Web Components', route: 'web-preview/', guide: 'web-components/#install-individual-controls-with-shadcn', namespace: '@primer-web' },
 ];
 ---
 <div class="landing not-content">
   <div class="intro-row">
     <div>
-      <h1 id="_top">Primer</h1>
-      <p>One design system for React and Web Components. Copy components from a shadcn registry and adapt the source in your app.</p>
+      <h1 id="_top">One design system. <span>Your source code.</span></h1>
+      <p>Install React or Web Components from Primer’s shadcn registry. Share design tokens across apps and adapt the code to each one.</p>
       <div class="actions">
         <a class="primary-action" href={base + 'guides/getting-started/'}>Get started <span aria-hidden="true">→</span></a>
-        <a href={base + 'registry/'}>Explore registry</a>
+        <a href={base + 'components/'}>Browse components</a>
       </div>
     </div>
     <svg class="plates" viewBox="0 0 348 232" aria-hidden="true">
@@ -50,42 +62,48 @@ const demos = [
     </svg>
   </div>
   <div class="features">
-    <section aria-label="Guides">
-      {routes.map(({title, text, path, icon}) =>
-        <a class="route" href={base + path}>
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon}/></svg>
-          <div><h2>{title}</h2><p>{text}</p></div>
-          <span aria-hidden="true">→</span>
-        </a>
-      )}
-    </section>
-    <section class="demo" aria-label="Component playground">
+    <section class="demo" aria-label="Component playground" data-pagefind-ignore>
       <div class="demo-heading">
         <select aria-label="Example component">
-          {examples.map(({name, title}) => <option value={name}>{title}</option>)}
+          {examples.map(({name, title, task}) => <option value={name} data-task={task}>{title}</option>)}
         </select>
         <div class="implementation-switch" role="group" aria-label="Implementation">
           {demos.map(({id, title, route}, index) =>
             <button type="button" data-id={id} data-src={base + route} aria-pressed={index === 0}>{title}</button>)}
         </div>
       </div>
+      <p class="task" aria-live="polite">{examples[0].task}</p>
       <iframe title="Dialog example" src={base + 'preview/?component=dialog'}></iframe>
       {demos.map(({id, guide, namespace}, index) =>
         <div class="instructions" data-demo={id} hidden={index !== 0}>
           <div class="links">
-            <a href={base + 'guides/' + guide + '/'}>Configure {namespace}</a>
-            <a data-source={id} href={base + 'components/dialog/?implementation=' + id}>View source →</a>
+            <a href={base + 'guides/' + guide}>Configure {namespace}</a>
+            <a data-source={id} href={base + 'components/dialog/?implementation=' + id + '#example'}>View source <span aria-hidden="true">→</span></a>
           </div>
-          {examples.map(({name, helpers}, i) =>
+          {examples.map(({name}, i) =>
             <div data-example-command={name} hidden={i !== 0}>
-              <CopyCode code={'npx shadcn@4.21.1 add ' + namespace + '/' + name + (id === 'react' ? helpers : '')} label="example command" />
+              <CopyCode code={installCommand(name, id, true)} label="example command" />
             </div>
           )}
         </div>
       )}
     </section>
+    <section aria-label="Ways to use Primer" class="journeys">
+      {routes.map(({title, text, path, icon, links}) =>
+        <div class="route">
+          <h2>
+            <a href={base + path}>
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icon}/></svg>
+              {title}
+              <span aria-hidden="true">→</span>
+            </a>
+          </h2>
+          <p>{text}</p>
+          <div class="links">{links.map(([label, href]) => <a href={base + href}>{label}</a>)}</div>
+        </div>
+      )}
+    </section>
   </div>
-  <p class="kit">Working without a framework? <a href={base + 'guides/agent-kit/'}>Use the portable design kit</a> for HTML screens, CSS and local fonts.</p>
 </div>
 <script>
   const demo = document.querySelector<HTMLElement>('.landing .demo')!;
@@ -97,73 +115,135 @@ const demos = [
   frame.addEventListener('load', sync);
   new MutationObserver(sync).observe(document.documentElement, {attributes:true, attributeFilter:['data-theme']});
   sync();
-  const choices = demo.querySelectorAll<HTMLButtonElement>('[data-id]');
+
+  const choices = [...demo.querySelectorAll<HTMLButtonElement>('[data-id]')];
   const example = demo.querySelector('select')!;
-  function loadExample() {
-    const selected = demo.querySelector<HTMLButtonElement>('[aria-pressed=true]')!;
+  const task = demo.querySelector('.task')!;
+  function loadExample(selected: HTMLButtonElement) {
+    const implementation = selected.dataset.id!;
+    choices.forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+    for (const panel of demo.querySelectorAll<HTMLElement>('[data-demo]')) {
+      panel.hidden = panel.dataset.demo !== implementation;
+    }
     for (const command of demo.querySelectorAll<HTMLElement>('[data-example-command]')) {
       command.hidden = command.dataset.exampleCommand !== example.value;
     }
     for (const link of demo.querySelectorAll<HTMLAnchorElement>('[data-source]')) {
-      link.href = import.meta.env.BASE_URL + 'components/' + example.value + '/?implementation=' + link.dataset.source;
+      link.href = import.meta.env.BASE_URL + 'components/' + example.value + '/?implementation=' + link.dataset.source + '#example';
     }
-    frame.title = example.selectedOptions[0].text + ' example';
-    frame.src = selected.dataset.src + '?component=' + example.value;
+    const option = example.selectedOptions[0];
+    frame.title = option.text + ' example in ' + selected.textContent;
+    task.textContent = option.dataset.task!;
+    // A preview change belongs to this page's history entry, like its URL below.
+    frame.contentWindow!.location.replace(selected.dataset.src + '?component=' + example.value);
+    const url = new URL(location.href);
+    url.searchParams.set('component', example.value);
+    url.searchParams.set('implementation', implementation);
+    history.replaceState(history.state, '', url);
   }
-  example.addEventListener('change', loadExample);
+
+  const query = new URLSearchParams(location.search);
+  const requested = [...example.options].find(option => option.value === query.get('component'));
+  const active = choices.find(button => button.dataset.id === query.get('implementation')) ?? choices[0];
+  if (requested) example.value = requested.value;
+  if (requested || active !== choices[0]) loadExample(active);
+  example.addEventListener('change', () => loadExample(choices.find(button => button.getAttribute('aria-pressed') === 'true')!));
   for (const choice of choices) choice.addEventListener('click', () => {
-    if (choice.getAttribute('aria-pressed') === 'true') return;
-    choices.forEach(button => button.setAttribute('aria-pressed', String(button === choice)));
-    for (const panel of demo.querySelectorAll<HTMLElement>('[data-demo]')) panel.hidden = panel.dataset.demo !== choice.dataset.id;
-    loadExample();
+    if (choice.getAttribute('aria-pressed') !== 'true') loadExample(choice);
   });
 </script>
 <style>
   .landing { container-type: inline-size; }
-  .intro-row { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; margin-bottom: 2.5rem; }
-  .landing h1#_top { font-size: clamp(3.25rem, 8cqw, 4.625rem); line-height: 1.05; letter-spacing: -.06em; font-weight: 630; }
-  .intro-row p { max-width: 46ch; margin-top: 1rem; color: var(--sl-color-gray-2); font-size: clamp(1.0625rem, 2.1cqw, 1.25rem); line-height: 1.5; text-wrap: pretty; }
+  .intro-row {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: var(--primer-space-large-100); margin-block-end: clamp(2rem, 4cqw, 3rem);
+  }
+  .landing h1#_top {
+    font-size: clamp(2.25rem, 6.25cqw, 3.875rem); line-height: 1.04;
+    letter-spacing: -.055em; font-weight: var(--primer-font-page-weight);
+    max-inline-size: 18ch; text-wrap: balance;
+  }
+  .intro-row h1 span { color: var(--sl-color-gray-2); }
+  .intro-row p {
+    max-inline-size: 52ch; margin-block-start: var(--primer-space-base); color: var(--sl-color-gray-2);
+    font-size: clamp(1rem, 1.95cqw, 1.1875rem); line-height: var(--primer-font-line-height-body); text-wrap: pretty;
+  }
   /* The illustration continues the two inks of assets/brand/mark.svg. */
   .plates { --plate: #f2bf79; flex: 0 0 35%; width: 35%; max-width: 23rem; color: var(--sl-color-gray-2); }
-  .actions { display: flex; gap: .75rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .actions { display: flex; gap: var(--primer-space-small-100); margin-top: var(--primer-space-large-100); flex-wrap: wrap; }
   .actions a {
-    display: inline-flex; padding: 0 1rem; align-items: center; min-height: 2.75rem; gap: .625rem;
+    display: inline-flex; padding-inline: var(--primer-space-base); align-items: center;
+    min-height: var(--primer-control-min-height); gap: var(--primer-control-gap);
     color: var(--sl-color-white); background: var(--sl-color-bg); border: 1px solid var(--docs-panel-edge);
-    font-size: .925rem; text-decoration: none; font-weight: 550; border-radius: var(--primer-radius-base);
+    font-size: var(--primer-control-font-size); text-decoration: none; font-weight: 550; border-radius: var(--primer-radius-base);
   }
   .actions a:hover { background: var(--sl-color-gray-6); }
   .actions .primary-action { background: var(--primer-color-accent-fill); color: var(--primer-color-accent-on-fill); border-color: transparent; }
   .actions .primary-action:hover { background: var(--primer-color-accent-fill-hover); }
   .actions span, .route span { font-size: 1.125rem; }
-  .features { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 6cqw, 4rem); align-items: start; }
+  .features { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 5cqw, 3.5rem); align-items: start; }
   .features > section { min-width: 0; }
-  .landing .route { display: flex; align-items: baseline; gap: 1rem; padding: 1.25rem 0; color: var(--sl-color-white); text-decoration: none; border-top: 1px solid var(--sl-color-hairline); }
-  .route:last-child { border-bottom: 1px solid var(--sl-color-hairline); }
-  .route svg { flex: none; align-self: start; margin-top: .125rem; }
-  .route span { margin-left: auto; color: var(--sl-color-gray-2); }
-  .landing .route:hover, .landing .route:hover span { color: var(--sl-color-accent); }
-  .landing h2 { font-size: 1.0625rem; font-weight: 610; line-height: 1.4; letter-spacing: -.02em; color: inherit; }
-  .route p, .kit { margin-top: .375rem; font-size: .9375rem; color: var(--sl-color-gray-2); line-height: 1.5; }
-  .demo { border: 1px solid var(--docs-panel-edge); border-radius: var(--primer-radius-large-100); }
-  .demo-heading, .links { display: flex; align-items: center; gap: .5rem; justify-content: space-between; flex-wrap: wrap; }
-  .demo-heading { padding: .75rem 1rem; border-bottom: 1px solid var(--sl-color-hairline); }
-  .demo-heading select {
-    font: 570 .9375rem var(--sl-font); color: var(--sl-color-white); background-color: var(--sl-color-bg);
-    min-height: 2.5rem; border: 0; cursor: pointer; field-sizing: content;
+  .landing .demo {
+    border: 1px solid var(--docs-panel-edge); border-radius: var(--primer-radius-large-100);
+    background: var(--sl-color-gray-6);
   }
-  .demo iframe { display: block; width: 100%; height: 19.5rem; border: 0; }
-  .instructions { padding: 1rem; border-top: 1px solid var(--sl-color-hairline); background: var(--sl-color-gray-6); border-radius: 0 0 var(--primer-radius-large-100) var(--primer-radius-large-100); }
-  .links { font-size: .8125rem; font-weight: 500; margin-bottom: .75rem; }
-  .landing .links a { text-decoration: none; }
-  .links a:hover { text-decoration: underline; }
-  .kit { margin-top: 2rem; }
-  @container (max-width: 46rem) {
-    .features { grid-template-columns: 1fr; gap: 1.75rem; }
-    .landing .route { padding-block: 1rem; }
-    .intro-row { margin-bottom: 2rem; }
+  .demo-heading, .links { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--primer-control-gap); }
+  .demo-heading { padding: var(--primer-space-small-200) var(--primer-space-small-100); }
+  .demo-heading select {
+    max-width: 100%; min-height: var(--primer-control-min-height); cursor: pointer; field-sizing: content;
+    font: 570 var(--primer-control-font-size) var(--sl-font); color: var(--sl-color-white);
+    border: 0; background: transparent; border-radius: var(--primer-radius-base);
+  }
+  .demo-heading select:hover { background: var(--sl-color-gray-7); }
+  .demo-heading button { min-height: var(--primer-control-min-height); }
+  .task {
+    font-size: var(--primer-control-meta-size); color: var(--sl-color-gray-2); line-height: 1.5;
+    padding: 0 var(--primer-space-base) var(--primer-space-small-100);
+  }
+  .demo iframe {
+    display: block; width: 100%; height: 19.5rem;
+    border: 0; border-block: 1px solid var(--sl-color-hairline); background: var(--sl-color-bg);
+  }
+  .instructions { padding: 0 var(--primer-space-small-100) var(--primer-space-small-100); }
+  .links { font-size: var(--primer-control-meta-size); font-weight: var(--primer-font-weight-medium); }
+  .landing .links a {
+    display: inline-flex; gap: var(--primer-control-nav-gap); align-items: center;
+    min-block-size: var(--primer-control-min-height); text-decoration: none;
+  }
+  .landing .links a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .instructions :global(.copy-line button) { min-block-size: var(--primer-control-min-height); }
+  .route {
+    padding-block: var(--primer-space-small-100); border-block-start: 1px solid var(--sl-color-hairline);
+  }
+  .route:last-child { border-block-end: 1px solid var(--sl-color-hairline); }
+  .route h2 {
+    font-size: var(--primer-font-size-large-100); font-weight: var(--primer-font-weight-bold);
+    line-height: 1.4; letter-spacing: var(--primer-font-letter-spacing-title);
+  }
+  .route h2 a {
+    display: flex; align-items: center; gap: var(--primer-space-small-100); color: var(--sl-color-white);
+    text-decoration: none; min-block-size: var(--primer-control-min-height);
+  }
+  .route svg { flex: none; }
+  .route span { margin-inline-start: auto; color: var(--sl-color-gray-2); }
+  .route h2 a:hover, .route h2 a:hover span { color: var(--sl-color-accent); }
+  .route p, .route .links { margin-inline-start: calc(21px + var(--primer-space-small-100)); }
+  .route p { font-size: var(--primer-font-size-base); color: var(--sl-color-gray-2); line-height: var(--primer-font-line-height-body); text-wrap: pretty; }
+  .route .links { justify-content: flex-start; gap: 0 var(--primer-space-base); }
+  @container (max-width: 47rem) {
+    .features { grid-template-columns: 1fr; gap: var(--primer-space-large-100); }
+    .intro-row { margin-bottom: var(--primer-space-large-100); }
+    .intro-row p { margin-top: var(--primer-space-small-100); }
+    .landing h1#_top { font-size: clamp(1.75rem, 10cqw, 3.25rem); }
     .plates { display: none; }
-    .demo iframe { height: 22rem; }
-    .actions { gap: .5rem; }
-    .actions a { padding-inline: .75rem; font-size: .875rem; }
+    .actions { gap: var(--primer-control-gap); margin-top: var(--primer-space-base); }
+    .actions a { padding-inline: var(--primer-space-small-100); font-size: .875rem; }
+  }
+  @container (max-width: 23rem) {
+    .demo-heading { padding-inline: var(--primer-space-small-200); }
+    .demo-heading select { width: auto; max-width: 100%; }
+    .demo-heading .implementation-switch { margin-inline-start: auto; }
+    .demo-heading button { padding-inline: var(--primer-space-small-200); }
+    .actions a { padding-inline: var(--primer-space-small-200); }
   }
 </style>

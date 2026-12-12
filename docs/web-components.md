@@ -48,9 +48,9 @@ For a project with a configured UI alias, add this entry to the registries in `c
 ```
 
 ```sh
-npx shadcn@latest list @primer-web
-npx shadcn@latest add @primer-web/dialog
-npx shadcn@latest add @primer-web/popover @primer-web/dropdown-menu
+npx shadcn@4.21.1 list @primer-web
+npx shadcn@4.21.1 add @primer-web/dialog
+npx shadcn@4.21.1 add @primer-web/popover @primer-web/dropdown-menu
 ```
 
 Look under `primer-web/` inside your UI directory. Adjust the example paths accordingly. Each item brings the stylesheet, Geist and license notices. The two nonmodal panels also share `floating.js`. Import the modules you use once in the browser. Keep native buttons, inputs and selects for ordinary controls.

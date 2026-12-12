@@ -1,0 +1,134 @@
+/* Keep Starlight prose spacing out of side-by-side swatches. */
+.sl-markdown-content .color-summary { margin-block: var(--primer-space-large-100); }
+.sl-markdown-content .color-summary > div {
+  align-content: start;
+  grid-template-rows: auto auto 1fr;
+  margin: 0;
+}
+.sl-markdown-content .color-summary > div > * { margin: 0; }
+.sl-markdown-content .color-summary code { font-size: var(--primer-font-size-small-100); }
+
+.token-browser {
+  --grid: minmax(0, 1fr) repeat(2, minmax(0, 8rem));
+  --copy: 6rem;
+  margin-bottom: var(--primer-space-large-100);
+  line-height: var(--primer-font-line-height-body);
+  font-size: var(--primer-font-size-base);
+  color: var(--sl-color-white);
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.token-browser :is(p, code, button, input, select, details, summary) { margin: 0; }
+.token-browser a { color: var(--sl-color-accent-high); text-decoration: underline; }
+.token-browser :is(small, label, button, .columns, .result-bar, .pair) {
+  font-size: var(--primer-font-size-small-100);
+  color: var(--sl-color-gray-2);
+}
+.token-browser label { display: grid; gap: var(--primer-space-small-300); min-width: 0; }
+.token-browser :is(input, select, button) {
+  border: 1px solid var(--sl-color-gray-4);
+  border-radius: var(--primer-radius-base);
+  min-height: var(--primer-control-min-height);
+  min-width: 0;
+  padding: 0 var(--primer-space-small-100);
+  background: var(--sl-color-bg);
+  color: var(--sl-color-white);
+  font-family: var(--sl-font);
+}
+.token-browser :is(input, select) { font-size: 1rem; width: 100%; }
+.token-browser button { cursor: pointer; font-weight: 500; }
+.token-browser button:hover, .token-browser summary:hover { background: var(--sl-color-gray-6); }
+.token-browser :is(button, summary, select, input, a) { scroll-margin-top: calc(var(--sl-nav-height) + var(--primer-space-base)); }
+.token-browser code { background: transparent; padding: 0; font: .8125rem/1.5 var(--primer-font-mono); }
+.token-browser .filters { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--primer-space-small-100); }
+.token-browser .filters label:only-child { grid-column: 1 / -1; }
+.token-browser .result-bar {
+  min-height: var(--primer-control-min-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.token-browser .result-bar button { border: none; color: var(--sl-color-accent-high); }
+.token-browser .columns, .token-browser summary {
+  display: grid;
+  align-items: center;
+  grid-template-columns: var(--grid);
+  padding: var(--primer-space-small-100) var(--copy) var(--primer-space-small-100) var(--primer-space-small-200);
+  gap: var(--primer-space-small-100);
+}
+.token-browser .columns {
+  background: var(--sl-color-gray-6);
+  font-weight: 600;
+  border-radius: var(--primer-radius-base);
+}
+.token-browser .token-row { position: relative; border-bottom: 1px solid var(--sl-color-hairline); }
+.token-browser summary { list-style: none; min-height: 4rem; cursor: pointer; }
+.token-browser summary::-webkit-details-marker { display: none; }
+.token-browser .token-name { position: relative; padding-left: var(--primer-space-base); }
+.token-browser .token-name::before {
+  content: '';
+  position: absolute;
+  top: .52em;
+  left: 0;
+  width: .4rem;
+  height: .4rem;
+  border-block-end: 1px solid;
+  border-inline-end: 1px solid;
+  transform: rotate(-45deg);
+}
+.token-browser details[open] .token-name::before { transform: rotate(45deg); }
+.token-browser .token-name small { display: block; }
+.token-browser .quick-copy { position: absolute; inset: .625rem 0 auto auto; }
+.token-browser .mode-value small { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.token-browser .mode-value > span { display: flex; align-items: center; gap: var(--primer-space-small-200); }
+.token-browser .mode-value i {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--primer-radius-small-100);
+  border: 1px solid var(--sl-color-gray-5);
+}
+.token-browser .inspect, .token-browser .comparisons { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--primer-space-small-100); }
+.token-browser .inspect { background: var(--sl-color-gray-6); padding: var(--primer-space-base); }
+.token-browser :is(.utility, .related, .actions, .specimen, .pair) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--primer-space-small-200) var(--primer-space-base);
+}
+.token-browser .related strong { font-weight: 500; }
+.token-browser .pair p { flex-basis: 100%; }
+.token-browser .pair > span { display: inline-flex; gap: var(--primer-space-small-200); align-items: center; }
+.token-browser .pair i {
+  padding: var(--primer-space-small-200) var(--primer-space-base);
+  border-radius: var(--primer-radius-base);
+  font: 600 1rem/1.5 var(--sl-font);
+}
+.token-browser .sample-type { background: var(--sl-color-bg); padding: var(--primer-space-base); }
+.token-browser .corner, .token-browser .measure, .token-browser .track i {
+  display: block;
+  height: var(--primer-space-base);
+  background: var(--sl-color-accent);
+}
+.token-browser .corner { width: var(--primer-space-large-400); height: var(--primer-space-large-300); }
+.token-browser .measure { outline: 1px solid var(--sl-color-accent); }
+.token-browser .track { display: block; width: var(--primer-space-large-400); }
+.token-browser .track i { width: var(--primer-space-base); border-radius: var(--primer-radius-full); }
+.token-browser .track .play { animation: token-travel var(--primer-motion-duration-spring) var(--primer-motion-easing-base) 2 alternate; }
+@keyframes token-travel { to { transform: translateX(300%); } }
+.token-browser .still { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .token-browser .still { display: block; }
+  .token-browser :is([data-motion], .track) { display: none; }
+  .token-browser .track .play { animation: none; }
+}
+@container (max-width: 39rem) {
+  .token-browser .filters, .token-browser summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .token-browser .filters label:first-child, .token-browser .token-name { grid-column: 1 / -1; }
+  .token-browser .filters select { padding-inline: var(--primer-space-small-200); }
+  .token-browser .columns { display: none; }
+  .token-browser summary { padding: var(--primer-space-base) 0; }
+  .token-browser .token-name { padding-right: var(--copy); min-height: 2rem; }
+  .token-browser .mode-value small { position: static; clip-path: none; }
+  .token-browser .inspect { padding: var(--primer-space-small-100); }
+}

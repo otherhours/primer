@@ -1,34 +1,55 @@
 ---
-const { sidebar, id } = Astro.locals.starlightRoute;
-const isCurrent = (item: {href: string; isCurrent: boolean}) =>
-  item.isCurrent || (id.startsWith('components/badge/') && /\/components\/badge\/?$/.test(item.href));
+import { sections } from '../lib/docs-navigation';
+const groups = sections(Astro.locals.starlightRoute);
 ---
 <ul class="docs-sidebar-list">
-  {sidebar.map((entry, index) => <li>
-    {entry.type === 'group' ? <>
-      <div class="docs-group-label" id={`docs-group-${index}`}>{entry.label}</div>
-      <ul aria-labelledby={`docs-group-${index}`}>
-        {entry.entries.map(item => <li>
-          {item.type === 'link'
-            ? <a href={item.href} aria-current={isCurrent(item) ? 'page' : undefined}>{item.label}</a>
-            : <details open>
-                <summary>{item.label}</summary>
-                <ul>{item.entries.map(child => child.type === 'link' &&
-                  <li><a href={child.href} aria-current={isCurrent(child) ? 'page' : undefined}>{child.label}</a></li>
-                )}</ul>
-              </details>}
-        </li>)}
-      </ul>
-    </> : <a href={entry.href} aria-current={isCurrent(entry) ? 'page' : undefined}>{entry.label}</a>}
-  </li>)}
+  {groups.map(group => {
+    const links = <ul aria-label={group.label}>
+      {group.links.map(item =>
+        <li><a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a></li>
+      )}
+    </ul>;
+    return <li data-doc-group={group.label}>
+      {group.label === 'Overview' ? links : (
+        <details open={group.active || group.label === 'Components'}>
+          <summary class="docs-group-label">
+            {group.label}
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="m6 4 4 4-4 4"/>
+            </svg>
+          </summary>
+          {links}
+        </details>
+      )}
+    </li>;
+  })}
 </ul>
 <script>
-  // Keep the active page in view without scrolling the document or moving focus.
-  const currentPage = document.querySelector<HTMLElement>('.workspace-nav [aria-current=page]');
-  const menu = currentPage?.closest<HTMLElement>('.workspace-nav');
-  if (menu && currentPage) {
-    const target = currentPage.getBoundingClientRect();
-    const bounds = menu.getBoundingClientRect();
-    if (target.bottom > bounds.bottom) menu.scrollTop = target.top - bounds.top - bounds.height / 3;
+  const menu = document.querySelector<HTMLElement>('.workspace-nav');
+  if (menu) {
+    for (const group of menu.querySelectorAll<HTMLDetailsElement>('[data-doc-group] > details')) {
+      const key = 'primer:sidebar:' + import.meta.env.BASE_URL + group.parentElement!.dataset.docGroup;
+      // Show the current route even if the group was previously collapsed.
+      if (!group.querySelector('[aria-current=page]')) {
+        try {
+          const preference = localStorage.getItem(key);
+          if (preference !== null) group.open = preference === 'open';
+        } catch { /* The static expansion state also works without storage. */ }
+      }
+      let wasOpen = group.open;
+      group.addEventListener('toggle', () => {
+        if (group.open === wasOpen) return;
+        wasOpen = group.open;
+        try { localStorage.setItem(key, group.open ? 'open' : 'closed'); } catch { /* Session only. */ }
+      });
+    }
+
+    // Keep the active link in view without moving document focus.
+    const active = menu.querySelector<HTMLElement>('[aria-current=page]');
+    if (active) {
+      const target = active.getBoundingClientRect();
+      const bounds = menu.getBoundingClientRect();
+      if (target.bottom > bounds.bottom) menu.scrollTop = target.top - bounds.top - bounds.height / 3;
+    }
   }
 </script>

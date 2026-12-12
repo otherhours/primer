@@ -179,11 +179,11 @@ test('the catalog switches the example and installer together while keeping the 
   await implementation.selectOption('web');
   await lab.getByRole('combobox', {name: 'Theme'}).selectOption('dark');
   resume();
-  await expect(lab.getByText('npx shadcn@latest add @primer-web/dialog', {exact: true})).toBeVisible();
+  await expect(lab.getByText('npx shadcn@4.21.1 add @primer-web/dialog', {exact: true})).toBeVisible();
   await frame.locator('primer-dialog > button').press('Enter');
   await expect(frame.locator('dialog:modal')).toHaveCSS('color-scheme', 'dark');
   await implementation.selectOption('react');
-  await expect(lab.getByText('npx shadcn@latest add @primer/dialog', {exact: true})).toBeVisible();
+  await expect(lab.getByText('npx shadcn@4.21.1 add @primer/dialog @primer/button @primer/input', {exact: true})).toBeVisible();
   await expect(frame.getByRole('button', {name: 'Rename view'})).toBeVisible();
   await expect(frame.locator('primer-dialog')).toHaveCount(0);
   await expect(frame.locator('html')).toHaveAttribute('data-primer-theme', 'dark');

@@ -1,0 +1,385 @@
+---
+import registry from '../../../examples/registry/registry.json';
+
+interface Props {
+  id: 'optimistic-updates' | 'concurrent-edits' | 'loading-empty-and-error-states'
+    | 'pagination' | 'tenant-themes' | 'organization-registries' | 'framework-independence';
+}
+
+const {id} = Astro.props;
+const base = import.meta.env.BASE_URL;
+const status = registry.items.find(item => item.name === 'expense-status')!;
+const requirement = status.registryDependencies![0];
+const labels = registry.items.find(item => `@${registry.name}/${item.name}` === requirement)!;
+---
+<section class="example not-content" data-pattern={id} aria-labelledby={id} data-pagefind-ignore>
+  {id === 'optimistic-updates' && <>
+    <div class="row">
+      <strong>Airport shuttle</strong>
+      <span data-pin>Unpinned</span>
+      <button type="button" class="primary" data-request>Pin receipt</button>
+    </div>
+    <div class="row response" hidden>
+      <span>Service response</span>
+      <button type="button" data-confirm>Confirm</button>
+      <button type="button" data-reject>Reject</button>
+    </div>
+    <output>Changes appear as soon as you pin the receipt.</output>
+  </>}
+
+  {id === 'concurrent-edits' && <>
+    <div class="row"><strong>Central Station</strong><span data-version>Editing v7</span></div>
+    <form>
+      <label>Draft amount (USD)
+        <input type="number" min="0.01" max="99999.99" step="0.01" required value="69.50" />
+      </label>
+      <output>Original amount $67.50</output>
+      <div class="row">
+        <button class="primary" type="submit">Save amount</button>
+        <button class="primary" type="submit" data-overwrite hidden>Save mine instead</button>
+        <button type="button" data-latest hidden>Use latest</button>
+        <button type="reset">Reset edit</button>
+      </div>
+    </form>
+  </>}
+
+  {id === 'loading-empty-and-error-states' && <>
+    <div class="row"><strong>Expense search</strong><span data-query>Filter · Station</span></div>
+    <output>Ready to search.</output>
+    <div class="row">
+      <button type="button" class="primary" data-search>Start search</button>
+      <div class="row response" hidden>
+        <span>Service response</span>
+        <button type="button" data-empty>No matches</button>
+        <button type="button" data-fail>Request failed</button>
+        <button type="button" data-match>Show results</button>
+      </div>
+    </div>
+  </>}
+
+  {id === 'pagination' && <>
+    <label>Expense category
+      <select>
+        <option value="all">All expenses</option>
+        <option value="rail">Rail</option>
+        <option value="hotel">Accommodation</option>
+        <option value="taxi">Taxi</option>
+      </select>
+    </label>
+    <output></output>
+    <ul aria-label="Expense records"></ul>
+    <div class="row">
+      <button type="button" data-first>First</button>
+      <button type="button" data-prev>Previous</button>
+      <button type="button" data-next>Next</button>
+      <button type="button" data-last>Last</button>
+    </div>
+  </>}
+
+  {id === 'tenant-themes' && <>
+    <label>Organization
+      <select>
+        <option value="">Acme · orange</option>
+        <option value="green">Linden · green</option>
+        <option value="violet">Iris · violet</option>
+        <option value="unknown">New tenant · unrecognized accent</option>
+      </select>
+    </label>
+    <div class="row" data-tenant>
+      <strong>Travel expenses</strong>
+      <button class="primary" type="button">Follow updates</button>
+    </div>
+    <output></output>
+  </>}
+
+  {id === 'organization-registries' && <>
+    <div class="row">
+      <strong>@{registry.name}/{status.name}</strong>
+      <button type="button" data-dependency={requirement}>Remove labels</button>
+    </div>
+    <output>Ready to install. Includes {requirement}.</output>
+    <ul aria-label="Files to install">
+      {[...status.files, ...labels.files].map(file => <li><code>{file.target}</code></li>)}
+    </ul>
+  </>}
+
+  {id === 'framework-independence' && <>
+    <div class="row">
+      <label>Example host
+        <select>
+          <option value={base + 'web-preview/'}>Plain HTML</option>
+          <option value={base + 'web-react/'}>React 19</option>
+        </select>
+      </label>
+      <a href={base + 'web-preview/'}>Open full example</a>
+    </div>
+    <iframe title="Saved views in plain HTML" loading="lazy" data-guide-preview src={base + 'web-preview/'}></iframe>
+  </>}
+</section>
+
+<script>
+  const dollars = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
+  for (const panel of document.querySelectorAll<HTMLElement>('[data-pattern]')) {
+    const id = panel.dataset.pattern;
+    const output = panel.querySelector('output')!;
+    const select = panel.querySelector('select')!;
+    const button = (name: string) => panel.querySelector<HTMLButtonElement>(`[data-${name}]`)!;
+
+    if (id === 'optimistic-updates') {
+      const action = button('request');
+      const row = panel.querySelector<HTMLElement>('.response')!;
+      const state = panel.querySelector('[data-pin]')!;
+      let saved = false;
+      action.onclick = () => {
+        state.textContent = saved ? 'Unpinned' : 'Pinned';
+        output.textContent = 'Saving the change… Choose a response below.';
+        action.disabled = true;
+        row.hidden = false;
+        button('confirm').focus();
+      };
+      function finish(confirmed: boolean) {
+        if (confirmed) saved = !saved;
+        state.textContent = saved ? 'Pinned' : 'Unpinned';
+        output.textContent = confirmed ? 'Preference saved.' : 'Save rejected. Previous preference restored.';
+        action.textContent = confirmed ? (saved ? 'Unpin receipt' : 'Pin receipt') : 'Retry change';
+        row.hidden = true;
+        action.disabled = false;
+        action.focus();
+      }
+      button('reject').onclick = () => finish(false);
+      button('confirm').onclick = () => finish(true);
+    }
+
+    if (id === 'concurrent-edits') {
+      const form = panel.querySelector('form')!;
+      const field = form.querySelector('input')!;
+      const label = panel.querySelector('[data-version]')!;
+      const submit = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      const overwrite = button('overwrite');
+      const latest = button('latest');
+      let draftVersion = 7;
+      let record = {version: 8, amount: 71.50};
+      function refresh(version = record.version) {
+        draftVersion = version;
+        overwrite.hidden = latest.hidden = true;
+        submit.disabled = submit.hidden = false;
+        label.textContent = `Editing v${draftVersion}`;
+      }
+      form.onsubmit = event => {
+        event.preventDefault();
+        // The disabled first submitter prevents Enter in the field from
+        // silently accepting an overwrite after the conflict is shown.
+        if (draftVersion !== record.version && event.submitter !== overwrite) {
+          label.textContent = `Latest version · v${record.version}`;
+          output.textContent = `Someone else saved ${dollars.format(record.amount)}. Compare it with your draft.`;
+          overwrite.hidden = latest.hidden = false;
+          submit.disabled = submit.hidden = true;
+          field.focus();
+          return;
+        }
+        record = {version: record.version + 1, amount: field.valueAsNumber};
+        refresh();
+        output.textContent = `Saved ${dollars.format(record.amount)} at v${record.version}.`;
+        submit.focus();
+      };
+      latest.onclick = () => {
+        refresh();
+        field.value = record.amount.toFixed(2);
+        output.textContent = 'Loaded the latest amount. No changes sent.';
+        field.focus();
+      };
+      form.onreset = () => {
+        record = {version: 8, amount: 71.50};
+        refresh(7);
+        output.textContent = 'Original amount $67.50';
+      };
+    }
+
+    if (id === 'loading-empty-and-error-states') {
+      const action = button('search');
+      const response = panel.querySelector<HTMLElement>('.response')!;
+      const query = panel.querySelector('[data-query]')!;
+      function end(message: string, next: string) {
+        output.textContent = message;
+        action.textContent = next;
+        action.hidden = false;
+        response.hidden = true;
+        action.focus();
+      }
+      let recovery: 'clear' | 'retry' | null = null;
+      action.onclick = () => {
+        if (recovery) {
+          if (recovery === 'clear') query.textContent = 'All expenses';
+          end(recovery === 'clear' ? '2 expenses · Harbor Hotel, Airport shuttle' : '1 expense · Central Station', 'Start search');
+          recovery = null;
+          return;
+        }
+        query.textContent = 'Filter · Station';
+        output.textContent = 'Loading expenses… Choose a response.';
+        action.hidden = true;
+        response.hidden = false;
+        button('empty').focus();
+      };
+      button('empty').onclick = () => {
+        recovery = 'clear';
+        end('No expenses match “Station”.', 'Clear filter');
+      };
+      button('fail').onclick = () => {
+        recovery = 'retry';
+        end('The service is unavailable. Your filter is still applied.', 'Retry search');
+      };
+      button('match').onclick = () => end('1 expense · Central Station', 'Start search');
+    }
+
+    if (id === 'pagination') {
+      // Three interleaved categories keep IDs and amounts stable when filtering.
+      const vendors = ['Central Station', 'Harbor Hotel', 'Airport taxi'];
+      const pageSize = 5;
+      const list = panel.querySelector('ul')!;
+      let page = 0;
+      function show(requested: number) {
+        const category = select.selectedIndex - 1;
+        const total = category < 0 ? 1203 : 401;
+        const last = Math.ceil(total / pageSize) - 1;
+        const previousFocus = document.activeElement;
+        page = Math.max(0, Math.min(requested, last));
+        const start = page * pageSize;
+        const end = Math.min(start + pageSize, total);
+        list.replaceChildren();
+        for (let i = start; i < end; i++) {
+          const index = category < 0 ? i : i * vendors.length + category;
+          const row = document.createElement('li');
+          const amount = document.createElement('strong');
+          amount.textContent = dollars.format(-((index * 541) % 9000 + 1200) / 100);
+          row.append(`${vendors[index % vendors.length]} · ${index + 1}`, amount);
+          list.append(row);
+        }
+        output.textContent = `${start + 1}–${end} of ${total.toLocaleString('en-US')} expenses`;
+        button('first').disabled = button('prev').disabled = page === 0;
+        button('last').disabled = button('next').disabled = page === last;
+        if (previousFocus instanceof HTMLButtonElement && panel.contains(previousFocus) && previousFocus.disabled) {
+          button(page === 0 ? 'next' : 'prev').focus();
+        }
+      }
+      button('first').onclick = () => show(0);
+      button('prev').onclick = () => show(page - 1);
+      button('next').onclick = () => show(page + 1);
+      button('last').onclick = () => show(Infinity);
+      select.onchange = () => show(0);
+      show(0);
+    }
+
+    if (id === 'tenant-themes') {
+      const example = panel.querySelector<HTMLElement>('[data-tenant]')!;
+      const follow = example.querySelector('button')!;
+      const theme = () => { example.dataset.primerTheme = document.documentElement.dataset.primerTheme; };
+      new MutationObserver(theme).observe(document.documentElement, {attributeFilter: ['data-primer-theme']});
+      theme();
+      const accents = new Set(['green', 'violet']);
+      const following = new Set<string>();
+      function showPreference() {
+        follow.textContent = following.has(select.value) ? 'Unfollow updates' : 'Follow updates';
+      }
+      function applyAccent() {
+        if (accents.has(select.value)) {
+          example.dataset.primerAccent = select.value;
+          output.textContent = `data-primer-accent="${select.value}"`;
+        } else {
+          delete example.dataset.primerAccent;
+          output.textContent = select.value ? 'Unknown accent. Using Primer’s default orange.' : 'Default orange.';
+        }
+        showPreference();
+      }
+      select.onchange = applyAccent;
+      follow.onclick = () => {
+        if (following.has(select.value)) following.delete(select.value);
+        else following.add(select.value);
+        showPreference();
+      };
+      applyAccent();
+    }
+
+    if (id === 'organization-registries') {
+      const dependency = button('dependency');
+      const files = panel.querySelector('ul')!;
+      const ready = output.textContent;
+      dependency.onclick = () => {
+        files.hidden = !files.hidden;
+        dependency.textContent = files.hidden ? 'Restore labels' : 'Remove labels';
+        output.textContent = files.hidden
+          ? `Install blocked. Publish ${dependency.dataset.dependency} with this release.` : ready;
+      };
+    }
+
+    if (id === 'framework-independence') {
+      const frame = panel.querySelector('iframe')!;
+      const open = panel.querySelector('a')!;
+      select.onchange = () => {
+        frame.title = `Saved views in ${select.selectedOptions[0].text}`;
+        open.href = select.value;
+        frame.contentWindow!.location.replace(open.href);
+      };
+    }
+  }
+</script>
+
+<style>
+  .example {
+    margin-block: var(--primer-space-base);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--primer-control-row-gap);
+    border: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+    border-radius: var(--primer-radius-large-100);
+    padding: var(--primer-space-base);
+    font: var(--primer-font-size-base) / var(--primer-font-line-height-body) var(--primer-font-body);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .row, label, form { display: flex; flex-wrap: wrap; align-items: center; gap: var(--primer-control-gap); }
+  strong:first-child { margin-inline-end: auto; }
+  form { flex-direction: column; align-items: stretch; }
+  label, output { color: var(--primer-color-text-subdued); }
+  label { font-size: var(--primer-control-meta-size); }
+  output { display: block; }
+  .response, [data-tenant] {
+    padding: var(--primer-control-padding-inline);
+    border-radius: var(--primer-radius-base);
+    background: var(--primer-color-background-subdued);
+  }
+  .response > span { flex-basis: 100%; }
+  button, input, select {
+    min-block-size: var(--primer-control-min-height);
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    padding-inline: var(--primer-control-padding-inline);
+    background: var(--primer-color-background-base);
+    color: var(--primer-color-text-base);
+    border: var(--primer-control-border-width) solid var(--primer-color-border-base);
+    border-radius: var(--primer-control-radius);
+    font: var(--primer-control-font-weight) var(--primer-control-font-size) var(--primer-font-body);
+  }
+  input, select { flex: 1 1 auto; font-size: max(1rem, var(--primer-control-font-size)); }
+  button, select { cursor: pointer; }
+  button:hover:enabled { background: var(--primer-color-background-strong); }
+  button:disabled { cursor: default; color: var(--primer-color-text-subdued); border-color: var(--primer-color-border-subdued); }
+  .primary { background: var(--primer-color-accent-fill); color: var(--primer-color-accent-on-fill); border-color: transparent; }
+  .primary:hover:enabled { background: var(--primer-color-accent-fill-hover); }
+  .primary:disabled { background: var(--primer-color-background-subdued); }
+  button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: var(--primer-focus-ring-width) solid var(--primer-color-focus);
+    outline-offset: var(--primer-focus-ring-width);
+  }
+  ul { padding: 0; margin: 0; list-style: none; }
+  ul :global(li) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--primer-control-gap);
+    padding-block: var(--primer-control-padding-block);
+    border-bottom: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+  }
+  code { font-size: var(--primer-control-meta-size); }
+  iframe { inline-size: 100%; block-size: max(var(--primer-layout-rail), 50dvh); border: 0; }
+</style>

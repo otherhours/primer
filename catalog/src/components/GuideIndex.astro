@@ -1,0 +1,49 @@
+---
+const base = import.meta.env.BASE_URL;
+const paths = [
+  {
+    goal: 'Install your first component',
+    detail: 'Rename a saved view in React or plain HTML. Take the same working form into a new or existing project.',
+    links: [['Get started', 'guides/getting-started/'], ['React and Vite', 'guides/react/'], ['Web Components', 'guides/web-components/']],
+  },
+  {
+    goal: 'Choose an implementation',
+    detail: 'Compare the keyboard behavior, styling and maintenance costs of native HTML, Web Components and React.',
+    links: [['Compare approaches', 'guides/web-component-tradeoffs/'], ['Vanilla CSS', 'guides/web/'], ['Portable design kit', 'guides/agent-kit/']],
+  },
+  {
+    goal: 'Publish a shared component',
+    detail: 'Give two apps the same expense status. Host the source on GitLab Pages and review an upgrade.',
+    links: [['Build a registry', 'guides/registry/'], ['Try the status example', 'patterns/#organization-registries'], ['Browse registry items', 'registry/']],
+  },
+  {
+    goal: 'Adopt Primer in an enterprise app',
+    detail: 'Replace one expense table, respect read-only access and protect a draft when two people edit the same record.',
+    links: [['Enterprise applications', 'guides/enterprise/'], ['Simulate a conflict', 'patterns/#concurrent-edits'], ['Plan a rollout', 'guides/adoption/']],
+  },
+  {
+    goal: 'Review and maintain a design',
+    detail: 'Check the visual roles, test a keyboard workflow and replace deprecated names before upgrading.',
+    links: [['Design review', 'guides/design-review/'], ['Accessibility', 'guides/accessibility/'], ['Token migration', 'guides/migrating-to-1-0/'], ['Agent instructions', 'guides/design-skills/']],
+  },
+];
+---
+<div class="guide-paths not-content">
+  {paths.map(({goal, detail, links}) => (
+    <section>
+      <h2><a href={base + links[0][1]}>{goal} <span aria-hidden="true">→</span></a></h2>
+      <p>{detail}</p>
+      <div>{links.map(([label, path]) => <a href={base + path}>{label}</a>)}</div>
+    </section>
+  ))}
+</div>
+<style>
+  section { padding-block: 1.5rem 1rem; border-top: 1px solid var(--sl-color-hairline); }
+  h2 { font: 600 1.25rem/1.3 var(--sl-font); letter-spacing: -.02em; margin: 0; }
+  h2 a { color: var(--sl-color-white); text-decoration: none; }
+  h2 span { color: var(--sl-color-accent); }
+  p { max-inline-size: 62ch; color: var(--sl-color-gray-2); margin: .6rem 0 .45rem; }
+  section > div { display: flex; gap: 0 1.25rem; flex-wrap: wrap; }
+  section > div a { display: inline-flex; align-items: center; min-height: var(--primer-control-min-height); font-size: .9375rem; color: var(--sl-color-accent); text-underline-offset: .2em; }
+  section a:hover { text-decoration: underline; }
+</style>

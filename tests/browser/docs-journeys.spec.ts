@@ -26,7 +26,7 @@ test('the homepage runs both implementations and installs every part of the exam
   }
   await demo.getByRole('combobox', { name: 'Example component' }).selectOption('popover');
   await expect(frame.getByRole('button', { name: 'View details' })).toBeVisible();
-  await expect(demo.getByRole('link', { name: /View source/ })).toHaveAttribute('href', /popover\/\?implementation=web$/);
+  await expect(demo.getByRole('link', { name: /View source/ })).toHaveAttribute('href', /popover\/\?implementation=web#example$/);
   await demo.getByRole('button', { name: 'Copy example command' }).click();
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('npx shadcn@4.21.1 add @primer-web/popover');
 });
@@ -57,8 +57,9 @@ test('registry discovery resolves dependencies, filters by implementation and de
   await expect(example).toHaveAttribute('href', /components\/dialog\/\?implementation=web$/);
   await example.click();
   await expect(page.getByRole('combobox', { name: 'Implementation' })).toHaveValue('web');
-  await expect(page.locator('[data-lab] iframe')).toHaveAttribute('src', /\/web-preview\//);
-  await expect(page.locator('[data-implementation=web] summary').filter({ hasText: 'HTML usage' })).toBeVisible();
+  await expect.poll(() => page.frames().some(frame => new URL(frame.url()).pathname.endsWith('/web-preview/'))).toBe(true);
+  await page.getByRole('tab', { name: 'Code' }).click();
+  await expect(page.getByRole('button', { name: 'Copy HTML example' })).toBeVisible();
 });
 
 test('the registry and enterprise walkthroughs use the same local element', async ({ page }) => {
@@ -120,7 +121,7 @@ test('the tradeoffs guide preserves a rejected edit through a theme change and s
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`documentation reflows with accessible controls in ${colorScheme} mode`, async ({ page }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
-    for (const path of ['', 'registry/', 'guides/registry/', 'guides/enterprise/', 'guides/design-principles/', 'guides/getting-started/', 'guides/web-component-tradeoffs/']) {
+    for (const path of ['', 'registry/', 'guides/', 'guides/registry/', 'guides/enterprise/', 'guides/design-principles/', 'guides/getting-started/', 'guides/web-component-tradeoffs/']) {
       await page.goto('./' + path);
       await expect(page.locator('html')).toHaveAttribute('data-primer-theme', colorScheme);
       await expect(page.locator('h1')).toHaveCount(1);
@@ -129,7 +130,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         await page.setViewportSize({ width, height: 780 });
         await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), {message: path + ' at ' + width}).toBe(true);
       }
-      if (['', 'registry/', 'guides/enterprise/', 'guides/web-component-tradeoffs/'].includes(path)) {
+      if (['', 'registry/', 'guides/', 'guides/registry/', 'guides/enterprise/', 'guides/web-component-tradeoffs/'].includes(path)) {
         const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
         expect(result.violations.map(v => [path, v.id, v.nodes.map(n => [n.target, n.failureSummary])])).toEqual([]);
       }

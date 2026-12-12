@@ -4,9 +4,11 @@ Finance calls an expense “Pending review”. Support calls the same expense �
 
 A [shadcn registry](https://ui.shadcn.com/docs/registry/getting-started) serves an index and one JSON file per item. You’ll host a registry for a fictional company, install `@acme/expense-status` in a plain HTML app and prepare a release for GitLab Pages. The app needs no React, Tailwind or build step.
 
+[Download the registry example](/examples/acme-registry.zip) · [Inspect a sample update](/patterns/#organization-registries)
+
 ## Start the registry
 
-[Download the registry example](/examples/acme-registry.zip) and extract it. The `registry/` folder contains two JavaScript modules, a license and a manifest. You can also [create the files yourself](#what-the-registry-publishes).
+Extract the download. The `registry/` folder contains two JavaScript modules, a license and a manifest. You can also [create the files yourself](#what-the-registry-publishes).
 
 Use Node 24, npm and Python 3. In one terminal, open `registry/` and run these commands.
 

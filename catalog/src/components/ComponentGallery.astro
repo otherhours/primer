@@ -1,0 +1,357 @@
+---
+import '../../../styles/controls.css';
+import '../../../registry/ui/controls.css';
+import '../../../registry/web/elements.css';
+import react from '../../public/r/registry.json';
+import web from '../../public/r/web/registry.json';
+
+const base = import.meta.env.BASE_URL;
+const filters = {
+  all: 'All components', react: 'React', web: 'Web Components', native: 'Native HTML/CSS',
+  blocks: 'Application blocks', guidance: 'Guidance only',
+};
+const groups = [
+  { title: 'Actions and forms', names: ['button', 'input', 'select'] },
+  { title: 'Overlays', names: ['dialog', 'popover', 'dropdown-menu'] },
+  { title: 'Data and commands', names: ['data-table', 'command-palette', 'badge'] },
+  { title: 'Application blocks', names: ['workspace'] },
+];
+
+// Registry support and block type come from shipped items. Only the first
+// three detail pages also publish a standalone native HTML example.
+const native = new Set(['button', 'input', 'select']);
+const entries = new Map(react.items.filter(item => item.meta).map(item => [item.name, item]));
+const elements = new Set(web.items.filter(item => item.meta).map(item => item.name));
+function describe(name: string) {
+  if (name === 'badge') {
+    return { title: 'Badge', description: 'Label a status in your own markup. No registry install.', kinds: ['guidance'] };
+  }
+  const item = entries.get(name);
+  if (!item) throw new Error('No registry entry for ' + name);
+  const kinds = ['react'];
+  if (elements.has(name)) kinds.push('web');
+  if (native.has(name)) kinds.push('native');
+  if (item.type === 'registry:block') kinds.push('blocks');
+  return { title: item.title, description: item.description, kinds };
+}
+---
+<div class="gallery not-content" data-component-gallery>
+  <div class="controls" hidden data-pagefind-ignore>
+    <div class="search">
+      <input class="primer-input" type="search" aria-label="Find a component" placeholder="Search by name or purpose" />
+      <span role="status"></span>
+    </div>
+    <div class="filters" role="group" aria-label="Filter components">
+      {Object.entries(filters).map(([value, label]) => (
+        <button type="button" data-filter={value} aria-pressed={value === 'all'}>{label}</button>
+      ))}
+    </div>
+  </div>
+  <div class="empty" hidden>
+    <p>No components match these filters.</p>
+    <button type="button" class="primer-button primer-button-outline">Clear filters</button>
+  </div>
+  {groups.map(({ title: group, names }) => (
+    <section aria-label={group}>
+      <h2>{group}</h2>
+      {group === 'Overlays' &&
+        <p class="about">These previews use the <a href={`${base}guides/web-component-tradeoffs/`}>Web Component pilot</a>. Each overlay is also available in React.</p>}
+      <div class="grid">
+        {names.map(name => {
+          const { title, description, kinds } = describe(name);
+          return (
+            <article data-kinds={kinds.join(' ')} aria-labelledby={`title-${name}`}>
+              <div class="stage" data-pagefind-ignore>
+                {elements.has(name) && <span class="fallback">Open {title} below for the markup and keyboard guide.</span>}
+                {name === 'button' &&
+                  <button type="button" class="primer-button" aria-pressed="false" data-star disabled>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 2.5 15 9l7 .8-5.2 4.9 1.4 7-6.2-3.5-6.2 3.5 1.4-7L2 9.8 9 9Z"/>
+                    </svg>
+                    Star view
+                  </button>}
+                {name === 'input' &&
+                  <label class="primer-field">View name
+                    <input class="primer-input" value="Project expenses" />
+                  </label>}
+                {name === 'select' &&
+                  <label class="primer-field">Date range
+                    <select class="primer-input primer-select">
+                      <option>Past month</option><option>Past quarter</option><option>All time</option>
+                    </select>
+                  </label>}
+                {name === 'dialog' &&
+                  <primer-dialog>
+                    <button type="button" class="primer-button primer-button-outline">View changes</button>
+                    <dialog aria-labelledby="changes-title">
+                      <h3 id="changes-title">View changes</h3>
+                      <p>Project expenses now includes travel from the past month.</p>
+                      <button type="button" class="primer-button" data-primer-close>Done</button>
+                    </dialog>
+                  </primer-dialog>}
+                {name === 'popover' &&
+                  <primer-popover>
+                    <button type="button" class="primer-button primer-button-outline">View totals</button>
+                    <div popover="auto" aria-label="View totals">
+                      <strong>Travel expenses</strong>
+                      <p>2 records · $91.50</p>
+                      <button type="button" class="primer-button primer-button-secondary" data-primer-close>Done</button>
+                    </div>
+                  </primer-popover>}
+                {name === 'dropdown-menu' &&
+                  <div class="menu-example">
+                    <primer-dropdown-menu>
+                      <button type="button" class="primer-button primer-button-outline">
+                        View actions
+                        <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                      </button>
+                      <div popover="auto" aria-label="View actions">
+                        <button type="button" value="View pinned">Pin</button>
+                        <button type="button" disabled>Share</button>
+                        <button type="button" value="View duplicated">Duplicate</button>
+                      </div>
+                    </primer-dropdown-menu>
+                    <output></output>
+                  </div>}
+                {name === 'data-table' &&
+                  <table aria-label="Travel expenses">
+                    <thead><tr>
+                      <th scope="col">Record</th>
+                      <th scope="col" aria-sort="ascending">
+                        <button type="button" data-sort disabled>USD <span aria-hidden="true">↑</span></button>
+                      </th>
+                    </tr></thead>
+                    <tbody>
+                      <tr><td>Lantern</td><td>24.00</td></tr>
+                      <tr><td>Central Station</td><td>67.50</td></tr>
+                    </tbody>
+                  </table>}
+                {name === 'command-palette' &&
+                  <a class="launch" href={`${base}preview/?component=command-palette`}>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 9H6a3 3 0 1 1 3-3v12a3 3 0 1 1-3-3h12a3 3 0 1 1-3 3V6a3 3 0 1 1 3 3Z"/></svg>
+                    Try commands <span aria-hidden="true">→</span>
+                  </a>}
+                {name === 'badge' && <div class="statuses"><span>Draft</span><span>Ready</span></div>}
+                {name === 'workspace' &&
+                  <div class="workspace-sample">
+                    <div><strong>Project expenses</strong><p>Travel · 2 records · $91.50</p></div>
+                    <a class="primer-button" href={`${base}preview/?component=workspace`}>Open workspace <span aria-hidden="true">→</span></a>
+                  </div>}
+              </div>
+              <h3 id={`title-${name}`}>
+                <a href={`${base}components/${name}/`}>{title}<span aria-hidden="true">→</span></a>
+              </h3>
+              <p>{description}</p>
+              <small>{kinds.map(kind => filters[kind as keyof typeof filters]).join(' · ')}</small>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+  <footer>Looking for install commands and file dependencies? <a href={`${base}registry/`}>Explore the registry</a></footer>
+</div>
+
+<script>
+  import '../../../registry/web/dialog.js';
+  import '../../../registry/web/dropdown-menu.js';
+  import '../../../registry/web/popover.js';
+
+  const gallery = document.querySelector<HTMLElement>('[data-component-gallery]')!;
+  const controls = gallery.querySelector<HTMLElement>('.controls')!;
+  const input = controls.querySelector('input')!;
+  const count = controls.querySelector('[role="status"]')!;
+  const buttons = [...controls.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const empty = gallery.querySelector<HTMLElement>('.empty')!;
+  const url = new URL(location.href);
+  const registry = gallery.querySelector<HTMLAnchorElement>('footer a')!;
+  let filter = buttons.find(button => button.dataset.filter === url.searchParams.get('implementation'))?.dataset.filter ?? 'all';
+  input.value = url.searchParams.get('q') ?? '';
+  const cards = [...gallery.querySelectorAll('article')].map(card => {
+    const link = card.querySelector('h3 a')!;
+    return {
+      card, link, href: link.getAttribute('href')!,
+      kinds: card.dataset.kinds!.split(' '),
+      text: (link.textContent + ' ' + card.querySelector(':scope > p')!.textContent).toLowerCase(),
+    };
+  });
+  function update() {
+    const query = input.value.trim().toLowerCase();
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === filter)));
+    const suffix = filter === 'native' ? '#native-html-example' :
+      filter === 'web' || filter === 'react' ? '?implementation=' + filter : '';
+    let shown = 0;
+    for (const { card, link, href, text, kinds } of cards) {
+      card.hidden = !(filter === 'all' || kinds.includes(filter)) || !text.includes(query);
+      if (card.hidden) continue;
+      link.setAttribute('href', href + suffix);
+      shown++;
+    }
+    for (const section of gallery.querySelectorAll('section')) {
+      section.hidden = !section.querySelector('article:not([hidden])');
+    }
+    empty.hidden = shown > 0;
+    count.textContent = `${shown} ${shown === 1 ? 'component' : 'components'}`;
+    registry.search = filter === 'web' ? '?implementation=web' : '';
+    if (filter === 'all') url.searchParams.delete('implementation');
+    else url.searchParams.set('implementation', filter);
+    if (query) url.searchParams.set('q', input.value.trim());
+    else url.searchParams.delete('q');
+    history.replaceState(history.state, '', url);
+  }
+  controls.hidden = false;
+  input.addEventListener('input', update);
+  for (const button of buttons) button.addEventListener('click', () => {
+    filter = button.dataset.filter!;
+    update();
+  });
+  empty.querySelector('button')!.addEventListener('click', () => {
+    input.value = '';
+    filter = 'all';
+    update();
+    input.focus();
+  });
+  update();
+
+  const star = gallery.querySelector<HTMLButtonElement>('[data-star]')!;
+  star.disabled = false;
+  star.addEventListener('click', () => {
+    star.setAttribute('aria-pressed', String(star.getAttribute('aria-pressed') !== 'true'));
+  });
+  const sort = gallery.querySelector<HTMLButtonElement>('[data-sort]')!;
+  sort.disabled = false;
+  sort.addEventListener('click', () => {
+    const column = sort.closest('th')!;
+    const asc = column.getAttribute('aria-sort') === 'ascending';
+    const rows = sort.closest('table')!.tBodies[0];
+    rows.append(...[...rows.rows].reverse());
+    column.setAttribute('aria-sort', asc ? 'descending' : 'ascending');
+    sort.querySelector('span')!.textContent = asc ? '↓' : '↑';
+  });
+  for (const action of gallery.querySelectorAll<HTMLButtonElement>('primer-dropdown-menu [popover] button')) {
+    action.addEventListener('click', () => {
+      gallery.querySelector('output')!.textContent = action.value;
+    });
+  }
+</script>
+
+<style>
+  :global(.workspace-main:has([data-component-gallery])) { --sl-content-width: var(--primer-layout-content); }
+  .gallery {
+    --line: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+    color: var(--primer-color-text-base);
+    font-size: var(--primer-control-font-size);
+    line-height: var(--primer-font-line-height-body);
+  }
+  .gallery :is(h2, h3, p, table, article, section) { margin: 0; }
+  .gallery :focus-visible {
+    outline: var(--primer-focus-ring-width) solid var(--primer-color-focus);
+    outline-offset: var(--primer-focus-ring-offset);
+  }
+  .gallery :is(.search, .filters, .empty, .workspace-sample, .statuses) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--primer-control-gap);
+  }
+  .search, .empty, .workspace-sample { justify-content: space-between; }
+  .search .primer-input { flex: 1 1 var(--primer-layout-sidebar); width: auto; max-inline-size: 100%; }
+  .filters { margin-top: var(--primer-control-gap); }
+  .filters button, [data-sort] {
+    padding: var(--primer-control-padding-block) var(--primer-control-padding-inline);
+    border: 0;
+    border-radius: var(--primer-control-radius);
+    color: var(--primer-color-text-subdued);
+    background: transparent;
+    cursor: pointer;
+    min-height: var(--primer-control-min-height);
+    font: var(--primer-control-font-weight) var(--primer-control-meta-size) var(--sl-font);
+  }
+  .filters button:hover, [data-sort]:hover { background: var(--primer-color-background-subdued); color: inherit; }
+  .filters button[aria-pressed=true] {
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-accent);
+    font-weight: var(--primer-font-weight-bold);
+    box-shadow: inset 0 0 0 var(--primer-control-border-width) currentColor;
+  }
+  .gallery section, .gallery footer, .gallery .empty { margin-block-start: var(--primer-space-large-200); }
+  .gallery h2 {
+    font-size: var(--primer-font-size-large-200);
+    letter-spacing: var(--primer-font-letter-spacing-heading);
+    line-height: var(--primer-font-line-height-heading);
+    font-weight: var(--primer-font-weight-bold);
+    margin-block-end: var(--primer-space-base);
+  }
+  .gallery section .about { margin-block-end: var(--primer-space-base); }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--primer-layout-sidebar)), 1fr));
+    gap: var(--primer-control-section-gap);
+  }
+  article { display: flex; flex-direction: column; min-inline-size: 0; }
+  .stage {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--primer-space-base);
+    min-block-size: calc(var(--primer-control-min-height) * 3 + var(--primer-space-base));
+    border: var(--line);
+    border-radius: var(--primer-radius-large-100);
+    background: var(--primer-color-background-subdued);
+  }
+  .stage .primer-field {
+    font-size: var(--primer-control-meta-size);
+    inline-size: min(100%, var(--primer-layout-sidebar));
+  }
+  .stage dialog, .stage [popover] { text-align: start; }
+  .stage .menu-example { text-align: center; }
+  .stage output:not(:empty) { display: block; margin-top: var(--primer-control-gap); }
+  .stage .fallback { display: none; }
+  .stage:has(:not(:defined)) .fallback { display: block; }
+  .stage :is(primer-dialog, primer-dropdown-menu, primer-popover):not(:defined) { display: none; }
+  .stage [data-star][aria-pressed=true] svg { fill: currentColor; }
+  .stage :is(.launch, a.primer-button), .gallery article h3 a {
+    display: flex;
+    align-items: center;
+    gap: var(--primer-control-gap);
+    text-decoration: none;
+    min-height: var(--primer-control-min-height);
+    font-size: var(--primer-control-font-size);
+  }
+  .stage a.primer-button { color: var(--primer-color-accent-on-fill); }
+  .stage .launch {
+    color: var(--primer-color-text-base);
+    border: var(--line);
+    padding-inline: var(--primer-control-padding-inline);
+    border-radius: var(--primer-control-radius);
+    background: var(--primer-color-shell-raised);
+  }
+  .gallery article h3 a { justify-content: space-between; color: inherit; font-size: var(--primer-font-size-large-100); }
+  .gallery article h3 span { color: var(--primer-color-text-subdued); }
+  .gallery article h3 a:hover, .stage .launch:hover { color: var(--sl-color-accent); text-decoration: underline; }
+  article > p { margin-block-end: var(--primer-control-gap); }
+  article > small, .search span, output { font-size: var(--primer-control-meta-size); }
+  article > small { padding-block-start: var(--primer-control-gap); margin-block-start: auto; }
+  article > small, .gallery article > p, .search span, output, .workspace-sample p { color: var(--primer-color-text-subdued); }
+  .statuses span {
+    border-radius: var(--primer-radius-small-100);
+    background: var(--primer-color-background-strong);
+    padding: var(--primer-control-nav-gap) var(--primer-control-gap);
+    font-size: var(--primer-control-meta-size);
+    font-weight: var(--primer-control-font-weight);
+  }
+  .statuses span + span { color: var(--primer-color-accent-on-fill); background: var(--primer-color-accent-fill); }
+  .workspace-sample { inline-size: 100%; padding: var(--primer-control-gap); }
+  .workspace-sample strong { font-size: var(--primer-font-size-large-100); }
+  .gallery table {
+    display: table; inline-size: min(100%, var(--primer-layout-rail)); font-variant-numeric: tabular-nums;
+    font-size: var(--primer-control-meta-size); border-collapse: collapse;
+  }
+  .gallery table :is(th, td) { border: 0; padding: var(--primer-control-nav-gap); text-align: start; }
+  .gallery table th { padding-block: 0; }
+  .gallery table tr > :last-child { text-align: end; }
+  .gallery table td { border-top: var(--line); }
+  .stage [data-sort] { padding-inline: var(--primer-control-nav-gap); color: inherit; }
+  footer { border-block-start: var(--line); padding-block-start: var(--primer-space-base); }
+</style>

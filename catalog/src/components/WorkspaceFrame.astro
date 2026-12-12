@@ -2,32 +2,21 @@
 import SiteTitle from 'virtual:starlight/components/SiteTitle';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 import ThemeSync from './ThemeSync.astro';
-const base = import.meta.env.BASE_URL;
-const { hasSidebar, id } = Astro.locals.starlightRoute;
-const page = id.replace(/(^|\/)index$/, '');
-const navigation = [
-  { label: 'Overview', path: '', routes: ['', 'guides/getting-started'] },
-  { label: 'Components', path: 'components/workspace/', routes: [
-    'components', 'specs', 'guides/component-guidance', 'guides/web-components', 'guides/web-component-tradeoffs',
-  ] },
-  { label: 'Registry', path: 'registry/', routes: ['registry', 'guides/registry', 'guides/deployment'] },
-  { label: 'Foundations', path: 'foundations/color/', routes: [
-    'foundations', 'tokens', 'guides/tokens', 'guides/token-procedures', 'guides/design-principles',
-    'guides/design-standard', 'guides/fable-foundations', 'guides/accessibility',
-  ] },
-  { label: 'Enterprise', path: 'guides/enterprise/', routes: ['guides/enterprise', 'guides/adoption'] },
-];
+import GuideCode from './GuideCode.astro';
+import { sections } from '../lib/docs-navigation';
+const { hasSidebar } = Astro.locals.starlightRoute;
+const navigation = sections(Astro.locals.starlightRoute).filter(section => section.label !== 'Project');
 ---
 <ThemeSync />
+<GuideCode />
 <div class="workspace">
   <header class="docs-header">
     <SiteTitle />
     <div class="header-links">
       <nav aria-label="Primary">
-        {navigation.map(({ label, path, routes }) => {
-          const active = routes.some(route => page === route || page.startsWith(`${route}/`));
-          return <a href={base + path} aria-current={active ? 'location' : undefined}>{label}</a>;
-        })}
+        {navigation.map(({ label, href, active }) =>
+          <a href={href} aria-current={active ? 'location' : undefined}>{label}</a>
+        )}
       </nav>
       <ThemeSelect />
       <a class="docs-source" href="https://gitlab.com/otherhours/primer">GitLab ↗</a>
@@ -47,7 +36,7 @@ const navigation = [
         </button>
       </div>
       <div class="workspace-scroll">
-        <div class="workspace-search">
+        <div class="workspace-search" data-pagefind-ignore>
           <label class="search-label" for="docs-search">Search documentation</label>
           <svg class="search-icon" aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="6.75" cy="6.75" r="5"/><path d="m10.5 10.5 4 4"/></svg>
           <input id="docs-search" type="search" placeholder="Search docs" role="combobox" aria-autocomplete="list"
@@ -56,7 +45,9 @@ const navigation = [
           <kbd class="search-shortcut" aria-hidden="true">Ctrl K</kbd>
           <div class="search-results" hidden>
             <div class="search-count"></div>
-            <div id="docs-search-results" role="listbox" aria-label="Search results"></div>
+            <div id="docs-search-results" tabindex="-1" role="listbox" aria-label="Search results"></div>
+            <button type="button" class="search-more" hidden></button>
+            <div class="search-keys" aria-hidden="true"><kbd>↑↓</kbd> Navigate <kbd>Enter</kbd> Open <kbd>Esc</kbd> Close</div>
           </div>
           <div class="search-message" role="status"></div>
         </div>
@@ -110,8 +101,10 @@ const navigation = [
         event.preventDefault();
         dismiss();
       } else if (event.key === 'Tab') {
+        // Chromium can report layout boxes for links inside closed details.
+        // The summary remains tabbable even while its links are collapsed.
         const focusable = [...sidebar.querySelectorAll<HTMLElement>('a[href], button, input, select, summary')]
-          .filter(item => item.getClientRects().length && item.tabIndex >= 0 && !item.matches(':disabled'));
+          .filter(item => item.tabIndex >= 0 && !item.matches(':disabled, details:not([open]) a') && item.getClientRects().length);
         const first = focusable[0], last = focusable.at(-1);
         if (event.shiftKey ? event.target === first : event.target === last) {
           event.preventDefault();
@@ -124,118 +117,7 @@ const navigation = [
 </script>
 
 <script>
-  type SearchResult = { url: string; meta: { title?: string }; excerpt: string };
-  const resultLink = (item: SearchResult, index: number) => {
-    const url = new URL(item.url, location.href);
-    if (url.origin !== location.origin || !url.pathname.startsWith(import.meta.env.BASE_URL)) return [];
-    const link = document.createElement('a');
-    link.href = url.href;
-    link.id = `docs-result-${index}`;
-    link.tabIndex = -1;
-    link.setAttribute('role', 'option');
-    link.setAttribute('aria-selected', 'false');
-    const path = document.createElement('small');
-    path.textContent = url.pathname;
-    const title = document.createElement('strong');
-    title.textContent = item.meta.title || url.pathname;
-    link.setAttribute('aria-label', title.textContent);
-    const excerpt = document.createElement('span');
-    // Preserve Pagefind highlights without interpreting indexed text as HTML.
-    item.excerpt.split(/<\/?mark>/g).forEach((part, i) => {
-      const text = part.replaceAll('&lt;', '<').replaceAll('&gt;', '>');
-      if (i % 2) {
-        const mark = document.createElement('mark');
-        mark.textContent = text;
-        excerpt.append(mark);
-      } else excerpt.append(text);
-    });
-    link.append(path, title, excerpt);
-    return [link];
-  };
-
-  const input = document.querySelector<HTMLInputElement>('#docs-search');
-  const results = document.querySelector<HTMLElement>('#docs-search-results');
-  if (input && results) {
-    const panel = results.parentElement!;
-    const count = panel.querySelector<HTMLElement>('.search-count')!;
-    const status = document.querySelector<HTMLElement>('.search-message')!;
-    const shortcut = document.querySelector<HTMLElement>('.search-shortcut')!;
-    if (/Mac|iPhone|iPad/.test(navigator.platform)) shortcut.textContent = '⌘ K';
-    let generation = 0;
-    let links: HTMLAnchorElement[] = [];
-    let selected = -1;
-    const display = (message: string, options: HTMLAnchorElement[] = []) => {
-      links = options;
-      selected = -1;
-      results.replaceChildren(...options);
-      results.hidden = !options.length;
-      input.removeAttribute('aria-activedescendant');
-      input.setAttribute('aria-expanded', String(options.length > 0));
-      count.textContent = status.textContent = message;
-      panel.hidden = !message;
-      panel.scrollTop = 0;
-    };
-    const hide = () => {
-      generation++;
-      display('');
-    };
-    const search = async () => {
-      const query = input.value.trim();
-      if (!query) return hide();
-      const current = ++generation;
-      display('Searching…');
-      try {
-        const url = `${import.meta.env.BASE_URL}pagefind/pagefind.js`;
-        const pagefind = await import(/* @vite-ignore */ url);
-        const response: {results: {data: () => Promise<SearchResult>}[]} = await pagefind.search(query);
-        if (current !== generation) return;
-        const items = await Promise.all(response.results.slice(0, 8).map(item => item.data()));
-        if (current !== generation) return;
-        const options = items.flatMap(resultLink);
-        const total = response.results.length;
-        if (!options.length) display('No results. Try a different term.');
-        else if (options.length < total) display(`Showing ${options.length} of ${total} results`, options);
-        else display(total === 1 ? '1 result' : `${total} results`, options);
-      } catch {
-        if (current === generation) display('Search is temporarily unavailable. Try again.');
-      }
-    };
-    input.addEventListener('input', search);
-    input.addEventListener('focus', search);
-    input.addEventListener('click', () => { if (panel.hidden && input.value.trim()) search(); });
-    input.addEventListener('keydown', event => {
-      if (event.isComposing) return;
-      if (event.key === 'Escape' && !panel.hidden) {
-        event.preventDefault();
-        hide();
-      } else if (panel.hidden && input.value.trim() && (event.key === 'ArrowDown' || event.key === 'Enter')) {
-        event.preventDefault();
-        search();
-      } else if (links.length && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
-        event.preventDefault();
-        const next = event.key === 'ArrowDown' ? selected + 1 : (selected < 0 ? -1 : selected - 1);
-        selected = (next + links.length) % links.length;
-        links.forEach((link, i) => link.setAttribute('aria-selected', String(i === selected)));
-        input.setAttribute('aria-activedescendant', links[selected].id);
-        links[selected].scrollIntoView({ block: 'nearest', behavior: 'instant' });
-      } else if (links.length && event.key === 'Enter') {
-        event.preventDefault();
-        links[Math.max(0, selected)].click();
-      }
-    });
-    // Let pointer activation complete before dismissing the popup on blur.
-    results.addEventListener('mousedown', event => {
-      if (event.button === 0) event.preventDefault();
-    });
-    input.addEventListener('blur', hide);
-    document.addEventListener('keydown', event => {
-      if (event.defaultPrevented || event.isComposing || event.altKey || event.shiftKey ||
-          !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') return;
-      event.preventDefault();
-      if (input.closest('[inert]')) document.querySelector<HTMLButtonElement>('.workspace-toggle')?.click();
-      if (document.activeElement === input && panel.hidden) search();
-      input.focus();
-      input.select();
-    });
-  }
+  import { initSearch } from '../lib/docs-search';
+  const search = document.querySelector<HTMLElement>('.workspace-search');
+  if (search) initSearch(search);
 </script>

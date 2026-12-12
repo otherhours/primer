@@ -7,7 +7,10 @@ test('the header identifies the section and the sidebar identifies the page', as
     ['guides/design-principles/', 'Foundations'],
     ['components/dialog/', 'Components'],
     ['guides/registry/', 'Registry'],
-    ['guides/enterprise/', 'Enterprise'],
+    ['guides/enterprise/', 'Guides'],
+    ['components/', 'Components'],
+    ['guides/', 'Guides'],
+    ['patterns/', 'Patterns'],
     ['', 'Overview'],
   ]) {
     await page.goto(`./${path}`);
@@ -44,7 +47,15 @@ test('mobile search dismisses before the drawer and restores keyboard focus', as
   const search = drawer.getByRole('combobox', { name: 'Search documentation' });
   await toggle.click();
   await expect(drawer.getByRole('button', { name: 'Close navigation' })).toBeFocused();
-  const lastLink = drawer.getByRole('link').last();
+  const lastLink = drawer.locator('summary, a[href]').filter({ visible: true }).last();
+  await lastLink.focus();
+  await page.keyboard.press('Tab');
+  await expect(drawer.getByRole('combobox', { name: 'Appearance' })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(lastLink).toBeFocused();
+  await expect(lastLink).toHaveText('Project');
+  await lastLink.press('Enter');
+  await expect(lastLink).toHaveText(/Notes Manifesto/);
   await lastLink.focus();
   await page.keyboard.press('Tab');
   await expect(drawer.getByRole('combobox', { name: 'Appearance' })).toBeFocused();

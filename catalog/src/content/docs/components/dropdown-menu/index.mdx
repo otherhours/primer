@@ -6,11 +6,7 @@ import Preview from '../../../../components/Preview.astro';
 
 <Preview name="dropdown-menu" />
 
-## Web Component API
-
-Choose **Web Component** in the preview to try `<primer-dropdown-menu>`. Place a trigger button and a named `<div popover>` directly inside it. Put one native button per command inside the panel. Handle each button’s `click` for both pointer and keyboard users.
-
-Press Down Arrow from **Pin** to skip the disabled **Share** action. Selecting **Duplicate** announces the outcome below the trigger.
+<section class="sl-markdown-content" data-api="react">
 
 ## React API
 
@@ -20,6 +16,18 @@ Press Down Arrow from **Pin** to skip the disabled **Share** action. Selecting *
 | `DropdownMenuTrigger` | Use `asChild` with a button. Name the record in the label when several rows have similar menus. |
 | `DropdownMenuContent` | Pass an optional `container` element to host the portal in a themed subtree. Portals the surface and aligns it to the end by default. Radix `side` and `align` control placement. |
 | `DropdownMenuItem` | Use `onSelect` for both keyboard and pointer activation. `disabled` removes an unavailable action from keyboard navigation. |
+
+</section>
+
+<section class="sl-markdown-content" data-api="web">
+
+## Web Component API
+
+Place a trigger button and a named `<div popover>` directly inside `<primer-dropdown-menu>`. Put one native button per command inside the panel. Handle each button’s `click` for both pointer and keyboard users.
+
+Press Down Arrow from **Pin** to skip the disabled **Share** action. Selecting **Duplicate** announces the outcome below the trigger.
+
+</section>
 
 ## Choosing an action
 

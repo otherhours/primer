@@ -48,15 +48,15 @@ test('installation, usage and source copy cleanly, and the spec links back', asy
   const lab = page.locator('[data-lab="dropdown-menu"]');
   const clipboard = () => page.evaluate(() => navigator.clipboard.readText());
   await lab.getByRole('button', { name: 'Copy installation command' }).click();
-  await expect.poll(clipboard).toBe('npx shadcn@latest add @primer/dropdown-menu');
-  await lab.locator('summary').filter({ hasText: 'Example' }).click();
+  await expect.poll(clipboard).toBe('npx shadcn@4.21.1 add @primer/dropdown-menu @primer/button');
+  await lab.getByRole('tab', { name: 'Code' }).click();
   await lab.getByRole('button', { name: 'Copy example' }).click();
   await expect.poll(clipboard).toContain('@/components/ui/primer/dropdown-menu');
-  await lab.locator('summary').filter({ hasText: 'Component source' }).click();
+  await lab.getByRole('tab', { name: 'Source' }).click();
   await lab.getByRole('button', { name: 'Copy component source' }).click();
   await expect.poll(clipboard).toBe(readFileSync('registry/ui/dropdown-menu.tsx', 'utf8'));
 
-  await lab.locator('summary').filter({ hasText: 'Design tokens' }).click();
+  await lab.getByRole('tab', { name: 'Tokens' }).click();
   await lab.getByRole('link', { name: 'Match roles to parts and states' }).click();
   await expect(page).toHaveURL(/\/specs\/#menu$/);
   await page.locator('section:has(> #menu)').getByRole('link', { name: 'Try the React example' }).click();

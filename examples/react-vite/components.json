@@ -3,7 +3,7 @@
   "style": "new-york",
   "rsc": false,
   "tsx": true,
-  "tailwind": { "config": "", "css": "src/index.css", "baseColor": "neutral", "cssVariables": true },
+  "tailwind": { "config": "", "css": "src/index.css", "baseColor": "", "cssVariables": true },
   "aliases": {
     "components": "@/components",
     "ui": "@/components/ui",
