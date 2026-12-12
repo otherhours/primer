@@ -167,6 +167,12 @@ const themes = { light: 'github-light', dark: 'github-dark' } as const;
         else frame.src = url.href;
       });
     }
+    // Registry links open the corresponding example, source and install command together.
+    const implementation = lab.querySelector<HTMLSelectElement>('[name="implementation"]');
+    if (implementation && new URLSearchParams(location.search).get('implementation') === 'web') {
+      implementation.value = 'web';
+      implementation.dispatchEvent(new Event('change'));
+    }
     for (const button of lab.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
       button.addEventListener('click', async () => {
         const code = button.parentElement!.querySelector('code')!;

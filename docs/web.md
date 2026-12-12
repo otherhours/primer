@@ -1,23 +1,78 @@
 # Web usage
 
-Primer supplies semantic custom properties, foundation styles, and interaction guidance. Applications own their components, framework, data, and workflows. The catalog's working examples are references to adapt, not controls to import.
-
-For native modal, details and menu behavior, follow [Web Components](web-components.md). It covers the standalone HTML starter and how to load the shared foundation only once.
+Use Primer on a plain HTML page with three stylesheets and a local font. The example below lets you rename a saved expenses view in the browser. It uses a native form and a few lines of application code. Changes last until you reload the page.
 
 ## Use the foundations
 
-Serve the generated tokens, authored type styles, and bundled fonts with their relative paths preserved:
+Extract the [design kit](agent-kit.md). Copy `tokens.css`, `styles/`, `assets/fonts/` and `LICENSE.txt` from `primer-design/` into a new directory. Keep `GEIST-LICENSE.txt` beside `Geist-Variable.woff2`. Save this page as `index.html` beside `tokens.css` and open it in a browser.
 
 ```html
-<link rel="stylesheet" href="/dist/tokens.css">
-<link rel="stylesheet" href="/styles/type.css">
-<link rel="stylesheet" href="/styles/controls.css">
-<script src="/styles/controls.js"></script>
+<!doctype html>
+<html lang="en" data-primer-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Saved views</title>
+    <link rel="stylesheet" href="./tokens.css">
+    <link rel="stylesheet" href="./styles/type.css">
+    <link rel="stylesheet" href="./styles/controls.css">
+  </head>
+  <body class="primer">
+    <main class="primer-main">
+      <form class="primer-group">
+        <h1 id="view-title">Project expenses</h1>
+        <div class="primer-field">
+          <label for="view-name">View name (required)</label>
+          <input class="primer-input" id="view-name" name="name"
+                 value="Project expenses" required pattern=".*\S.*"
+                 title="Enter a name with at least one non-space character.">
+        </div>
+        <div class="primer-toolbar">
+          <button class="primer-button" type="submit">Save name</button>
+          <span class="primer-subdued" role="status"></span>
+        </div>
+      </form>
+    </main>
+    <script>
+      const form = document.querySelector('form')
+      const feedback = form.querySelector('[role="status"]')
+      form.addEventListener('input', () => {
+        feedback.textContent = ''
+      })
+      form.addEventListener('submit', event => {
+        event.preventDefault()
+        const name = document.querySelector('#view-name').value.trim()
+        document.querySelector('#view-title').textContent = name
+        feedback.textContent = 'Renamed to ' + name
+      })
+    </script>
+  </body>
+</html>
 ```
 
-`styles/controls.css` is the button, field, row, navigation, folio, and reading-column implementation. Copy `examples/screens/` and keep those classes. Do not restate their padding, gaps, or colors.
+Enter **Travel expenses** and press Enter. The heading changes, the status announces the new name and focus stays in the field. Try submitting a blank name to check native validation. In a connected application, wait for the save to succeed before announcing the change. The [enterprise guide](enterprise.md) covers permissions and conflicting edits.
 
-Set data-primer-theme="system" on the document root and class="primer" on the application root. Explicit light and dark appearances remain available. Bare package exports remain supported for existing bundler consumers; new consumers can use hosted static files or a delivered foundation copy without depending on Primer's checkout.
+## Add a screen
+
+Copy a [workspace](workspace-recipe.md), [inbox](inbox-recipe.md) or [reading page](reading-recipe.md) from `screens/` in the kit. Keep the classes that supply the buttons, fields, rows, navigation, folio and reading column. Adjust file paths when moving HTML. In a Primer checkout, the same examples live in `examples/screens/` and the generated token sheet is `dist/tokens.css`.
+
+For the kit’s navigation drawer, include this script in the document head. It looks up the toggle, backdrop and navigation once, so defer execution until the markup is ready.
+
+```html
+<script defer src="./styles/controls.js"></script>
+```
+
+Omit it if the application already manages the drawer. For a modal editor, popover or command menu, follow the [Web Components guide](web-components.md). You can keep the same native form inside a dialog.
+
+## Appearance and roles
+
+Set `data-primer-theme` on the document root to `system`, `light` or `dark`. The token sheet defaults to dark when the attribute is absent. Start with system to follow the device. The `primer` class on the application supplies [Geist type](type.md), focus styles and reduced motion rules.
+
+Orange is the default accent. To choose brown, violet, green, amber or blue, set `data-primer-accent` on the same element. Use `color.accent.base` for text and icons. For a filled action, pair `color.accent.fill` with `color.accent.on-fill`. Reserve red for critical meaning.
+
+Use `color.shell.*` for the outer workspace and `color.background.*` for the inner canvas and document. A field boundary uses `color.border.base`. A decorative divider can use `color.border.subdued`. The [Fable source decisions](fable-foundations.md) explain the contrast adjustments.
+
+For an application-specific panel, use the public variables from the [token explorer](/tokens/explorer/). Keep the kit’s own spacing and colors on existing controls.
 
 ```css
 .application-panel {
@@ -28,10 +83,8 @@ Set data-primer-theme="system" on the document root and class="primer" on the ap
 }
 ```
 
-## Appearance and roles
+## Integrate with an existing app
 
-Orange is the default accent. Set data-primer-accent to brown, violet, green, amber, or blue on the same scope to choose an alternative. Pair color.accent.fill and color.accent.on-fill; use color.accent.base for text and icons. Red is reserved for critical actions.
+The kit assumes a whole page. Its token sheet sets the root color scheme and `styles/controls.css` resets the body margin. On a shared page, use the scoped foundation from [Web Components](web-components.md) or [React](react.md). Load one foundation per document. Existing bundler projects can keep their package imports. New applications can serve a local copy or use the hosted static files without a Primer checkout.
 
-The document/card and inner canvas use color.background.*. The outer workspace uses color.shell.*. Use necessary borders and decorative separators deliberately. [Fable-derived foundations](fable-foundations.md) records the source choices and contrast adjustments.
-
-Use [type rules](type.md), [desktop foundations](desktop.md), and [component guidance](component-guidance.md) for layout and behavior. A component recipe specifies states and interactions; applications implement it. [Icon motion](icon-motion.md) includes a copyable activation recipe with application-owned artwork loading.
+Use the web layout at any browser width. [Desktop foundations](desktop.md) cover the native desktop profile. Follow [component guidance](component-guidance.md) for keyboard and touch behavior and [icon motion](icon-motion.md) for activation and reduced motion.
