@@ -2,6 +2,8 @@
 
 Primer supplies semantic custom properties, foundation styles, and interaction guidance. Applications own their components, framework, data, and workflows. The catalog's working examples are references to adapt, not controls to import.
 
+For native modal, details and menu behavior, follow [Web Components](web-components.md). It covers the standalone HTML starter and how to load the shared foundation only once.
+
 ## Use the foundations
 
 Serve the generated tokens, authored type styles, and bundled fonts with their relative paths preserved:

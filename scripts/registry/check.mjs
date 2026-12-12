@@ -33,9 +33,9 @@ export async function checkUtilities(text) {
 
 if (process.argv[1] === resolve('scripts/registry/check.mjs')) {
   const sources = [];
-  for (const dir of ['registry/ui', 'catalog/preview', 'catalog/preview/examples']) {
+  for (const dir of ['registry/ui', 'registry/web', 'catalog/preview', 'catalog/preview/examples', 'catalog/web-preview', 'examples/web-react']) {
     for (const name of readdirSync(dir)) {
-      if (name === 'foundation.css' || !/\.(tsx|css)$/.test(name)) continue;
+      if (name === 'foundation.css' || !/\.(tsx|js|css|html)$/.test(name)) continue;
       const file = dir + '/' + name;
       const text = readFileSync(file, 'utf8');
       check(text, file);

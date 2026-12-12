@@ -6,6 +6,7 @@ Primer defines primitives, semantic roles, and component behavior guidance. Appl
 
 ## Choose an integration
 
+- [Web Components](docs/web-components.md) provides Dialog, Popover and Dropdown Menu for static HTML, Astro and React 19. Download the [static starter](https://otherhours.gitlab.io/primer/examples/primer-web.zip) or install editable JavaScript with `@primer-web`.
 - [React 19 and Vite](docs/react.md) offers eight source components and a records workspace through the optional `@primer` shadcn registry. Tailwind v4 utilities are opt-in.
 - [Architecture and audit](docs/platform.md) explains how native controls, Radix and the existing CSS fit together.
 - [Adoption plan](docs/adoption.md) covers Atlas, Openband, Wick and Tally.

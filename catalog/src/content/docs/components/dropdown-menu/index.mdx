@@ -6,6 +6,12 @@ import Preview from '../../../../components/Preview.astro';
 
 <Preview name="dropdown-menu" />
 
+## Web Component API
+
+Choose **Web Component** in the preview to try `<primer-dropdown-menu>`. Place a trigger button and a named `<div popover>` directly inside it. Put one native button per command inside the panel. Handle each button’s `click` for both pointer and keyboard users.
+
+Press Down Arrow from **Pin** to skip the disabled **Share** action. Selecting **Duplicate** announces the outcome below the trigger.
+
 ## React API
 
 | Part | Behavior |
@@ -17,6 +23,6 @@ import Preview from '../../../../components/Preview.astro';
 
 ## Choosing an action
 
-Press Down Arrow on **Record actions** to open it. Try Home, End, the arrow keys or type the start of a label. Enter and Space choose the highlighted action. Escape returns to the trigger. Archive a record to see Pin become unavailable. Long labels wrap and the menu scrolls when space runs out.
+Press Down Arrow on **Record actions** to open it. Try Home, End, the arrow keys or type the start of a label. Enter and Space choose the highlighted action. Escape returns to the trigger. In the React example, archive a record to see Pin become unavailable. Long labels wrap and the menu scrolls when space runs out.
 
 Avoid separate click and selection handlers for one action. A persistent choice such as a date range belongs in a [select](../select/).

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
+import ts from 'typescript';
 import {registry} from '../scripts/registry/build.mjs';
 
 const {revision, files, entries} = registry();
@@ -52,4 +53,42 @@ test('component checks reject stale names, raw lengths, palette utilities and to
   check('color: var(--primer-color-text-base)', 'fixture');
   await checkUtilities('bg-primer-primary p-primer-base');
   await assert.rejects(checkUtilities('bg-primer-ghost-token'), /Unknown Primer utility/);
+});
+
+test('Web Components use the same specs and a closed, dependency-free ES module graph', () => {
+  const web = registry('primer-web');
+  assert.equal(registry('primer-web').revision, web.revision);
+  assert.notEqual(web.revision, revision);
+  const names = new Map(web.entries.map(entry => [entry.name, entry]));
+  const targets = new Set();
+  assert.deepEqual([...names.keys()], ['foundation', 'floating', 'dialog', 'popover', 'dropdown-menu']);
+  for (const item of web.entries) {
+    assert.equal(item.type, 'registry:item');
+    assert.equal(item.dependencies, undefined);
+    for (const {target, content, type} of item.files) {
+      assert.equal(type, 'registry:file');
+      assert.match(target, /^@ui\/primer-web\/[a-zA-Z-]+\.(js|css|txt)$/);
+      assert.ok(content && !targets.has(target));
+      targets.add(target);
+    }
+    if (item.name === 'foundation') continue;
+    const source = item.files[0].content;
+    assert.equal(source, readFileSync('registry/web/' + item.name + '.js', 'utf8'));
+    const imports = ts.preProcessFile(source).importedFiles.map(dep => dep.fileName);
+    const floating = ['popover', 'dropdown-menu'].includes(item.name);
+    assert.deepEqual(imports, floating ? ['./floating.js'] : []);
+    assert.deepEqual(item.registryDependencies, [floating ? '@primer-web/floating' : '@primer-web/foundation']);
+    if (item.name === 'floating') continue;
+    const {element, runtime, guide, ...metadata} = item.meta;
+    assert.equal(element, 'primer-' + item.name);
+    assert.equal(runtime, 'web');
+    assert.deepEqual(metadata, byName.get(item.name).meta);
+    assert.ok(guide.endsWith('/guides/web-components/'));
+  }
+  const [style, elements, mit, geist] = names.get('foundation').files;
+  assert.match(style.content, /^@import "\.\/elements.css";/);
+  assert.doesNotMatch(style.content, /:root|^body\s*\{/m);
+  assert.equal(elements.content, readFileSync('registry/web/elements.css', 'utf8'));
+  assert.equal(mit.content, readFileSync('LICENSE', 'utf8'));
+  assert.equal(geist.content, readFileSync('assets/fonts/GEIST-LICENSE.txt', 'utf8'));
 });

@@ -1,11 +1,11 @@
-// Run against built Pages output and a disposable, independently installed app.
+// Run against built Pages output and separate vanilla and React consumers.
 import assert from 'node:assert/strict';
 import {execFile} from 'node:child_process';
 import {createHash} from 'node:crypto';
-import {mkdtemp, readFile, readdir, rm, writeFile} from 'node:fs/promises';
+import {mkdir, mkdtemp, readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {basename, join} from 'node:path';
 import {setTimeout as delay} from 'node:timers/promises';
 import {promisify} from 'node:util';
 import {pathToFileURL} from 'node:url';
@@ -44,6 +44,7 @@ async function published(path) {
 const dir = await mkdtemp(join(tmpdir(), 'primer-consumer-'));
 const cli = join(dir, 'cli');
 const app = join(dir, 'react-vite');
+const web = join(dir, 'vanilla');
 const read = path => readFile(path, 'utf8');
 const parse = async path => JSON.parse(await read(path));
 async function run(cwd, command, args) {
@@ -56,73 +57,120 @@ async function run(cwd, command, args) {
   }
 }
 
-const manifest = await parse('site/r/manifest.json');
+const reactRegistry = {path: 'r/', manifest: await parse('site/r/manifest.json')};
+const webRegistry = {path: 'r/web/', manifest: await parse('site/r/web/manifest.json')};
+const registries = [reactRegistry, webRegistry];
+const snapshots = new Set(registries.flatMap(({path, manifest}) =>
+  Object.keys(manifest.hashes).map(name => '/' + path + manifest.revision + '/' + name)));
 const server = createServer(async (request, response) => {
-  const prefix = '/r/' + manifest.revision + '/';
   const path = new URL(request.url, 'http://127.0.0.1').pathname;
-  const name = path.slice(prefix.length);
-  if (!path.startsWith(prefix) || !Object.hasOwn(manifest.hashes, name)) {
+  if (!snapshots.has(path)) {
     response.writeHead(404).end();
     return;
   }
   response.setHeader('Content-Type', 'application/json');
   response.end(await read('site' + path));
 });
+
+const shadcn = (cwd, ...args) => run(cwd, process.execPath, [join(cli, 'node_modules/shadcn/dist/index.js'), ...args]);
+function registryUrl({path, manifest}) {
+  if (site) return site + path + '{name}.json';
+  return `http://127.0.0.1:${server.address().port}/${path}${manifest.revision}/{name}.json`;
+}
+
+async function verifyFiles(items, installed, vanilla = false) {
+  for (const {files} of items) {
+    for (const file of files) {
+      const name = basename(file.target);
+      const path = join(installed, name);
+      const local = (await read(path)).trim();
+      // The CLI may drop the directive for non-RSC consumers.
+      const expected = file.content.trim();
+      assert.ok(local === expected || (file.type === 'registry:ui' &&
+        local === expected.replace(/^"use client"\n\n/, '')), file.target);
+      if (vanilla) {
+        assert.equal(await read('site/web/' + name), file.content, name);
+        if (site) await published('web/' + name);
+        if (name.endsWith('.js')) await run(web, process.execPath, ['--check', path]);
+      }
+    }
+  }
+}
+
 try {
   const starter = 'examples/primer-react-vite.zip';
   let archive = join(process.cwd(), 'site', starter);
   if (site) {
-    await published('r/manifest.json');
+    await Promise.all(registries.map(({path}) => published(path + 'manifest.json')));
     await Promise.all([
-      ...Object.keys(manifest.hashes).map(name => published('r/' + name)),
-      published('design/current.json'), published('design/primer-design.zip'),
+      ...registries.flatMap(({path, manifest}) => Object.keys(manifest.hashes).map(name => published(path + name))),
+      published('design/current.json'), published('design/primer-design.zip'), published('examples/primer-web.zip'),
     ]);
     archive = join(dir, 'starter.zip');
     await writeFile(archive, await published(starter));
-    console.log('Verified deployed registry and starter at', site);
+    console.log('Verified deployed registries and starters at', site);
   }
   await run(dir, 'python3', ['-m', 'zipfile', '-e', archive, dir]);
   const config = await parse(join(app, 'components.json'));
   if (site) {
-    assert.equal(config.registries['@primer'], site + 'r/{name}.json');
+    assert.equal(config.registries['@primer'], registryUrl(reactRegistry));
     // shadcn invokes npm for transitive dependencies. Avoid implicit lifecycle
     // scripts during this external check. The explicit builds still run.
     process.env.npm_config_ignore_scripts = 'true';
   } else {
     await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-    config.registries['@primer'] = `http://127.0.0.1:${server.address().port}/r/${manifest.revision}/{name}.json`;
+    config.registries['@primer'] = registryUrl(reactRegistry);
     await writeFile(join(app, 'components.json'), JSON.stringify(config, null, 2));
   }
   await run(dir, 'npm', ['install', '--prefix', cli, '--ignore-scripts', '--no-audit', '--no-fund', 'shadcn@4.21.1']);
   const {registrySchema, registryItemSchema} = await import(pathToFileURL(join(cli, 'node_modules/shadcn/dist/schema/index.js')));
-  const index = registrySchema.parse(await parse('site/r/registry.json'));
-  for (const [name, expected] of Object.entries(manifest.hashes)) {
-    const item = await read('site/r/' + name);
-    assert.equal(createHash('sha256').update(item).digest('hex'), expected, name);
-    assert.equal(item, await read('site/r/' + manifest.revision + '/' + name));
-    if (name !== 'registry.json') registryItemSchema.parse(JSON.parse(item));
+  async function validate({path, manifest}) {
+    const index = registrySchema.parse(await parse('site/' + path + 'registry.json'));
+    const items = [];
+    for (const [name, expected] of Object.entries(manifest.hashes)) {
+      const item = await read('site/' + path + name);
+      assert.equal(createHash('sha256').update(item).digest('hex'), expected, name);
+      assert.equal(item, await read('site/' + path + manifest.revision + '/' + name));
+      if (name !== 'registry.json') items.push(registryItemSchema.parse(JSON.parse(item)));
+    }
+    assert.deepEqual(items.map(i => i.name).sort(), index.items.map(i => i.name).sort());
+    console.log('Validated', items.length, index.name, 'items with shadcn.');
+    return items;
   }
-  console.log('Validated', index.items.length, 'items with shadcn.');
+  const [reactItems, webItems] = await Promise.all(registries.map(validate));
+
+  // A plain ES module project must work without installing a framework or build tools.
+  const packageJson = {name: 'primer-vanilla', private: true, type: 'module'};
+  await mkdir(join(web, 'src'), {recursive: true});
+  await writeFile(join(web, 'src/index.css'), '');
+  await writeFile(join(web, 'package.json'), JSON.stringify(packageJson));
+  await writeFile(join(web, 'jsconfig.json'), JSON.stringify({compilerOptions: {paths: {'@/*': ['./src/*']}}}));
+  await writeFile(join(web, 'components.json'), JSON.stringify({
+    ...config, tsx: false, tailwind: {...config.tailwind, baseColor: ''},
+    registries: {'@primer-web': registryUrl(webRegistry)},
+  }));
+  await shadcn(web, 'list', '@primer-web');
+  await shadcn(web, 'add', '-y', '@primer-web/dropdown-menu');
+  const webInstalled = join(web, 'src/components/ui/primer-web');
+  assert.deepEqual((await readdir(webInstalled)).sort(), [
+    'GEIST-LICENSE.txt', 'LICENSE.txt', 'dropdown-menu.js', 'elements.css', 'floating.js', 'foundation.css',
+  ]);
+  await shadcn(web, 'add', '-y', '@primer-web/dialog', '@primer-web/popover');
+  await verifyFiles(webItems, webInstalled, true);
+  assert.deepEqual(await parse(join(web, 'package.json')), packageJson);
+  assert.equal(await read(join(web, 'src/index.css')), '');
+  assert.ok(!(await readdir(web)).includes('node_modules'));
+  console.log('Verified @primer-web in a dependency-free JavaScript project.');
+
   await run(app, 'npm', ['install', '--no-audit', '--no-fund']);
-  const shadcn = (...args) => run(app, process.execPath, [join(cli, 'node_modules/shadcn/dist/index.js'), ...args]);
-  await shadcn('list', '@primer');
-  const add = (...names) => shadcn('add', '-y', ...names);
+  await shadcn(app, 'list', '@primer');
+  const add = (...names) => shadcn(app, 'add', '-y', ...names);
   await add('@primer/button');
   const installed = join(app, 'src/components/ui/primer');
   await read(join(installed, 'button.tsx'));
   assert.ok(!Object.keys((await parse(join(app, 'package.json'))).dependencies).some(n => n.startsWith('@radix-ui/')));
   await add('@primer/workspace', '@primer/tailwind');
-  for (const item of index.items) {
-    const original = await parse('site/r/' + item.name + '.json');
-    for (const file of original.files) {
-      const local = await read(join(installed, file.target.split('/').at(-1)));
-      // The CLI may drop the directive for non-RSC consumers. Check every
-      // installed source against the build again before invoking Vite.
-      const expected = file.content.trim();
-      assert.ok(local.trim() === expected || (file.type === 'registry:ui' &&
-        local.trim() === expected.replace(/^"use client"\n\n/, '')), file.target);
-    }
-  }
+  await verifyFiles(reactItems, installed);
   await run(app, 'npm', ['run', 'build']);
   // Exercise the documented adapter separately so plain CSS remains sufficient.
   const version = (await parse('package.json')).devDependencies.tailwindcss;

@@ -22,33 +22,38 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def registry_archive(root, version):
-    registry = root / "site/r"
+def add_registry(archive, root, version, prefix, snapshots):
+    registry = root / "site" / prefix
     manifest = json.loads((registry / "manifest.json").read_bytes())
     hashes = manifest["hashes"]
     fingerprint = digest((json.dumps(hashes, indent=2) + "\n").encode())[:16]
     revision = f"{version}-{fingerprint}"
     require(manifest["version"] == version and manifest["revision"] == revision, "Registry version or digest mismatch")
-    frozen = root / "registry/releases" / revision
-    require(frozen.is_dir(), f"Missing frozen registry {revision}")
+    frozen = root / "registry" / snapshots / revision
+    require(frozen.is_dir(), f"Missing frozen registry {prefix}/{revision}")
     require("registry.json" in hashes and "manifest.json" not in hashes, "Invalid registry file list")
     names = {"manifest.json", *hashes}
     require({entry.name for entry in frozen.iterdir()} == names, "Frozen file list mismatch")
 
+    for name in sorted(names):
+        require(re.fullmatch(r"[a-z-]+\.json", name), "Invalid registry filename")
+        data = (registry / name).read_bytes()
+        require(data == (registry / revision / name).read_bytes() == (frozen / name).read_bytes(),
+                f"Frozen registry differs from site: {prefix}/{name}")
+        if name != "manifest.json":
+            require(digest(data) == hashes[name], f"Invalid checksum: {prefix}/{name}")
+        # ZipInfo uses a fixed date instead of the checkout's modification time.
+        info = ZipInfo(f"{prefix}/{revision}/{name}")
+        info.create_system = 3
+        info.external_attr = 0o100644 << 16
+        archive.writestr(info, data, compress_type=ZIP_DEFLATED)
+
+
+def registry_archive(root, version):
     output = BytesIO()
     with ZipFile(output, "w") as archive:
-        for name in sorted(names):
-            require(re.fullmatch(r"[a-z-]+\.json", name), "Invalid registry filename")
-            data = (registry / name).read_bytes()
-            require(data == (registry / revision / name).read_bytes() == (frozen / name).read_bytes(),
-                    f"Frozen registry differs from site: {name}")
-            if name != "manifest.json":
-                require(digest(data) == hashes[name], f"Invalid checksum: {name}")
-            # ZipInfo uses a fixed date instead of the checkout's modification time.
-            info = ZipInfo(f"r/{revision}/{name}")
-            info.create_system = 3
-            info.external_attr = 0o100644 << 16
-            archive.writestr(info, data, compress_type=ZIP_DEFLATED)
+        add_registry(archive, root, version, "r", "releases")
+        add_registry(archive, root, version, "r/web", "web-releases")
     return output.getvalue()
 
 

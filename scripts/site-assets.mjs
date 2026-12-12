@@ -1,5 +1,5 @@
 import {writeRegistry} from './registry/build.mjs';
-import {preview} from './registry/preview.mjs';
+import {preview, webReactPreview} from './registry/preview.mjs';
 import {cp, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
@@ -35,7 +35,10 @@ await cp(path.join(root,'examples/screens'), path.join(target,'examples/screens'
 writeRegistry(path.join(target, 'r'));
 await cp(path.join(root, 'scripts/registry/diff.mjs'), path.join(target, 'r/diff.mjs'));
 await preview(path.join(target, 'preview'));
+await cp(path.join(root, 'catalog/web-preview'), path.join(target, 'web-preview'), {recursive: true});
+await webReactPreview(path.join(target, 'web-react'));
 execFileSync('python3', [path.join(root, 'scripts/pack-starter.py'), path.join(target, 'examples/primer-react-vite.zip'), site]);
+execFileSync('python3', [path.join(root, 'scripts/pack-starter.py'), path.join(target, 'examples/primer-web.zip'), site, target]);
 const kitDirectory = path.join(target, 'design');
 const kitArchive = execFileSync('python3', [
   path.join(root, 'scripts/pack-design.py'), '--output', kitDirectory,
@@ -57,6 +60,8 @@ for (const name of documents) {
     .replaceAll('](/design/', '](' + base + 'design/')
     .replaceAll('](/r/', '](' + base + 'r/')
     .replaceAll('](/dist/', '](' + base + 'dist/')
+    .replaceAll('](/web-preview/', '](' + base + 'web-preview/')
+    .replaceAll('](/web-react/', '](' + base + 'web-react/')
     .replaceAll('](/examples/', `](${base}examples/`)
     .replaceAll('](design-screens/', `](${base}design-screens/`)
     .replaceAll('](screens/', `](${base}examples/screens/`)

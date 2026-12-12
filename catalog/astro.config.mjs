@@ -15,7 +15,7 @@ export default defineConfig({
         'components/dialog', 'components/popover', 'components/dropdown-menu', 'components/command-palette',
         'components/data-table', 'components/workspace', 'components/badge', 'specs']},
       {label: 'Foundations', items: ['foundations/color','foundations/type','foundations/space','foundations/icon-motion','foundations/terminal','tokens/explorer']},
-      {label: 'Use Primer', items: ['guides/react', 'guides/adoption', 'guides/web','guides/desktop','guides/elements','guides/terminal','guides/tokens','guides/token-procedures','guides/migrating-to-1-0','guides/accessibility','guides/design-review','guides/design-skills']},
+      {label: 'Use Primer', items: ['guides/react', 'guides/web-components', 'guides/adoption', 'guides/web','guides/desktop','guides/elements','guides/terminal','guides/tokens','guides/token-procedures','guides/migrating-to-1-0','guides/accessibility','guides/design-review','guides/design-skills']},
       {label: 'Patterns', items: ['patterns/interactions', 'guides/component-guidance', 'guides/desktop-patterns', 'dashboards', 'specs']},
       {label: 'Project', items: ['guides/platform', 'guides/repository','brand/assets','guides/contributing','guides/deployment','guides/design-history','project/inspiration']}
     ],

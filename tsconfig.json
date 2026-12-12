@@ -6,9 +6,11 @@
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
     "strict": true,
+    "allowJs": true,
+    "checkJs": true,
     "noEmit": true,
     "skipLibCheck": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["registry/ui/**/*.tsx", "catalog/preview/**/*.tsx", "playwright.config.ts", "tests/browser/**/*.ts"]
+  "include": ["registry/ui/**/*.tsx", "registry/web/*.js", "examples/web-react/*.tsx", "catalog/preview/**/*.tsx", "playwright.config.ts", "tests/browser/**/*.ts"]
 }

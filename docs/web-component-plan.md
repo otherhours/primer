@@ -1,8 +1,6 @@
 # Guidance roadmap
 
-Historical note. The [React source registry](react.md) now supplies an optional native Select. The earlier Web Component proposal below remains retired.
-
-The previous scope is primitives, semantic tokens, typography, terminal color roles, component guidance, and working catalog specimens. Applications own their controls and workflows. The previous proposal to build a select and a broad shared Web Component library is superseded by this guidance-first direction.
+The [Web Component pilot](web-components.md) covers Dialog, Popover and Dropdown Menu. It uses native markup, the shared CSS and the same behavior specs as the [React registry](react.md). The earlier proposal for a custom Select remains retired. Use a native select for single choices.
 
 ## Current work
 

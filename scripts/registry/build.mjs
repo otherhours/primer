@@ -1,6 +1,7 @@
 import {createHash} from 'node:crypto';
 import {cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {gzipSync} from 'node:zlib';
 import ts from 'typescript';
 import {compile} from '../tokens/index.mjs';
 import {css} from '../tokens/exporters/css.mjs';
@@ -16,7 +17,7 @@ const items = {
   'command-palette': 'organism', workspace: 'template',
 };
 
-function foundation() {
+function foundation(web) {
   // Keep the canonical recipe intact. Only opt-in hosts receive a document
   // theme or margin reset. Body portals inherit the same system/accent choices.
   const tokens = css(compile().model, {scoped: true});
@@ -25,11 +26,8 @@ function foundation() {
   const controls = read('styles/controls.css')
     .replace('  min-height: 100vh;', '')
     .replace('body { margin: 0; }', 'body.primer { margin: 0; min-height: 100vh; }');
-  return [tokens, type, controls, read('registry/ui/controls.css'), read('registry/ui/workspace.css')].join('\n');
-}
-
-function file(name, content, type = 'registry:file') {
-  return {path: 'registry/ui/' + name, type, target: '@ui/primer/' + name, content};
+  const shared = [tokens, type, controls, read('registry/ui/controls.css')];
+  return (web ? ['@import "./elements.css";', ...shared] : [...shared, read('registry/ui/workspace.css')]).join('\n');
 }
 
 // Resolve each item's direct imports once. Both the CLI graph and discovery
@@ -49,43 +47,63 @@ function imports(source, versions) {
   return {registryDependencies: [...registryDependencies].sort(), dependencies: [...dependencies].sort()};
 }
 
-export function registry() {
+// Use the same guidance, token compiler and snapshot format in both namespaces.
+// A Web install contains ordinary files. No JSX transform or React alias is needed.
+export function registry(namespace = 'primer') {
+  const web = namespace === 'primer-web';
+  if (!web && namespace !== 'primer') throw new Error('Unknown registry: ' + namespace);
+  const directory = web ? 'registry/web/' : 'registry/ui/';
+  function file(name, content = read(directory + name), type = name.endsWith('.tsx') ? 'registry:ui' : 'registry:file') {
+    return {path: directory + name, type, target: '@ui/' + namespace + '/' + name, content};
+  }
   const {version, devDependencies} = JSON.parse(read('package.json'));
   const contract = JSON.parse(read('dist/contract.json'));
   const base = {
     name: 'foundation', type: 'registry:item', title: 'Primer foundations',
     description: 'Self-contained web roles, Geist, controls and license notices.',
     files: [
-      file('foundation.css', foundation()),
+      file('foundation.css', foundation(web)),
+      ...(web ? [file('elements.css')] : []),
       file('LICENSE.txt', read('LICENSE')),
       file('GEIST-LICENSE.txt', read('assets/fonts/GEIST-LICENSE.txt')),
     ],
   };
-  const theme = {
+  const support = web ? {
+    name: 'floating', type: 'registry:item', title: 'Floating panel behavior',
+    description: 'Shared placement, focus and dismissal for native popovers and menus.',
+    registryDependencies: ['@primer-web/foundation'],
+    files: [file('floating.js')],
+  } : {
     name: 'tailwind', type: 'registry:item', title: 'Tailwind v4',
     description: 'Optional semantic utilities and scoped shadcn variables.',
     registryDependencies: ['@primer/foundation'],
     files: [file('tailwind.css', read('dist/tailwind.css'))],
   };
-  const components = Object.entries(items).map(([name, level]) => {
+  const names = web ? ['dialog', 'popover', 'dropdown-menu'] : Object.keys(items);
+  const components = names.map(name => {
+    const level = items[name];
     const spec = contract.specs.find(s => s.name === (name === 'dropdown-menu' ? 'menu' : name));
     if (spec?.status !== 'guidance') throw new Error('Missing guidance for ' + name);
-    const source = read('registry/ui/' + name + '.tsx');
+    const source = file(name + (web ? '.js' : '.tsx'));
+    const dependencies = web
+      ? {registryDependencies: [name === 'dialog' ? '@primer-web/foundation' : '@primer-web/floating']}
+      : imports(source.content, devDependencies);
     return {
-      name, type: level === 'template' ? 'registry:block' : 'registry:ui',
+      name, type: web ? 'registry:item' : level === 'template' ? 'registry:block' : 'registry:ui',
       title: name.replaceAll('-', ' ').replace(/\b\w/g, c => c.toUpperCase()),
-      description: spec.summary, categories: [level], ...imports(source, devDependencies),
-      files: [file(name + '.tsx', source, 'registry:ui')],
+      description: spec.summary, categories: [level], ...dependencies,
+      files: [source],
       meta: {spec: spec.name, level, keyboard: spec.keyboard, states: spec.states,
         variants: Object.keys(spec.variants), sizes: spec.sizes, guidance: spec.composition,
+        ...(web ? {element: 'primer-' + name, runtime: 'web', guide: homepage + '/guides/web-components/'} : {}),
         docs: homepage + '/components/' + name + '/'},
     };
   });
-  const entries = [base, theme, ...components].map(item => ({
+  const entries = [base, support, ...components].map(item => ({
     $schema: schema + 'registry-item.json', ...item,
   }));
   const index = {
-    $schema: schema + 'registry.json', name: 'primer', homepage,
+    $schema: schema + 'registry.json', name: namespace, homepage,
     items: entries.map(({files, $schema, ...item}) => ({
       ...item, files: files.map(({content, ...description}) => description),
     })),
@@ -98,9 +116,7 @@ export function registry() {
   return {files, revision, entries, index};
 }
 
-export function writeRegistry(out) {
-  const {files, revision, entries} = registry();
-  const snapshots = 'registry/releases';
+function writeSnapshots(out, snapshots, {files, revision, entries, index}) {
   const write = dir => {
     mkdirSync(dir, {recursive: true});
     for (const [key, content] of files) writeFileSync(join(dir, key), content);
@@ -131,6 +147,26 @@ export function writeRegistry(out) {
   }
   write(out);
   write(join(out, revision));
-  writeFileSync('registry/ui/foundation.css', entries[0].files[0].content);
-  console.log(`Built ${entries.length} registry items at ${revision}.`);
+  console.log(`Built ${entries.length} @${index.name} items at ${revision}.`);
+}
+
+export function writeRegistry(out) {
+  const react = registry();
+  const web = registry('primer-web');
+  writeSnapshots(out, 'registry/releases', react);
+  writeSnapshots(join(out, 'web'), 'registry/web-releases', web);
+  writeFileSync('registry/ui/foundation.css', react.entries[0].files[0].content);
+
+  // Serve precisely the same files to browsers and to consumers using the CLI.
+  const dir = join(out, '../web');
+  mkdirSync(dir, {recursive: true});
+  let bytes = 0;
+  for (const {files} of web.entries) {
+    for (const {path, content} of files) {
+      if (path.endsWith('.js')) bytes += gzipSync(content).length;
+      writeFileSync(join(dir, path.split('/').at(-1)), content);
+    }
+  }
+  console.log('Compressed Web Component modules in bytes', bytes);
+  if (!bytes || bytes > 8000) throw new Error('Review the Web Component JavaScript budget.');
 }

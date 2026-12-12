@@ -1,0 +1,59 @@
+/* Only the native top-layer surfaces need these adjustments. */
+primer-dialog > dialog.primer-dialog {
+  border: 0;
+  max-inline-size: none;
+  font: inherit;
+}
+
+primer-dialog > dialog.primer-dialog::backdrop {
+  background: var(--primer-color-overlay);
+  opacity: var(--primer-opacity-overlay);
+}
+
+primer-dialog > dialog:not([open]) {
+  display: none;
+}
+
+primer-dialog > dialog > form.primer-group {
+  min-inline-size: 0;
+  justify-self: stretch;
+  gap: var(--primer-space-base);
+}
+
+primer-popover > [popover]:not(:popover-open),
+primer-dropdown-menu > [popover]:not(:popover-open) {
+  display: none;
+}
+
+primer-popover > .primer-popover,
+primer-dropdown-menu > .primer-menu {
+  box-sizing: border-box;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  inline-size: var(--primer-layout-rail);
+  max-inline-size: min(var(--primer-layout-rail), calc(100dvw - 2 * var(--primer-space-small-300)));
+}
+
+primer-dropdown-menu > .primer-menu {
+  inline-size: max-content;
+}
+
+primer-dropdown-menu .primer-menu-item[hidden] {
+  display: none;
+}
+
+primer-dropdown-menu .primer-menu-item {
+  inline-size: 100%;
+  border: 0;
+  font: inherit;
+  text-align: start;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  background: transparent;
+  color: inherit;
+}
+
+.primer primer-dropdown-menu .primer-menu-item:focus-visible {
+  outline-offset: calc(-1 * var(--primer-focus-ring-width));
+}
