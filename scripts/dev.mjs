@@ -21,7 +21,7 @@ async function signature() {
       else if (/\.(md|mjs|html|css|js|tsx?|json|svg|png|jpe?g|webp|woff2|yaml|yml)$/.test(entry.name)) files.push(name);
     }
   }
-  for (const dir of ['tokens','docs','examples','assets/brand','styles','registry','specs','catalog/preview']) await collect(dir);
+  for (const dir of ['tokens','docs','examples','assets/brand','styles','registry','specs','catalog/preview','catalog/web-preview']) await collect(dir);
   return Promise.all(files.map(async file => `${file}:${(await stat(new URL(`../${file}`,import.meta.url))).mtimeMs}`)).then(values=>values.join('|'));
 }
 let previous = await signature();

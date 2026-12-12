@@ -3,6 +3,13 @@ import {gzipSync} from 'node:zlib';
 import {build} from 'vite';
 import {resolve} from 'node:path';
 
+export async function webReactPreview(outDir) {
+  await build({
+    root: resolve('examples/web-react'), configFile: false, publicDir: false, base: './',
+    build: {outDir, emptyOutDir: true, license: {fileName: 'third-party.md'}},
+  });
+}
+
 export async function preview(outDir) {
   const result = await build({
     root: resolve('catalog/preview'), configFile: false, publicDir: false, base: './',

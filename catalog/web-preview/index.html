@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en" data-primer-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Components · Primer preview</title>
+  <link rel="stylesheet" href="../web/foundation.css">
+  <style>
+    main.primer-group {
+      min-block-size: 100dvh;
+      padding: var(--primer-control-page-inset-narrow);
+      background: var(--primer-color-background-base);
+      justify-content: center;
+      align-items: center;
+      gap: var(--primer-control-section-gap);
+    }
+    main > .primer-toolbar { max-inline-size: 100%; justify-content: center; }
+    main > h1 { overflow-wrap: anywhere; text-align: center; }
+    main section { min-inline-size: 0; overflow-wrap: anywhere; text-align: center; }
+    main:has([hidden]) > h1, main:has([hidden]) > output,
+    main:not(:has([hidden])) [data-local] { display: none; }
+    dialog, [popover] { text-align: start; }
+  </style>
+</head>
+<body class="primer">
+  <main class="primer-group" aria-label="Saved view">
+    <h1 data-view-name>Project expenses</h1>
+    <div class="primer-toolbar">
+      <section data-example="dialog">
+        <div class="primer-group">
+          <strong data-view-name data-local>Project expenses</strong>
+          <primer-dialog>
+            <button type="button" class="primer-button">Rename view</button>
+            <dialog aria-labelledby="rename-title" aria-describedby="rename-hint">
+              <h2 id="rename-title">Rename view</h2>
+              <p id="rename-hint">Choose a name for the sidebar.</p>
+              <form method="dialog" class="primer-group">
+                <label class="primer-field">
+                  View name
+                  <input class="primer-input" value="Project expenses" required pattern=".*\S.*" autofocus>
+                </label>
+                <div class="primer-toolbar">
+                  <button type="submit" class="primer-button">Save name</button>
+                  <button type="button" class="primer-button primer-button-ghost" data-primer-close>Cancel</button>
+                </div>
+              </form>
+            </dialog>
+          </primer-dialog>
+        </div>
+        <script type="module">
+          import '../web/dialog.js';
+          const dialog = document.querySelector('primer-dialog > dialog');
+          const form = dialog.querySelector('form');
+          const field = form.querySelector('input');
+          form.addEventListener('submit', () => {
+            field.defaultValue = field.value.trim();
+            for (const label of document.querySelectorAll('[data-view-name]')) {
+              label.textContent = field.defaultValue;
+            }
+          });
+          dialog.addEventListener('close', () => form.reset());
+        </script>
+      </section>
+
+      <section data-example="popover">
+        <primer-popover>
+          <button type="button" class="primer-button primer-button-secondary">View details</button>
+          <div popover aria-label="View details">
+            <strong data-view-name>Project expenses</strong>
+            <p>12 records · Past month</p>
+            <button type="button" class="primer-button primer-button-secondary" data-primer-close>Done</button>
+          </div>
+        </primer-popover>
+        <script type="module" src="../web/popover.js"></script>
+      </section>
+
+      <section data-example="dropdown-menu">
+        <div class="primer-group">
+          <primer-dropdown-menu>
+            <button type="button" class="primer-button primer-button-ghost">Record actions</button>
+            <div popover aria-label="Record actions">
+              <button type="button" value="Pinned">Pin</button>
+              <button type="button" disabled>Share</button>
+              <button type="button" value="Duplicated">Duplicate</button>
+              <button type="button" value="Archived">Archive</button>
+            </div>
+          </primer-dropdown-menu>
+          <output data-action data-local>Active</output>
+        </div>
+        <script type="module">
+          import '../web/dropdown-menu.js';
+          const results = document.querySelectorAll('[data-action]');
+          for (const item of document.querySelectorAll('primer-dropdown-menu [popover] > button')) {
+            item.addEventListener('click', () => {
+              for (const result of results) result.textContent = item.value;
+            });
+          }
+        </script>
+      </section>
+    </div>
+    <output data-action>Active</output>
+  </main>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const theme = params.get('theme');
+    if (theme === 'dark' || theme === 'light') document.documentElement.dataset.primerTheme = theme;
+    const component = params.get('component');
+    if (component) {
+      for (const sample of document.querySelectorAll('[data-example]')) {
+        sample.hidden = sample.dataset.example !== component;
+      }
+    }
+  </script>
+</body>
+</html>

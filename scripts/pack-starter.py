@@ -1,4 +1,4 @@
-"""Archive the Vite starter without local dependencies or installed components."""
+"""Archive the Vite starter or the static Web Component demo and its exact runtime."""
 import json
 import sys
 from pathlib import Path
@@ -6,15 +6,18 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1] / "examples/react-vite"
 FILES = ["components.json", "index.html", "package.json", "src/index.css", "src/main.tsx", "tsconfig.json", "vite.config.ts"]
+WEB_FILES = ["web-preview/index.html", "web/dialog.js", "web/popover.js", "web/dropdown-menu.js",
+             "web/floating.js", "web/elements.css", "web/foundation.css", "web/LICENSE.txt", "web/GEIST-LICENSE.txt"]
 
 
-def pack(destination, site=None):
+def pack(destination, site=None, web_root=None):
+    prefix, root, files = ("primer-web", Path(web_root), WEB_FILES) if web_root else ("react-vite", ROOT, FILES)
     with ZipFile(destination, "w") as archive:
-        for name in FILES:
-            info = ZipInfo("react-vite/" + name)
+        for name in files:
+            info = ZipInfo(f"{prefix}/{name}")
             info.create_system = 3
             info.external_attr = 0o100644 << 16
-            content = (ROOT / name).read_bytes()
+            content = (root / name).read_bytes()
             if name == "components.json" and site:
                 config = json.loads(content)
                 config["registries"]["@primer"] = site.rstrip("/") + "/r/{name}.json"

@@ -6,6 +6,12 @@ import Preview from '../../../../components/Preview.astro';
 
 <Preview name="dialog" />
 
+## Web Component API
+
+Choose **Web Component** in the preview to try `<primer-dialog>`. Place a trigger button and a named `<dialog>` directly inside it. Use `autofocus` on the first field and `data-primer-close` on a cancel button with `type="button"`.
+
+The example saves a local edit with `<form method="dialog">`. For a remote save, prevent the default submission and call `dialog.close()` after success.
+
 ## React API
 
 | Part | Behavior |
