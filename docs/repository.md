@@ -7,6 +7,10 @@ Primer defines foundations, component guidance, and working specimens. Applicati
 | `tokens/` | Canonical token definitions and aliases |
 | `styles/` | Typography, web control recipes, and desktop foundations |
 | `specs/` | Component specifications |
+| `registry/ui/` | Editable React sources and extra CSS for the [registry](react.md) |
+| `scripts/registry/` | Item graph, immutable snapshots, compliance checks, Vite build and CLI smoke test |
+| `catalog/preview/` | Interactive examples isolated from Starlight |
+| `examples/react-vite/` | Minimal consumer starter, packaged separately from the design kit |
 | `docs/` | Canonical guides and application reference maps |
 | `catalog/` | Astro/Starlight documentation and specimens |
 | `assets/` | Font files, license notices, and the Primer mark and favicon. The site build stages `assets/brand/mark.svg` and `assets/brand/favicon.svg` under their public filenames. |

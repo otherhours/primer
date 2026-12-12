@@ -12,6 +12,7 @@ Resolve this repository from the location of this file, not the caller's working
 | Component variants, states, and roles | `specs/*.yaml` |
 | Web control metrics and the copyable screens | `tokens/control.yaml`, `styles/controls.css`, `examples/screens/` |
 | Tally or Notami mapping | `skills/primer-tally/SKILL.md`, `skills/primer-notami/SKILL.md`, `docs/tally.md`, `docs/notami.md` |
+| React 19 and optional Tailwind adapters | `docs/react.md`, `docs/platform.md`, `registry/ui/`, `scripts/registry/build.mjs` |
 | Actual product components | The target application's authored source |
 
 Tally and Notami keep their own themes for now. Work on them is reference work unless the user asks to adopt Primer in that app.
@@ -20,7 +21,7 @@ Tally and Notami keep their own themes for now. Work on them is reference work u
 
 Primer defines primitives, semantic roles, component guidance, and working catalog specimens. Applications own component implementations and interactions. Applications own data, persistence, business validation, and page composition. Use docs/component-guidance.md for the current guidance boundary. Catalog specimens and prototypes demonstrate ideas; they are not exported component APIs. Tally and Notami keep their React components and themes.
 
-No npm publishing or consumer dependency on Primer's source checkout is required. Another project adopts the design kit.
+No npm publishing or consumer dependency on Primer's source checkout is required. Choose the portable kit or a pinned @primer registry source install. Test registry changes with the separate Vite consumer and Playwright suite described in docs/contributing.md.
 
 Levels of freedom are Standard, Composition, and Extension. Extension work lands in Primer's specs or tokens before the app. A composition rebuilt three times becomes a pattern.
 

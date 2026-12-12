@@ -4,7 +4,13 @@ Primer is a shared design system for web and terminal applications: tokens, typo
 
 Primer defines primitives, semantic roles, and component behavior guidance. Applications own their components, interactions, data, persistence, validation, and composition. Component anatomy lives in [`specs/`](specs/). See [elements](docs/elements.md).
 
-## Use Primer in your app
+## Choose an integration
+
+- [React 19 and Vite](docs/react.md) offers eight source components and a records workspace through the optional `@primer` shadcn registry. Tailwind v4 utilities are opt-in.
+- [Architecture and audit](docs/platform.md) explains how native controls, Radix and the existing CSS fit together.
+- [Adoption plan](docs/adoption.md) covers Atlas, Openband, Wick and Tally.
+
+## Use the framework-independent design kit
 
 [Download the design kit](https://otherhours-primer.pages.dev/design/primer-design.zip) and save the ZIP in your app’s root. From that directory, run the following commands.
 
@@ -30,6 +36,9 @@ npm run build
 npm run verify
 python3 -m unittest discover -s tests -p 'test_*.py'
 npm run site:build
+npm run registry:smoke
+npx playwright install chromium
+npm run test:browser
 npm run site:preview
 ```
 
@@ -42,6 +51,6 @@ For the catalog development server, run `npm run dev`. See [contributing](docs/c
 - [Design principles](docs/design-principles.md), [design review](docs/design-review.md), and [design skills](docs/design-skills.md)
 - [Design history](docs/design-history.md) records the app studies behind Primer’s foundations and desktop patterns.
 
-Tokens are authored in `tokens/*.yaml`; generated foundation artifacts are committed. Immutable releases follow the documented release workflow. The package remains private; no license has been selected for Primer as a whole. Imported material retains its own notices.
+Tokens are authored in `tokens/*.yaml`; generated foundation artifacts are committed. Immutable releases follow the documented release workflow. The npm package remains private. Primer source uses the [MIT license](LICENSE). Imported material retains its own notices.
 
 The 0.4 default follows selected Fable decisions: Geist, neutral paper surfaces, orange, and Compact folio proportions. See [source and extraction](docs/fable-foundations.md), [component guidance](docs/component-guidance.md), and [icon motion](docs/icon-motion.md).

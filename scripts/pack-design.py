@@ -10,6 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = {
+    "LICENSE.txt": "LICENSE",
     "SKILL.md": "skills/primer-design/SKILL.md",
     "DESIGN.md": "docs/design-standard.md",
     "workspace-recipe.md": "docs/workspace-recipe.md",
