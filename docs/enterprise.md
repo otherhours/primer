@@ -2,13 +2,15 @@
 
 Two people open the same travel expense. One can correct the amount. The other can only read it. Both need the same table, the same keyboard controls and an accurate total. What happens if someone else changes the amount while the editor is open?
 
+Try a [concurrent edit](/patterns/#concurrent-edits) or [recover from a failed save](/patterns/#optimistic-updates) before wiring up the service.
+
 Try the starting point in [Workspace](/components/workspace/). Choose **Travel** under **Category**, open **Totals** and check the single expense of −$67.50. Close the popover, select **Central Station** and edit the amount. Reloading restores the sample data.
 
 This guide takes that Atlas-inspired example into a fictional company, Acme. Its finance team already has a records service and an editor. We'll replace one results table, keep the existing save path and share a review status with a second app. The service and company registry below are examples you supply.
 
 ## Install two controls
 
-Start on a branch of an [existing React app configured for Primer](react.md). To try this in isolation, extract the [Vite starter](/examples/primer-react-vite.zip) and run `npm install` there first.
+Start on a branch of a [React app configured for Primer](react.md#add-to-an-existing-application). To try this in isolation, extract the [Vite starter](/examples/primer-react-vite.zip) and run `npm install` there first.
 
 ```sh
 npx shadcn@4.21.1 add @primer/button @primer/data-table --dry-run
@@ -200,6 +202,8 @@ const review: DataColumn<Expense> = {
 Check that Central Station now shows “Pending review”. In a server-rendered app, register the element only in the browser. The label can still render as text on the server. For shared interactions such as a menu, see [Primer Web Components](web-components.md).
 
 ## Ship to one team first
+
+[Switch tenant themes](/patterns/#tenant-themes) and [test a page of results](/patterns/#pagination) with your target screen width. Try the [permission example](/patterns/#permissions) with both roles.
 
 The registry copies source into each application. Publishing a new version leaves existing installations untouched. Finance can try a change before Support picks it up.
 

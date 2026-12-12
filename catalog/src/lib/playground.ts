@@ -98,7 +98,9 @@ export function setupPlayground(lab: HTMLElement) {
         if (!section.contains(link)) link.hidden = section.hidden;
       }
     }
-    for (const link of destinations) link.search = id === 'web' ? '?implementation=web' : '';
+    for (const link of destinations) {
+      link.setAttribute('href', link.pathname + (id === 'web' ? '?implementation=web' : ''));
+    }
   }
 
   function syncUrl() {
