@@ -1,6 +1,9 @@
 import {expect, test, type Page} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+
+const snapshots = JSON.parse(readFileSync('tests/fixtures/workspace-chromium.json', 'utf8'));
 
 async function accessible(page: Page) {
   const {violations} = await new AxeBuilder({page})
@@ -27,7 +30,11 @@ for (const theme of ['light', 'dark']) {
       const screenshot = await page.screenshot({
         path: info.outputPath(`workspace-${theme}-${width}.png`), fullPage: true, animations: 'disabled',
       });
-      console.log(`Workspace ${theme} ${width} visual digest`, createHash('sha256').update(screenshot).digest('hex'));
+      // Fonts and rasterization differ on developer machines. The GitLab image,
+      // Playwright Chromium revision, timezone, and locale are pinned.
+      if (process.env.GITLAB_CI) {
+        expect(createHash('sha256').update(screenshot).digest('hex')).toBe(snapshots[theme][width]);
+      }
       await info.attach('workspace', {body: screenshot, contentType: 'image/png'});
       await accessible(page);
       if (width === 320) {
@@ -132,4 +139,19 @@ test('runtime theme and accent changes reach an open portal', async ({page}) => 
   await page.evaluate(() => { document.documentElement.dataset.primerAccent = 'violet' });
   expect(await accent()).not.toBe(orange);
   await accessible(page);
+});
+
+test('standalone review copy works without any network assets', async ({page}) => {
+  const requests: string[] = [];
+  await page.route('**/*', route => {
+    if (route.request().isNavigationRequest()) return route.continue();
+    requests.push(route.request().url());
+    return route.abort();
+  });
+  await page.goto('/examples/Primer-Workspace.html');
+  await page.getByRole('searchbox').fill('lantern');
+  await expect(page.getByRole('status')).toHaveText('1 record');
+  await page.getByRole('button', {name: 'Lantern Hosting', exact: true}).click();
+  await expect(page.getByRole('dialog')).toHaveAccessibleName('Edit record');
+  expect(requests).toEqual([]);
 });
