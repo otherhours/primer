@@ -1,6 +1,6 @@
 # Component guidance
 
-Primer supplies tokens, review guidance, and copyable web controls for the three screen recipes. `styles/controls.css` implements the guidance-status button, field, row, navigation, and folio. Applications own behavior, routing, validation, and persistence, and they own the markup after copying `examples/screens/`. The [optional registry](react.md) provides editable React implementations alongside plain HTML examples. Specs in `specs/` are the review contract. See [elements](elements.md).
+Primer supplies tokens, review guidance, and copyable web controls for the three screen recipes. `styles/controls.css` implements the guidance-status button, field, row, navigation, and folio. Applications own behavior, routing, validation, and persistence, and they own the markup after copying `examples/screens/`. The [React](react.md) and [Web Component](web-components.md) registries provide optional editable implementations. Specs in `specs/` are the review contract. See [elements](elements.md).
 
 The detailed core guidance covers navigation and icon actions, buttons and fields, menus and popovers, dialogs, cards and list rows, and folio headers. Select, data table, command palette and workspace now have guidance. An outline still requires review before implementation. Interaction specimens live in `catalog/src/content/docs/patterns/interactions.mdx`. Component specs live in `specs/`.
 

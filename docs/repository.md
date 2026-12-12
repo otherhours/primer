@@ -7,6 +7,8 @@ Primer defines foundations, component guidance, and working specimens. Applicati
 | `tokens/` | Canonical token definitions and aliases |
 | `styles/` | Typography, web control recipes, and desktop foundations |
 | `specs/` | Component specifications |
+| `registry/web/` | Native [Web Components](web-components.md), shared positioning and top-layer styles |
+| `catalog/web-preview/`, `examples/web-react/` | Static starter and React 19 integration for the same elements |
 | `registry/ui/` | Editable React sources and extra CSS for the [registry](react.md) |
 | `scripts/registry/` | Item graph, immutable snapshots, compliance checks, Vite build and CLI smoke test |
 | `catalog/preview/` | Interactive examples isolated from Starlight |

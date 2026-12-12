@@ -26,6 +26,14 @@ Reviewed Primer at `b1b67f58` and the [four consumer entry points](adoption.md).
 
 **Use Atomic Design for decisions.** Grade a native control on semantics, name and state. Grade a combination on how its children coordinate. Grade a table, dialog or palette on the task and focus path. Grade the template on a real workflow with long records, no matches and recovery. A taxonomy requires no runtime layer. Promote another pattern after observing the need across screens.
 
+## Web Component pilot
+
+[Dialog, Popover and Dropdown Menu](web-components.md) share the same specs and visual roles as their React counterparts. They add focus, positioning and keyboard behavior to the native [dialog](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/dialog) and [Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API). Use native HTML directly for buttons and inputs. Keep data grids and app state in the host.
+
+A light DOM lets application-owned labels, forms, click handlers, focus outlines and theme scopes keep working. It also exposes the controls to host CSS. Scope conflicting resets and check the host's focus styles. Lit offers rendering and updates for components that own their templates. These three enhance existing markup, so a rendering dependency or shadow root would add work with little benefit. Reconsider if Primer starts owning complex reactive templates.
+
+The separate `@primer-web` registry serves ordinary JavaScript and CSS with its own revision and dependency graph. An existing React application can keep `@primer`. Both implementations must pass the same workflow expectations. Keeping the pilot small limits the cost of maintaining two interaction implementations. Extend it after testing the same task in another host.
+
 ## Documentation model
 
 Adapt the preview and installation flow from [shadcn](https://ui.shadcn.com/docs/components/button), parts and keyboard references from [Radix](https://www.radix-ui.com/primitives/docs/components/dialog), context-specific examples from [Polaris](https://shopify.dev/docs/api/polaris) and usage decisions from [Carbon](https://carbondesignsystem.com/components/button/usage/). Keep installation, example and implementation close together. An isolated preview gives the phone layout a real viewport and keeps portal content under the same theme. The accessible name, focus destination, token pairs and a misuse case are as important as the happy path.

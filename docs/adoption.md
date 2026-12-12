@@ -2,7 +2,7 @@
 
 Start with records in Atlas. Keep each change reversible and compare it with the existing workflow before replacing another screen. The recommendations below come from source review of four applications. The acceptance tests describe work to run in each application during adoption.
 
-Use the [platform decisions](platform.md) to choose between the [vanilla design kit](agent-kit.md) and the [React registry](react.md). Pin the snapshot, record the installed items and commit the consumer's lockfile. Keep the Geist license with the font. The application retains its routes, data, permissions, preferences and validation.
+Use the [platform decisions](platform.md) to choose the [vanilla design kit](agent-kit.md), [Web Components](web-components.md) or the [React registry](react.md). Pin the snapshot, record the installed items and commit the consumer's lockfile. Keep the Geist license with the font. The application retains its routes, data, permissions, preferences and validation.
 
 ## Atlas first
 
@@ -20,6 +20,7 @@ Atlas at `9d1b0c54` uses React 19, Vite and JSX. Its records flow already suppor
 
 ## Other consumers
 
+For a nonmodal action shared across apps, compare the Web Component demo against the existing behavior before adding a dependency. Openband's hosted and portable readers can share one action menu when both serve local ES modules over HTTP. For Wick, package the files locally and check native popover support and keyboard shortcuts in each supported WebView first. Atlas and Tally can keep Radix where their existing React controls need controlled state. All adoption remains opt-in.
 | Consumer and source revision | First change | Compatibility test |
 | --- | --- | --- |
 | Openband `5aeb66da` | Start with a vanilla [inbox](inbox-recipe.md) row. The Astro route `src/pages/app.astro` shares `reader/web/index.html` with the portable reader. Keep the current light preference and relative asset paths. The React reader at `/classic` can trial a separate menu. | Open the same story in hosted and portable builds. Check reading width, keyboard shortcuts, saved state and return to the feed. Verify the default reader still works without a React mount. |
