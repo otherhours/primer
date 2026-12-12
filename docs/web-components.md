@@ -1,6 +1,6 @@
 # Web Components
 
-Use the same Dialog, Popover and Dropdown Menu in HTML, Astro or React 19. Primer adds behavior to the buttons, forms and panels you write. The three custom elements use the browser's light DOM. They share Primer's styles, have no runtime dependencies and work without Tailwind.
+The Web Component pilot lets you use the same Dialog, Popover and flat Dropdown Menu in HTML, Astro or React 19. Primer adds behavior to the buttons, forms and panels you write. The three custom elements use the browser's light DOM. They share Primer's styles, have no runtime dependencies and work without Tailwind.
 
 [Try vanilla HTML](/web-preview/) · [Try the same controls in React 19](/web-react/) · [Browse registry metadata](/r/web/registry.json)
 
@@ -53,10 +53,11 @@ npx shadcn@4.21.1 add @primer-web/dialog
 npx shadcn@4.21.1 add @primer-web/popover @primer-web/dropdown-menu
 ```
 
-Look under `primer-web/` inside your UI directory. Adjust the example paths accordingly. Each item brings the stylesheet, Geist and license notices. The two nonmodal panels also share `floating.js`. Import the modules you use once in the browser. Keep native buttons, inputs and selects for ordinary controls.
+Look under `primer-web/` inside your UI directory. Adjust the example paths accordingly. Each item brings the stylesheet, Geist and license notices. The two nonmodal panels also share `floating.js`. Import each installed module once in the browser. If you only installed Dialog, keep the first two imports.
 
 ```js
 import './components/ui/primer-web/foundation.css'
+import './components/ui/primer-web/dialog.js'
 import './components/ui/primer-web/popover.js'
 import './components/ui/primer-web/dropdown-menu.js'
 ```
@@ -64,6 +65,8 @@ import './components/ui/primer-web/dropdown-menu.js'
 Use the stylesheet import above with a bundler. In plain HTML, use a stylesheet link. If the page already loads the React registry's `foundation.css`, load just `primer-web/elements.css` after it to avoid repeating the theme. Keep `data-primer-theme="system"`, `"light"` or `"dark"` on the themed root and `class="primer"` on the application. A scoped wrapper works because the panels remain descendants of their host even in the browser's top layer.
 
 ## Compose controls
+
+For ordinary controls, use a native [button](/components/button/#native-html-example), [text input](/components/input/#native-html-example) or [select](/components/select/#native-html-example). They share the foundation and need no custom element registration.
 
 Each wrapper takes one direct trigger button followed by one named panel. Give buttons an explicit type. Keep visible labels and use unique IDs for `aria-labelledby`. The element registers on import. The application owns text, data, validation, handlers and persistence.
 
