@@ -1,31 +1,43 @@
 # Getting started
 
-Try the same dialog in React and plain HTML before you install anything. Primer handles keyboard focus. Your app decides where to save the name.
+Rename a saved view, then bring that same interaction into your app. Primer handles the dialog and keyboard focus. Your app decides how to save the name.
 
 ## Rename a saved view
 
-1. Open [Dialog in React](/components/dialog/). Choose **Rename view**, replace **Project expenses** with **Travel expenses** and select **Save name**. The new name appears above the button.
-2. Open the dialog again, change the name and press Escape. The last saved name stays visible and focus returns to **Rename view**.
-3. Repeat in [Dialog as a Web Component](/components/dialog/?implementation=web). Open **HTML usage** to see the native form that handles the edit.
+1. Open [Dialog in React](/components/dialog/). Choose **Rename view**, replace **Project expenses** with **Travel expenses** and select **Save name**.
+2. Open the dialog again, change the name and press Escape. Check that the saved name stays visible and focus returns to **Rename view**.
+3. Switch **Implementation** to [Web Component](/components/dialog/?implementation=web). Repeat the edit, then open **Code** to inspect the native form.
 
-Both demos keep changes in memory. Refresh to start over.
+Both demos keep changes in memory. Refresh to start over. To try an error, [submit a duplicate name](web-component-tradeoffs.md#forms).
 
 ## Bring it into your app
 
-**React 19.** For editable TypeScript components, [configure `@primer`](react.md). Install the three controls below, then copy the code under **Example** on the Dialog page.
+### New React project
+
+[Download the dialog starter](/examples/primer-dialog-vite.zip), extract it, and open the folder containing `package.json`. With Node 24 and npm, run the following commands.
 
 ```sh
-npx shadcn@latest add @primer/dialog @primer/button @primer/input
+npm install
+npx shadcn@4.21.1 add @primer/dialog @primer/button @primer/input
+npm run dev
 ```
 
-**HTML or Astro.** Keep your own buttons and fields. [Configure `@primer-web`](web-components.md) and install the dialog, or [download the static starter](/examples/primer-web.zip) to skip the CLI.
+Open the address printed by Vite. Rename the view and inspect `src/main.tsx`. The starter includes the registry configuration, CSS import and example. The CLI adds the three controls and their dependencies.
+
+### Existing React project
+
+[Configure the React registry](react.md#add-to-an-existing-application) and import the foundation once. Open [Dialog → Code](/components/dialog/?implementation=react#example). Use the full example command and copy the example into your app. If you already have a button and an input, install just the dialog and use your controls instead.
+
+### HTML or Astro
+
+[Download the static starter](/examples/primer-web.zip) and [serve it locally](web-components.md#start-with-a-static-page). To keep your own markup, [configure the Web registry](web-components.md#install-individual-controls-with-shadcn) and install just the dialog.
 
 ```sh
-npx shadcn@latest add @primer-web/dialog
+npx shadcn@4.21.1 add @primer-web/dialog
 ```
 
-**Design kit.** For a local HTML and CSS starting point, [extract the kit](agent-kit.md). Copy `screens/workspace.html` beside the original and change both **Board** labels to **Travel expenses**. Open the copy at phone width and check the label under **Menu**. The kit supplies the layout. Your app adds the rename action.
+Copy [the HTML example](/components/dialog/?implementation=web#example) and adjust module paths to your UI folder. For CSS and fonts alone, [use the portable design kit](agent-kit.md).
 
 ## Go further
 
-[Browse the registry](/registry/) or try a [workspace with editable records](/components/workspace/). Ready to share your own components? [Publish a registry](registry.md) and [plan a rollout across teams](enterprise.md).
+[Browse components](/components/), [build a registry](registry.md) or [handle an edit conflict](/patterns/#concurrent-edits). For a full data-management example, [start the React workspace](react.md#start-a-vite-app).

@@ -11,6 +11,7 @@ import {promisify} from 'node:util';
 import {pathToFileURL} from 'node:url';
 import {verifyEnterpriseTutorial} from '../../tests/enterprise-tutorial.mjs';
 import {verifyTutorial} from '../../tests/registry-tutorial.mjs';
+import {cliVersion, installItems} from '../../catalog/src/lib/install.js';
 
 const site = process.env.PRIMER_REGISTRY_SITE;
 if (site !== undefined) {
@@ -124,7 +125,7 @@ try {
     config.registries['@primer'] = registryUrl(reactRegistry);
     await writeFile(join(app, 'components.json'), JSON.stringify(config, null, 2));
   }
-  await run(dir, 'npm', ['install', '--prefix', cli, '--ignore-scripts', '--no-audit', '--no-fund', 'shadcn@4.21.1']);
+  await run(dir, 'npm', ['install', '--prefix', cli, '--ignore-scripts', '--no-audit', '--no-fund', 'shadcn@' + cliVersion]);
   const {registrySchema, registryItemSchema} = await import(pathToFileURL(join(cli, 'node_modules/shadcn/dist/schema/index.js')));
   async function validate({path, manifest}) {
     const index = registrySchema.parse(await parse('site/' + path + 'registry.json'));
@@ -164,6 +165,23 @@ try {
   assert.ok(!(await readdir(web)).includes('node_modules'));
   console.log('Verified @primer-web in a dependency-free JavaScript project.');
   if (!site) await verifyTutorial(dir, shadcn, web);
+
+  // Compile the exact guided install in an empty project. A full workspace
+  // would mask missing Button or Input imports in the copyable dialog.
+  const basic = join(dir, 'primer-dialog-vite');
+  const dialogZip = 'examples/primer-dialog-vite.zip';
+  if (site) await published(dialogZip);
+  await run(dir, 'python3', ['-m', 'zipfile', '-e', join(process.cwd(), 'site', dialogZip), dir]);
+  const basicConfig = await parse(join(basic, 'components.json'));
+  if (site) assert.equal(basicConfig.registries['@primer'], registryUrl(reactRegistry));
+  else {
+    basicConfig.registries['@primer'] = registryUrl(reactRegistry);
+    await writeFile(join(basic, 'components.json'), JSON.stringify(basicConfig));
+  }
+  await run(basic, 'npm', ['install', '--no-audit', '--no-fund']);
+  await shadcn(basic, 'add', '-y', ...installItems('dialog', 'react', true));
+  await run(basic, 'npm', ['run', 'build']);
+  console.log('Verified the standalone dialog starter and its example command.');
 
   await run(app, 'npm', ['install', '--no-audit', '--no-fund']);
   await shadcn(app, 'list', '@primer');

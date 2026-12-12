@@ -38,6 +38,7 @@ await preview(path.join(target, 'preview'));
 await cp(path.join(root, 'catalog/web-preview'), path.join(target, 'web-preview'), {recursive: true});
 await webReactPreview(path.join(target, 'web-react'));
 execFileSync('python3', [path.join(root, 'scripts/pack-starter.py'), path.join(target, 'examples/primer-react-vite.zip'), site]);
+execFileSync('python3', [path.join(root, 'scripts/pack-starter.py'), '--dialog', path.join(target, 'examples/primer-dialog-vite.zip'), site]);
 execFileSync('python3', [path.join(root, 'scripts/pack-starter.py'), path.join(target, 'examples/primer-web.zip'), site, target]);
 execFileSync('python3', [path.join(root, 'scripts/pack-starter.py'), '--registry', path.join(target, 'examples/acme-registry.zip')]);
 const kitDirectory = path.join(target, 'design');

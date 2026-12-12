@@ -1,12 +1,18 @@
 # Install Primer for React
 
-The registry delivers editable TypeScript source for React 19. It requires no Primer package, login or local checkout. For a vanilla, Astro or portable app, the [design kit](agent-kit.md) still supplies the existing HTML screens, CSS, scripts and local fonts. See the [tradeoffs](platform.md) and [adoption plan](adoption.md).
+Choose a starting point for React 19. Each install copies editable TypeScript into your app. Primer tests these commands with shadcn 4.21.1.
+
+- **One dialog.** [Start with a rename form](getting-started.md#new-react-project) in a minimal Vite project.
+- **A complete workspace.** [Run a sample records app](#start-a-vite-app) with filters, sorting and editing.
+- **An existing app.** [Configure the registry](#add-to-an-existing-application) and choose the controls you want.
+
+For plain HTML or Astro, see [Web Components](web-components.md) and the [design kit](agent-kit.md).
 
 ## Start a Vite app
 
 The [GitLab Pages registry](https://otherhours.gitlab.io/primer/r/registry.json) and the starter share the same namespace. If your app previously used the Cloudflare URL, change only the `@primer` entry below. Keep your existing copied source and review updates separately.
 
-1. Download the [Vite starter](/examples/primer-react-vite.zip), extract it and open the directory containing `package.json`.
+1. Download the [workspace starter](/examples/primer-react-vite.zip), extract it and open the directory containing `package.json`.
 2. Run the following commands with Node 24. The example uses local, fictional records. Reloading resets edits.
 
 ```sh
@@ -16,7 +22,7 @@ npm run build
 npm run dev
 ```
 
-The starter has a minimal `components.json` and a TypeScript path mapping for `@/*` to `./src/*`. Components use sibling imports internally. You can use a custom UI alias. In Vite, resolve any application aliases in the bundler as well, as the starter does via `resolve.tsconfigPaths`.
+The starter has a minimal `components.json` and a TypeScript path mapping for `@/*` to `./src/*`. It leaves `tailwind.baseColor` empty because Primer supplies its own palette. Components use sibling imports internally. You can use a custom UI alias. In Vite, resolve any application aliases in the bundler as well, as the starter does via `resolve.tsconfigPaths`.
 
 ## Add to an existing application
 
@@ -31,14 +37,11 @@ Keep the host's aliases and styles. Merge this entry into its [components.json](
 ```
 
 ```sh
-npx shadcn@latest list @primer
-npx shadcn@latest add @primer/button
-npx shadcn@latest add @primer/dialog
-npx shadcn@latest add @primer/data-table
-npx shadcn@latest add @primer/workspace
+npx shadcn@4.21.1 list @primer
+npx shadcn@4.21.1 add @primer/button
 ```
 
-Pick the items you need. Workspace pulls in the full collection. The first item brings `@primer/foundation`, including Geist and both license notices. Import the CSS once from the application entry point. Use the configured UI path in place of the example path.
+The example above installs a single button. For the rename form, use the [full dialog example command](/components/dialog/?implementation=react#example) instead. [Browse other components](/components/?implementation=react) to see exactly what each example needs. The first item brings `@primer/foundation`, including Geist and both license notices. Import the CSS once from the application entry point. Use the configured UI path in place of the example path.
 
 ```tsx
 import './components/ui/primer/foundation.css'

@@ -1,5 +1,6 @@
 ---
 import CopyCode from './CopyCode.astro';
+import { installCommand, cliVersion } from '../lib/install';
 import react from '../../public/r/registry.json';
 import web from '../../public/r/web/registry.json';
 import reactManifest from '../../public/r/manifest.json';
@@ -51,12 +52,13 @@ const registries = [
     <section data-registry={id} aria-label={label}>
       <div class="setup">
         <p>Add <code>{namespace}</code> to <code>components.json</code> alongside your existing registries.</p>
-        <a href={`${base}guides/${guide}/`}>{label} setup</a>
+        <a href={`${base}guides/${guide}/#${id === 'web' ? 'install-individual-controls-with-shadcn' : 'add-to-an-existing-application'}`}>{label} setup</a>
         {id === 'web' && <a href={`${base}guides/web-component-tradeoffs/`}>Web Component tradeoffs</a>}
       </div>
       <CopyCode code={config} label={`${namespace} configuration`} />
       <div class="meta">
         <span role="status" data-count>{items.length} items</span>
+        <span>Tested with shadcn {cliVersion}</span>
         <a href={`${base}${path}manifest.json`}>Revision <code>{manifest.revision}</code></a>
       </div>
       {items.map(({ item, name, example, files, packages }) => (
@@ -67,7 +69,7 @@ const registries = [
             <span>{item.description}</span>
           </summary>
           <div class="install" data-pagefind-ignore>
-            <CopyCode code={`npx shadcn@4.21.1 add ${name}`} label={`${name} command`} />
+            <CopyCode code={installCommand(item.name, id)} label={`${name} command`} />
             <dl>
               <dt>Files ({files.length})</dt>
               <dd><ul>{files.map(file => <li><code>{file}</code></li>)}</ul></dd>
@@ -78,6 +80,8 @@ const registries = [
             </dl>
             <div class="links">
               {example && <a href={example}>Try {item.title}</a>}
+              {example && installCommand(item.name, id) !== installCommand(item.name, id, true) &&
+                <a href={example + '#example'}>Install the full example</a>}
               <a href={`${base}${path}${item.name}.json`}>View item JSON</a>
             </div>
           </div>
