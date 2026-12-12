@@ -51,7 +51,7 @@ if (element) {
   });
 }
 const tabs = [
-  ['preview', 'Preview'], ['example', 'Code'], ['source', 'Source'],
+  ['preview', 'Preview'], ['example', 'Usage'], ['source', 'Implementation'],
   ['tokens', 'Tokens'], ['accessibility', 'Accessibility'],
 ];
 const states: Record<string, string[]> = {
@@ -62,7 +62,6 @@ const states: Record<string, string[]> = {
 };
 const controls = {
   Theme: ['system', 'light', 'dark'],
-  Width: ['auto', 'mobile', 'desktop'],
   ...(name === 'button' && { Variant: Object.keys(spec.variants), Size: ['base', 'small', 'large'] }),
   ...(states[name] && { State: states[name] }),
 };
@@ -77,13 +76,15 @@ const tokens = contract.tokens.filter(token => references.has(token.name));
 const themes = { light: 'github-light', dark: 'github-dark' } as const;
 const configurable = Boolean(states[name]);
 const composition = spec.composition;
+const startAtLeft = name === 'workspace' || name === 'data-table';
 ---
 <div class="lab not-content" data-lab={name} data-base={base} data-pagefind-ignore>
   <div class="bar">
     <div role="tablist" aria-label="Component playground">
       {tabs.map(([id, title], index) => (
         <button type="button" id={id} role="tab" aria-selected={index === 0}
-          tabindex={index === 0 ? 0 : -1} aria-controls={`panel-${id}`}>{title}</button>
+          tabindex={index === 0 ? 0 : -1} aria-controls={`panel-${id}`}
+          title={id === 'source' ? 'Inspect the installed source files' : undefined}>{title}</button>
       ))}
     </div>
     <div class="actions">
@@ -91,9 +92,9 @@ const composition = spec.composition;
       <button type="button" data-share>Copy link</button>
     </div>
   </div>
-  <div class="options" role="group" aria-label="Preview controls">
+  <div class="options" role="group" aria-label="Example settings">
     {implementations.length > 1 &&
-      <label>Implementation<select name="implementation">
+      <label>Implementation type<select name="implementation">
         {implementations.map(({id, label, path}) => <option value={id} data-path={path}>{label}</option>)}
       </select></label>}
     {Object.entries(controls).map(([label, options]) =>
@@ -104,12 +105,14 @@ const composition = spec.composition;
   </div>
   <div id="panel-preview" role="tabpanel" aria-labelledby="preview">
     <div class="stage" data-stage>
-      <div class="viewport" role="region" aria-label="Interactive example" tabindex="0">
-        <div class="canvas">
-          <iframe title={`Interactive ${name.replaceAll('-', ' ')} preview`} src={preview}></iframe>
-        </div>
-      </div>
-      <div class="tools">
+      <div class="tools" role="group" aria-label="Viewport">
+        <label>Width
+          <select name="width">
+            <option value="auto">Auto</option>
+            <option value="mobile">Mobile</option>
+            <option value="desktop">Desktop</option>
+          </select>
+        </label>
         <label hidden data-zoom>Zoom
           <select name="zoom">
             <option value="100">100%</option>
@@ -117,8 +120,20 @@ const composition = spec.composition;
             <option value="fit">Fit to width</option>
           </select>
         </label>
-        <button type="button" data-expand hidden>Full screen</button>
-        <a data-open href={preview} target="_blank" rel="noopener">Open preview <span aria-hidden="true">↗</span></a>
+        <div class="launch">
+          <button type="button" data-expand hidden>Full screen</button>
+          <a data-open href={preview} target="_blank" rel="noopener">Open preview <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="viewport" id="preview-viewport" role="region" aria-label="Interactive example" tabindex="0" data-align={startAtLeft ? 'start' : 'center'}>
+        <div class="canvas">
+          <iframe title={`Interactive ${name.replaceAll('-', ' ')} preview`} src={preview}></iframe>
+        </div>
+      </div>
+      <div class="pan" data-pan hidden>
+        <button type="button" aria-controls="preview-viewport" data-left><span aria-hidden="true">←</span> Pan left</button>
+        <button type="button" aria-controls="preview-viewport" data-origin>{startAtLeft ? 'Start' : 'Center'}</button>
+        <button type="button" aria-controls="preview-viewport" data-right>Pan right <span aria-hidden="true">→</span></button>
       </div>
     </div>
   </div>
@@ -182,7 +197,10 @@ const composition = spec.composition;
         <CopyCode code={example} label="installation command" />
         {example !== component && <p data-helpers hidden>The full example also uses {example.slice(component.length).trim().split(' ').join(' and ')}.</p>}
         {id === 'web'
-          ? <a href={`${base}web-preview/`}>Try all three Web Components</a>
+          ? <div class="web-links">
+              <a href={`${base}web-preview/`}>Try all three Web Components</a>
+              <a href={`${base}guides/web-component-tradeoffs/`}>Web Component pilot · Host responsibilities</a>
+            </div>
           : name !== 'workspace' && <a href={`${base}components/workspace/`}>See it in a workspace</a>}
       </div>
     );
@@ -227,15 +245,15 @@ const composition = spec.composition;
     color: var(--primer-color-text-base);
   }
   .lab button:hover, .lab select:hover { background: var(--primer-color-background-strong); }
-  .bar, [role="tablist"], .actions, .options, .file, .tools, .roles, .install-header, .install label, .tools label {
+  .bar, [role="tablist"], .actions, .options, .file, .tools, .launch, .pan, .roles, .install-header, .install label, .tools label, .web-links {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: var(--primer-control-gap);
   }
   .bar, .file, .options, .tools { padding-inline: var(--primer-control-padding-inline); }
-  .bar, .install-header { justify-content: space-between; }
-  .bar, .options, .tools, .install-header, .file, .install, .lab .notes a { font-size: var(--primer-control-meta-size); }
+  .bar, .install-header, .web-links, .pan { justify-content: space-between; }
+  .bar, .options, .tools, .pan, .install-header, .file, .install, .lab .notes a { font-size: var(--primer-control-meta-size); }
   .lab [role="tablist"], .actions { gap: 0; }
   .lab [role="tab"] {
     border-radius: 0;
@@ -247,17 +265,25 @@ const composition = spec.composition;
     color: var(--primer-color-text-base);
     box-shadow: inset 0 calc(-1 * var(--primer-focus-ring-width)) var(--primer-color-accent-base);
   }
-  .bar .actions, .tools a, .file button { margin-inline-start: auto; }
-  @container (max-width: 30rem) {
+  .bar .actions, .tools .launch, .file button { margin-inline-start: auto; }
+  @container (max-width: 35rem) {
     .lab .bar { padding-inline: var(--primer-control-nav-gap); gap: 0; }
     .lab [role="tablist"] { flex-basis: 100%; justify-content: space-between; }
     .lab [role="tab"] { padding-inline: var(--primer-control-nav-gap); }
     .lab .actions { flex-basis: 100%; justify-content: space-between; }
   }
-  @container (max-width: 19rem) {
-    .lab [role="tab"] { padding-inline: 0; }
+  @container (max-width: 25rem) {
+    .lab .bar { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+    .lab [role="tablist"] { column-gap: var(--primer-control-gap); }
+    .lab .actions button { padding-inline: var(--primer-control-nav-gap); }
+    .lab [role="tab"] { flex: auto; padding-inline: 0; overflow-wrap: anywhere; }
+    .lab [role="tab"]:nth-child(n+4) { flex-basis: 40%; }
+    .lab .actions {
+      display: grid;
+      border-inline-start: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+    }
   }
-  .options, .tools, .file, .usage { background: var(--primer-color-background-subdued); }
+  .options, .tools, .pan, .file, .usage { background: var(--primer-color-background-subdued); }
   .options {
     padding-block: var(--primer-control-gap);
     border-block: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
@@ -285,7 +311,20 @@ const composition = spec.composition;
   }
   .viewport[data-width="desktop"] iframe { width: var(--primer-layout-content); }
   .viewport[data-width="mobile"] iframe { width: var(--primer-layout-rail); }
-  .tools { padding-block: var(--primer-control-nav-gap); border-top: var(--primer-control-border-width) solid var(--primer-color-border-subdued); }
+  .tools {
+    padding-block: var(--primer-control-gap);
+    border-bottom: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+  }
+  .pan {
+    padding-inline: var(--primer-control-nav-gap);
+    border-top: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+  }
+  .pan button:disabled { color: var(--primer-color-text-subdued); background: transparent; cursor: default; }
+  @container (max-width: 32rem) {
+    .tools label { display: grid; gap: var(--primer-control-nav-gap); color: var(--primer-color-text-subdued); flex: 1 0 max-content; }
+    .tools .launch { justify-content: space-between; }
+    .tools:has([data-zoom]:not([hidden])) .launch { flex-basis: 100%; }
+  }
   .install, .notes { padding: var(--primer-control-padding-inline) var(--primer-space-base); }
   .install { border-top: var(--primer-control-border-width) solid var(--primer-color-border-subdued); }
   .install label { font-weight: var(--primer-control-font-weight); }

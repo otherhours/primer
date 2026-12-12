@@ -6,7 +6,7 @@ description: A focused action with a clear label, hierarchy, and feedback.
 import Preview from '../../../../components/Preview.astro';
 import ButtonSpecimen from '../../../../components/ButtonSpecimen.astro';
 
-A button starts an action. Use a link when the result is navigation.
+A button starts an action. Use a link when the result is navigation. [See the native HTML example](#native-html-example) or try the React component below.
 
 <Preview name="button" />
 
@@ -14,11 +14,15 @@ A button starts an action. Use a link when the result is navigation.
 
 `Button` accepts native button props and forwards the ref. Its default `type` is `button`. Set `type="submit"` explicitly for a form action.
 
+<div class="sl-markdown-content api-reference">
+
 | Prop | Values | Default |
 | --- | --- | --- |
 | `variant` | `default`, `secondary`, `outline`, `ghost`, `link`, `destructive` | `default` |
 | `size` | `small`, `base`, `large` | `base` |
 | `loading` | Boolean. Blocks activation and exposes the busy state while preserving focus. | `false` |
+
+</div>
 
 ## Choose a variant
 
@@ -40,7 +44,30 @@ A persistent on/off action is a toggle button: keep its label stable and expose 
 
 ## Native HTML example
 
+Try **Pin item** with Space or Enter. The label stays the same while the pressed state and the text beside it change.
+
 <ButtonSpecimen />
+
+Load [Primer CSS](../../guides/web/#use-the-foundations) and put this toggle inside the `primer` container. The script keeps the choice until you reload. Your app decides where to save it.
+
+```html wrap
+<div class="primer-toolbar">
+  <button type="button" id="pin-item" aria-pressed="false"
+          class="primer-button primer-button-secondary">
+    Pin item
+  </button>
+  <span id="pin-state">Not pinned</span>
+</div>
+<script type="module">
+  const pin = document.getElementById('pin-item')
+  const state = document.getElementById('pin-state')
+  pin.addEventListener('click', () => {
+    const pressed = pin.getAttribute('aria-pressed') !== 'true'
+    pin.setAttribute('aria-pressed', String(pressed))
+    state.textContent = pressed ? 'Pinned' : 'Not pinned'
+  })
+</script>
+```
 
 ## References
 

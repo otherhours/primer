@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-primer-theme="system">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scope a legacy button rule · Primer</title>
+  <link rel="stylesheet" href="../web/foundation.css">
+  <link rel="stylesheet" href="guide.css">
+  <style>
+    /* The first selector is permanent. The checkbox widens the same rule. */
+    .legacy button, .broad button {
+      text-transform: uppercase;
+      border-radius: var(--primer-radius-full);
+    }
+    label.primer-toolbar { flex-wrap: nowrap; min-block-size: var(--primer-control-min-height); cursor: pointer; }
+    .primer-field { justify-self: stretch; }
+  </style>
+</head>
+<body class="primer">
+  <main class="primer-group">
+    <label class="primer-toolbar"><input type="checkbox"> Apply legacy CSS to all buttons</label>
+    <section aria-labelledby="title" class="sheet primer-group">
+      <h1 id="title">Project expenses</h1>
+      <div class="primer-toolbar">
+        <div class="legacy">
+          <button type="button" class="primer-button primer-button-secondary" aria-pressed="false">Pin</button>
+        </div>
+        <primer-popover>
+          <button type="button" class="primer-button">Details</button>
+          <div popover aria-label="View details">
+            <label class="primer-field">Section theme
+              <select class="primer-input primer-select">
+                <option value="">Inherit from page</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+                <option value="system">System</option>
+              </select>
+            </label>
+            <button type="button" class="primer-button primer-button-secondary" data-primer-close>Done</button>
+          </div>
+        </primer-popover>
+      </div>
+    </section>
+    <output class="primer-subdued primer-small"></output>
+  </main>
+  <script type="module">
+    import '../web/popover.js';
+
+    const section = document.querySelector('section');
+    const scope = document.querySelector('input');
+    const theme = document.querySelector('select');
+    const pin = document.querySelector('.legacy button');
+    const status = document.querySelector('output');
+
+    function applyRule() {
+      section.classList.toggle('broad', scope.checked);
+      status.textContent = scope.checked ? 'The rule reaches every button in the section.' : 'The rule only reaches Pin.';
+    }
+    function setTheme() {
+      if (theme.value) section.dataset.primerTheme = theme.value;
+      else delete section.dataset.primerTheme;
+    }
+    pin.addEventListener('click', () => {
+      pin.ariaPressed = String(pin.ariaPressed !== 'true');
+      status.textContent = pin.ariaPressed === 'true' ? 'View pinned.' : 'View unpinned.';
+    });
+    scope.addEventListener('change', applyRule);
+    theme.addEventListener('change', setTheme);
+    applyRule();
+    setTheme();
+  </script>
+</body>
+</html>

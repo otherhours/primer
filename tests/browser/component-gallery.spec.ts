@@ -84,3 +84,31 @@ for (const colorScheme of ['light', 'dark'] as const) {
     expect(result.violations.map(v => [v.id, v.nodes.map(n => n.failureSummary)])).toEqual([]);
   });
 }
+
+test('gallery matches slugs, aliases and registry names without crossing frameworks', async ({page, baseURL}) => {
+  await page.goto('./components/');
+  const gallery = page.locator('[data-component-gallery]');
+  const search = gallery.getByRole('searchbox', {name: 'Find a component'});
+  const results = gallery.getByRole('article');
+  for (const [query, destination] of [
+    ['data table', 'data-table/'],
+    ['data-table', 'data-table/'],
+    ['DataTable', 'data-table/'],
+    ['dropdown-menu', 'dropdown-menu/'],
+    ['text field', 'input/'],
+    ['modal', 'dialog/'],
+    ['@primer/dialog', 'dialog/?implementation=react'],
+    ['@primer-web/dropdown-menu', 'dropdown-menu/?implementation=web'],
+  ]) {
+    await search.fill(query);
+    await expect(results).toHaveCount(1);
+    await expect(results.locator('h3 a')).toHaveAttribute('href', new URL('components/', baseURL).pathname + destination);
+  }
+  await page.reload();
+  await expect(search).toHaveValue('@primer-web/dropdown-menu');
+  await expect(results.locator('h3 a')).toHaveAttribute('href', /dropdown-menu\/\?implementation=web$/);
+  await search.fill('@primer-web/button');
+  await expect(results).toHaveCount(0);
+  await search.fill('@primer-web/');
+  await expect(results).toHaveCount(3);
+});

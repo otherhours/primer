@@ -26,7 +26,7 @@ test('the homepage runs both implementations and installs every part of the exam
   }
   await demo.getByRole('combobox', { name: 'Example component' }).selectOption('popover');
   await expect(frame.getByRole('button', { name: 'View details' })).toBeVisible();
-  await expect(demo.getByRole('link', { name: /View source/ })).toHaveAttribute('href', /popover\/\?implementation=web#example$/);
+  await expect(demo.getByRole('link', { name: /View example/ })).toHaveAttribute('href', /popover\/\?implementation=web#example$/);
   await demo.getByRole('button', { name: 'Copy example command' }).click();
   await expect.poll(() => page.evaluate(() => navigator.clipboard.readText())).toBe('npx shadcn@4.21.1 add @primer-web/popover');
 });
@@ -58,7 +58,7 @@ test('registry discovery resolves dependencies, filters by implementation and de
   await example.click();
   await expect(page.getByRole('combobox', { name: 'Implementation' })).toHaveValue('web');
   await expect.poll(() => page.frames().some(frame => new URL(frame.url()).pathname.endsWith('/web-preview/'))).toBe(true);
-  await page.getByRole('tab', { name: 'Code' }).click();
+  await page.getByRole('tab', { name: 'Usage' }).click();
   await expect(page.getByRole('button', { name: 'Copy HTML example' })).toBeVisible();
 });
 
@@ -87,7 +87,7 @@ test('the tradeoffs guide preserves a rejected edit through a theme change and s
   const ownership = page.getByRole('table', { name: 'Web Component responsibilities' });
   expect(await ownership.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   await ownership.getByRole('link', { name: 'Forms' }).click();
-  const preview = page.frameLocator('iframe[data-guide-preview]');
+  const preview = page.frameLocator('iframe[data-guide-preview][src$="save-view.html"]');
   const trigger = preview.getByRole('button', { name: 'Rename view' });
   const dialog = preview.getByRole('dialog', { name: 'Rename view' });
   const field = dialog.getByRole('textbox', { name: 'View name' });

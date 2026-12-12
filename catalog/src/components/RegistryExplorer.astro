@@ -8,13 +8,20 @@ import webManifest from '../../public/r/web/manifest.json';
 
 const base = import.meta.env.BASE_URL;
 const site = process.env.PRIMER_SITE_URL && new URL(base, process.env.PRIMER_SITE_URL).href;
+// The public registry contains a revision directory even for transient builds.
+// Only a stable snapshot retained and validated by writeSnapshots can be pinned.
+const retained = import.meta.glob('../../../registry/{releases,web-releases}/*/manifest.json');
 const registries = [
   { id: 'react', label: 'React', index: react, path: 'r/', guide: 'react', manifest: reactManifest },
   { id: 'web', label: 'Web Components', index: web, path: 'r/web/', guide: 'web-components', manifest: webManifest },
 ].map(({ id, label, index, path, guide, manifest }) => {
   const namespace = `@${index.name}`;
-  const url = `${site || index.homepage + '/'}${path}{name}.json`;
-  const config = JSON.stringify({ registries: { [namespace]: url } }, null, 2);
+  const directory = id === 'web' ? 'web-releases' : 'releases';
+  const stable = /^\d+\.\d+\.\d+$/.test(manifest.version);
+  const frozen = stable && `../../../registry/${directory}/${manifest.revision}/manifest.json` in retained;
+  const config = (suffix = '') => JSON.stringify({
+    registries: { [namespace]: `${site || index.homepage + '/'}${path}${suffix}{name}.json` },
+  }, null, 2);
   const entries = new Map<string, typeof index.items[number]>(
     index.items.map(item => [`${namespace}/${item.name}`, item]),
   );
@@ -36,7 +43,7 @@ const registries = [
     const example = item.meta && `${base}components/${item.name}/${id === 'web' ? '?implementation=web' : ''}`;
     return { item, name, files: [...files], packages: [...packages], example };
   }).sort((a, b) => Number(!!b.example) - Number(!!a.example));
-  return { id, label, path, guide, manifest, namespace, config, items };
+  return { id, label, path, guide, manifest, namespace, config, frozen, items };
 });
 ---
 <div class="explorer not-content">
@@ -48,18 +55,29 @@ const registries = [
     </div>
     <input type="search" aria-label="Filter registry items" placeholder="Filter by name or purpose" />
   </div>
-  {registries.map(({ id, label, path, guide, manifest, namespace, config, items }) => (
+  {registries.map(({ id, label, path, guide, manifest, namespace, config, frozen, items }) => (
     <section data-registry={id} aria-label={label}>
       <div class="setup">
-        <p>Add <code>{namespace}</code> to <code>components.json</code> alongside your existing registries.</p>
+        <p><strong>Latest build</strong> · Add <code>{namespace}</code> alongside existing registries in <code>components.json</code>.</p>
         <a href={`${base}guides/${guide}/#${id === 'web' ? 'install-individual-controls-with-shadcn' : 'add-to-an-existing-application'}`}>{label} setup</a>
-        {id === 'web' && <a href={`${base}guides/web-component-tradeoffs/`}>Web Component tradeoffs</a>}
+        {id === 'web' && <a href={`${base}guides/web-component-tradeoffs/`}>Web Component pilot</a>}
+        <a href={`${base}guides/${guide}/#${id === 'web' ? 'upgrade-safely' : 'discovery-and-updates'}`}>Upgrade safely</a>
       </div>
-      <CopyCode code={config} label={`${namespace} configuration`} />
+      <CopyCode code={config()} label={`${namespace} configuration`} />
+      <p class="version-note">
+        This URL tracks new builds. The command pins only the shadcn CLI.
+        {!frozen && ' Commit the installed files, configuration and lockfile before upgrading.'}
+      </p>
+      {frozen && (
+        <details>
+          <summary><strong>Pin this release</strong><code>{manifest.revision}</code></summary>
+          <CopyCode code={config(manifest.revision + '/')} label={`${namespace} pinned configuration`} />
+        </details>
+      )}
       <div class="meta">
         <span role="status" data-count>{items.length} items</span>
-        <span>Tested with shadcn {cliVersion}</span>
-        <a href={`${base}${path}manifest.json`}>Revision <code>{manifest.revision}</code></a>
+        <span>Tested with shadcn CLI {cliVersion}</span>
+        <a href={`${base}${path}manifest.json`}>{frozen ? 'Frozen release' : 'Development snapshot'} <code>{manifest.revision}</code></a>
       </div>
       {items.map(({ item, name, example, files, packages }) => (
         <details data-item={item.name}>
@@ -70,6 +88,15 @@ const registries = [
           </summary>
           <div class="install" data-pagefind-ignore>
             <CopyCode code={installCommand(item.name, id)} label={`${name} command`} />
+            <div class="links">
+              <button type="button" data-share aria-label={`Copy link to ${name}`} hidden>Copy link</button>
+              {example && <a href={example}>Try {item.title}</a>}
+              {example && installCommand(item.name, id) !== installCommand(item.name, id, true) &&
+                <a href={example + '#example'}>Install the full example</a>}
+              <a href={`${base}${path}${item.name}.json`}>View item JSON</a>
+              <span role="status" class="example-status"></span>
+              <input type="text" readonly hidden aria-label="Copy this item link manually" />
+            </div>
             <dl>
               <dt>Files ({files.length})</dt>
               <dd><ul>{files.map(file => <li><code>{file}</code></li>)}</ul></dd>
@@ -78,12 +105,6 @@ const registries = [
                 ? <ul>{packages.map(pkg => <li><code>{pkg}</code></li>)}</ul>
                 : 'None added'}</dd>
             </dl>
-            <div class="links">
-              {example && <a href={example}>Try {item.title}</a>}
-              {example && installCommand(item.name, id) !== installCommand(item.name, id, true) &&
-                <a href={example + '#example'}>Install the full example</a>}
-              <a href={`${base}${path}${item.name}.json`}>View item JSON</a>
-            </div>
           </div>
         </details>
       ))}
@@ -99,34 +120,61 @@ const registries = [
   </div>
 </div>
 <script>
+  import { componentTerms, normalize, registryQuery } from '../lib/component-search';
+
   for (const root of document.querySelectorAll<HTMLElement>('.explorer')) {
-    const input = root.querySelector('input')!;
+    const input = root.querySelector<HTMLInputElement>('input[type=search]')!;
     const empty = root.querySelector<HTMLElement>('.empty')!;
     const choices = root.querySelectorAll<HTMLButtonElement>('[data-choice]');
     const panels = root.querySelectorAll<HTMLElement>('[data-registry]');
-    const url = new URL(location.href);
-    let active = url.searchParams.get('implementation') === 'web' ? 'web' : 'react';
+    const rows = [...root.querySelectorAll<HTMLDetailsElement>('details[data-item]')].map(row => {
+      const implementation = row.closest<HTMLElement>('[data-registry]')!.dataset.registry!;
+      const name = row.dataset.item!;
+      const summary = row.querySelector('summary')!;
+      const terms = componentTerms(name, summary.querySelector('strong')!.textContent!);
+      terms.push(normalize(summary.textContent!));
+      return { row, implementation, name, summary, terms };
+    });
+    const params = new URLSearchParams(location.search);
+    let active = params.get('implementation') === 'web' ? 'web' : 'react';
+    input.value = params.get('q') ?? '';
+    root.querySelector<HTMLElement>('.toolbar')!.hidden = false;
+
+    // Keep every expanded result in the address bar, so comparisons survive reload.
+    function sync() {
+      const url = new URL(location.href);
+      if (active === 'web') url.searchParams.set('implementation', active);
+      else url.searchParams.delete('implementation');
+      if (input.value.trim()) url.searchParams.set('q', input.value.trim());
+      else url.searchParams.delete('q');
+      url.searchParams.delete('item');
+      for (const { row, name } of rows) {
+        if (!row.hidden && row.open) url.searchParams.append('item', name);
+      }
+      if (url.href !== location.href) history.replaceState(history.state, '', url);
+    }
 
     function update() {
-      const query = input.value.trim().toLowerCase();
+      const { implementation, query } = registryQuery(input.value);
+      if (implementation) active = implementation;
       choices.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.choice === active)));
+      let count = 0;
+      for (const entry of rows) {
+        entry.row.hidden = entry.implementation !== active || !entry.terms.some(term => term.includes(query));
+        if (entry.row.hidden) entry.row.open = false;
+        else count++;
+      }
       for (const panel of panels) {
         panel.hidden = panel.dataset.registry !== active;
-        if (panel.hidden) continue;
-        let count = 0;
-        for (const row of panel.querySelectorAll('details')) {
-          row.hidden = !row.querySelector('summary')!.textContent!.toLowerCase().includes(query);
-          if (!row.hidden) count++;
-        }
-        panel.querySelector('[data-count]')!.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
-        empty.hidden = count > 0;
+        if (!panel.hidden) panel.querySelector('[data-count]')!.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
       }
+      empty.hidden = count > 0;
+      sync();
     }
     choices.forEach(button => button.addEventListener('click', () => {
       active = button.dataset.choice!;
-      if (active === 'web') url.searchParams.set('implementation', active);
-      else url.searchParams.delete('implementation');
-      history.replaceState(history.state, '', url);
+      const { implementation, query } = registryQuery(input.value);
+      if (implementation && implementation !== active) input.value = query;
       update();
     }));
     input.addEventListener('input', update);
@@ -135,8 +183,43 @@ const registries = [
       input.focus();
       update();
     });
+    const opened = new Set(params.getAll('item'));
+    for (const { row, name, implementation } of rows) {
+      row.open = opened.has(name);
+      row.addEventListener('toggle', sync);
+      const button = row.querySelector<HTMLButtonElement>('[data-share]')!;
+      const status = row.querySelector<HTMLElement>('.links [role=status]')!;
+      button.hidden = false;
+      let reset: number;
+      button.addEventListener('click', async () => {
+        // A shared item link omits the visitor's search text and unrelated parameters.
+        const link = new URL(location.href);
+        link.search = link.hash = '';
+        if (implementation === 'web') link.searchParams.set('implementation', 'web');
+        link.searchParams.set('item', name);
+        clearTimeout(reset);
+        try {
+          await navigator.clipboard.writeText(link.href);
+          button.textContent = 'Copied';
+          status.textContent = 'Link copied.';
+        } catch {
+          const field = row.querySelector<HTMLInputElement>('input[readonly]')!;
+          field.value = link.href;
+          field.hidden = false;
+          field.focus();
+          field.select();
+          field.addEventListener('blur', () => { field.hidden = true; }, { once: true });
+          status.textContent = 'Use the Copy command to copy the selected link.';
+        }
+        reset = window.setTimeout(() => { button.textContent = 'Copy link'; status.textContent = ''; }, 2400);
+      });
+    }
     update();
-    root.querySelector<HTMLElement>('.toolbar')!.hidden = false;
+    const target = rows.find(({ row }) => row.open)?.summary;
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: 'start' });
+    }
   }
 </script>
 <style>
@@ -148,7 +231,8 @@ const registries = [
   }
   .explorer :is(p, dl, dd, ul, li) { margin: 0; padding: 0; }
   .explorer code { font: .8125rem/1.5 var(--primer-font-mono); }
-  .explorer a, .empty button { color: var(--sl-color-accent); text-decoration: underline; text-underline-offset: .2em; }
+  .explorer a, .empty button, .links button { color: var(--sl-color-accent); text-decoration: underline; text-underline-offset: .2em; }
+  .explorer :is(summary, button, a, input) { scroll-margin-top: calc(var(--sl-nav-height) + var(--primer-space-base)); }
   .toolbar, .setup, .meta, .links, .empty {
     display: flex;
     flex-wrap: wrap;
@@ -156,7 +240,7 @@ const registries = [
     justify-content: space-between;
     align-items: center;
   }
-  .toolbar input {
+  .toolbar input, .links input {
     flex: 1 1 15rem;
     min-width: 0;
     min-height: var(--primer-control-min-height);
@@ -168,7 +252,10 @@ const registries = [
     font: inherit;
   }
   .toolbar input::placeholder { color: var(--sl-color-gray-2); opacity: 1; }
+  .links input { flex-basis: 100%; }
   .setup { margin: 1.25rem 0 .5rem; }
+  .setup p { margin-right: auto; }
+  .explorer .version-note { margin-top: .5rem; color: var(--sl-color-gray-2); font-size: .875rem; }
   .meta { margin-top: 1.5rem; padding-bottom: .5rem; border-bottom: 1px solid var(--sl-color-hairline); }
   .meta, .setup, .links, dl { font-size: .875rem; }
   .meta, .meta a, summary code, summary span, dd { color: var(--sl-color-gray-2); }
@@ -204,10 +291,11 @@ const registries = [
   .links { justify-content: start; }
   .explorer > .links { margin-top: 1.5rem; }
   .empty { justify-content: start; padding-block: 1rem; }
-  .empty button { background: transparent; border: none; font: inherit; cursor: pointer; min-height: var(--primer-control-min-height); }
+  .empty button, .links button { background: transparent; border: none; padding: 0; font: inherit; cursor: pointer; min-height: var(--primer-control-min-height); }
   @container (max-width: 32rem) {
-    .toolbar input { font-size: 1rem; }
-    .implementation-switch button { min-height: var(--primer-control-min-height); }
+    .toolbar input, .links input { font-size: 1rem; }
+    .implementation-switch button, .explorer a { min-height: var(--primer-control-min-height); }
+    .explorer a { align-content: center; }
     summary { grid-template-columns: 1fr 1rem; }
     summary span, summary code { grid-column: 1; }
     summary::after { grid-column: 2; }

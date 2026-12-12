@@ -1,0 +1,22 @@
+body.primer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: var(--primer-control-page-inset-narrow);
+}
+main {
+  inline-size: min(100%, var(--primer-workspace-reading-measure));
+  overflow-wrap: anywhere;
+}
+.primer h1 {
+  font-size: var(--primer-font-size-large-200);
+  letter-spacing: var(--primer-font-letter-spacing-heading);
+}
+.sheet {
+  padding: var(--primer-space-small-100);
+  border: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+  border-radius: var(--primer-radius-base);
+  background: var(--primer-color-shell-raised);
+  color: var(--primer-color-text-base);
+}
+.sheet .primer-toolbar { justify-content: space-between; }

@@ -41,6 +41,7 @@ export function setupPlayground(lab: HTMLElement) {
   const implementation = select('implementation');
   const zoom = select('zoom')!;
   const scope = select('install');
+  const settings = [...controls, width, zoom, scope];
   const source = lab.querySelector('[data-configurable]')?.textContent || '';
   const html = lab.querySelector('[data-html]');
   const markup = html?.textContent || '';
@@ -53,11 +54,39 @@ export function setupPlayground(lab: HTMLElement) {
   }
   frame.addEventListener('load', applyTheme);
 
+  // Individual specimens sit in the middle of their document. The workspace
+  // and table start with navigation and row labels at the leading edge.
+  const origin = viewport.dataset.align === 'center' ? 0.5 : 0;
+  const pan = lab.querySelector<HTMLElement>('[data-pan]')!;
+  const left = pan.querySelector<HTMLButtonElement>('[data-left]')!;
+  const right = pan.querySelector<HTMLButtonElement>('[data-right]')!;
+  let position = origin;
+  function panRange() {
+    return viewport.scrollWidth - viewport.clientWidth;
+  }
+  function updatePan() {
+    const range = panRange();
+    if (!viewport.clientWidth || !range) return;
+    position = Math.min(1, Math.max(0, viewport.scrollLeft / range));
+    left.disabled = position === 0;
+    right.disabled = position === 1;
+  }
+  function panTo(offset: number) {
+    viewport.scrollLeft = offset;
+    // A settings change can precede the browser's next scroll event.
+    updatePan();
+  }
+  viewport.addEventListener('scroll', updatePan);
+  left.addEventListener('click', () => panTo(viewport.scrollLeft - viewport.clientWidth / 2));
+  right.addEventListener('click', () => panTo(viewport.scrollLeft + viewport.clientWidth / 2));
+  pan.querySelector('[data-origin]')!.addEventListener('click', () => panTo(origin * panRange()));
+
   function sizePreview() {
+    if (viewport.dataset.width !== width.value) position = origin;
     viewport.dataset.width = width.value;
     const auto = width.value === 'auto';
     lab.querySelector<HTMLElement>('[data-zoom]')!.hidden = auto;
-    canvas.style.width = '';
+    if (auto) canvas.style.width = '';
     if (!viewport.clientWidth || !frame.offsetWidth) return;
     const scale = auto ? 1 : zoom.value === 'fit'
       ? Math.min(1, viewport.clientWidth / frame.offsetWidth)
@@ -65,7 +94,11 @@ export function setupPlayground(lab: HTMLElement) {
     if (!auto) canvas.style.width = frame.offsetWidth * scale + 'px';
     frame.style.transform = `scale(${scale})`;
     frame.style.height = 100 / scale + '%';
-    viewport.tabIndex = viewport.scrollWidth > viewport.clientWidth ? 0 : -1;
+    const range = panRange();
+    pan.hidden = range === 0;
+    viewport.tabIndex = range > 0 ? 0 : -1;
+    // Keep a deliberate pan through changes of theme, tab, scale and size.
+    panTo(position * range);
   }
   new ResizeObserver(sizePreview).observe(viewport);
   expand.hidden = !document.fullscreenEnabled;
@@ -105,7 +138,7 @@ export function setupPlayground(lab: HTMLElement) {
 
   function syncUrl() {
     const url = new URL(location.href);
-    for (const control of [...controls, zoom, scope]) {
+    for (const control of settings) {
       if (!control) continue;
       const inactive = (control === zoom && width.value === 'auto') || (control === scope && implementation?.value === 'web');
       if (inactive || control.selectedIndex === 0) url.searchParams.delete(control.name);
@@ -120,7 +153,7 @@ export function setupPlayground(lab: HTMLElement) {
     const url = new URL(initialPreview);
     if (implementation) url.pathname = implementation.selectedOptions[0].dataset.path!;
     for (const control of controls) {
-      if (control !== implementation && control !== width) url.searchParams.set(control.name, control.value);
+      if (control !== implementation) url.searchParams.set(control.name, control.value);
     }
     open.href = url.href;
     if (refreshFrame) frame.contentWindow!.location.replace(url.href);
@@ -153,7 +186,7 @@ export function setupPlayground(lab: HTMLElement) {
     const params = new URLSearchParams(location.search);
     if (implementation && api) params.set(implementation.name, api);
     let refresh = false;
-    for (const control of [...controls, zoom, scope]) {
+    for (const control of settings) {
       if (!control) continue;
       const previous = control.value;
       control.value = params.get(control.name) ?? '';
@@ -186,7 +219,7 @@ export function setupPlayground(lab: HTMLElement) {
       target.click();
     });
   }
-  for (const control of [...controls, zoom, scope]) {
+  for (const control of settings) {
     control?.addEventListener('change', () => {
       if (control === implementation && linkedElement()?.closest('[data-api]')) {
         history.replaceState(history.state, '', location.pathname + location.search);
@@ -197,7 +230,7 @@ export function setupPlayground(lab: HTMLElement) {
     });
   }
   lab.querySelector('[data-reset]')!.addEventListener('click', () => {
-    for (const control of [...controls, zoom, scope]) if (control) control.selectedIndex = 0;
+    for (const control of settings) if (control) control.selectedIndex = 0;
     tabs[0].click();
     render(true);
     status.textContent = 'Preview reset.';
