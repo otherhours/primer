@@ -86,3 +86,39 @@ deploy-pages:
     url: https://otherhours-primer.pages.dev
   script:
     - npm exec --yes --package=wrangler@4.158.0 -- wrangler pages deploy site --project-name=otherhours-primer --branch="$CI_COMMIT_BRANCH" --commit-hash="$CI_COMMIT_SHA"
+
+# Resolve the two fixed upstream commits with npm before updating the MR lockfile.
+verify-upstream-fixes:
+  stage: test
+  needs: []
+  rules:
+    - if: '$CI_MERGE_REQUEST_IID == "32"'
+  script:
+    - |
+      node --input-type=module <<'JS'
+      import fs from 'node:fs'
+      const pkg = JSON.parse(fs.readFileSync('package.json'))
+      delete pkg.overrides.anymatch
+      pkg.overrides.picomatch = 'https://codeload.github.com/micromatch/picomatch/tar.gz/838c9d791cbd0e7c92e858f71ae38f6597416c09'
+      pkg.overrides.diff = 'https://codeload.github.com/kpdecker/jsdiff/tar.gz/a2919b09726117d5a69bb9151704ad02f6e637d1'
+      fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n')
+      JS
+    - cp package-lock.json before.json
+    - npm install --ignore-scripts --no-audit --no-fund --package-lock-only --fetch-retries=1
+    - |
+      node --input-type=module <<'JS'
+      import fs from 'node:fs'
+      const read = path => JSON.parse(fs.readFileSync(path)).packages
+      const old = read('before.json'), next = read('package-lock.json')
+      for (const key of new Set([...Object.keys(old), ...Object.keys(next)])) {
+        if (JSON.stringify(old[key]) !== JSON.stringify(next[key])) {
+          console.log('LOCK_CHANGE', JSON.stringify([key, next[key] ?? null]))
+        }
+      }
+      JS
+    - npm ci --ignore-scripts --no-audit --no-fund
+    - npm ls diff picomatch --all
+    - ls node_modules/diff
+    - node_modules/.bin/tsc --noCheck --target es2022 --module nodenext --declaration --rootDir node_modules/diff/src --outDir node_modules/diff/libesm node_modules/diff/src/index.ts
+    - node --input-type=module -e "import {diffWords} from 'diff'; console.log(diffWords('Primer', 'Primer UI'))"
+    - npm run site:build
