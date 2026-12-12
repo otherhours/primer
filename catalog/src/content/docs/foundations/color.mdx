@@ -8,14 +8,14 @@ import TokenExplorer from '../../../components/TokenExplorer.astro';
 
 The default palette pairs cool neutral surfaces and readable ink with vivid orange decoration. The swatches follow the selected light or dark theme.
 
-<div className="color-summary" aria-label="Current palette specimens">
+<div className="color-summary" role="group" aria-label="Current palette specimens">
   <div><span style="background:var(--primer-color-background-subdued)"></span><strong>Canvas</strong><code>color.background.subdued</code></div>
   <div><span style="background:var(--primer-color-background-base)"></span><strong>Surface</strong><code>color.background.base</code></div>
   <div><span style="background:var(--primer-color-text-base)"></span><strong>Ink</strong><code>color.text.base</code></div>
   <div><span style="background:var(--primer-color-accent-vivid)"></span><strong>Vivid orange</strong><code>color.accent.vivid</code></div>
 </div>
 
-Use `color.accent.vivid` for decoration. For readable accent text and icons use `color.accent.base`; pair `color.accent.fill` and `color.accent.on-fill` for actions. Vivid is not guaranteed for text, controls, focus indicators, or charts. Status colors communicate state, and red stays reserved for critical actions.
+Use `color.accent.vivid` for decoration. For readable accent text and icons use `color.accent.base`. Pair `color.accent.fill` and `color.accent.on-fill` for actions. Vivid is not guaranteed for text, controls, focus indicators, or charts. Status colors communicate state, and red stays reserved for critical actions.
 
 ## Semantic roles
 
@@ -25,13 +25,13 @@ Choose a role before a shade: use `color.text.base` for primary reading and `col
 
 ## Current neutral and orange ingredients
 
-Palette values are raw ingredients; changing a role's alias updates CSS and the resolved terminal theme after a build.
+These palette values explain where the public roles come from. Use the semantic roles above in application code. Palette variables become internal in 1.0.
 
 <TokenExplorer include={['palette.neutral.', 'palette.orange.']} />
 
 ## Supporting and alternate colors
 
-Status colors and alternate accents support the default palette. `data-primer-accent` selects brown, violet, green, amber, or blue; brown is an alternate accent.
+Use `data-primer-accent` to select brown, violet, green, amber or blue. Status colors keep their meaning across accents.
 
 <TokenExplorer category="palette." exclude={['palette.neutral.', 'palette.orange.', 'palette.sand.']} />
 
