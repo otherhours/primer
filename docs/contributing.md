@@ -13,6 +13,14 @@ For design decisions, use [design review](design-review.md) to distinguish found
 
 CI uses a GitLab-hosted Linux runner with Node 24 and Python 3. The checks job runs `npm run verify`, `npm run site:build`, and `python3 -m unittest discover -s tests -p 'test_*.py'`. Run `npm ci`, `npm run build`, and `npm run verify` locally, then `npm run site:build` to verify the complete documentation site. GitLab runs validation; Cloudflare Pages hosts the site. See [the repository map](repository.md) for authored and generated file locations and [deployment](deployment.md) for hosting setup. Token generation has no runtime dependencies. The package name is `@hyugin/primer` and stays private. Consumers can choose between the design kit and the [React registry](react.md). Primer code is MIT licensed. Retain the notices for Geist and all other third-party assets. Protect `v*` tags in GitLab so a published tag cannot be moved.
 
+## Temporary catalog dependency pins
+
+The catalog uses the upstream fixes for [CVE-2026-138148 in picomatch](https://github.com/micromatch/picomatch/commit/838c9d791cbd0e7c92e858f71ae38f6597416c09) and [CVE-2026-147505 in jsdiff](https://github.com/kpdecker/jsdiff/commit/a2919b09726117d5a69bb9151704ad02f6e637d1). Both archives retain the original package versions. Check the full commit URLs and SHA-512 integrity values in the lockfile when reviewing a scan. Neither override is distributed in registry items or the design kit.
+
+Run `npm ci` with access to the npm registry and `codeload.github.com`. The upstream jsdiff source needs compilation. Primer's `prepare` script uses the existing TypeScript compiler for both Node module formats. If lifecycle scripts are disabled, run `npm run prepare` before verification or catalog work.
+
+When fixed npm releases are available, replace each archive with a compatible registry release and regenerate the lockfile. Check all copies with `npm ls diff picomatch --all`, including the matcher under anymatch. Retire the corresponding source pin assertion and remove the prepare hook and script when jsdiff ships compiled files again. Keep the behavioral regression tests and rerun the full MR pipeline.
+
 ## Registry checks
 
 Run `npm run verify` before rebuilding to catch stale generated output. This type-checks the registry, examples and Playwright suite, checks the component styles and exercises Tailwind with actual utility candidates. The site build measures the compressed preview against 125,000 JavaScript bytes including React and 60,000 CSS bytes including Geist. Investigate large imports before raising either budget.

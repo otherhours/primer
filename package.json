@@ -17,6 +17,7 @@
     "./tokens.d.ts": "./dist/tokens.d.ts"
   },
   "scripts": {
+    "prepare": "node scripts/prepare-diff.mjs",
     "build": "npm run build:tokens",
     "build:tokens": "node scripts/build.mjs",
     "check": "node scripts/build.mjs --check",
@@ -63,8 +64,7 @@
       "css-select": "7.0.0",
       "css-what": "8.1.0"
     },
-    "anymatch": {
-      "picomatch": "4.0.7"
-    }
+    "diff": "https://codeload.github.com/kpdecker/jsdiff/tar.gz/a2919b09726117d5a69bb9151704ad02f6e637d1",
+    "picomatch": "https://codeload.github.com/micromatch/picomatch/tar.gz/838c9d791cbd0e7c92e858f71ae38f6597416c09"
   }
 }
