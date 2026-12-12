@@ -44,14 +44,21 @@ class ReleaseTest(unittest.TestCase):
             kit.writestr("primer-design/primer.lock.json", lock)
             kit.writestr("primer-design/tokens.css", b"example")
         (design / "current.json").write_bytes(encoded({"version": version, "revision": release.digest(lock), "files": files}))
-        hashes = {"registry.json": release.digest(b"{}")}
-        self.revision = version + "-" + release.digest(encoded(hashes))[:16]
-        self.frozen = self.root / "registry/releases" / self.revision
-        registry = self.root / "site/r"
-        for folder in [self.frozen, registry, registry / self.revision]:
+        self.frozen = self.snapshot(version, "r", "releases", {"registry.json": b"{}"})
+        self.web = self.snapshot(version, "r/web", "web-releases",
+                                 {"registry.json": b'{"name":"primer-web"}', "dialog.json": b'{"name":"dialog"}'})
+
+    def snapshot(self, version, prefix, snapshots, items):
+        hashes = {name: release.digest(data) for name, data in items.items()}
+        revision = version + "-" + release.digest(encoded(hashes))[:16]
+        frozen = self.root / "registry" / snapshots / revision
+        registry = self.root / "site" / prefix
+        for folder in [frozen, registry, registry / revision]:
             folder.mkdir(parents=True)
-            (folder / "registry.json").write_bytes(b"{}")
-            (folder / "manifest.json").write_bytes(encoded({"version": version, "revision": self.revision, "hashes": hashes}))
+            for name, data in items.items():
+                (folder / name).write_bytes(data)
+            (folder / "manifest.json").write_bytes(encoded({"version": version, "revision": revision, "hashes": hashes}))
+        return frozen
 
     def test_release_and_retry(self):
         self.client.getresponse.side_effect = [response(404), response(200, [])] + [response(201)] * 5
@@ -62,7 +69,11 @@ class ReleaseTest(unittest.TestCase):
         files = {c.args[1].split("/")[-1]: c.kwargs["body"] for c in calls if c.args[0] == "PUT"}
         self.assertEqual(files, release.assets(self.root, "1.2.3"))
         with ZipFile(BytesIO(files["primer-registry.zip"])) as archive:
-            self.assertEqual(archive.read(f"r/{self.revision}/registry.json"), b"{}")
+            expected = {f"{prefix}/{frozen.name}/{item.name}": item.read_bytes()
+                        for prefix, frozen in (("r", self.frozen), ("r/web", self.web)) for item in frozen.iterdir()}
+            self.assertCountEqual(archive.namelist(), expected.keys())
+            for name, content in expected.items():
+                self.assertEqual(archive.read(name), content)
         payload = json.loads(calls[-1].kwargs["body"])
         self.assertNotIn("test-token", str(payload))
         self.assertEqual(payload["tag_name"], "v1.2.3")
@@ -112,5 +123,19 @@ class ReleaseTest(unittest.TestCase):
             release.publish(self.root, self.env)
         (self.root / "site/design/current.json").write_bytes(encoded({"revision": "wrong"}))
         with self.assertRaisesRegex(ValueError, "kit revision"):
+            release.publish(self.root, self.env)
+        self.client.request.assert_not_called()
+
+    def test_web_registry_is_required_and_verified_before_network(self):
+        site = self.root / "site/r/web"
+        (site / self.web.name / "dialog.json").write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "differs from site: r/web/dialog.json"):
+            release.publish(self.root, self.env)
+        for folder in (site, self.web):
+            (folder / "dialog.json").write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "Invalid checksum: r/web/dialog.json"):
+            release.publish(self.root, self.env)
+        self.web.rename(self.root / "unfrozen-web")
+        with self.assertRaisesRegex(ValueError, "Missing frozen registry r/web"):
             release.publish(self.root, self.env)
         self.client.request.assert_not_called()
