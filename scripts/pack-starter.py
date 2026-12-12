@@ -1,4 +1,4 @@
-"""Archive the Vite starter or the static Web Component demo and its exact runtime."""
+"""Build deterministic archives of the examples offered in the catalog."""
 import json
 import sys
 from pathlib import Path
@@ -10,8 +10,11 @@ WEB_FILES = ["web-preview/index.html", "web/dialog.js", "web/popover.js", "web/d
              "web/floating.js", "web/elements.css", "web/foundation.css", "web/LICENSE.txt", "web/GEIST-LICENSE.txt"]
 
 
-def pack(destination, site=None, web_root=None):
+def pack(destination, site=None, web_root=None, *, registry=False):
     prefix, root, files = ("primer-web", Path(web_root), WEB_FILES) if web_root else ("react-vite", ROOT, FILES)
+    if registry:
+        prefix, root = "registry", ROOT.parent / "registry"
+        files = ["registry.json", "expense-labels.js", "expense-status.js", "LICENSE"]
     with ZipFile(destination, "w") as archive:
         for name in files:
             info = ZipInfo(f"{prefix}/{name}")
@@ -26,4 +29,7 @@ def pack(destination, site=None, web_root=None):
 
 
 if __name__ == "__main__":
-    pack(*sys.argv[1:])
+    if sys.argv[1] == "--registry":
+        pack(sys.argv[2], registry=True)
+    else:
+        pack(*sys.argv[1:])
