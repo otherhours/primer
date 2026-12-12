@@ -166,6 +166,14 @@ h1#_top, .sl-markdown-content > h1 { margin: 0; font: 625 clamp(1.875rem, 3vw, 2
 .sl-markdown-content a { color: var(--sl-color-accent-high); text-decoration: underline; text-underline-offset: 3px; }
 .sl-markdown-content a:hover { text-decoration-thickness: 2px; }
 .sl-markdown-content pre { border: 1px solid var(--sl-color-hairline); border-radius: var(--primer-radius-base); background: var(--sl-color-gray-6); }
+.sl-markdown-content iframe[data-guide-preview] {
+  display: block;
+  inline-size: 100%;
+  block-size: 22rem;
+  margin-block-end: 1rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: var(--primer-radius-base);
+}
 .sl-markdown-content table { font-size: .875rem; }
 .sl-markdown-content th, .sl-markdown-content td { border-color: var(--sl-color-gray-5); padding: .75rem 1rem; }
 .sl-markdown-content > table { display: table; width: 100%; margin: 0 0 1.25rem; border-collapse: separate; border-spacing: 0; line-height: 1.55; }
@@ -173,6 +181,24 @@ h1#_top, .sl-markdown-content > h1 { margin: 0; font: 625 clamp(1.875rem, 3vw, 2
 .sl-markdown-content > table th { color: var(--sl-color-white); background: var(--sl-color-gray-6); font-weight: 600; }
 .sl-markdown-content > table th:first-child { border-start-start-radius: var(--primer-radius-base); }
 .sl-markdown-content > table th:last-child { border-start-end-radius: var(--primer-radius-base); }
+.sl-markdown-content > table.guide-ownership th[scope="row"] {
+  background: transparent;
+  white-space: nowrap;
+  font-weight: 500;
+}
+@media (max-width: 40rem) {
+  .sl-markdown-content > table.guide-ownership,
+  .guide-ownership :is(thead, tbody) { display: block; }
+  .sl-markdown-content > table.guide-ownership :is(tbody, tr, th, td) { margin: 0; }
+  .guide-ownership tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .guide-ownership thead th:first-child { display: none; }
+  .sl-markdown-content > table.guide-ownership th[scope="row"] {
+    grid-column: 1 / -1;
+    padding-block: .625rem 0;
+    border: 0;
+  }
+  .sl-markdown-content > table.guide-ownership :is(th, td) { padding-inline: .5rem; }
+}
 .implementation-switch {
   display: inline-flex; flex-wrap: wrap; align-items: center; gap: .125rem; padding: .1875rem;
   border-radius: var(--primer-radius-base); background: var(--sl-color-gray-7);

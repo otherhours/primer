@@ -24,6 +24,7 @@ export default defineConfig({
       {label: 'Installation', items: [
         {label: 'React and Vite', slug: 'guides/react'},
         'guides/web-components',
+        'guides/web-component-tradeoffs',
         {label: 'Portable design kit', slug: 'guides/agent-kit'},
         {label: 'Vanilla CSS', slug: 'guides/web'},
       ]},

@@ -4,6 +4,8 @@ Use the same Dialog, Popover and Dropdown Menu in HTML, Astro or React 19. Prime
 
 [Try vanilla HTML](/web-preview/) · [Try the same controls in React 19](/web-react/) · [Browse registry metadata](/r/web/registry.json)
 
+[Web Component tradeoffs](web-component-tradeoffs.md) explains when to use each approach, what Primer handles and how to recover from a failed save.
+
 ## Start with a static page
 
 Download the [Web Component starter](/examples/primer-web.zip) and extract it. From the extracted `primer-web` directory, run `python3 -m http.server 8000 --bind 127.0.0.1` and open `http://127.0.0.1:8000/web-preview/`. Serve modules over HTTP. Opening a local file can block imports.
