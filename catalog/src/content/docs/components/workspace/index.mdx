@@ -1,0 +1,23 @@
+---
+title: Application workspace
+description: Search, sort and edit sample records in a working example inspired by Atlas.
+---
+import Preview from '../../../../components/Preview.astro';
+
+<Preview name="workspace" />
+
+## Try a complete task
+
+Open the preview in its own tab to use the full browser width. Create a record, find it with search and sort the rows by amount. Try a query with no matches and clear it. Switch the preview to mobile and check how destinations move into a drawer. Changes stay in memory until you reload.
+
+## React API
+
+`Workspace` takes no props. Installing the block copies a complete example into your app. Replace its sample records, validation and save handlers with your own. Keep routing, permissions and persistence in the host application.
+
+The navigation rail uses a quiet current selection. The primary action carries the accent. A [text input](../input/) and [select](../select/) narrow the [table](../data-table/). Use the [popover](../popover/) to inspect the current view, [menus](../dropdown-menu/) for record actions and a [dialog](../dialog/) for focused edits.
+
+## Keyboard and focus
+
+Open [Commands](../command-palette/) with its [button](../button/) or Ctrl+K on Windows and Command+K on macOS while focus is inside the example and outside an editable field. Escape closes the active layer. When a record moves out of view after an action, return focus to a remaining control.
+
+Avoid adding another global shortcut listener if your application already has one. Compare [the workspace recipe](../../guides/workspace-recipe/) when adapting the shell.

@@ -1,3 +1,5 @@
+import {writeRegistry} from './registry/build.mjs';
+import {preview} from './registry/preview.mjs';
 import {cp, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
@@ -28,6 +30,10 @@ await cp(path.join(root,'examples/desktop-density.html'), path.join(target,'exam
 await cp(path.join(root,'examples/desktop-open-canvas.html'), path.join(target,'examples/desktop-open-canvas.html'));
 await cp(path.join(root,'examples/desktop-side-rail.html'), path.join(target,'examples/desktop-side-rail.html'));
 await cp(path.join(root,'examples/screens'), path.join(target,'examples/screens'), {recursive:true});
+writeRegistry(path.join(target, 'r'));
+await cp(path.join(root, 'scripts/registry/diff.mjs'), path.join(target, 'r/diff.mjs'));
+await preview(path.join(target, 'preview'));
+execFileSync('python3', [path.join(root, 'scripts/pack-starter.py'), path.join(target, 'examples/primer-react-vite.zip')]);
 const kitDirectory = path.join(target, 'design');
 const kitArchive = execFileSync('python3', [
   path.join(root, 'scripts/pack-design.py'), '--output', kitDirectory,
@@ -45,6 +51,8 @@ for (const name of documents) {
   const text = await readFile(path.join(root,'docs',name),'utf8');
   const title = text.match(/^# (.+)/)?.[1] || name;
   const body = text
+    .replaceAll('](/r/', '](' + base + 'r/')
+    .replaceAll('](/dist/', '](' + base + 'dist/')
     .replaceAll('](/examples/', `](${base}examples/`)
     .replaceAll('](design-screens/', `](${base}design-screens/`)
     .replaceAll('](screens/', `](${base}examples/screens/`)

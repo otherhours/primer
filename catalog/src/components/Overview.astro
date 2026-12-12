@@ -2,7 +2,7 @@
 const base = import.meta.env.BASE_URL;
 const cards = [
   ['Getting started', 'Learn how Primer’s shared foundations support your work.', 'guides/design-principles/'],
-  ['Components', 'Explore component guidance, starting with the badge spec.', 'components/badge/'],
+  ['Components', 'Try the React controls together in a working records workspace.', 'components/workspace/'],
   ['Foundations', 'Use shared color, type, and spacing decisions.', 'foundations/color/'],
   ['Patterns', 'See compositions for desktop applications and dashboards.', 'patterns/interactions/'],
   ['Terminal', 'Bring the same semantic roles to terminal interfaces.', 'foundations/terminal/'],
@@ -10,8 +10,8 @@ const cards = [
 ];
 ---
 <div class="landing">
-  <div class="landing-intro"><div><h1 id="_top">Primer Product UI</h1><p>Shared foundations for web, terminal, and scripts. Neutral paper surfaces, Geist, and orange accents, with app-owned component guidance.</p></div><svg viewBox="0 0 128 128" aria-label="Primer printing plate" role="img"><use href={`${base}assets/brand/primer-mark.svg#mark`} /></svg></div>
+  <div class="landing-intro"><div><h1 id="_top">Primer Product UI</h1><p>Shared foundations for web, terminal, and scripts. Build with Geist, paper surfaces and orange accents. Start with the design kit or install individual React components.</p></div><svg viewBox="0 0 128 128" aria-label="Primer printing plate" role="img"><use href={`${base}assets/brand/primer-mark.svg#mark`} /></svg></div>
   <div class="landing-cards">{cards.map(([title, description, href]) => <a class="landing-card" href={`${base}${href}`}><h2>{title}</h2><p>{description}</p><span>Learn more →</span></a>)}</div>
   <h2>Ideas behind Primer</h2><p>Read the <a href="https://hyugin.com/manifestos/tasks/">Task Manifesto</a> and <a href="https://hyugin.com/manifestos/notes/">Notes Manifesto</a>, or explore the <a href={`${base}tokens/explorer/`}>token explorer</a>.</p>
-  <p>Explore the <a href={`${base}guides/fable-foundations/`}>foundation direction</a>, <a href={`${base}patterns/interactions/`}>interaction guidance</a>, <a href={`${base}foundations/icon-motion/`}>icon motion</a>, and <a href={`${base}guides/web/`}>web integration</a>.</p>
+  <p>Explore the <a href={`${base}guides/react/`}>React registry</a>, <a href={`${base}guides/fable-foundations/`}>foundation direction</a>, <a href={`${base}patterns/interactions/`}>interaction guidance</a>, <a href={`${base}foundations/icon-motion/`}>icon motion</a>, and <a href={`${base}guides/web/`}>web integration</a>.</p>
 </div>

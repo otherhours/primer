@@ -1,0 +1,22 @@
+---
+title: Command palette
+description: Find an existing workspace action by its name or a familiar keyword.
+---
+import Preview from '../../../../components/Preview.astro';
+
+<Preview name="command-palette" />
+
+## React API
+
+| Prop | Behavior |
+| --- | --- |
+| `trigger` | A single focusable React element that accepts a ref and event handlers. |
+| `commands` | A list of objects with a stable unique `id`, visible `label` and `onSelect` callback. Add optional `keywords` and `disabled` as needed. |
+| `title` | Optional dialog heading. |
+| `open`, `onOpenChange` | Control the palette from the host, for example from a workspace shortcut. |
+
+## Search and focus
+
+Open **Commands** and type “star”. The search field keeps focus and identifies the active result to assistive technology. Up and Down move through enabled results. Enter runs the highlighted command. An unmatched query shows an empty state. Escape dismisses the palette and returns focus to the trigger. The list scrolls as needed while the field stays accessible.
+
+Keep a visible way to run each task. Avoid taking over editing shortcuts in text fields or opening the palette over another modal. Confirm irreversible actions separately.

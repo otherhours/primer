@@ -1,0 +1,22 @@
+---
+title: Dropdown menu
+description: Group the commands available for a record or a view.
+---
+import Preview from '../../../../components/Preview.astro';
+
+<Preview name="dropdown-menu" />
+
+## React API
+
+| Part | Behavior |
+| --- | --- |
+| `DropdownMenu` | Accepts `defaultOpen` or the controlled pair `open` and `onOpenChange`. |
+| `DropdownMenuTrigger` | Use `asChild` with a button. Name the record in the label when several rows have similar menus. |
+| `DropdownMenuContent` | Portals the surface and aligns it to the end by default. Radix `side` and `align` control placement. |
+| `DropdownMenuItem` | Use `onSelect` for both keyboard and pointer activation. `disabled` removes an unavailable action from keyboard navigation. |
+
+## Choosing an action
+
+Press Down Arrow on **Record actions** to open it. Try Home, End, the arrow keys or type the start of a label. Enter and Space choose the highlighted action. Escape returns to the trigger. Archive a record to see Pin become unavailable. Long labels wrap and the menu scrolls when space runs out.
+
+Avoid separate click and selection handlers for one action. A persistent choice such as a date range belongs in a [select](../select/).

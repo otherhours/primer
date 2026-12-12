@@ -16,3 +16,4 @@ catalog/public/
 catalog/src/content/docs/guides/
 dist/elements/
 dist/distribution/
+registry/ui/foundation.css

@@ -3,11 +3,22 @@ title: Button
 description: A focused action with a clear label, hierarchy, and feedback.
 ---
 
+import Preview from '../../../../components/Preview.astro';
 import ButtonSpecimen from '../../../../components/ButtonSpecimen.astro';
 
-A button starts an action. Use a link when the result is navigation. This model is guidance for application-owned markup and behavior; the [specification](../../specs/#button) carries its semantic roles into the design kit.
+A button starts an action. Use a link when the result is navigation.
 
-<ButtonSpecimen />
+<Preview name="button" />
+
+## React API
+
+`Button` accepts native button props and forwards the ref. Its default `type` is `button`. Set `type="submit"` explicitly for a form action.
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `variant` | `default`, `secondary`, `outline`, `ghost`, `link`, `destructive` | `default` |
+| `size` | `small`, `base`, `large` | `base` |
+| `loading` | Boolean. Blocks activation and exposes the busy state while preserving focus. | `false` |
 
 ## Choose a variant
 
@@ -26,6 +37,10 @@ Show rest, hover, temporary active press, keyboard focus, disabled and loading s
 For an asynchronous action, retain its label and focus, announce progress and completion in a separate polite status, and prevent repeated activation until it finishes. The example retains focus with `aria-disabled` and explicitly guards activation; unlike native `disabled`, that attribute does not block events on its own. Use native `disabled` for ordinary unavailable actions.
 
 A persistent on/off action is a toggle button: keep its label stable and expose its state with `aria-pressed`. This persistent state is different from the temporary pressed appearance during pointer or keyboard activation. Ordinary action buttons do not have `aria-pressed`.
+
+## Native HTML example
+
+<ButtonSpecimen />
 
 ## References
 
