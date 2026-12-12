@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 async function preview(page: Page, component: string, options: Record<string, string> = {}) {
   const params = new URLSearchParams({ component, theme: 'light', ...options });
-  await page.goto(`/preview/?${params}`);
+  await page.goto(`./preview/?${params}`);
   await expect(page.getByRole('main')).toBeVisible();
 }
 

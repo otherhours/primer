@@ -4,6 +4,7 @@
 
 ### 0.4.0 development
 
+- Move the catalog, design kit, and shadcn registry to [GitLab Pages](https://otherhours.gitlab.io/primer/). Update the `@primer` namespace to `https://otherhours.gitlab.io/primer/r/{name}.json` for new installs. Existing source stays in each application.
 - Add an opt-in React 19 source registry with Button, Input, Select, Dialog, Popover, Dropdown Menu, Data Table, Command Palette and an Atlas-inspired workspace. Existing consumers keep their CSS, snapshots and appearance. No consumer migration is required.
 - Add generated Tailwind v4 semantic utilities, interactive Astro examples, a Vite starter, installation checks and a [migration guide](docs/react.md). The Menu spec maps to `@primer/dropdown-menu`. Select now has guidance. Existing button sizes retain the same minimum target height.
 

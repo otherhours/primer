@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 test('preview width and appearance change without losing a draft or restyling the docs', async ({ page }) => {
-  await page.goto('/components/input/');
+  await page.goto('./components/input/');
   const lab = page.locator('[data-lab="input"]');
   const frame = lab.locator('iframe').contentFrame();
   const field = frame.getByRole('textbox', { name: /View name/ });
@@ -28,7 +28,7 @@ test('preview width and appearance change without losing a draft or restyling th
 });
 
 test('button choices update the standalone preview and the rendered example', async ({ page }) => {
-  await page.goto('/components/button/');
+  await page.goto('./components/button/');
   const lab = page.locator('[data-lab="button"]');
   const example = lab.locator('iframe').contentFrame().getByRole('button', { name: 'Save view' });
   await lab.getByRole('combobox', { name: 'Variant' }).selectOption('outline');
@@ -44,7 +44,7 @@ test('button choices update the standalone preview and the rendered example', as
 
 test('installation, usage and source copy cleanly, and the spec links back', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('/components/dropdown-menu/');
+  await page.goto('./components/dropdown-menu/');
   const lab = page.locator('[data-lab="dropdown-menu"]');
   const clipboard = () => page.evaluate(() => navigator.clipboard.readText());
   await lab.getByRole('button', { name: 'Copy installation command' }).click();
