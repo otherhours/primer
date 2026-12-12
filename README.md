@@ -1,6 +1,6 @@
 # Primer
 
-Primer is a shared design system for web and terminal applications: tokens, typography, terminal color roles, component specifications, and working guidance specimens. Browse the [catalog](https://otherhours-primer.pages.dev/) for foundations, examples, and guides.
+Primer is a shared design system for web and terminal applications: tokens, typography, terminal color roles, component specifications, and working guidance specimens. Browse the [catalog](https://otherhours.gitlab.io/primer/) for foundations, examples, and guides.
 
 Primer defines primitives, semantic roles, and component behavior guidance. Applications own their components, interactions, data, persistence, validation, and composition. Component anatomy lives in [`specs/`](specs/). See [elements](docs/elements.md).
 
@@ -12,7 +12,7 @@ Primer defines primitives, semantic roles, and component behavior guidance. Appl
 
 ## Use the framework-independent design kit
 
-[Download the design kit](https://otherhours-primer.pages.dev/design/primer-design.zip) and save the ZIP in your app’s root. From that directory, run the following commands.
+[Download the design kit](https://otherhours.gitlab.io/primer/design/primer-design.zip) and save the ZIP in your app’s root. From that directory, run the following commands.
 
 ```sh
 mkdir -p .agents/skills

@@ -4,7 +4,7 @@ The registry delivers editable TypeScript source for React 19. It requires no Pr
 
 ## Start a Vite app
 
-The registry and starter become available on the public host when this version of the catalog is released. For a branch preview, serve the built site and substitute its origin in the configuration below.
+The [GitLab Pages registry](https://otherhours.gitlab.io/primer/r/registry.json) and the starter share the same namespace. If your app previously used the Cloudflare URL, change only the `@primer` entry below. Keep your existing copied source and review updates separately.
 
 1. Download the [Vite starter](/examples/primer-react-vite.zip), extract it and open the directory containing `package.json`.
 2. Run the following commands with Node 24. The example uses local, fictional records. Reloading resets edits.
@@ -25,7 +25,7 @@ Keep the host's aliases and styles. Merge this entry into its [components.json](
 ```json
 {
   "registries": {
-    "@primer": "https://otherhours-primer.pages.dev/r/{name}.json"
+    "@primer": "https://otherhours.gitlab.io/primer/r/{name}.json"
   }
 }
 ```
@@ -81,6 +81,6 @@ command = "npx"
 args = ["-y", "shadcn@4.21.1", "mcp"]
 ```
 
-1. Read [the manifest](/r/manifest.json). For a release, pin the namespace to `/r/<revision>/{name}.json` using the full frozen revision. Keep the CLI version, copied files, both notices, config and npm lockfile in version control. Development snapshots last only for their build unless frozen.
+1. Read [the manifest](/r/manifest.json). For a release, pin the namespace to `https://otherhours.gitlab.io/primer/r/<revision>/{name}.json` using the full frozen revision. Keep the CLI version, copied files, both notices, config and npm lockfile in version control. Development snapshots last only for their build unless frozen.
 2. Compare the old and new manifests with `node scripts/registry/diff.mjs old.json new.json` in Primer or download [the standalone comparison tool](/r/diff.mjs). Review the changelog and use `npx shadcn@4.21.1 add @primer/workspace --dry-run` after updating the pin on a branch. Review file diffs before applying. Reconcile local changes without a blanket overwrite.
 3. For token changes, use the [token procedures](token-procedures.md) and `npm run tokens:diff` in Primer. Use `tokens:migrate` on a clean branch and inspect the proposed replacements. Rebuild and test both appearances, focus return and narrow layouts. Roll back the source, configuration and lockfile together.

@@ -6,6 +6,8 @@ import {execFileSync} from 'node:child_process';
 import path from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const base = (process.env.PRIMER_SITE_BASE || '/').replace(/\/$/, '') + '/';
+const canonical = 'https://otherhours.gitlab.io/primer/';
+const site = process.env.PRIMER_SITE_URL ? new URL(base, process.env.PRIMER_SITE_URL).href : canonical;
 const target = path.join(root, 'catalog/public');
 await rm(target, {recursive:true, force:true});
 await mkdir(target, {recursive:true});
@@ -13,7 +15,8 @@ for (const item of ['dist','styles/type.css','styles/desktop.css','styles/contro
   await mkdir(path.dirname(path.join(target,item)), {recursive:true});
   await cp(path.join(root,item), path.join(target,item), {recursive: true});
 }
-await cp(path.join(root, 'catalog/redirects.txt'), path.join(target, '_redirects'));
+const redirects = await readFile(path.join(root, 'catalog/redirects.txt'), 'utf8');
+await writeFile(path.join(target, '_redirects'), redirects.replace(/^\//gm, () => base));
 const brandSource = path.join(root, 'assets/brand');
 const publicBrand = path.join(target, 'assets/brand');
 await mkdir(publicBrand, {recursive: true});
@@ -24,8 +27,7 @@ for (const directory of [target, publicBrand]) {
   await cp(path.join(brandSource, 'favicon.svg'), path.join(directory, 'favicon.svg'));
 }
 await mkdir(path.join(target,'examples'), {recursive:true});
-const example = (await readFile(path.join(root,'examples/basic-app.html'),'utf8')).replace('href="https://otherhours-primer.pages.dev/"', `href="${base}"`);
-await writeFile(path.join(target,'examples/basic-app.html'),example);
+await cp(path.join(root,'examples/basic-app.html'), path.join(target,'examples/basic-app.html'));
 await cp(path.join(root,'examples/desktop-density.html'), path.join(target,'examples/desktop-density.html'));
 await cp(path.join(root,'examples/desktop-open-canvas.html'), path.join(target,'examples/desktop-open-canvas.html'));
 await cp(path.join(root,'examples/desktop-side-rail.html'), path.join(target,'examples/desktop-side-rail.html'));
@@ -33,7 +35,7 @@ await cp(path.join(root,'examples/screens'), path.join(target,'examples/screens'
 writeRegistry(path.join(target, 'r'));
 await cp(path.join(root, 'scripts/registry/diff.mjs'), path.join(target, 'r/diff.mjs'));
 await preview(path.join(target, 'preview'));
-execFileSync('python3', [path.join(root, 'scripts/pack-starter.py'), path.join(target, 'examples/primer-react-vite.zip')]);
+execFileSync('python3', [path.join(root, 'scripts/pack-starter.py'), path.join(target, 'examples/primer-react-vite.zip'), site]);
 const kitDirectory = path.join(target, 'design');
 const kitArchive = execFileSync('python3', [
   path.join(root, 'scripts/pack-design.py'), '--output', kitDirectory,
@@ -51,6 +53,8 @@ for (const name of documents) {
   const text = await readFile(path.join(root,'docs',name),'utf8');
   const title = text.match(/^# (.+)/)?.[1] || name;
   const body = text
+    .replaceAll(canonical + 'r/', site + 'r/')
+    .replaceAll('](/design/', '](' + base + 'design/')
     .replaceAll('](/r/', '](' + base + 'r/')
     .replaceAll('](/dist/', '](' + base + 'dist/')
     .replaceAll('](/examples/', `](${base}examples/`)

@@ -42,7 +42,7 @@ Each catalog build also publishes the current lock at [design/current.json](../.
 node .agents/skills/primer-design/check.mjs --upstream
 ```
 
-The default status address is `https://otherhours-primer.pages.dev/design/current.json`. A matching revision leaves the local kit in place. A different revision names the waiting Primer version and every file whose hash changed, then stops. The command does not download the zip or edit the kit. If the status cannot be read, the check says so and the local kit remains the one in use.
+The default status address is `https://otherhours.gitlab.io/primer/design/current.json`. A matching revision leaves the local kit in place. A different revision names the waiting Primer version and every file whose hash changed, then stops. The command does not download the zip or edit the kit. If the status cannot be read, the check says so and the local kit remains the one in use.
 
 For an upgrade, extract the new ZIP into an empty directory, compare the two locks and guides, replace only the adopted kit directory, and verify it against the app. Review affected views before committing. A kit upgrade and a product-wide redesign are independent decisions.
 

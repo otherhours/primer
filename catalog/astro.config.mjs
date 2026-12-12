@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 const base = (process.env.PRIMER_SITE_BASE || '/').replace(/\/$/, '') + '/';
 export default defineConfig({
-  site: process.env.PRIMER_SITE_URL || 'https://otherhours-primer.pages.dev',
+  site: process.env.PRIMER_SITE_URL || 'https://otherhours.gitlab.io',
   base, outDir: '../site',
   vite: {server: {watch: {usePolling:true, interval:500}}},
   integrations: [starlight({title: 'Primer', description: 'One visual vocabulary for web and terminal.',

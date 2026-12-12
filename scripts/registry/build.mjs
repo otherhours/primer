@@ -8,7 +8,7 @@ import {css} from '../tokens/exporters/css.mjs';
 const read = path => readFileSync(path, 'utf8');
 const json = value => JSON.stringify(value, null, 2) + '\n';
 const digest = text => createHash('sha256').update(text).digest('hex');
-const homepage = 'https://otherhours-primer.pages.dev';
+const homepage = 'https://otherhours.gitlab.io/primer';
 const schema = 'https://ui.shadcn.com/schema/';
 const items = {
   button: 'atom', input: 'atom', select: 'molecule', popover: 'molecule',

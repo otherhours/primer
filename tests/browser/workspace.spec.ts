@@ -16,7 +16,7 @@ for (const theme of ['light', 'dark']) {
     test(`records at ${width} in ${theme} with reduced motion`, async ({page}, info) => {
       await page.setViewportSize({width, height: 820});
       await page.emulateMedia({reducedMotion: 'reduce', colorScheme: theme as 'light' | 'dark'});
-      await page.goto('/preview/?component=workspace&theme=system');
+      await page.goto('./preview/?component=workspace&theme=system');
       const create = page.getByRole('button', {name: 'New record'});
       await expect(create).toBeVisible();
       await expect(page.locator('html')).toHaveCSS('color-scheme', theme);
@@ -75,16 +75,16 @@ for (const theme of ['light', 'dark']) {
       await page.evaluate(() => document.fonts.ready);
       return button.screenshot({animations: 'disabled'});
     };
-    await page.goto('/examples/screens/inbox.html');
+    await page.goto('./examples/screens/inbox.html');
     const baseline = await capture('.primer-toolbar .primer-button');
-    await page.goto('/preview/?component=button&theme=' + theme);
+    await page.goto('./preview/?component=button&theme=' + theme);
     const candidate = await capture('.primer-button');
     expect(candidate.equals(baseline)).toBe(true);
   });
 }
 
 test('sort, filter, clear, edit, and recover focus when archiving the row', async ({page}) => {
-  await page.goto('/preview/?component=workspace&theme=light');
+  await page.goto('./preview/?component=workspace&theme=light');
   const header = page.getByRole('columnheader', {name: /Amount/});
   await header.getByRole('button').press('Space');
   await expect(header).toHaveAttribute('aria-sort', 'ascending');
@@ -118,16 +118,16 @@ test('sort, filter, clear, edit, and recover focus when archiving the row', asyn
 });
 
 test('the table specimen preserves empty content and sorts only on user request', async ({page}) => {
-  await page.goto('/preview/?component=data-table');
+  await page.goto('./preview/?component=data-table');
   await expect(page.getByRole('row').nth(1)).toContainText('North Loop');
   await page.getByRole('button', {name: /USD/}).click();
   await expect(page.getByRole('row').nth(1)).toContainText('Ridge Printing');
-  await page.goto('/preview/?component=data-table&state=empty');
+  await page.goto('./preview/?component=data-table&state=empty');
   await expect(page.getByText('No invoices this month.')).toBeVisible();
 });
 
 test('runtime theme and accent changes reach an open portal', async ({page}) => {
-  await page.goto('/preview/?component=dialog&theme=light');
+  await page.goto('./preview/?component=dialog&theme=light');
   await page.getByRole('button', {name: 'Rename view'}).click();
   const panel = page.getByRole('dialog');
   const background = () => panel.evaluate(el => getComputedStyle(el).backgroundColor);
@@ -148,7 +148,7 @@ test('standalone review copy works without any network assets', async ({page}) =
     requests.push(route.request().url());
     return route.abort();
   });
-  await page.goto('/examples/Primer-Workspace.html');
+  await page.goto('./examples/Primer-Workspace.html');
   await page.getByRole('searchbox').fill('lantern');
   await expect(page.getByRole('status')).toHaveText('1 record');
   await page.getByRole('button', {name: 'Lantern Hosting', exact: true}).click();

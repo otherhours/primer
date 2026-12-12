@@ -1,5 +1,8 @@
 import {defineConfig} from '@playwright/test';
 
+const baseURL = new URL(process.env.PRIMER_SITE_BASE || '/', 'http://127.0.0.1:4327');
+if (!baseURL.pathname.endsWith('/')) baseURL.pathname += '/';
+
 export default defineConfig({
   testDir: 'tests/browser',
   outputDir: 'work/browser',
@@ -7,7 +10,7 @@ export default defineConfig({
   workers: 2,
   reporter: 'list',
   use: {
-    baseURL: 'http://127.0.0.1:4327',
+    baseURL: baseURL.href,
     browserName: 'chromium',
     locale: 'en-US',
     timezoneId: 'UTC',
@@ -16,7 +19,7 @@ export default defineConfig({
   },
   webServer: {
     command: 'npm run site:preview -- --port 4327',
-    url: 'http://127.0.0.1:4327/preview/',
+    url: new URL('preview/', baseURL).href,
     reuseExistingServer: !process.env.CI,
   },
 });
