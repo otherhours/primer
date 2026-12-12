@@ -53,6 +53,14 @@ test('mobile search dismisses before the drawer and restores keyboard focus', as
   await expect(drawer.getByRole('combobox', { name: 'Appearance' })).toBeFocused();
   await page.keyboard.press('Shift+Tab');
   await expect(lastLink).toBeFocused();
+  await expect(lastLink).toHaveText('Project');
+  await lastLink.press('Enter');
+  await expect(lastLink).toHaveText(/Notes Manifesto/);
+  await lastLink.focus();
+  await page.keyboard.press('Tab');
+  await expect(drawer.getByRole('combobox', { name: 'Appearance' })).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(lastLink).toBeFocused();
   await page.keyboard.press('Control+k');
   await expect(search).toBeFocused();
   await search.fill('qzxvunknownword');

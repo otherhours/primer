@@ -125,6 +125,7 @@
 @container (max-width: 39rem) {
   .token-browser .filters, .token-browser summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .token-browser .filters label:first-child, .token-browser .token-name { grid-column: 1 / -1; }
+  .token-browser .filters select { padding-inline: var(--primer-space-small-200); }
   .token-browser .columns { display: none; }
   .token-browser summary { padding: var(--primer-space-base) 0; }
   .token-browser .token-name { padding-right: var(--copy); min-height: 2rem; }

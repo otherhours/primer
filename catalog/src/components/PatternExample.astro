@@ -36,6 +36,7 @@ const labels = registry.items.find(item => `@${registry.name}/${item.name}` === 
       <output>Original amount $67.50</output>
       <div class="row">
         <button class="primary" type="submit">Save amount</button>
+        <button class="primary" type="submit" data-overwrite hidden>Save mine instead</button>
         <button type="button" data-latest hidden>Use latest</button>
         <button type="reset">Reset edit</button>
       </div>
@@ -153,28 +154,33 @@ const labels = registry.items.find(item => `@${registry.name}/${item.name}` === 
       const form = panel.querySelector('form')!;
       const field = form.querySelector('input')!;
       const label = panel.querySelector('[data-version]')!;
-      const submit = form.querySelector('button')!;
+      const submit = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      const overwrite = button('overwrite');
       const latest = button('latest');
       let draftVersion = 7;
       let record = {version: 8, amount: 71.50};
-      function refresh() {
-        draftVersion = record.version;
-        latest.hidden = true;
+      function refresh(version = record.version) {
+        draftVersion = version;
+        overwrite.hidden = latest.hidden = true;
+        submit.disabled = submit.hidden = false;
         label.textContent = `Editing v${draftVersion}`;
-        submit.textContent = 'Save amount';
       }
       form.onsubmit = event => {
         event.preventDefault();
-        if (draftVersion !== record.version) {
+        // The disabled first submitter prevents Enter in the field from
+        // silently accepting an overwrite after the conflict is shown.
+        if (draftVersion !== record.version && event.submitter !== overwrite) {
           label.textContent = `Latest version · v${record.version}`;
           output.textContent = `Someone else saved ${dollars.format(record.amount)}. Compare it with your draft.`;
-          latest.hidden = false;
-          submit.textContent = 'Save mine instead';
+          overwrite.hidden = latest.hidden = false;
+          submit.disabled = submit.hidden = true;
+          field.focus();
           return;
         }
         record = {version: record.version + 1, amount: field.valueAsNumber};
         refresh();
         output.textContent = `Saved ${dollars.format(record.amount)} at v${record.version}.`;
+        submit.focus();
       };
       latest.onclick = () => {
         refresh();
@@ -184,10 +190,7 @@ const labels = registry.items.find(item => `@${registry.name}/${item.name}` === 
       };
       form.onreset = () => {
         record = {version: 8, amount: 71.50};
-        draftVersion = 7;
-        label.textContent = 'Editing v7';
-        latest.hidden = true;
-        submit.textContent = 'Save amount';
+        refresh(7);
         output.textContent = 'Original amount $67.50';
       };
     }
@@ -313,7 +316,8 @@ const labels = registry.items.find(item => `@${registry.name}/${item.name}` === 
       const open = panel.querySelector('a')!;
       select.onchange = () => {
         frame.title = `Saved views in ${select.selectedOptions[0].text}`;
-        frame.src = open.href = select.value;
+        open.href = select.value;
+        frame.contentWindow!.location.replace(open.href);
       };
     }
   }

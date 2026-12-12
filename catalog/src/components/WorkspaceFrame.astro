@@ -101,8 +101,10 @@ const navigation = sections(Astro.locals.starlightRoute).filter(section => secti
         event.preventDefault();
         dismiss();
       } else if (event.key === 'Tab') {
+        // Chromium can report layout boxes for links inside closed details.
+        // The summary remains tabbable even while its links are collapsed.
         const focusable = [...sidebar.querySelectorAll<HTMLElement>('a[href], button, input, select, summary')]
-          .filter(item => item.getClientRects().length && item.tabIndex >= 0 && !item.matches(':disabled'));
+          .filter(item => item.tabIndex >= 0 && !item.matches(':disabled, details:not([open]) a') && item.getClientRects().length);
         const first = focusable[0], last = focusable.at(-1);
         if (event.shiftKey ? event.target === first : event.target === last) {
           event.preventDefault();

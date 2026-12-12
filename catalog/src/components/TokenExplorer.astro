@@ -30,7 +30,7 @@ const typeStyles = {
       </label>
       <label>Category
         <select name="category">
-          <option value="">All categories</option>
+          <option value="">All</option>
           {[...new Set(entries.map(e => e.category))].sort().map(name => <option>{name}</option>)}
         </select>
       </label>
@@ -88,8 +88,8 @@ const typeStyles = {
               {utility && <div class="utility"><code>{utility}</code>
                 <button type="button" data-copy={utility} aria-label={`Copy Tailwind for ${name}`}>Copy Tailwind</button>
               </div>}
-              {lightRef && <p>{lightRef === darkRef ? 'Source' : 'Light source'} · <a href={tokenHref(lightRef)}>{lightRef}</a></p>}
-              {darkRef && darkRef !== lightRef && <p>Dark source · <a href={tokenHref(darkRef)}>{darkRef}</a></p>}
+              {lightRef && lightRef !== replacement && <p>{lightRef === darkRef ? 'Source' : 'Light source'} · <a href={tokenHref(lightRef)}>{lightRef}</a></p>}
+              {darkRef && darkRef !== lightRef && darkRef !== replacement && <p>Dark source · <a href={tokenHref(darkRef)}>{darkRef}</a></p>}
               {entry.aliases.length > 0 && <div class="related">
                 <strong>Referenced by</strong>
                 {entry.aliases.map(token => <a href={tokenHref(token)}>{token}</a>)}

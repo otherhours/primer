@@ -195,6 +195,7 @@ const composition = spec.composition;
 </script>
 <style>
   .lab {
+    container-type: inline-size;
     margin-block: var(--primer-control-section-gap);
     border: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
     border-radius: var(--primer-radius-large-100);
@@ -247,6 +248,15 @@ const composition = spec.composition;
     box-shadow: inset 0 calc(-1 * var(--primer-focus-ring-width)) var(--primer-color-accent-base);
   }
   .bar .actions, .tools a, .file button { margin-inline-start: auto; }
+  @container (max-width: 30rem) {
+    .lab .bar { padding-inline: var(--primer-control-nav-gap); gap: 0; }
+    .lab [role="tablist"] { flex-basis: 100%; justify-content: space-between; }
+    .lab [role="tab"] { padding-inline: var(--primer-control-nav-gap); }
+    .lab .actions { flex-basis: 100%; justify-content: space-between; }
+  }
+  @container (max-width: 19rem) {
+    .lab [role="tab"] { padding-inline: 0; }
+  }
   .options, .tools, .file, .usage { background: var(--primer-color-background-subdued); }
   .options {
     padding-block: var(--primer-control-gap);

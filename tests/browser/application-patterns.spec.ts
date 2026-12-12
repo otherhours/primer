@@ -36,8 +36,16 @@ test('a stale edit keeps the draft until the reviewer picks a version', async ({
   await input.press('Enter');
   await expect(input).toHaveValue('72.95');
   await expect(panel.getByRole('status')).toContainText('$71.50');
+  await input.press('Enter');
+  await expect(panel.getByRole('status')).toContainText('$71.50');
+  await input.fill('0');
+  await command(panel, 'Save mine instead').click();
+  await expect(input).toBeFocused();
+  await expect(panel.getByRole('status')).toContainText('$71.50');
+  await input.fill('72.95');
   await command(panel, 'Save mine instead').click();
   await expect(panel.getByRole('status')).toHaveText('Saved $72.95 at v9.');
+  await expect(command(panel, 'Save amount')).toBeFocused();
   await command(panel, 'Reset edit').click();
   await expect(input).toHaveValue('69.50');
   await command(panel, 'Save amount').click();

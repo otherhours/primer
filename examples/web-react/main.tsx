@@ -23,11 +23,12 @@ function ViewToolbar() {
       <h1>{name}</h1>
       <div className="primer-toolbar">
         <primer-dialog>
-          <button type="button" className="primer-button">Rename view</button>
-          <dialog aria-labelledby="rename" onClose={event => event.currentTarget.querySelector('form')?.reset()}>
+          <button type="button" className="primer-button primer-button-outline">Rename view</button>
+          <dialog aria-labelledby="rename" aria-describedby="rename-hint" onClose={event => event.currentTarget.querySelector('form')?.reset()}>
             <h2 id="rename">Rename view</h2>
+            <p id="rename-hint">Choose a name for the sidebar.</p>
             <form method="dialog" className="primer-group" onSubmit={event => {
-              setName(String(new FormData(event.currentTarget).get('name')))
+              setName(String(new FormData(event.currentTarget).get('name')).trim())
             }}>
               <label className="primer-field">View name
                 <input className="primer-input" name="name" required pattern=".*\S.*" defaultValue={name} />
@@ -40,15 +41,15 @@ function ViewToolbar() {
           </dialog>
         </primer-dialog>
         <primer-popover>
-          <button type="button" className="primer-button primer-button-secondary">View details</button>
+          <button type="button" className="primer-button primer-button-outline">View details</button>
           <div popover="auto" aria-label="View details">
             <h2>{name}</h2>
             <p>12 records · Past month</p>
-            <button type="button" className="primer-button" data-primer-close="">Done</button>
+            <button type="button" className="primer-button primer-button-secondary" data-primer-close="">Done</button>
           </div>
         </primer-popover>
         <primer-dropdown-menu>
-          <button type="button" className="primer-button primer-button-ghost">Record actions</button>
+          <button type="button" className="primer-button primer-button-outline">Record actions</button>
           <div popover="auto" aria-label="Record actions">
             <button type="button" onClick={() => setAction('Pinned')}>Pin</button>
             <button type="button" disabled>Share</button>
