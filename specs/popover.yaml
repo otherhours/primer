@@ -1,12 +1,14 @@
 name: popover
-summary: A non-modal panel anchored to a control.
+summary: Present contextual information or controls beside their trigger.
 element: div
-keyboard: Escape closes. Focus can move into the panel.
-sizes:
-  - base
-states:
-  - open
-  - closed
+keyboard: Enter or Space opens from the trigger. Tab reaches panel controls. Escape dismisses and returns focus.
+sizes: [base]
+states: [closed, open, focus]
+metrics:
+  padding: space.base
+  gap: control.stack-gap
+  max-width: layout.rail
+  border-width: control.border-width
 variants:
   default:
     parts:
@@ -15,9 +17,13 @@ variants:
         color: color.text.base
         border: color.border.subdued
         radius: radius.base
+      focus:
+        outline: color.focus
 composition:
-  core-anatomy: trigger, anchored surface, content.
-  core-behavior: Expose expanded state and dismiss on Escape or outside interaction as appropriate. Restore focus when
-    dismissal moves it; do not trap focus in a nonmodal popover.
-  core-responsive: Preserve reading order, visible focus, labels and usable touch targets when space narrows.
+  core-anatomy: Trigger, named nonmodal panel, contextual content and optional close control.
+  core-behavior: Expose expanded state. Dismiss on Escape or outside interaction. Restore focus to the opener on Escape and respect outside focus choices.
+  core-responsive: Flip and shift at viewport edges. Restrict width and scroll long content inside the panel.
+  purpose: Use for brief details or local settings. Move multi-step editing into a dialog or page.
+  naming: Supply an accessible panel name with aria-label or aria-labelledby. Keep interactive controls in the panel keyboard reachable.
+  appearance: Use the same raised surface as a menu. Keep the surrounding workspace visible and interactive.
 status: guidance

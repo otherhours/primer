@@ -1,12 +1,13 @@
 name: dialog
-summary: A modal that keeps focus until it closes.
+summary: Focus on a decision or edit in a named modal.
 element: dialog
-keyboard: Focus stays inside. Escape closes. Focus returns to the opener.
-sizes:
-  - base
-states:
-  - open
-  - closed
+keyboard: Tab and Shift+Tab stay in the modal. Escape dismisses it and returns focus to the opener.
+sizes: [base]
+states: [closed, open]
+metrics:
+  padding: control.page-inset-narrow
+  gap: space.base
+  max-width: workspace.reading-measure
 variants:
   default:
     parts:
@@ -17,9 +18,16 @@ variants:
         background: color.shell.raised
         color: color.text.base
         radius: shell-radius.panel
+      title:
+        font-size: font.size.large-200
+      focus:
+        outline: color.focus
 composition:
-  core-anatomy: trigger, named dialog, content, actions.
-  core-behavior: Contain focus while modal, support Escape and restore focus to the opener. Keep primary and secondary
-    actions reachable on narrow screens.
-  core-responsive: Preserve reading order, visible focus, labels and usable touch targets when space narrows.
+  core-anatomy: Trigger, scrim, named dialog, visible title, optional description, content and actions.
+  core-behavior: Move focus to the first suitable control, make the page inert and contain focus. Include a visible close or cancel action and restore focus on dismissal.
+  core-responsive: Cap the sheet to the viewport, scroll long content inside it and wrap action groups in reading order.
+  purpose: Reserve a modal for a task that interrupts the current one. Use a popover for nonblocking details.
+  naming: Supply a short title and a concise description when useful. Avoid announcing long structured content as one description.
+  dismissal: Treat Escape and outside dismissal as cancellation. Guard unsaved changes in the application and close a submitted form only after success.
+  focus: If the invoking control disappears, move focus to a logical successor. For irreversible choices start on the safe action.
 status: guidance

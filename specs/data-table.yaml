@@ -1,0 +1,38 @@
+name: data-table
+summary: Compare records by column and sort the complete set supplied by the application.
+element: table
+keyboard: Tab reaches sortable headers and row controls. Enter or Space toggles the sort direction without moving focus. Static cells stay outside the tab order.
+sizes: [base]
+states: [rest, hover, focus, ascending, descending, empty]
+metrics:
+  min-height: control.min-height
+  padding-inline: control.padding-inline
+  gap: control.row-gap
+  border-width: control.border-width
+  breakpoint: workspace.folio-breakpoint
+variants:
+  default:
+    parts:
+      table:
+        background: color.background.base
+        color: color.text.base
+        border: color.border.subdued
+        font-size: control.font-size
+      heading:
+        color: color.text.subdued
+        font-size: control.meta-size
+        focus: color.focus
+      sorted:
+        color: color.text.base
+        weight: font.weight.bold
+      hover:
+        background: color.background.strong
+      empty:
+        color: color.text.subdued
+composition:
+  core-anatomy: Named table, column headers with optional sort buttons, body rows with stable keys, optional actions and a single spanning empty cell.
+  core-behavior: Keep table semantics. Mark the one sorted header with aria-sort and pair it with a direction arrow. A new column starts ascending. Use separate, named controls for actions.
+  core-responsive: At the folio breakpoint within the table container, wrap sort controls and place values below their row title with visible column labels. Preserve the same table, reading order and actions.
+  purpose: Prefer a list when people only scan titles. Provide a comparator only when the supplied rows are the entire sortable result. Use application-owned sorting for paginated queries.
+  content: Keep numeric values aligned at the end. Let titles and metadata wrap. Explain an empty result and include a recovery action when filters are active.
+status: guidance

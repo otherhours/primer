@@ -1,14 +1,17 @@
 name: select
-summary: Chooses one option from a list.
+summary: Choose one value from a short, fixed set of options.
 element: select
-keyboard: Arrow keys move. Enter selects. Escape closes.
-sizes:
-  - base
-states:
-  - rest
-  - open
-  - focus
-  - disabled
+keyboard: Tab reaches the field. Preserve the platform's arrow navigation, typeahead, open, commit and dismiss keys.
+sizes: [base]
+states: [rest, hover, focus, open, selected, disabled, invalid]
+metrics:
+  min-height: control.min-height
+  padding-inline: control.padding-inline
+  padding-block: control.padding-block
+  font-size: control.font-size
+  font-weight: control.font-weight
+  border-width: control.border-width
+  radius: control.radius
 variants:
   default:
     parts:
@@ -16,7 +19,23 @@ variants:
         background: color.background.base
         color: color.text.base
         border: color.border.base
+        focus: color.focus
       item:
         background: color.background.base
         color: color.text.base
-status: outline
+      hover:
+        border: color.text.subdued
+      disabled:
+        opacity: opacity.disabled
+      invalid:
+        border: color.critical.base
+        message: color.critical.base
+composition:
+  core-anatomy: Visible label, native select, options and optional help or validation feedback.
+  core-behavior: Bind the label to the field. Let the platform present options and announce the selected value.
+  core-responsive: Let the field shrink to the available width. Keep labels short enough to distinguish choices on a phone.
+  purpose: Use a select for a value that persists after dismissal. Use a menu for immediate commands.
+  validation: Mark required values visibly and with required. Associate a specific correction with aria-describedby and set aria-invalid on failure.
+  availability: Use disabled for an unavailable field or option. A disabled field is skipped by Tab and form submission.
+  appearance: Use the page color scheme. Native option lists and indicators follow browser and operating system preferences.
+status: guidance

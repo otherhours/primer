@@ -1,12 +1,15 @@
 name: menu
-summary: A list of actions.
+summary: Offer commands that act on the current context.
 element: menu
-keyboard: Arrow keys move. Enter activates. Escape closes.
-sizes:
-  - base
-states:
-  - open
-  - closed
+keyboard: Enter, Space or ArrowDown opens. Arrows, Home, End and typeahead move focus. Enter or Space activates. Escape dismisses and restores focus.
+sizes: [base]
+states: [closed, open, highlighted, disabled]
+metrics:
+  min-height: control.min-height
+  padding-inline: control.padding-inline
+  padding-block: control.padding-block
+  border-width: control.border-width
+  inset: space.small-300
 variants:
   default:
     parts:
@@ -14,11 +17,20 @@ variants:
         background: color.shell.raised
         color: color.text.base
         border: color.border.subdued
+        radius: radius.base
       item:
         color: color.text.base
+        radius: control.radius
+      highlighted:
+        background: color.accent.fill
+        color: color.accent.on-fill
+      disabled:
+        opacity: opacity.disabled
 composition:
-  core-anatomy: trigger, menu, menu items.
-  core-behavior: Expose expanded state. Arrow keys move between items; Escape closes and restores focus. Pointer and touch
-    can reach every item.
-  core-responsive: Preserve reading order, visible focus, labels and usable touch targets when space narrows.
+  core-anatomy: Named trigger, menu surface and individually labeled menu items.
+  core-behavior: Expose expanded state. Follow the keyboard or pointer highlight, skip disabled items, close on selection and return focus on Escape.
+  core-responsive: Keep the menu on screen. Wrap long labels and scroll overflow vertically while preserving touch targets.
+  purpose: Use verb labels for related actions. Use a select for persistent values and a popover for a form.
+  activation: Handle selection once through the item select event. Avoid nested interactive controls or actions available only on hover.
+  focus: If an action opens a dialog, let the dialog claim focus instead of returning to the menu trigger.
 status: guidance
