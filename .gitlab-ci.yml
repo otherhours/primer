@@ -64,9 +64,11 @@ browser:
   script:
     - npm ci
     - npx --no-install playwright install --with-deps chromium --only-shell
-    - npm run test:browser
+    - PLAYWRIGHT_JUNIT_OUTPUT_FILE=primer-browser.xml npm run test:browser -- --reporter=list,junit
   artifacts:
     when: always
+    reports:
+      junit: primer-browser.xml
     paths: [work/browser/]
     expire_in: 1 week
 
