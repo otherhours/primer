@@ -155,3 +155,39 @@ test('standalone review copy works without any network assets', async ({page}) =
   await expect(page.getByRole('dialog')).toHaveAccessibleName('Edit record');
   expect(requests).toEqual([]);
 });
+
+test('closed Web overlays let the workspace own the shortcut, open overlays keep it', async ({page}) => {
+  await page.goto('./preview/?component=workspace');
+  const commands = page.getByRole('button', {name: 'Commands'});
+  await commands.focus();
+  // Match the Web wrappers after binding. Their roles remain present before and after toggle.
+  await page.evaluate(() => {
+    for (const role of ['menu', 'dialog']) {
+      const panel = document.createElement('div');
+      panel.popover = 'auto';
+      panel.role = role;
+      panel.textContent = 'Test overlay';
+      panel.tabIndex = -1;
+      panel.id = 'overlay-' + role;
+      document.body.append(panel);
+    }
+  });
+  const palette = page.getByRole('combobox', {name: 'Find a command'});
+  for (const role of ['menu', 'dialog']) {
+    const panel = page.locator('#overlay-' + role);
+    await panel.evaluate(node => { (node as HTMLElement).showPopover(); (node as HTMLElement).focus(); });
+    await expect(panel).toBeVisible();
+    await page.keyboard.press('Control+k');
+    await expect(palette).toHaveCount(0);
+    await expect(panel).toBeFocused();
+    await panel.evaluate(node => (node as HTMLElement).hidePopover());
+    await commands.focus();
+    await page.keyboard.press('Control+k');
+    await expect(palette).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(palette).toHaveCount(0);
+  }
+  await page.getByRole('searchbox').focus();
+  await page.keyboard.press('Control+k');
+  await expect(palette).toHaveCount(0);
+});

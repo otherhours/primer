@@ -77,9 +77,17 @@ export function Workspace() {
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
       if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k" ||
-          event.repeat || event.defaultPrevented || event.shiftKey || event.altKey ||
-          document.querySelector('[role="dialog"], [role="menu"], dialog[open]') ||
-          (event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable]"))) return
+          event.repeat || event.isComposing || event.defaultPrevented || event.shiftKey || event.altKey) return
+      if (event.target instanceof Element) {
+        if (event.target.closest("input, textarea, select, [contenteditable]")) return
+        const owner = event.target.closest(".primer-ledger")
+        if (owner && !owner.contains(search.current)) return
+      }
+      // Web menus and popovers keep their roles when closed. Only a displayed layer owns focus.
+      const layers = document.querySelectorAll('[role="dialog"], [role="menu"], dialog[open]')
+      for (const layer of layers) {
+        if (layer.getClientRects().length && getComputedStyle(layer).visibility === "visible") return
+      }
       event.preventDefault()
       setCommands(true)
     }
