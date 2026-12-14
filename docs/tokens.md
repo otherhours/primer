@@ -4,6 +4,8 @@ YAML in `tokens/` is the source. `npm run build` writes CSS, `themes.json`, a DT
 
 DTCG is an output for other tools. It is not the file people edit. Supernova and Tokens Studio are not part of this pipeline.
 
+Newton is the name of Primer’s default theme. The token files use `dark` and `light` for its two appearances. On the web, `data-primer-theme="system"` follows the device setting.
+
 ## Files
 
 | File | What it holds |
