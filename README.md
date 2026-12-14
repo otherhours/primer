@@ -1,6 +1,6 @@
 # Primer
 
-Primer is the Otherhours design system for web and terminal applications. Use its tokens and HTML recipes anywhere, or copy editable React controls and Web Components into your app with shadcn.
+Primer is the Otherhours design system for web and terminal applications. Its default theme is **Newton**. Use its tokens and HTML recipes anywhere, or copy editable React controls and Web Components into your app with shadcn.
 
 [Get started](docs/getting-started.md) · [Explore the registry](https://otherhours.gitlab.io/primer/registry/) · [Browse the catalog](https://otherhours.gitlab.io/primer/)
 

@@ -1,6 +1,6 @@
 # Design principles
 
-When someone scans a ledger, the amounts should line up. When they edit an expense, **Save record** should be easy to find. Primer uses the same neutral paper surfaces, Geist type and orange accent for both tasks. What changes is where you direct attention.
+When someone scans a ledger, the amounts should line up. When they edit an expense, **Save record** should be easy to find. **Newton**, Primer’s default theme, uses the same neutral paper surfaces, Geist type and orange accent for both tasks. What changes is where you direct attention.
 
 ## See it in the workspace
 

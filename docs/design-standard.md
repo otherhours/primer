@@ -1,5 +1,7 @@
 # Design with Primer
 
+**Newton** is Primer’s default theme. It pairs Geist type with neutral paper surfaces and an orange accent in both light and dark appearances.
+
 Choose a screen by what someone needs to do there. Open the closest recipe, compare its desktop and phone captures, then copy the matching HTML screen into your application. The Fable captures show how to arrange the content. Primer’s semantic roles give you the colors, type and spacing to use.
 
 | Task | Recipe | Starting screen |
