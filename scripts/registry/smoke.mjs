@@ -11,6 +11,7 @@ import {promisify} from 'node:util';
 import {pathToFileURL} from 'node:url';
 import {verifyEnterpriseTutorial} from '../../tests/enterprise-tutorial.mjs';
 import {verifyTutorial} from '../../tests/registry-tutorial.mjs';
+import {registryTemplate, verifyRoutes} from './routes.mjs';
 import {cliVersion, installItems} from '../../catalog/src/lib/install.js';
 
 const site = process.env.PRIMER_REGISTRY_SITE;
@@ -76,9 +77,9 @@ const server = createServer(async (request, response) => {
 });
 
 const shadcn = (cwd, ...args) => run(cwd, process.execPath, [join(cli, 'node_modules/shadcn/dist/index.js'), ...args]);
-function registryUrl({path, manifest}) {
-  if (site) return site + path + '{name}.json';
-  return `http://127.0.0.1:${server.address().port}/${path}${manifest.revision}/{name}.json`;
+function registryUrl(registry, pinned = false) {
+  const base = site || `http://127.0.0.1:${server.address().port}/`;
+  return registryTemplate(base, registry, pinned || !site);
 }
 
 async function verifyFiles(items, installed, vanilla = false) {
@@ -104,9 +105,8 @@ try {
   const starter = 'examples/primer-react-vite.zip';
   let archive = join(process.cwd(), 'site', starter);
   if (site) {
-    await Promise.all(registries.map(({path}) => published(path + 'manifest.json')));
+    await Promise.all(registries.map(registry => verifyRoutes(registry, published)));
     await Promise.all([
-      ...registries.flatMap(({path, manifest}) => Object.keys(manifest.hashes).map(name => published(path + name))),
       published('design/current.json'), published('design/primer-design.zip'), published('examples/primer-web.zip'),
     ]);
     archive = join(dir, 'starter.zip');
@@ -148,11 +148,17 @@ try {
   await writeFile(join(web, 'src/index.css'), '');
   await writeFile(join(web, 'package.json'), JSON.stringify(packageJson));
   await writeFile(join(web, 'jsconfig.json'), JSON.stringify({compilerOptions: {paths: {'@/*': ['./src/*']}}}));
-  await writeFile(join(web, 'components.json'), JSON.stringify({
+  const webConfig = {
     ...config, tsx: false, tailwind: {...config.tailwind, baseColor: ''},
     registries: {'@primer-web': registryUrl(webRegistry)},
-  }));
+  };
+  await writeFile(join(web, 'components.json'), JSON.stringify(webConfig));
   await shadcn(web, 'list', '@primer-web');
+  // Resolve dropdown-menu, floating and foundation through the same Web revision.
+  if (site) {
+    webConfig.registries['@primer-web'] = registryUrl(webRegistry, true);
+    await writeFile(join(web, 'components.json'), JSON.stringify(webConfig));
+  }
   await shadcn(web, 'add', '-y', '@primer-web/dropdown-menu');
   const webInstalled = join(web, 'src/components/ui/primer-web');
   assert.deepEqual((await readdir(webInstalled)).sort(), [
@@ -174,10 +180,9 @@ try {
   await run(dir, 'python3', ['-m', 'zipfile', '-e', join(process.cwd(), 'site', dialogZip), dir]);
   const basicConfig = await parse(join(basic, 'components.json'));
   if (site) assert.equal(basicConfig.registries['@primer'], registryUrl(reactRegistry));
-  else {
-    basicConfig.registries['@primer'] = registryUrl(reactRegistry);
-    await writeFile(join(basic, 'components.json'), JSON.stringify(basicConfig));
-  }
+  // Use the pinned React namespace here. The full workspace below still exercises the alias.
+  basicConfig.registries['@primer'] = registryUrl(reactRegistry, true);
+  await writeFile(join(basic, 'components.json'), JSON.stringify(basicConfig));
   await run(basic, 'npm', ['install', '--no-audit', '--no-fund']);
   await shadcn(basic, 'add', '-y', ...installItems('dialog', 'react', true));
   await run(basic, 'npm', ['run', 'build']);
