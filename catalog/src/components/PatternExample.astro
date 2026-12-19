@@ -82,6 +82,8 @@ const labels = registry.items.find(item => `@${registry.name}/${item.name}` === 
         <option value="">Acme · orange</option>
         <option value="green">Linden · green</option>
         <option value="violet">Iris · violet</option>
+        <option value="pitch">Newton Home · pitch</option>
+        <option value="sage">Newton Away · sage</option>
         <option value="unknown">New tenant · unrecognized accent</option>
       </select>
     </label>
@@ -275,7 +277,7 @@ const labels = registry.items.find(item => `@${registry.name}/${item.name}` === 
       const theme = () => { example.dataset.primerTheme = document.documentElement.dataset.primerTheme; };
       new MutationObserver(theme).observe(document.documentElement, {attributeFilter: ['data-primer-theme']});
       theme();
-      const accents = new Set(['green', 'violet']);
+      const accents = new Set(['green', 'violet', 'pitch', 'sage']);
       const following = new Set<string>();
       function showPreference() {
         follow.textContent = following.has(select.value) ? 'Unfollow updates' : 'Follow updates';

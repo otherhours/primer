@@ -152,7 +152,7 @@ test('the contract publishes resolved values and the screen controls', () => {
 test('each accent overrides only the accent roles and keeps the default theme values', () => {
   const css = built.files['dist/tokens.css'];
   const accentRoles = ['color.accent.vivid', 'color.accent.base', 'color.accent.strong', 'color.accent.fill', 'color.accent.fill-hover', 'color.accent.on-fill', 'color.focus', 'color.chart.series-1'];
-  assert.deepEqual(built.model.accents.map(accent => accent.name), ['violet', 'green', 'amber', 'blue', 'brown']);
+  assert.deepEqual(built.model.accents.map(accent => accent.name), ['violet', 'green', 'amber', 'blue', 'brown', 'pitch', 'sage']);
   for (const accent of built.model.accents) {
     for (const theme of ['dark', 'light']) assert.deepEqual(Object.keys(accent.hex[theme]).sort(), [...accentRoles].sort());
     assert.match(css, new RegExp(`\\[data-primer-theme="light"\\]\\[data-primer-accent="${accent.name}"\\] \\{`));
@@ -236,7 +236,7 @@ test('open-canvas foundations are opt-in, compose with density and reject invali
   const changed = withTokens(dir => replace(dir, 'primer.yaml', 'defaultAccent: orange', 'defaultAccent: coral'));
   const contract = JSON.parse(changed.files['dist/contract.json']);
   assert.equal(contract.defaultAccent, 'coral');
-  assert.deepEqual(contract.accents, ['coral', 'violet', 'green', 'amber', 'blue', 'brown']);
+  assert.deepEqual(contract.accents, ['coral', 'violet', 'green', 'amber', 'blue', 'brown', 'pitch', 'sage']);
   assert.throws(() => withTokens(dir => replace(dir, 'primer.yaml', 'defaultAccent: orange', 'defaultAccent: brown')), /must not also be listed/);
   assert.throws(() => withTokens(dir => replace(dir, 'primer.yaml', 'defaultAccent: orange', 'defaultAccent: Bad_Name')), /Invalid default accent name/);
 });

@@ -68,7 +68,7 @@ Omit it if the application already manages the drawer. For a modal editor, popov
 
 Set `data-primer-theme` on the document root to `system`, `light` or `dark`. The token sheet defaults to dark when the attribute is absent. Start with system to follow the device. The `primer` class on the application supplies [Geist type](type.md), focus styles and reduced motion rules.
 
-Orange is the default accent. To choose brown, violet, green, amber or blue, set `data-primer-accent` on the same element. Use `color.accent.base` for text and icons. For a filled action, pair `color.accent.fill` with `color.accent.on-fill`. Reserve red for critical meaning.
+Orange is the default accent. To choose brown, violet, green, amber, blue, pitch or sage, set `data-primer-accent` on the same element. Use `color.accent.base` for text and icons. For a filled action, pair `color.accent.fill` with `color.accent.on-fill`. Reserve red for critical meaning.
 
 Use `color.shell.*` for the outer workspace and `color.background.*` for the inner canvas and document. A field boundary uses `color.border.base`. A decorative divider can use `color.border.subdued`. The [Fable source decisions](fable-foundations.md) explain the contrast adjustments.
 

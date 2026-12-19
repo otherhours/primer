@@ -35,7 +35,7 @@ The palette is public but deprecated. Product CSS uses color roles. `color.chart
 
 ## Themes and accents
 
-Dark is the default. Light overrides it with `[data-primer-theme="light"]`. `[data-primer-theme="system"]` follows the operating system through a media query; it chooses one of the same two themes. One accent is active at a time. Orange is the default; brown is an explicit alternate. Another accent is `[data-primer-accent="green"]` and the other names in `tokens/accents.yaml`.
+Dark is the default. Light overrides it with `[data-primer-theme="light"]`. `[data-primer-theme="system"]` follows the operating system through a media query; it chooses one of the same two themes. One accent is active at a time. Orange is the default; brown, pitch and sage are explicit alternates alongside the other names in `tokens/accents.yaml` (for example, `[data-primer-accent="green"]`). See [design principles](design-principles.md#two-palette-model-signature-vs-reading) for the paired Pitch + Brass ("Home") and Sage + Terracotta ("Away") palettes.
 
 Desktop profiles compose independently: `data-primer-density="comfortable"` remaps sizing, while `data-primer-layout="open-canvas"` remaps surfaces, selection, and composition measures on `.primer-desktop`. The generated CSS validates every remapped token's type. The underlying `desktop.density.comfortable.*` and `desktop.layout.open-canvas.*` roles are also available directly. See [desktop foundations](desktop.md) for adoption and application ownership.
 

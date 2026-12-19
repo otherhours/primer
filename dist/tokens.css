@@ -27,6 +27,25 @@
   --primer-palette-brown-900: #543a27;
   --primer-palette-green-300: #6a9f75;
   --primer-palette-green-700: #1b5e3a;
+  --primer-palette-pitch-100: #84cfab;
+  --primer-palette-pitch-200: #5cb98a;
+  --primer-palette-pitch-300: #2b7a53;
+  --primer-palette-pitch-600: #236444;
+  --primer-palette-pitch-700: #1f5f40;
+  --primer-palette-pitch-900: #13402b;
+  --primer-palette-brass-200: #eed98d;
+  --primer-palette-brass-300: #e2c25b;
+  --primer-palette-brass-700: #7a6318;
+  --primer-palette-brass-800: #634f11;
+  --primer-palette-sage-200: #b1cba8;
+  --primer-palette-sage-300: #98b992;
+  --primer-palette-sage-600: #466841;
+  --primer-palette-sage-700: #385534;
+  --primer-palette-sage-900: #243b21;
+  --primer-palette-terracotta-200: #e6b394;
+  --primer-palette-terracotta-300: #d9956b;
+  --primer-palette-terracotta-700: #8f5130;
+  --primer-palette-terracotta-800: #774124;
   --primer-palette-amber-300: #b8933c;
   --primer-palette-amber-700: #7a5610;
   --primer-palette-red-300: #e7a3a3;
@@ -686,6 +705,90 @@
   --primer-color-accent-on-fill: #ffffff;
   --primer-color-focus: #6b4a32;
   --primer-color-chart-series-1: #6b4a32;
+}
+}
+:root[data-primer-accent="pitch"], [data-primer-theme="dark"][data-primer-accent="pitch"] {
+  --primer-color-accent-vivid: #2b7a53;
+  --primer-color-accent-base: #5cb98a;
+  --primer-color-accent-strong: #84cfab;
+  --primer-color-accent-fill: #2b7a53;
+  --primer-color-accent-fill-hover: #236444;
+  --primer-color-accent-on-fill: #ffffff;
+  --primer-color-focus: #5cb98a;
+  --primer-color-chart-series-1: #5cb98a;
+}
+[data-primer-theme="light"][data-primer-accent="pitch"] {
+  --primer-color-accent-vivid: #2b7a53;
+  --primer-color-accent-base: #1f5f40;
+  --primer-color-accent-strong: #13402b;
+  --primer-color-accent-fill: #2b7a53;
+  --primer-color-accent-fill-hover: #236444;
+  --primer-color-accent-on-fill: #ffffff;
+  --primer-color-focus: #1f5f40;
+  --primer-color-chart-series-1: #1f5f40;
+}
+[data-primer-theme="system"][data-primer-accent="pitch"] {
+  --primer-color-accent-vivid: #2b7a53;
+  --primer-color-accent-base: #5cb98a;
+  --primer-color-accent-strong: #84cfab;
+  --primer-color-accent-fill: #2b7a53;
+  --primer-color-accent-fill-hover: #236444;
+  --primer-color-accent-on-fill: #ffffff;
+  --primer-color-focus: #5cb98a;
+  --primer-color-chart-series-1: #5cb98a;
+}
+@media (prefers-color-scheme: light) {
+[data-primer-theme="system"][data-primer-accent="pitch"] {
+  --primer-color-accent-vivid: #2b7a53;
+  --primer-color-accent-base: #1f5f40;
+  --primer-color-accent-strong: #13402b;
+  --primer-color-accent-fill: #2b7a53;
+  --primer-color-accent-fill-hover: #236444;
+  --primer-color-accent-on-fill: #ffffff;
+  --primer-color-focus: #1f5f40;
+  --primer-color-chart-series-1: #1f5f40;
+}
+}
+:root[data-primer-accent="sage"], [data-primer-theme="dark"][data-primer-accent="sage"] {
+  --primer-color-accent-vivid: #98b992;
+  --primer-color-accent-base: #98b992;
+  --primer-color-accent-strong: #b1cba8;
+  --primer-color-accent-fill: #466841;
+  --primer-color-accent-fill-hover: #385534;
+  --primer-color-accent-on-fill: #ffffff;
+  --primer-color-focus: #98b992;
+  --primer-color-chart-series-1: #98b992;
+}
+[data-primer-theme="light"][data-primer-accent="sage"] {
+  --primer-color-accent-vivid: #98b992;
+  --primer-color-accent-base: #385534;
+  --primer-color-accent-strong: #243b21;
+  --primer-color-accent-fill: #466841;
+  --primer-color-accent-fill-hover: #385534;
+  --primer-color-accent-on-fill: #ffffff;
+  --primer-color-focus: #385534;
+  --primer-color-chart-series-1: #385534;
+}
+[data-primer-theme="system"][data-primer-accent="sage"] {
+  --primer-color-accent-vivid: #98b992;
+  --primer-color-accent-base: #98b992;
+  --primer-color-accent-strong: #b1cba8;
+  --primer-color-accent-fill: #466841;
+  --primer-color-accent-fill-hover: #385534;
+  --primer-color-accent-on-fill: #ffffff;
+  --primer-color-focus: #98b992;
+  --primer-color-chart-series-1: #98b992;
+}
+@media (prefers-color-scheme: light) {
+[data-primer-theme="system"][data-primer-accent="sage"] {
+  --primer-color-accent-vivid: #98b992;
+  --primer-color-accent-base: #385534;
+  --primer-color-accent-strong: #243b21;
+  --primer-color-accent-fill: #466841;
+  --primer-color-accent-fill-hover: #385534;
+  --primer-color-accent-on-fill: #ffffff;
+  --primer-color-focus: #385534;
+  --primer-color-chart-series-1: #385534;
 }
 }
 .primer-desktop[data-primer-density="comfortable"] {
