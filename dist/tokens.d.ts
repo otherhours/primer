@@ -56,6 +56,44 @@ export interface PrimerTokens {
   /** @deprecated Internal from 1.0.0. Use a color role. */
   readonly "palette.green.700": string;
   /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.pitch.100": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.pitch.200": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.pitch.300": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.pitch.600": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.pitch.700": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.pitch.900": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.brass.200": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.brass.300": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.brass.700": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.brass.800": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.sage.200": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.sage.300": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.sage.600": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.sage.700": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.sage.900": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.terracotta.200": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.terracotta.300": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.terracotta.700": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
+  readonly "palette.terracotta.800": string;
+  /** @deprecated Internal from 1.0.0. Use a color role. */
   readonly "palette.amber.300": string;
   /** @deprecated Internal from 1.0.0. Use a color role. */
   readonly "palette.amber.700": string;

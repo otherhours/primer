@@ -97,3 +97,45 @@ brown:
     color.accent.on-fill: palette.white
     color.focus: palette.brown.800
     color.chart.series-1: palette.brown.800
+
+# Two-palette pairing (Signature / Reading):
+#   Home (Signature / Brand): pitch + palette.brass
+#   Away (Daily Reading / Calm): sage + palette.terracotta
+pitch:
+  dark:
+    color.accent.vivid: palette.pitch.300
+    color.accent.base: palette.pitch.200
+    color.accent.strong: palette.pitch.100
+    color.accent.fill: palette.pitch.300
+    color.accent.fill-hover: palette.pitch.600
+    color.accent.on-fill: palette.white
+    color.focus: palette.pitch.200
+    color.chart.series-1: palette.pitch.200
+  light:
+    color.accent.vivid: palette.pitch.300
+    color.accent.base: palette.pitch.700
+    color.accent.strong: palette.pitch.900
+    color.accent.fill: palette.pitch.300
+    color.accent.fill-hover: palette.pitch.600
+    color.accent.on-fill: palette.white
+    color.focus: palette.pitch.700
+    color.chart.series-1: palette.pitch.700
+sage:
+  dark:
+    color.accent.vivid: palette.sage.300
+    color.accent.base: palette.sage.300
+    color.accent.strong: palette.sage.200
+    color.accent.fill: palette.sage.600
+    color.accent.fill-hover: palette.sage.700
+    color.accent.on-fill: palette.white
+    color.focus: palette.sage.300
+    color.chart.series-1: palette.sage.300
+  light:
+    color.accent.vivid: palette.sage.300
+    color.accent.base: palette.sage.700
+    color.accent.strong: palette.sage.900
+    color.accent.fill: palette.sage.600
+    color.accent.fill-hover: palette.sage.700
+    color.accent.on-fill: palette.white
+    color.focus: palette.sage.700
+    color.chart.series-1: palette.sage.700

@@ -17,7 +17,7 @@ Now imagine adding a saved view called **Project expenses**. Put the view name a
 Primer takes its visual language from Fable. The [source decisions](fable-foundations.md) explain which settings Fable used at runtime and where Primer adjusted contrast.
 
 - **Group related information.** Start with one paper surface. Use a heading and space to separate groups. Give the outer shell, inner canvas, document and floating panels distinct jobs. A table can use alignment to group values without a card around each row.
-- **Choose one accent.** Orange is the default. Brown, violet, green, amber and blue are alternatives. Reserve red for critical meaning. Use a label or symbol to carry meaning when color is unavailable.
+- **Choose one accent.** Orange is the default. Brown, violet, green, amber, blue, pitch and sage are alternatives. Reserve red for critical meaning. Use a label or symbol to carry meaning when color is unavailable.
 - **Respect appearance settings.** Start new applications in system mode and support explicit light and dark choices. Keep the hierarchy legible in both appearances.
 
 ## Primitives and roles
@@ -34,6 +34,17 @@ Primitives define available colors, sizes, weights, spacing, radii, durations, e
 | Show keyboard focus | `color.focus` |
 
 Primer checks foreground and fill pairs across supported accents in light and dark themes. Keep each pair together. Reserve Fable’s vivid orange, `color.accent.vivid`, for decoration such as the Atlas mark. It lacks the contrast guarantees needed for text, controls, focus indicators and charts.
+
+### Two-palette model: signature vs. reading
+
+When one product needs both recognizable brand marks and calm 8-hour reading surfaces, split the same green + warm-earth structure into a paired kit rather than forcing one saturation level to do both jobs. Primer keeps `orange` as its default accent; these paired palettes are opt-in alternates.
+
+| Kit | Pair | Accent selector | Warm companion | Use |
+| --- | --- | --- | --- | --- |
+| **Signature ("Home")** | Pitch Green `#2b7a53` + Brass Gold `#e2c25b` | `[data-primer-accent="pitch"]` | `palette.brass` (`#e2c25b` dark, `#7a6318` light) | Logos, avatars, brand marks, terminal badges, key headings and high-recognition accents |
+| **Reading ("Away")** | Sage `#98b992` / `#b1cba8` + Terracotta `#d9956b` | `[data-primer-accent="sage"]` | `palette.terracotta` (`#d9956b` dark, `#8f5130` light) | Long-session dark UIs, links, prose trim and secondary chrome where saturation fatigues the eye |
+
+The contrast guarantees still apply to every interactive role. `#2b7a53` passes `4.5:1` with white text as a filled control (`5.24:1`), so it works for `color.accent.fill` and decorative `color.accent.vivid`, while dark-mode text and focus lift to `#5cb98a`. On light surfaces, `#e2c25b` drops to `#7a6318` and `#d9956b` drops to `#8f5130` so readable text stays above `4.5:1`. Because `palette.*` becomes internal in 1.0, consume the accent through `color.accent.*` roles and keep the warm companion hexes in brand assets or explicit secondary accents.
 
 ## Space, shape, and density
 
