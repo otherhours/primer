@@ -1,4 +1,4 @@
-name: Verify Primer
+name: CI
 
 on:
   pull_request:
@@ -10,26 +10,124 @@ permissions:
   contents: read
 
 concurrency:
-  group: verify-${{ github.event.pull_request.number || github.ref }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+env:
+  TZ: UTC
+  PRIMER_SITE_URL: https://primer-opal.vercel.app
+  PRIMER_SITE_BASE: /
+
 jobs:
-  verify:
-    runs-on: [self-hosted, beelink, linux, x64]
-    timeout-minutes: 30
+  checks:
+    name: Checks & build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
-      - name: Check Python
-        run: python3 --version
-      - run: npm ci
-      - run: npm run build
-      - run: npm run tokens:check
-      - run: npm run verify
-      - run: python3 -m unittest discover -s tests -p 'test_*.py'
-      - run: npm run demo:terminal
-      - run: npm run site:build
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify, build site, and run Python tests
+        run: |
+          npm run verify
+          npm run skills:check
+          npm run tokens:check
+          npm run site:build
+          python3 -m unittest discover -s tests -p 'test_*.py'
+
+      - name: Upload site artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: primer-site
+          path: site/
+          retention-days: 7
+          if-no-files-found: error
+
+  security:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+
+      - name: Audit npm dependencies
+        run: npm audit --audit-level=high
+
+  registry-consumer:
+    name: Registry consumer smoke
+    needs: [checks]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Download site artifact
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: primer-site
+          path: site/
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run registry smoke test
+        run: npm run registry:smoke
+
+  browser:
+    name: Browser tests
+    needs: [checks]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Download site artifact
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: primer-site
+          path: site/
+
+      - name: Install dependencies & Chromium
+        run: |
+          npm ci
+          npx --no-install playwright install --with-deps chromium --only-shell
+
+      - name: Run Playwright tests
+        run: npm run test:browser -- --reporter=list
