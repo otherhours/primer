@@ -42,11 +42,17 @@ export async function preview(outDir) {
   const notices = await Promise.all([
     'LICENSE', 'assets/fonts/GEIST-LICENSE.txt', resolve(outDir, 'third-party.md'),
   ].map(file => readFile(file, 'utf8')));
-  const html = (await readFile(resolve(outDir, 'index.html'), 'utf8'))
-    .replace('<title>Primer preview</title>', '<title>Primer · Records workspace</title>')
-    .replace(/<script [^>]*src="[^"]+"><\/script>/, () =>
+  const template = (await readFile(resolve(outDir, 'index.html'), 'utf8'))
+    .replace('<title>Primer preview</title>', '<title>Primer · Records workspace</title>');
+  const scriptTag = `<script type="module" crossorigin src="./${chunks[0].fileName}"></script>`;
+  const styleTag = `<link rel="stylesheet" crossorigin href="./${styles[0].fileName}">`;
+  if (!template.includes(scriptTag) || !template.includes(styleTag)) {
+    throw new Error('Expected Vite script and stylesheet tags in preview HTML');
+  }
+  const html = template
+    .replace(scriptTag, () =>
       `<script type="module" src="data:text/javascript;base64,${Buffer.from(chunks[0].code).toString('base64')}"></script>`)
-    .replace(/<link rel="stylesheet"[^>]*>/, () => `<style>${styles[0].source}</style>`)
+    .replace(styleTag, () => `<style>${styles[0].source}</style>`)
     .replace('</body>', () => `<template id="licenses">${notices.join('\n').replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</template></body>`);
   await writeFile(resolve(outDir, '../examples/Primer-Workspace.html'), html);
 }
