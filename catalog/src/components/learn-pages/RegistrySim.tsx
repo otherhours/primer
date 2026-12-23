@@ -81,7 +81,7 @@ export function RegistrySim({ base: _base }: { base: string }) {
               <span>registry.json</span>
               <CopyButton text={manifestText} label="Copy" ariaLabel="Copy registry.json" />
             </div>
-            <pre><code>{manifestText}</code></pre>
+            <pre tabIndex={0} role="region" aria-label="registry.json"><code>{manifestText}</code></pre>
           </div>
 
           <div className="rs-pane">
@@ -89,7 +89,7 @@ export function RegistrySim({ base: _base }: { base: string }) {
               <span>components.json</span>
               <CopyButton text={configText} label="Copy" ariaLabel="Copy components.json" />
             </div>
-            <pre><code>{configText}</code></pre>
+            <pre tabIndex={0} role="region" aria-label="components.json"><code>{configText}</code></pre>
           </div>
         </div>
       </div>

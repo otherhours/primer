@@ -446,6 +446,24 @@ export function OrgRegistriesPattern() {
   );
 }
 
+const HOST_PATH: Record<'web-preview/' | 'web-react/', string> = {
+  'web-preview/': 'web-preview/',
+  'web-react/': 'web-react/',
+};
+
+const THEME_QUERY: Record<'dark' | 'light', string> = {
+  dark: '?theme=dark',
+  light: '?theme=light',
+};
+
+const ALLOWED_ACCENTS = new Set(ACCENT_OPTIONS.map(option => option.id).filter(Boolean));
+
+function safeThemeValue(raw: string | undefined): 'dark' | 'light' | 'system' {
+  if (raw === 'dark') return 'dark';
+  if (raw === 'light') return 'light';
+  return 'system';
+}
+
 export function FrameworkIndependencePattern({ base }: { base: string }) {
   const [host, setHost] = useState<'web-preview/' | 'web-react/'>('web-preview/');
   const [hostTheme, setHostTheme] = useState<'dark' | 'light' | 'system'>('system');
@@ -457,12 +475,14 @@ export function FrameworkIndependencePattern({ base }: { base: string }) {
     if (!doc) return;
     try {
       const root = document.documentElement;
-      const theme = root.dataset.primerTheme;
-      const accent = root.dataset.primerAccent;
-      doc.documentElement.dataset.primerTheme =
-        theme === 'dark' || theme === 'light' || theme === 'system' ? theme : 'system';
-      if (accent) doc.documentElement.dataset.primerAccent = accent;
-      else delete doc.documentElement.dataset.primerAccent;
+      const safeTheme = safeThemeValue(root.dataset.primerTheme);
+      const accent = root.dataset.primerAccent ?? '';
+      doc.documentElement.dataset.primerTheme = safeTheme;
+      if (ALLOWED_ACCENTS.has(accent as typeof ACCENT_OPTIONS[number]['id'])) {
+        doc.documentElement.dataset.primerAccent = accent;
+      } else {
+        delete doc.documentElement.dataset.primerAccent;
+      }
     } catch {
       /* ignore cross-origin access errors */
     }
@@ -470,12 +490,12 @@ export function FrameworkIndependencePattern({ base }: { base: string }) {
 
   useEffect(() => {
     const readAndSync = () => {
-      const attr = document.documentElement.dataset.primerTheme;
-      setHostTheme(attr === 'dark' || attr === 'light' || attr === 'system' ? attr : 'system');
+      setHostTheme(safeThemeValue(document.documentElement.dataset.primerTheme));
       syncIframe();
     };
 
-    setSrcTheme(resolvedTheme());
+    const initial = resolvedTheme();
+    setSrcTheme(initial === 'dark' ? 'dark' : 'light');
     readAndSync();
 
     const observer = new MutationObserver(readAndSync);
@@ -492,9 +512,11 @@ export function FrameworkIndependencePattern({ base }: { base: string }) {
     };
   }, []);
 
-  const linkTheme = hostTheme === 'dark' || hostTheme === 'light' ? hostTheme : srcTheme;
-  const href = `${base}${host}${linkTheme ? `?theme=${linkTheme}` : ''}`;
-  const iframeSrc = `${base}${host}${srcTheme ? `?theme=${srcTheme}` : ''}`;
+  const linkTheme: 'dark' | 'light' | null =
+    hostTheme === 'dark' ? 'dark' : hostTheme === 'light' ? 'light' : srcTheme;
+  const hostPath = HOST_PATH[host];
+  const href = `${base}${hostPath}${linkTheme ? THEME_QUERY[linkTheme] : ''}`;
+  const iframeSrc = `${base}${hostPath}${srcTheme ? THEME_QUERY[srcTheme] : ''}`;
   const title = host === 'web-preview/' ? 'Saved views in plain HTML' : 'Saved views in React 19';
 
   return (
@@ -506,8 +528,9 @@ export function FrameworkIndependencePattern({ base }: { base: string }) {
             className="primer-input primer-select"
             value={host}
             onChange={event => {
-              setHost(event.target.value as 'web-preview/' | 'web-react/');
-              setSrcTheme(resolvedTheme());
+              setHost(event.target.value === 'web-react/' ? 'web-react/' : 'web-preview/');
+              const nextTheme = resolvedTheme();
+              setSrcTheme(nextTheme === 'dark' ? 'dark' : 'light');
             }}
           >
             <option value="web-preview/">Plain HTML</option>
