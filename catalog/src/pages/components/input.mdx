@@ -1,0 +1,65 @@
+---
+layout: ../../layouts/Layout.astro
+title: Input
+description: A labeled single-line text field with accessible validation, read-only, and disabled states.
+section: components
+---
+import { Playground } from '../../components/learn/Playground';
+import Compare from '../../components/learn/Compare.astro';
+import FocusProbeBox from '../../components/learn/FocusProbeBox.astro';
+import DeepDive from '../../components/learn/DeepDive.astro';
+import TokenLinks from '../../components/component-pages/TokenLinks.astro';
+import { InputFocusDemo } from '../../components/component-pages/demos/InputFocusDemo';
+import { getLabProps } from '../../components/component-pages/spec-data';
+import '../../components/component-pages/component-pages.css';
+
+export const base = import.meta.env.BASE_URL;
+export const lab = getLabProps('input', base);
+
+Use a single-line input for short free-form values. Pair it with a visible label and associated help or error text.
+
+<Playground client:load {...lab} title="Input lab" />
+
+## Validation and availability
+
+Submit with a blank name, then tab to the read-only and disabled fields to see what reaches `FormData`.
+
+<FocusProbeBox label="Input validation and focus probe">
+  <InputFocusDemo client:load />
+</FocusProbeBox>
+
+## Do and don't
+
+<Compare
+  doTitle="Visible label + aria-describedby"
+  dontTitle="Placeholder as label"
+  doNote="Labels stay visible while typing; help and errors remain programmatically linked."
+  dontNote="Placeholders vanish on entry and leave the field unnamed for scanning."
+>
+  <div slot="do" class="primer-field cmp-compare-field">
+    <label for="cmp-input-do">Document name (required)</label>
+    <input id="cmp-input-do" class="primer-input" type="text" aria-describedby="cmp-input-do-help" value="Q4 travel" />
+    <small id="cmp-input-do-help" class="primer-subdued">Shown in search results.</small>
+  </div>
+  <div slot="dont" class="primer-field cmp-compare-field">
+    <input class="primer-input" type="text" placeholder="Document name (required)" />
+  </div>
+</Compare>
+
+## React API
+
+`Input` accepts native `<input>` props and forwards its ref. Surround it with your label, help, and error markup.
+
+| Prop | Behavior | Default |
+| --- | --- | --- |
+| `value` / `onChange` | Controlled text value (or `defaultValue` uncontrolled) | — |
+| `readOnly` | Focusable, selectable, included in form submit | `false` |
+| `disabled` | Skipped by Tab and excluded from form submit | `false` |
+| `aria-invalid` | Set only after validation fails; clear once corrected | — |
+| `aria-describedby` | Links persistent help or error message IDs | — |
+
+<DeepDive title="Tokens and native HTML notes">
+  <p>Mark required fields both in text and with <code>required</code>. On failed submit, preserve the draft, explain how to fix it in text, and move focus to the first invalid field.</p>
+  <p>Plain CSS apps can use <code>class="primer-field"</code>, <code>class="primer-input"</code>, and <code>class="primer-field-error"</code> directly without React.</p>
+  <TokenLinks tokens={lab.tokens} base={base} />
+</DeepDive>

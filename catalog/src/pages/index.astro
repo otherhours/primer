@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { HomePlayground } from '../components/learn-pages/HomePlayground';
+import {
+  ArrowRightIcon,
+  BookIcon,
+  LayersIcon,
+  PackageIcon,
+  SwatchIcon,
+} from '../components/learn-pages/icons';
+import '../components/learn-pages/learn-pages.css';
+
+const base = import.meta.env.BASE_URL;
+
+const tracks = [
+  {
+    title: 'Learn',
+    href: `${base}learn/`,
+    description: 'Six interactive lessons covering tokens, layouts, focus, and real app patterns.',
+    cta: 'Start track',
+    icon: 'learn',
+  },
+  {
+    title: 'Foundations',
+    href: `${base}foundations/color/`,
+    description: 'Contrast-checked semantic colors, 8 accents, Geist type, spacing, and motion.',
+    cta: 'Explore tokens',
+    icon: 'foundations',
+  },
+  {
+    title: 'Components',
+    href: `${base}components/`,
+    description: 'Live React and Web Component specimens with keyboard specs and editable code.',
+    cta: 'Browse controls',
+    icon: 'components',
+  },
+  {
+    title: 'Registry',
+    href: `${base}registry/`,
+    description: 'Inspect @primer and @primer-web items, dependency graphs, and install commands.',
+    cta: 'Open explorer',
+    icon: 'registry',
+  },
+];
+---
+<Layout
+  title="Primer"
+  description="Shared semantic tokens, accessible React controls, and dependency-free Web Components."
+  section="home"
+  fullWidth={true}
+>
+  <section class="home-hero" aria-label="Primer introduction">
+    <div class="home-hero-copy">
+      <h1 class="home-hero-title">Design tokens and controls you own.</h1>
+      <p class="home-hero-lead">
+        Shared semantic tokens, accessible React controls, and dependency-free Web Components. Edit the live specimen, swap stacks, and copy the install command.
+      </p>
+      <div class="home-hero-actions">
+        <a class="primer-button" href={`${base}learn/quick-start/`}>
+          <span>Start learning</span>
+          <ArrowRightIcon size={16} />
+        </a>
+        <a class="primer-button primer-button-outline" href={`${base}components/`}>
+          Browse components
+        </a>
+      </div>
+      <div class="home-hero-meta" aria-label="System facts">
+        <span>8 accents</span>
+        <span>Light &amp; dark</span>
+        <span>44px touch targets</span>
+        <span>Zero runtime lock-in</span>
+      </div>
+    </div>
+
+    <HomePlayground client:load base={base} />
+  </section>
+
+  <section class="home-tracks" aria-labelledby="tracks-heading">
+    <h2 id="tracks-heading" class="home-tracks-heading">Pick a starting point</h2>
+    <div class="home-track-list">
+      {tracks.map(track => (
+        <a class="home-track-item" href={track.href}>
+          <span class="home-track-icon">
+            {track.icon === 'learn' && <BookIcon size={20} />}
+            {track.icon === 'foundations' && <SwatchIcon size={20} />}
+            {track.icon === 'components' && <LayersIcon size={20} />}
+            {track.icon === 'registry' && <PackageIcon size={20} />}
+          </span>
+          <h3 class="home-track-title">{track.title}</h3>
+          <p class="home-track-desc">{track.description}</p>
+          <span class="home-track-link">
+            <span>{track.cta}</span>
+            <ArrowRightIcon size={14} />
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>

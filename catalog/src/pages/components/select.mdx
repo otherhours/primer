@@ -1,0 +1,72 @@
+---
+layout: ../../layouts/Layout.astro
+title: Select
+description: Choose one persistent value from a short, fixed set using native platform menus.
+section: components
+---
+import { Playground } from '../../components/learn/Playground';
+import Compare from '../../components/learn/Compare.astro';
+import FocusProbeBox from '../../components/learn/FocusProbeBox.astro';
+import DeepDive from '../../components/learn/DeepDive.astro';
+import TokenLinks from '../../components/component-pages/TokenLinks.astro';
+import { SelectFocusDemo } from '../../components/component-pages/demos/SelectFocusDemo';
+import { getLabProps } from '../../components/component-pages/spec-data';
+import '../../components/component-pages/component-pages.css';
+
+export const base = import.meta.env.BASE_URL;
+export const lab = getLabProps('select', base);
+
+Use a native select when a choice persists after closing. It keeps browser arrow navigation, typeahead, and mobile pickers intact.
+
+<Playground client:load {...lab} title="Select lab" />
+
+## Keyboard and value commit
+
+Tab to the field, press Arrow keys or type a month name, then toggle disabled to confirm Tab skips it.
+
+<FocusProbeBox label="Select focus probe">
+  <SelectFocusDemo client:load />
+</FocusProbeBox>
+
+## Do and don't
+
+<Compare
+  doTitle="Select for persistent values"
+  dontTitle="Select for immediate commands"
+  doNote="Date range stays selected after dismissal and submits cleanly with a form."
+  dontNote="One-shot actions like Pin, Duplicate, or Archive belong in a dropdown menu."
+>
+  <div slot="do" class="primer-field cmp-compare-field">
+    <label for="cmp-select-do">Date range</label>
+    <select id="cmp-select-do" class="primer-input primer-select" name="range">
+      <option value="week">Past week</option>
+      <option value="month" selected>Past month</option>
+      <option value="year">Past year</option>
+    </select>
+  </div>
+  <div slot="dont" class="primer-field cmp-compare-field">
+    <label for="cmp-select-dont">Record actions</label>
+    <select id="cmp-select-dont" class="primer-input primer-select">
+      <option>Choose action…</option>
+      <option>Duplicate record</option>
+      <option>Archive record</option>
+    </select>
+  </div>
+</Compare>
+
+## React API
+
+`Select` wraps native `<select>`, accepts all props except `multiple` and `size`, and forwards its ref.
+
+| Prop | Behavior | Default |
+| --- | --- | --- |
+| `id` + `name` | Connects `<label htmlFor>` and includes value in forms | — |
+| `value` / `onChange` | Controlled value (or `defaultValue` uncontrolled) | — |
+| `disabled` | Skips Tab focus and form submission | `false` |
+| `required` | Marks mandatory selection with visible label text | `false` |
+
+<DeepDive title="Tokens and native HTML notes">
+  <p>Option lists follow operating system color schemes and touch conventions. Keep option labels short enough to distinguish on phones.</p>
+  <p>For immediate commands, switch to <a href={`${base}components/dropdown-menu/`}>Dropdown menu</a>. Notice <code>controls.css</code> excludes <code>select</code> from <code>:read-only</code> tinting because browsers match it even when editable.</p>
+  <TokenLinks tokens={lab.tokens} base={base} />
+</DeepDive>

@@ -1,6 +1,6 @@
 import {writeRegistry} from './registry/build.mjs';
 import {preview, webReactPreview} from './registry/preview.mjs';
-import {cp, mkdir, readFile, readdir, rm, writeFile} from 'node:fs/promises';
+import {cp, mkdir, readFile, rm, writeFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import path from 'node:path';
@@ -47,24 +47,4 @@ const kitArchive = execFileSync('python3', [
 ], {encoding: 'utf8'}).trim();
 await cp(kitArchive, path.join(kitDirectory, 'primer-design.zip'));
 await cp(path.join(root, 'docs/design-screens'), path.join(target, 'design-screens'), {recursive: true});
-const guides = path.join(root,'catalog/src/content/docs/guides');
-await mkdir(guides,{recursive:true});
-// Starlight drops dots from slugs, so migrating-to-1.0.md is published as guides/migrating-to-1-0/.
-const slugOf = name => name.replace(/\.md$/, '').replace(/\./g, '-');
-const documents = (await readdir(path.join(root,'docs'))).filter(name=>name.endsWith('.md'));
-const published = documents.map(name => `${slugOf(name)}.md`);
-for (const name of await readdir(guides)) if (!published.includes(name)) await rm(path.join(guides,name));
-for (const name of documents) {
-  const text = await readFile(path.join(root,'docs',name),'utf8');
-  const title = text.match(/^# (.+)/)?.[1] || name;
-  const body = text
-    .replaceAll(canonical + 'r/', site + 'r/')
-    // Treat site-relative guide links consistently on root and project Pages.
-    .replace(/\]\(\/(?!\/)/g, '](' + base)
-    .replaceAll('](design-screens/', `](${base}design-screens/`)
-    .replaceAll('](screens/', `](${base}examples/screens/`)
-    .replace(/^# .+\n/, '')
-    .replace(/\]\((?:\.\/)?([\w.-]+?)\.md(#[^)]*)?\)/g, (_,slug,anchor='') => `](${base}guides/${slugOf(slug)}/${anchor})`);
-  await writeFile(path.join(guides,`${slugOf(name)}.md`), `---\ntitle: ${JSON.stringify(title)}\neditUrl: https://github.com/otherhours/primer/edit/main/docs/${name}\n---\n${body}`);
-}
-console.log(`Synced ${documents.length} guides.`);
+console.log('Prepared static site assets.');

@@ -1,0 +1,27 @@
+---
+layout: ../../layouts/Layout.astro
+title: Space, radius & motion
+description: Measure spacing steps and terminal cells, compare corner radii, inspect focus and opacity tokens, and test easing curves with reduced-motion simulation.
+section: foundations
+wide: true
+---
+import '../../components/foundations/foundations.css';
+import { SpaceMotionStudio } from '../../components/foundations/SpaceMotionStudio';
+import IconMotionStudio from '../../components/foundations/IconMotionStudio.astro';
+import { buildSpaceMotionData } from '../../components/foundations/foundations-data';
+
+export const data = buildSpaceMotionData();
+
+<SpaceMotionStudio
+  client:load
+  space={data.space}
+  terminalSpace={data.terminalSpace}
+  terminalWidths={data.terminalWidths}
+  radii={data.radii}
+  focusRing={data.focusRing}
+  opacities={data.opacities}
+  durations={data.durations}
+  easings={data.easings}
+/>
+
+<IconMotionStudio />

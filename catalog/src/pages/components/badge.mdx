@@ -1,0 +1,83 @@
+---
+layout: ../../layouts/Layout.astro
+title: Badge
+description: Spec-only guidance for passive status labels in neutral, accent, and critical tones. No registry install.
+section: components
+---
+import { Playground } from '../../components/learn/Playground';
+import Compare from '../../components/learn/Compare.astro';
+import FocusProbeBox from '../../components/learn/FocusProbeBox.astro';
+import DeepDive from '../../components/learn/DeepDive.astro';
+import TokenLinks from '../../components/component-pages/TokenLinks.astro';
+import { BadgeDemo } from '../../components/component-pages/demos/BadgeDemo';
+import { getTokensForSpec } from '../../components/component-pages/spec-data';
+import '../../components/component-pages/component-pages.css';
+
+export const base = import.meta.env.BASE_URL;
+export const badgeTokens = getTokensForSpec('badge');
+export const liveBadgeHtml = `<div class="row">
+  <span class="badge neutral">Draft</span>
+  <span class="badge accent">Ready</span>
+  <span class="badge critical">Overdue</span>
+</div>
+
+<style>
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .badge {
+    display: inline-flex;
+    padding: 3px 10px;
+    border-radius: var(--primer-radius-small-100);
+    font-size: var(--primer-font-size-small-100);
+    font-weight: var(--primer-font-weight-medium);
+  }
+  .neutral { background: var(--primer-color-background-strong); color: var(--primer-color-text-base); }
+  .accent { background: var(--primer-color-accent-fill); color: var(--primer-color-accent-on-fill); }
+  .critical { background: var(--primer-color-critical-fill); color: var(--primer-color-critical-on-fill); }
+</style>`;
+
+Badge is **spec-only (`status: outline`)** — there is no `@primer/badge` registry package to install. Render passive `<span>` markup with Primer semantic color roles.
+
+<Playground client:load mode="live" language="html" code={liveBadgeHtml} title="Edit badge HTML live" base={base} />
+
+## Color independence and zero Tab stops
+
+Toggle **Simulate grayscale** to verify status text carries meaning without hue. Tab through this region — the badges themselves receive zero focus stops while your app announces changes via `role="status"`.
+
+<FocusProbeBox label="Badge tone and grayscale probe">
+  <BadgeDemo client:load />
+</FocusProbeBox>
+
+## Do and don't
+
+<Compare
+  doTitle="Passive status text + real button"
+  dontTitle="Clickable status badge"
+  doNote="Keep the badge non-interactive and place actions in a native button beside it."
+  dontNote="Clickable spans lack keyboard focus, Enter/Space activation, and button semantics."
+>
+  <div slot="do" class="cmp-demo-row">
+    <span class="cmp-badge cmp-badge-critical">Overdue</span>
+    <button type="button" class="primer-button primer-button-outline primer-button-small">Pay invoice</button>
+  </div>
+  <div slot="dont" class="cmp-demo-row">
+    <span class="cmp-badge cmp-badge-critical" style="cursor: pointer; gap: 4px;">
+      Overdue
+      <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 4l8 8M12 4l-8 8" />
+      </svg>
+    </span>
+  </div>
+</Compare>
+
+## Tones
+
+| Tone | Use |
+| --- | --- |
+| `neutral` | Default ordinary status without extra emphasis |
+| `accent` | Highlighted status worth scanning quickly |
+| `critical` | Urgent or failing state stated explicitly in text |
+
+<DeepDive title="Tokens and live-region ownership">
+  <p>A badge does not emit events, hold form values, or create a live region. When a changing status needs announcement, update an app-owned <code>role="status"</code> element alongside it.</p>
+  <TokenLinks tokens={badgeTokens} base={base} />
+</DeepDive>

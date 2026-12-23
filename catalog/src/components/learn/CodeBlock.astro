@@ -1,0 +1,30 @@
+---
+import { Code } from 'astro:components';
+import { CopyButton } from './CopyButton';
+import './learn.css';
+
+interface Props {
+  code: string;
+  lang?: string;
+  filename?: string;
+  label?: string;
+}
+
+const { code, lang = 'text', filename, label } = Astro.props;
+const heading = filename ?? label;
+const copyAria = heading ? `Copy ${heading}` : `Copy ${lang} code`;
+const themes = { light: 'github-light', dark: 'github-dark' } as const;
+const codeLang = lang as Parameters<typeof Code>[0]['lang'];
+---
+
+<div class:list={['site-code', !heading && 'is-headless']}>
+  {heading ? (
+    <div class="site-code-head">
+      <span class="site-code-head-label">{heading}</span>
+      <CopyButton client:load text={code} ariaLabel={copyAria} />
+    </div>
+  ) : (
+    <CopyButton client:load text={code} ariaLabel={copyAria} />
+  )}
+  <Code code={code} lang={codeLang} themes={themes} defaultColor={false} />
+</div>

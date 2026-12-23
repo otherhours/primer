@@ -19,7 +19,7 @@ export function componentTerms(slug: string, title: string) {
 }
 
 export function registryQuery(value: string) {
-  const namespace = /^@primer(-web)?\//i.exec(value.trim());
+  const namespace = /^@primer(-web)?(?:\/|$)/i.exec(value.trim());
   const implementation = namespace ? (namespace[1] ? 'web' : 'react') : undefined;
   const query = normalize(value.trim().slice(namespace?.[0].length ?? 0));
   return { implementation, query } as const;

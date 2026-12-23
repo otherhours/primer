@@ -1,0 +1,19 @@
+---
+layout: ../../layouts/Layout.astro
+title: Learn Primer
+description: Six short, hands-on lessons. Poke real controls, flip themes, break manifests, and check off each task as you go.
+section: learn
+---
+import { LearnTrackProgress } from '../../components/learn-pages/LearnTrackProgress';
+
+export const base = import.meta.env.BASE_URL;
+
+Start at **Quick start**, or jump straight to the problem in front of you. Progress is saved locally in your browser (`primer:learn-progress`).
+
+<LearnTrackProgress client:load base={base} />
+
+## How Primer splits responsibility
+
+- **Tokens** define semantic roles (`color.*`, `space.*`, `control.*`) compiled from YAML.
+- **Controls** live in your repo as editable React or dependency-free Web Component files.
+- **Apps** own markup, routing, state, validation, permissions, and persistence.

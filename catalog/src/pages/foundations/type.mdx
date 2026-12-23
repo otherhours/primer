@@ -1,0 +1,53 @@
+---
+layout: ../../layouts/Layout.astro
+title: Typography
+description: Dial Geist size, weight, line height, tracking, and reading measure on real copy, then copy exact Primer CSS variables.
+section: foundations
+wide: true
+---
+import Compare from '../../components/learn/Compare.astro';
+import DeepDive from '../../components/learn/DeepDive.astro';
+import '../../components/foundations/foundations.css';
+import { TypeStudio } from '../../components/foundations/TypeStudio';
+import { buildTypeData } from '../../components/foundations/foundations-data';
+
+export const data = buildTypeData();
+
+<TypeStudio
+  client:load
+  families={data.families}
+  sizes={data.sizes}
+  weights={data.weights}
+  lineHeights={data.lineHeights}
+  letterSpacings={data.letterSpacings}
+/>
+
+<h2>Numeric alignment</h2>
+
+Primer applies <code>font-variant-numeric: tabular-nums</code> on <code>.primer</code> so decimals and totals line up vertically in tables, filters, and ledgers.
+
+<Compare
+  doTitle="Tabular numerals"
+  dontTitle="Proportional numerals"
+  doNote="Every digit shares the same advance width, keeping decimal points locked in a column."
+  dontNote="Narrow 1s shift rows leftward compared with wider 8s, breaking fast scanning."
+>
+  <ul slot="do" class="fnd-expense-list" style={{ width: '100%', maxWidth: '300px' }}>
+    <li class="fnd-expense-row"><span>Rail pass</span><span class="fnd-expense-amount fnd-num-tab">$1,111.11</span></li>
+    <li class="fnd-expense-row"><span>Venue deposit</span><span class="fnd-expense-amount fnd-num-tab">$8,888.88</span></li>
+    <li class="fnd-expense-row"><span>Transfer fee</span><span class="fnd-expense-amount fnd-num-tab">$1,104.10</span></li>
+    <li class="fnd-expense-row"><span>Lodging total</span><span class="fnd-expense-amount fnd-num-tab">$8,988.88</span></li>
+  </ul>
+  <ul slot="dont" class="fnd-expense-list" style={{ width: '100%', maxWidth: '300px' }}>
+    <li class="fnd-expense-row"><span>Rail pass</span><span class="fnd-expense-amount fnd-num-prop">$1,111.11</span></li>
+    <li class="fnd-expense-row"><span>Venue deposit</span><span class="fnd-expense-amount fnd-num-prop">$8,888.88</span></li>
+    <li class="fnd-expense-row"><span>Transfer fee</span><span class="fnd-expense-amount fnd-num-prop">$1,104.10</span></li>
+    <li class="fnd-expense-row"><span>Lodging total</span><span class="fnd-expense-amount fnd-num-prop">$8,988.88</span></li>
+  </ul>
+</Compare>
+
+<DeepDive title="Self-hosted Geist and compact page titles">
+  <p>
+    <code>styles/type.css</code> bundles the variable Geist WOFF2 face (weights 100–900) locally so apps never depend on a font CDN. <code>font.reading-size</code> (17px) stays decoupled from <code>font.size.base</code> (15px) so long-form prose can breathe without inflating dense workspace controls, and <code>font.page-weight</code> (650) sits between bold (600) and display (800) for calm folio headings.
+  </p>
+</DeepDive>

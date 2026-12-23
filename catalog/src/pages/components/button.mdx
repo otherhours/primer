@@ -1,0 +1,102 @@
+---
+layout: ../../layouts/Layout.astro
+title: Button
+description: Start an action with clear hierarchy, keyboard activation, and focus-safe feedback.
+section: components
+---
+import { Playground } from '../../components/learn/Playground';
+import Compare from '../../components/learn/Compare.astro';
+import FocusProbeBox from '../../components/learn/FocusProbeBox.astro';
+import DeepDive from '../../components/learn/DeepDive.astro';
+import Pitfall from '../../components/learn/Pitfall.astro';
+import TokenLinks from '../../components/component-pages/TokenLinks.astro';
+import { ButtonFocusDemo } from '../../components/component-pages/demos/ButtonFocusDemo';
+import { getLabProps } from '../../components/component-pages/spec-data';
+import '../../components/component-pages/component-pages.css';
+
+export const base = import.meta.env.BASE_URL;
+export const lab = getLabProps('button', base);
+export const liveButtonCode = `function SaveButton() {
+  const [count, setCount] = useState(0);
+  const [busy, setBusy] = useState(false);
+
+  return (
+    <div className="primer-toolbar">
+      <Button
+        variant="default"
+        loading={busy}
+        onClick={() => {
+          setBusy(true);
+          setTimeout(() => {
+            setCount(c => c + 1);
+            setBusy(false);
+          }, 800);
+        }}
+      >
+        {busy ? 'Saving…' : 'Save view'}
+      </Button>
+      <Button variant="outline" onClick={() => setCount(0)}>
+        Reset
+      </Button>
+      <span role="status" className="primer-subdued">
+        Saved {count} {count === 1 ? 'time' : 'times'}
+      </span>
+    </div>
+  );
+}`;
+
+Buttons start actions. Links navigate to destinations.
+
+<Playground client:load {...lab} title="Button lab" />
+
+## Edit live
+
+Change `variant` (`default`, `secondary`, `outline`, `ghost`, `link`, `destructive`) or `size` (`small`, `base`, `large`). All sizes keep a 44px minimum target.
+
+<Playground client:load mode="live" language="tsx" code={liveButtonCode} title="Live Button TSX" base={base} />
+
+## Focus and state
+
+Tab across these controls to compare native `disabled`, focus-preserving `loading`, and persistent `aria-pressed`.
+
+<FocusProbeBox label="Button focus probe">
+  <ButtonFocusDemo client:load />
+</FocusProbeBox>
+
+<Pitfall title="aria-disabled does not block clicks">
+  <p><code>Button</code> guards activation automatically when <code>loading</code> or <code>aria-disabled</code> is set. Raw buttons need an explicit click guard in your handler.</p>
+</Pitfall>
+
+## Do and don't
+
+<Compare
+  doTitle="One primary action, right element"
+  dontTitle="Competing primaries or link actions"
+  doNote="Reserve default fill for the principal action and use <a> for navigation."
+  dontNote="Two solid accent buttons split attention; button tags break middle-click navigation."
+>
+  <div slot="do" class="cmp-demo-row">
+    <button type="button" class="primer-button">Save view</button>
+    <a class="primer-button primer-button-outline" href={`${base}components/workspace/`}>Open workspace</a>
+  </div>
+  <div slot="dont" class="cmp-demo-row">
+    <button type="button" class="primer-button">Save view</button>
+    <button type="button" class="primer-button">Cancel</button>
+  </div>
+</Compare>
+
+## React API
+
+`Button` accepts native button props, forwards its ref, and defaults `type` to `"button"`.
+
+| Prop | Values | Default |
+| --- | --- | --- |
+| `variant` | `default`, `secondary`, `outline`, `ghost`, `link`, `destructive` | `default` |
+| `size` | `small`, `base`, `large` | `base` |
+| `loading` | Boolean; sets `aria-disabled` and `aria-busy`, blocks repeat clicks | `false` |
+
+<DeepDive title="Tokens, sizing, and native HTML">
+  <p>Set <code>type="submit"</code> explicitly inside forms and guard pending submissions in the form handler. Keep icon-only actions named with <code>aria-label</code> and decorative icons hidden with <code>aria-hidden="true"</code>.</p>
+  <p>For a persistent on/off action, keep the label stable and expose state via <code>aria-pressed</code> instead of changing the verb.</p>
+  <TokenLinks tokens={lab.tokens} base={base} />
+</DeepDive>

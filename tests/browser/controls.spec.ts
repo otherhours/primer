@@ -113,6 +113,8 @@ test('popover returns keyboard focus and dismisses on an outside click', async (
   await expect(trigger).toBeFocused();
   await trigger.click();
   await expect(panel).toBeVisible();
+  // Radix DismissableLayer registers its outside pointerdown listener in setTimeout(..., 0).
+  await page.evaluate(() => new Promise(resolve => setTimeout(resolve, 0)));
   await page.mouse.click(1, 1);
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 });

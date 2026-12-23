@@ -1,0 +1,123 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DeepDive from '../components/learn/DeepDive.astro';
+import '../components/foundations/foundations.css';
+import { RegistryExplorerView, buildRegistryTerms, type RegistryDataset } from '../components/foundations/RegistryExplorerView';
+import { installCommand, cliVersion } from '../lib/install.js';
+import react from '../../public/r/registry.json';
+import web from '../../public/r/web/registry.json';
+import reactManifest from '../../public/r/manifest.json';
+import webManifest from '../../public/r/web/manifest.json';
+
+const base = import.meta.env.BASE_URL;
+const site = process.env.PRIMER_SITE_URL && new URL(base, process.env.PRIMER_SITE_URL).href;
+
+// Only a stable snapshot retained and validated by writeSnapshots can be pinned.
+const retained = import.meta.glob('../../../registry/{releases,web-releases}/*/manifest.json');
+const COMPONENT_ROUTES = new Set([
+  'button',
+  'input',
+  'select',
+  'dialog',
+  'popover',
+  'dropdown-menu',
+  'command-palette',
+  'data-table',
+  'badge',
+  'workspace',
+]);
+
+const registries: RegistryDataset[] = [
+  { id: 'react' as const, label: 'React', index: react, path: 'r/', manifest: reactManifest },
+  { id: 'web' as const, label: 'Web Components', index: web, path: 'r/web/', manifest: webManifest },
+].map(({ id, label, index, path, manifest }) => {
+  const namespace = `@${index.name}`;
+  const directory = id === 'web' ? 'web-releases' : 'releases';
+  const stable = /^\d+\.\d+\.\d+$/.test(manifest.version);
+  const frozen = stable && `../../../registry/${directory}/${manifest.revision}/manifest.json` in retained;
+  const config = (suffix = '') =>
+    JSON.stringify(
+      { registries: { [namespace]: `${site || index.homepage + '/'}${path}${suffix}{name}.json` } },
+      null,
+      2,
+    );
+
+  const entries = new Map<string, (typeof index.items)[number]>(
+    index.items.map(item => [`${namespace}/${item.name}`, item]),
+  );
+
+  const items = [...entries]
+    .map(([namespaceName, item]) => {
+      // Resolve the same graph as the installer so shared files appear once per item.
+      const seen = new Set<string>();
+      const files = new Set<string>();
+      const packages = new Set<string>();
+      function visit(key: string) {
+        if (seen.has(key)) return;
+        seen.add(key);
+        const entry = entries.get(key);
+        if (!entry) throw new Error(`Unknown dependency ${key} for ${namespaceName}`);
+        for (const file of entry.files) files.add(file.target);
+        if ('dependencies' in entry && Array.isArray(entry.dependencies)) {
+          entry.dependencies.forEach(pkg => packages.add(pkg));
+        }
+        entry.registryDependencies?.forEach(visit);
+      }
+      visit(namespaceName);
+
+      const hasPage = 'meta' in item && Boolean(item.meta) && COMPONENT_ROUTES.has(item.name);
+      const example = hasPage
+        ? `${base}components/${item.name}/${id === 'web' ? '?implementation=web' : ''}`
+        : undefined;
+      const command = installCommand(item.name, id);
+      const hasFullExample = hasPage && command !== installCommand(item.name, id, true);
+
+      return {
+        name: item.name,
+        title: item.title,
+        description: item.description,
+        namespaceName,
+        command,
+        example,
+        hasFullExample,
+        itemJsonUrl: `${base}${path}${item.name}.json`,
+        files: [...files],
+        packages: [...packages],
+        terms: buildRegistryTerms(item.name, item.title, item.description),
+      };
+    })
+    .sort((a, b) => Number(Boolean(b.example)) - Number(Boolean(a.example)));
+
+  return {
+    id,
+    label,
+    namespace,
+    configJson: config(),
+    pinnedConfigJson: frozen ? config(manifest.revision + '/') : undefined,
+    frozen,
+    revision: manifest.revision,
+    manifestUrl: `${base}${path}manifest.json`,
+    items,
+  };
+});
+---
+<Layout
+  title="Registry explorer"
+  description="Browse @primer and @primer-web items, inspect resolved files and npm dependencies, and copy shadcn CLI install commands."
+  section="registry"
+  fullWidth={true}
+>
+  <div class="page-header wide">
+    <h1>Registry explorer</h1>
+    <p class="page-lead">Browse @primer and @primer-web items, inspect resolved files and npm dependencies, and copy shadcn CLI install commands.</p>
+  </div>
+  <RegistryExplorerView client:load base={base} cliVersion={cliVersion} registries={registries} />
+
+  <DeepDive title="Owning, pinning, and upgrading a company registry">
+    <p>
+      Start with the interactive <a href={`${base}learn/owning-your-registry/`}>Owning your registry</a> lesson to trace how Primer ships editable copies instead of an opaque npm package.
+      For quick setup see <a href={`${base}learn/quick-start/`}>Quick start</a>, and for enterprise workflows see <a href={`${base}learn/patterns/`}>App patterns</a>.
+      Canonical architecture guides live in the repository under <code>docs/registry.md</code> and <code>docs/enterprise.md</code>.
+    </p>
+  </DeepDive>
+</Layout>

@@ -1,0 +1,204 @@
+---
+import DeepDive from '../learn/DeepDive.astro';
+import navCalendarUrl from '../../assets/icon-motion/fable/navigation-calendar.json?url';
+import navSettingsUrl from '../../assets/icon-motion/fable/navigation-settings.json?url';
+import navCalendarSvg from '../../assets/icon-motion/fable/navigation-calendar.svg?url';
+import navSettingsSvg from '../../assets/icon-motion/fable/navigation-settings.svg?url';
+import sourceNotice from '../../assets/icon-motion/fable/SOURCE-NOTICE.md?raw';
+import artworkNotice from '../../assets/icon-motion/LICENSE?raw';
+import playerNotice from '../../assets/icon-motion/LOTTIE-LICENSE.txt?raw';
+import documentUrl from '../../assets/icon-motion/document.json?url';
+import calendarUrl from '../../assets/icon-motion/calendar.json?url';
+import settingsUrl from '../../assets/icon-motion/settings.json?url';
+import userUrl from '../../assets/icon-motion/user.json?url';
+import starUrl from '../../assets/icon-motion/star.json?url';
+import noteUrl from '../../assets/icon-motion/sticky-note.json?url';
+import documentSvg from '../../assets/icon-motion/document.svg?url';
+import calendarSvg from '../../assets/icon-motion/calendar.svg?url';
+import settingsSvg from '../../assets/icon-motion/settings.svg?url';
+import userSvg from '../../assets/icon-motion/user.svg?url';
+import starSvg from '../../assets/icon-motion/star.svg?url';
+import noteSvg from '../../assets/icon-motion/sticky-note.svg?url';
+
+const paths = [
+  {
+    id: 'navigation',
+    title: 'Fixed navigation',
+    icons: [
+      { name: 'calendar', label: 'Calendar', rest: 89, end: 90, url: navCalendarUrl, svg: navCalendarSvg },
+      { name: 'settings', label: 'Settings', rest: 89, end: 90, url: navSettingsUrl, svg: navSettingsSvg },
+    ],
+  },
+  {
+    id: 'custom',
+    title: 'Library-backed custom icons',
+    icons: [
+      { name: 'document', label: 'Document', rest: 21, end: 21, url: documentUrl, svg: documentSvg },
+      { name: 'star', label: 'Star', rest: 37, end: 37, url: starUrl, svg: starSvg },
+    ],
+  },
+];
+
+const curated = [
+  { name: 'document', label: 'Document', rest: 21, url: documentUrl, svg: documentSvg },
+  { name: 'calendar', label: 'Calendar', rest: 25, url: calendarUrl, svg: calendarSvg },
+  { name: 'settings', label: 'Settings', rest: 34, url: settingsUrl, svg: settingsSvg },
+  { name: 'user', label: 'User', rest: 40, url: userUrl, svg: userSvg },
+  { name: 'star', label: 'Star', rest: 37, url: starUrl, svg: starSvg },
+  { name: 'sticky-note', label: 'Sticky note', rest: 37, url: noteUrl, svg: noteSvg },
+];
+---
+<section class="fnd-section" aria-labelledby="icon-motion-heading" data-icon-motion-root>
+  <div class="fnd-section-head">
+    <div>
+      <h2 id="icon-motion-heading">Icon motion gallery</h2>
+      <p class="fnd-hint">Fable navigation specimens and six curated LottieFiles icons. Click any item to replay once.</p>
+    </div>
+    <label class="fnd-checkbox-label">
+      <input type="checkbox" data-motion-reduce />
+      Preview reduced motion
+    </label>
+  </div>
+
+  <div class="fnd-icon-paths" data-fable-motion>
+    {paths.map(path => (
+      <div class="fnd-icon-path" data-motion-path>
+        <h3>{path.title}</h3>
+        <div class="primer-field">
+          <label for={`motion-select-${path.id}`}>Active item</label>
+          <select id={`motion-select-${path.id}`} class="primer-input primer-select" data-motion-select>
+            {path.icons.map((icon, index) => (
+              <option value={icon.name} selected={index === 0}>{icon.label}</option>
+            ))}
+            <option value="unavailable">Unavailable icon</option>
+          </select>
+        </div>
+        <div class="fnd-motion-grid">
+          {path.icons.map((icon, index) => (
+            <button
+              type="button"
+              class="fnd-motion-btn"
+              data-motion={icon.name}
+              data-rest={icon.rest}
+              data-end={icon.end}
+              data-url={icon.url}
+              aria-pressed={index === 0 ? 'true' : 'false'}
+            >
+              <span class="fnd-motion-art" aria-hidden="true">
+                <span class="motion-fallback" style={`mask-image:url(${icon.svg});-webkit-mask-image:url(${icon.svg})`}></span>
+                <span class="motion-player"></span>
+              </span>
+              <span class="fnd-motion-label">
+                <span>{icon.label}</span>
+                <span class="fnd-motion-state motion-state" aria-hidden="true">Loading</span>
+              </span>
+              <span class="fnd-motion-action" aria-hidden="true">{index === 0 ? 'Replay' : 'Select'}</span>
+            </button>
+          ))}
+          <button
+            type="button"
+            class="fnd-motion-btn"
+            data-motion-static="unavailable"
+            aria-pressed="false"
+          >
+            <span class="fnd-motion-art" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3 21 12 12 21 3 12Z" />
+              </svg>
+            </span>
+            <span class="fnd-motion-label">
+              <span>Unavailable icon</span>
+              <span class="fnd-motion-state" aria-hidden="true">Static fallback</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <div class="fnd-section-head" style="margin-top: var(--primer-space-base);">
+    <h3>Curated LottieFiles icons</h3>
+  </div>
+  <div class="fnd-motion-grid" data-curated-motion>
+    {curated.map(icon => (
+      <button
+        type="button"
+        class="fnd-motion-btn"
+        data-motion={icon.name}
+        data-rest={icon.rest}
+        data-url={icon.url}
+      >
+        <span class="fnd-motion-art" aria-hidden="true">
+          <span class="motion-fallback" style={`mask-image:url(${icon.svg});-webkit-mask-image:url(${icon.svg})`}></span>
+          <span class="motion-player"></span>
+        </span>
+        <span class="fnd-motion-label">
+          <span>{icon.label}</span>
+          <span class="fnd-motion-state motion-state" aria-hidden="true">Loading</span>
+        </span>
+        <span class="fnd-motion-action" aria-hidden="true">Replay</span>
+      </button>
+    ))}
+  </div>
+
+  <DeepDive title="Fable reference source notice">
+    <pre class="fnd-notice-pre">{sourceNotice}</pre>
+  </DeepDive>
+
+  <DeepDive title="Artwork and lottie-web license notices">
+    <p>The six curated icon timelines come from LottieFiles Generative Icons (MIT). Playback uses <code>lottie-web</code> (MIT).</p>
+    <pre class="fnd-notice-pre">{artworkNotice}</pre>
+    <pre class="fnd-notice-pre" style="margin-top: var(--primer-space-base);">{playerNotice}</pre>
+  </DeepDive>
+</section>
+
+<script>
+  import { mountMotion } from '../../scripts/icon-motion.js';
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-icon-motion-root]')) {
+    const preference = root.querySelector<HTMLInputElement>('[data-motion-reduce]');
+    const system = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const preview = new EventTarget();
+    Object.defineProperty(preview, 'matches', {
+      get: () => system.matches || Boolean(preference?.checked),
+    });
+    const notify = () => preview.dispatchEvent(new Event('change'));
+    preference?.addEventListener('change', notify);
+    system.addEventListener('change', notify);
+
+    root.querySelectorAll<HTMLButtonElement>('[data-motion]').forEach(button => {
+      mountMotion(button, { media: preview });
+    });
+
+    root.querySelectorAll<HTMLElement>('[data-motion-path]').forEach(path => {
+      const select = path.querySelector<HTMLSelectElement>('[data-motion-select]');
+      if (!select) return;
+      const buttons = [...path.querySelectorAll<HTMLButtonElement>('[data-motion], [data-motion-static]')];
+      const idOf = (button: HTMLButtonElement) => button.dataset.motion ?? button.dataset.motionStatic ?? '';
+      let selected = select.value;
+
+      const update = (value: string) => {
+        selected = value;
+        buttons.forEach(button => {
+          const current = idOf(button) === value;
+          button.setAttribute('aria-pressed', String(current));
+          const label = button.querySelector('.fnd-motion-action');
+          if (label) label.textContent = current ? 'Replay' : 'Select';
+        });
+      };
+
+      buttons.forEach(button => {
+        button.addEventListener('click', () => {
+          select.value = idOf(button);
+          update(select.value);
+        });
+      });
+
+      select.addEventListener('change', () => {
+        if (select.value === selected) return;
+        update(select.value);
+        buttons.find(button => idOf(button) === select.value)?.dispatchEvent(new Event('motion-activate'));
+      });
+    });
+  }
+</script>

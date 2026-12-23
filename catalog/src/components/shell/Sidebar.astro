@@ -1,0 +1,48 @@
+---
+import { getSection, normalizePath, NAV_SECTIONS, type SectionId } from '../../lib/nav';
+
+interface Props {
+  section: SectionId;
+}
+
+const { section } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const current = normalizePath(Astro.url.pathname, base);
+const active = getSection(section);
+const others = NAV_SECTIONS.filter(item => item.id !== section);
+---
+<button type="button" class="site-drawer-backdrop" data-nav-close aria-label="Close navigation menu"></button>
+<aside class="site-sidebar" id="site-sidebar" aria-label="Section navigation">
+  <div class="site-sidebar-close-row">
+    <span class="site-sidebar-close-label">Navigation</span>
+    <button type="button" class="site-sidebar-close" data-nav-close aria-label="Close navigation">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" />
+      </svg>
+    </button>
+  </div>
+  {active && (
+    <nav aria-label={active.label}>
+      <p class="site-sidebar-title">{active.label}</p>
+      <ul>
+        {active.items.map(item => (
+          <li>
+            <a href={base + item.href} aria-current={current === item.href ? 'page' : undefined}>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )}
+  <nav class="site-sidebar-cross" aria-label="All tracks">
+    <p class="site-sidebar-title">Tracks</p>
+    <ul>
+      {others.map(group => (
+        <li>
+          <a href={base + group.href}>{group.label}</a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</aside>

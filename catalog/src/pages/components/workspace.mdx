@@ -1,0 +1,49 @@
+---
+layout: ../../layouts/Layout.astro
+title: Workspace
+description: Full Atlas-inspired expense shell composing navigation, filters, overlays, and sortable records.
+section: components
+wide: true
+---
+import { Playground } from '../../components/learn/Playground';
+import TryIt from '../../components/learn/TryIt.astro';
+import DeepDive from '../../components/learn/DeepDive.astro';
+import TokenLinks from '../../components/component-pages/TokenLinks.astro';
+import { getLabProps } from '../../components/component-pages/spec-data';
+import '../../components/component-pages/component-pages.css';
+
+export const base = import.meta.env.BASE_URL;
+export const lab = getLabProps('workspace', base);
+
+`Workspace` is an installable application block composing Primer's controls into one working surface. Swap its in-memory records, validation, and shortcuts for your own backend.
+
+<div class="cmp-download-strip">
+  <p>Need an offline copy with no build step? Download the standalone HTML workspace.</p>
+  <a class="primer-button primer-button-outline primer-button-small" href={`${base}examples/Primer-Workspace.html`} download>
+    Download Primer-Workspace.html
+  </a>
+</div>
+
+<Playground client:load {...lab} title="Atlas Workspace lab" />
+
+## Try a complete workflow
+
+<TryIt
+  id="workspace-walkthrough"
+  title="Verify five core interactions"
+  hint="Switch Width to Mobile inside the lab to verify destinations collapse into a focus-managed drawer."
+>
+  <ol class="cmp-tryit-list">
+    <li>Create a new expense record using the primary button.</li>
+    <li>Filter search until zero rows match, then recover via Clear filters.</li>
+    <li>Sort rows by amount (<code>USD</code>) ascending and descending.</li>
+    <li>Open the command palette with <code>⌘K</code> / <code>Ctrl+K</code> outside text fields (or its button).</li>
+    <li>Archive a row and verify focus moves to a remaining safe control instead of dropping to <code>body</code>.</li>
+  </ol>
+</TryIt>
+
+<DeepDive title="Composition and host responsibilities">
+  <p><code>Workspace</code> takes no props — installing the block copies editable source into your project. Applications own routing, permissions, persistence, and avoiding duplicate global shortcut listeners.</p>
+  <p>Combines <a href={`${base}components/input/`}>Input</a>, <a href={`${base}components/select/`}>Select</a>, <a href={`${base}components/data-table/`}>Data table</a>, <a href={`${base}components/popover/`}>Popover</a>, <a href={`${base}components/dropdown-menu/`}>Dropdown menu</a>, <a href={`${base}components/dialog/`}>Dialog</a>, and <a href={`${base}components/command-palette/`}>Command palette</a>.</p>
+  <TokenLinks tokens={lab.tokens} base={base} />
+</DeepDive>

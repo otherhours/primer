@@ -1,0 +1,179 @@
+---
+import Header from '../components/shell/Header.astro';
+import Sidebar from '../components/shell/Sidebar.astro';
+import { getNeighbors, normalizePath, type SectionId } from '../lib/nav';
+import '../../../registry/ui/controls.css';
+import '../../../registry/web/elements.css';
+import '../styles/site.css';
+
+interface HeadingItem {
+  depth: number;
+  slug: string;
+  text: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  section?: SectionId;
+  wide?: boolean;
+  fullWidth?: boolean;
+  headings?: HeadingItem[];
+  frontmatter?: {
+    title?: string;
+    description?: string;
+    section?: SectionId;
+    wide?: boolean;
+    fullWidth?: boolean;
+  };
+}
+
+const props = Astro.props;
+const fm = props.frontmatter ?? {};
+const title = props.title ?? fm.title ?? 'Primer';
+const description = props.description ?? fm.description ?? 'Interactive documentation for Primer design tokens, React controls, and Web Components.';
+const section: SectionId = props.section ?? fm.section ?? 'home';
+const wide = props.wide ?? fm.wide ?? false;
+const fullWidth = props.fullWidth ?? fm.fullWidth ?? false;
+const hasSidebar = !fullWidth && section !== 'home';
+const headings = (props.headings ?? []).filter(item => item.depth === 2 || item.depth === 3);
+const showToc = hasSidebar && !wide && headings.length >= 2;
+const base = import.meta.env.BASE_URL;
+const currentPath = normalizePath(Astro.url.pathname, base);
+const { prev, next } = hasSidebar ? getNeighbors(currentPath) : {};
+const pageTitle = title === 'Primer' ? 'Primer — Interactive Design System' : `${title} · Primer`;
+---
+<!doctype html>
+<html lang="en" data-primer-theme="system">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="stylesheet" href={`${base}dist/tokens.css`} />
+    <link rel="stylesheet" href={`${base}styles/type.css`} />
+    <link rel="stylesheet" href={`${base}styles/controls.css`} />
+    <script is:inline>
+      (() => {
+        try {
+          const theme = localStorage.getItem('primer:theme');
+          if (theme === 'light' || theme === 'dark' || theme === 'system') {
+            document.documentElement.dataset.primerTheme = theme;
+          }
+          const accent = localStorage.getItem('primer:accent');
+          const allowed = new Set(['violet', 'green', 'amber', 'blue', 'brown', 'pitch', 'sage']);
+          if (accent && allowed.has(accent)) {
+            document.documentElement.dataset.primerAccent = accent;
+          }
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="primer">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <Header section={section} hasSidebar={hasSidebar} />
+
+    {fullWidth ? (
+      <div class="site-shell full-width">
+        <main id="main-content">
+          <slot />
+        </main>
+      </div>
+    ) : (
+      <div class={`site-shell${showToc ? '' : ' no-toc'}`}>
+        {hasSidebar && <Sidebar section={section} />}
+        <main id="main-content" class={`site-main${wide ? ' wide' : ''}`}>
+          <div class={`page-header${wide ? ' wide' : ''}`}>
+            <h1>{title}</h1>
+            {description && <p class="page-lead">{description}</p>}
+          </div>
+          <div class="prose">
+            <slot />
+          </div>
+          {(prev || next) && (
+            <nav class="page-pager" aria-label="Lesson pagination">
+              {prev && (
+                <a href={base + prev.href}>
+                  <span class="pager-dir">← Previous</span>
+                  <span class="pager-label">{prev.label}</span>
+                </a>
+              )}
+              {next && (
+                <a class="pager-next" href={base + next.href}>
+                  <span class="pager-dir">Next →</span>
+                  <span class="pager-label">{next.label}</span>
+                </a>
+              )}
+            </nav>
+          )}
+        </main>
+        {showToc && (
+          <aside class="site-toc" aria-label="On this page">
+            <p class="site-toc-title">On this page</p>
+            <ul>
+              {headings.map(heading => (
+                <li class={`depth-${heading.depth}`}>
+                  <a href={`#${heading.slug}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ul>
+          </aside>
+        )}
+      </div>
+    )}
+
+    <footer class="site-footer">
+      <div class="site-footer-inner">
+        <span>Primer · Geist, neutral paper, orange, light &amp; dark.</span>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href={`${base}preview/`}>React workspace preview</a>
+          <a href={`${base}web-preview/`}>Web Component preview</a>
+          <a href={`${base}design/primer-design.zip`}>Design kit (.zip)</a>
+          <a href={`${base}r/registry.json`}>Registry JSON</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const openBtn = document.querySelector('[data-nav-open]');
+        const closeBtns = document.querySelectorAll('[data-nav-close]');
+        if (!openBtn) return;
+        const background = () => [
+          document.querySelector('.site-header'),
+          document.querySelector('#main-content'),
+          document.querySelector('.site-toc'),
+          document.querySelector('.site-footer'),
+        ].filter(Boolean);
+        const setOpen = (open) => {
+          document.body.classList.toggle('nav-open', open);
+          openBtn.setAttribute('aria-expanded', String(open));
+          background().forEach(el => {
+            if (open) el.setAttribute('inert', '');
+            else el.removeAttribute('inert');
+          });
+          if (open) {
+            const first = document.querySelector('#site-sidebar a, #site-sidebar button');
+            if (first instanceof HTMLElement) first.focus();
+          } else {
+            openBtn.focus();
+          }
+        };
+        openBtn.addEventListener('click', () => setOpen(true));
+        closeBtns.forEach(btn => btn.addEventListener('click', () => setOpen(false)));
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && document.body.classList.contains('nav-open')) {
+            setOpen(false);
+          }
+        });
+      })();
+    </script>
+    <script>
+      // Load Primer Web Components once so inline specimens work everywhere.
+      import '../../../registry/web/dialog.js';
+      import '../../../registry/web/popover.js';
+      import '../../../registry/web/dropdown-menu.js';
+    </script>
+  </body>
+</html>

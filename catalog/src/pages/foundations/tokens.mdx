@@ -1,0 +1,15 @@
+---
+layout: ../../layouts/Layout.astro
+title: Token reference
+description: Search and filter every generated Primer token across light and dark modes, inspect contrast pairs and references, and copy CSS, JSON, or Tailwind output.
+section: foundations
+wide: true
+---
+import '../../components/foundations/foundations.css';
+import { TokenReferenceView } from '../../components/foundations/TokenReferenceView';
+import { buildTokenReferenceList } from '../../components/foundations/token-data';
+
+export const base = import.meta.env.BASE_URL;
+export const tokens = buildTokenReferenceList(base);
+
+<TokenReferenceView client:load base={base} tokens={tokens} />
