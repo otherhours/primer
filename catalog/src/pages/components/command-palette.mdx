@@ -1,0 +1,63 @@
+---
+layout: ../../layouts/Layout.astro
+title: Command palette
+description: Keyboard-first dialog that filters workspace actions while keeping focus in the search field.
+section: components
+---
+import { Playground } from '../../components/learn/Playground';
+import Compare from '../../components/learn/Compare.astro';
+import FocusProbeBox from '../../components/learn/FocusProbeBox.astro';
+import DeepDive from '../../components/learn/DeepDive.astro';
+import TokenLinks from '../../components/component-pages/TokenLinks.astro';
+import { CommandPaletteFocusDemo } from '../../components/component-pages/demos/CommandPaletteFocusDemo';
+import { getLabProps } from '../../components/component-pages/spec-data';
+import '../../components/component-pages/component-pages.css';
+
+export const base = import.meta.env.BASE_URL;
+export const lab = getLabProps('command-palette', base);
+
+Offer a searchable shortcut to existing actions. Keep ordinary visible buttons for those tasks too.
+
+<Playground client:load {...lab} title="Command palette lab" />
+
+## Virtual focus with aria-activedescendant
+
+Type “star”, press `ArrowDown` and `ArrowUp`, then type “zzz” for the empty state. Watch focus stay on the input while `aria-activedescendant` tracks enabled options.
+
+<FocusProbeBox label="Command palette combobox probe">
+  <CommandPaletteFocusDemo client:load />
+</FocusProbeBox>
+
+## Do and don't
+
+<Compare
+  doTitle="Guard the shortcut"
+  dontTitle="Hijack typing or modals"
+  doNote="Ignore Ctrl/Cmd+K when focus is inside an editable field or another dialog."
+  dontNote="Unconditional listeners break browser editing shortcuts and stack dialogs."
+>
+  <div slot="do" class="cmp-compare-dialog-preview">
+    <strong>Guarded listener</strong>
+    <span>Checks target is not an input, textarea, or open modal before opening.</span>
+  </div>
+  <div slot="dont" class="cmp-compare-dialog-preview">
+    <strong>Global hijack</strong>
+    <span>Intercepts keystrokes inside forms and opens over an active edit dialog.</span>
+  </div>
+</Compare>
+
+## React API
+
+| Prop | Behavior |
+| --- | --- |
+| `trigger` | Single focusable React element accepting ref and event handlers |
+| `commands` | List of `{ id, label, keywords?, disabled?, onSelect }` items |
+| `container` | Optional portal element for a themed subtree |
+| `title` | Optional dialog heading (default `"Commands"`) |
+| `open` / `onOpenChange` | Controlled open state for workspace shortcuts |
+
+<DeepDive title="Tokens and composition notes">
+  <p>Closing the palette unmounts search state so queries clear automatically. Pressing <code>Escape</code> returns focus to the trigger unless a command moved focus elsewhere first.</p>
+  <p>Ignore keys during IME composition (<code>isComposing</code>) and confirm irreversible operations separately.</p>
+  <TokenLinks tokens={lab.tokens} base={base} />
+</DeepDive>

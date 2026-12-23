@@ -1,0 +1,31 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { NotFoundFilter } from '../components/learn-pages/NotFoundFilter';
+import '../components/learn-pages/learn-pages.css';
+
+const base = import.meta.env.BASE_URL;
+---
+<Layout
+  title="Page not found"
+  description="That documentation route does not exist. Filter available pages below or jump back to a main section."
+  section="home"
+  fullWidth={true}
+>
+  <section class="nf-shell" aria-labelledby="nf-heading">
+    <div>
+      <h1 id="nf-heading" class="nf-title">Page not found</h1>
+      <p class="nf-lead">
+        This link may be from an older version of the docs. Filter every current route below or jump to a section.
+      </p>
+    </div>
+
+    <div class="nf-quick" role="group" aria-label="Quick links">
+      <a class="primer-button" href={base}>Home</a>
+      <a class="primer-button primer-button-outline" href={`${base}learn/`}>Learn</a>
+      <a class="primer-button primer-button-outline" href={`${base}components/`}>Components</a>
+      <a class="primer-button primer-button-outline" href={`${base}registry/`}>Registry</a>
+    </div>
+
+    <NotFoundFilter client:load base={base} />
+  </section>
+</Layout>

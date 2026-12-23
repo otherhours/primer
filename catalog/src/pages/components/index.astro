@@ -1,0 +1,15 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { ComponentGalleryView } from '../../components/component-pages/ComponentGalleryView';
+import { GALLERY_ITEMS } from '../../components/component-pages/spec-data';
+
+const base = import.meta.env.BASE_URL;
+---
+<Layout
+  title="Components"
+  description="Interactive specimens for every Primer control, overlay, and application block."
+  section="components"
+  wide={true}
+>
+  <ComponentGalleryView client:load base={base} items={GALLERY_ITEMS} />
+</Layout>

@@ -1,0 +1,86 @@
+---
+layout: ../../layouts/Layout.astro
+title: App patterns
+description: Eight real-world expense scenarios covering optimistic rollbacks, stale edits, pagination, all 8 tenant accents, registries, and role access.
+section: learn
+wide: true
+---
+import {
+  OptimisticUpdatesPattern,
+  ConcurrentEditsPattern,
+  LoadingStatesPattern,
+  PaginationPattern,
+  TenantThemesPattern,
+  OrgRegistriesPattern,
+  FrameworkIndependencePattern,
+  ExpenseStatusAccessPattern,
+} from '../../components/learn-pages/PatternsLab';
+import TryIt from '../../components/learn/TryIt.astro';
+
+export const base = import.meta.env.BASE_URL;
+
+Primer owns tokens and base controls; your application owns every state transition below. Poke each scenario to test rollback, recovery, and focus behavior.
+
+## Optimistic updates
+
+Show the new state immediately, keep focus predictable while awaiting the server, and restore the saved value if rejected.
+
+<OptimisticUpdatesPattern client:load />
+
+<TryIt id="pat-rollback" hint="Watch focus move to Confirm, then back to Retry change after Reject.">
+  Click <strong>Pin receipt</strong>, choose <strong>Reject</strong>, and confirm the badge reverts to <em>Unpinned</em> while focus returns to the action button.
+</TryIt>
+
+## Concurrent edits
+
+Compare drafts against server versions instead of clobbering changes. Disabling the primary submit button stops `Enter` from silently overwriting.
+
+<ConcurrentEditsPattern client:load />
+
+<TryIt id="pat-conflict" hint="After the conflict banner appears, press Enter inside the amount field to verify it does not overwrite v8.">
+  Click <strong>Save amount</strong> against stale <code>v7</code>, then choose either <strong>Use latest</strong> or <strong>Save mine instead</strong>.
+</TryIt>
+
+## Loading, empty, and error states
+
+Separate empty queries from service failures so users keep their filter and receive the right recovery action.
+
+<LoadingStatesPattern client:load />
+
+## Pagination
+
+Keep record identifiers stable across filtered views and shift focus off newly disabled boundary buttons.
+
+<PaginationPattern client:load />
+
+## Tenant themes
+
+Scope `data-primer-accent` to the tenant region across all 8 supported accents, and fall back to default orange for unrecognized values.
+
+<TenantThemesPattern client:load />
+
+<TryIt id="pat-tenants" hint="Toggle Follow updates for one tenant, switch to another, then switch back to verify per-tenant state stays isolated.">
+  Cycle through <strong>pitch</strong>, <strong>sage</strong>, <strong>violet</strong>, and <strong>unrecognized accent</strong> to verify safe fallback to orange.
+</TryIt>
+
+## Organization registries
+
+Keep shared dependencies co-published inside the same release manifest so consumers never hit broken installs.
+
+<OrgRegistriesPattern client:load />
+
+## Framework independence
+
+Mount the same dependency-free `@primer-web` custom elements inside plain HTML or React 19 hosts.
+
+<FrameworkIndependencePattern client:load base={base} />
+
+## Expense status &amp; role access
+
+Combine `@acme/expense-status` with server-enforced permissions so readers see status without mutating actions.
+
+<ExpenseStatusAccessPattern client:load />
+
+<TryIt id="pat-role" hint="Notice the live status indicator stays readable via aria-live even when the Approve button is hidden.">
+  Switch <strong>View as</strong> from <strong>Reviewer</strong> to <strong>Reader</strong>, then switch back and flip <strong>pending</strong> to <strong>approved</strong>.
+</TryIt>

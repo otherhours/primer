@@ -1,0 +1,81 @@
+---
+layout: ../../layouts/Layout.astro
+title: Popover
+description: Nonmodal anchored details with Escape return and light dismiss, in React and Web Components.
+section: components
+---
+import { Playground } from '../../components/learn/Playground';
+import Compare from '../../components/learn/Compare.astro';
+import FocusProbeBox from '../../components/learn/FocusProbeBox.astro';
+import DeepDive from '../../components/learn/DeepDive.astro';
+import TokenLinks from '../../components/component-pages/TokenLinks.astro';
+import { ApiSwitcher } from '../../components/component-pages/ApiSwitcher';
+import { PopoverFocusDemo } from '../../components/component-pages/demos/PopoverFocusDemo';
+import { getLabProps } from '../../components/component-pages/spec-data';
+import '../../components/component-pages/component-pages.css';
+
+export const base = import.meta.env.BASE_URL;
+export const lab = getLabProps('popover', base);
+export const apiTabs = [
+  {
+    id: 'react',
+    label: 'React (@primer)',
+    rows: [
+      { part: 'Popover', details: 'Nonmodal by default. Accepts open / onOpenChange or defaultOpen.' },
+      { part: 'PopoverTrigger', details: 'Use asChild with one button. Exposes aria-expanded automatically.' },
+      { part: 'PopoverContent', details: 'Pass container for themed subtrees; supply aria-label or aria-labelledby.' },
+      { part: 'side / align', details: 'Radix placement props. Aligns to start by default and flips near edges.' },
+      { part: 'PopoverClose', details: 'Wrap a visible dismiss button with asChild.' },
+    ],
+  },
+  {
+    id: 'web',
+    label: 'Web Component (@primer-web)',
+    note: 'Place a button and a <div popover> directly inside <primer-popover>. Uses native auto popovers for top-layer stacking and light dismiss.',
+    rows: [
+      { part: '<primer-popover>', details: 'Wires popoverTargetElement, aria-expanded, edge flipping, and focus return.' },
+      { part: 'aria-label / labelledby', details: 'Accessible name for the nonmodal dialog panel.' },
+      { part: 'data-primer-close', details: 'Visible close button returning focus to the opener.' },
+    ],
+  },
+];
+
+Keep quick summaries or local settings next to the control that opens them while leaving the rest of the workspace interactive.
+
+<Playground client:load {...lab} title="Popover lab" />
+
+## Expanded state and light dismiss
+
+Open **View details**, Tab into the checkbox, test `Escape` (returns focus to opener), then reopen and click **Export CSV** (leaves focus on Export).
+
+<FocusProbeBox label="Popover focus probe">
+  <PopoverFocusDemo client:load />
+</FocusProbeBox>
+
+## Do and don't
+
+<Compare
+  doTitle="Click and keyboard trigger"
+  dontTitle="Hover-only panel"
+  doNote="Works identically on touch, keyboard, and pointer devices."
+  dontNote="Unreachable on phones and keyboard navigation; closes when chasing inner controls."
+>
+  <div slot="do" class="cmp-compare-dialog-preview">
+    <strong>View details button</strong>
+    <span>Opens via click, Enter, or Space; exposes <code>aria-expanded</code>.</span>
+  </div>
+  <div slot="dont" class="cmp-compare-dialog-preview">
+    <strong>Mouseenter summary card</strong>
+    <span>Disappears before Tab or touch users can interact.</span>
+  </div>
+</Compare>
+
+## API
+
+<ApiSwitcher client:load tabs={apiTabs} ariaLabel="Popover API implementation" />
+
+<DeepDive title="Tokens and placement">
+  <p>Popovers reuse the raised panel surface (<code>color.shell.raised</code>) and flip or shift at viewport edges. Long content scrolls inside the bounded height.</p>
+  <p>Move multi-step forms or destructive confirmations into <a href={`${base}components/dialog/`}>Dialog</a> so accidental outside clicks cannot discard work.</p>
+  <TokenLinks tokens={lab.tokens} base={base} />
+</DeepDive>

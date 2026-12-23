@@ -1,0 +1,64 @@
+---
+interface Props {
+  doTitle?: string;
+  dontTitle?: string;
+  doNote?: string;
+  dontNote?: string;
+}
+
+const {
+  doTitle = 'Do',
+  dontTitle = "Don't",
+  doNote,
+  dontNote,
+} = Astro.props;
+---
+
+<div class="compare">
+  <div class="compare-panel is-do">
+    <div class="compare-head">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M20 6 9 17l-5-5" />
+      </svg>
+      <span>{doTitle}</span>
+    </div>
+    <div class="compare-stage">
+      <slot name="do" />
+    </div>
+    {doNote && <p class="compare-note">{doNote}</p>}
+  </div>
+
+  <div class="compare-panel is-dont">
+    <div class="compare-head">
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+      <span>{dontTitle}</span>
+    </div>
+    <div class="compare-stage">
+      <slot name="dont" />
+    </div>
+    {dontNote && <p class="compare-note">{dontNote}</p>}
+  </div>
+</div>

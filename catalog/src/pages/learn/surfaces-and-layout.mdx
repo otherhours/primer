@@ -1,0 +1,28 @@
+---
+layout: ../../layouts/Layout.astro
+title: Surfaces & layout
+description: Toggle light/dark geometry, switch workspace recipes, and collapse navigation and folio art across real breakpoints.
+section: learn
+---
+import { SurfacesStudio } from '../../components/learn-pages/SurfacesStudio';
+import TryIt from '../../components/learn/TryIt.astro';
+import DeepDive from '../../components/learn/DeepDive.astro';
+
+Primer changes surface geometry alongside color. Flip **Light / Dark** to watch `shell-radius.panel` shift from `20px` to `10px` and `workspace.shell-gap` tighten from `12px` to `6px`.
+
+<SurfacesStudio client:load />
+
+<TryIt
+  id="sal-collapse-shell"
+  hint="Switch to Reading first so the folio artwork is visible, then compare 1080px, 860px, and 390px."
+>
+  Select <strong>Reading</strong>, flip Light to Dark, then switch from <strong>1080px Desktop</strong> to <strong>860px Drawer</strong> (open Menu and press Escape) and finally <strong>390px Phone</strong> to watch the folio title and artwork shrink live.
+</TryIt>
+
+<DeepDive title="Desktop tokens vs web workspace tokens">
+
+Web surfaces consume `workspace.*` metrics with `44px` minimum touch targets (`control.min-height`), drawer collapse at `860px`, and folio collapse at `640px`.
+
+Native desktop windows opt into `desktop.*` tokens (`desktop.control-height` at `36px`, optional `desktop.layout.open-canvas.*` flat surfaces with lavender selection, and `desktop.density.comfortable.*` when roomier `44px` targets and `48px` rows are preferred).
+
+</DeepDive>

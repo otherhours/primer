@@ -1,0 +1,83 @@
+---
+layout: ../../layouts/Layout.astro
+title: Dialog
+description: Modal overlay that traps focus for an edit or decision, available in React and Web Components.
+section: components
+---
+import { Playground } from '../../components/learn/Playground';
+import Compare from '../../components/learn/Compare.astro';
+import FocusProbeBox from '../../components/learn/FocusProbeBox.astro';
+import DeepDive from '../../components/learn/DeepDive.astro';
+import TokenLinks from '../../components/component-pages/TokenLinks.astro';
+import { ApiSwitcher } from '../../components/component-pages/ApiSwitcher';
+import { DialogFocusDemo } from '../../components/component-pages/demos/DialogFocusDemo';
+import { getLabProps } from '../../components/component-pages/spec-data';
+import '../../components/component-pages/component-pages.css';
+
+export const base = import.meta.env.BASE_URL;
+export const lab = getLabProps('dialog', base);
+export const apiTabs = [
+  {
+    id: 'react',
+    label: 'React (@primer)',
+    rows: [
+      { part: 'Dialog', details: 'Controlled via open and onOpenChange, or defaultOpen.' },
+      { part: 'DialogTrigger', details: 'Use asChild with one button to preserve the opener target.' },
+      { part: 'DialogContent', details: 'Includes portal and scrim. Pass container to theme subtrees.' },
+      { part: 'DialogTitle / Description', details: 'Names and explains the task. Omit description with aria-describedby={undefined}.' },
+      { part: 'DialogClose', details: 'Wrap Cancel/Close with asChild. Keep async submit outside.' },
+    ],
+  },
+  {
+    id: 'web',
+    label: 'Web Component (@primer-web)',
+    note: 'Place a button and named <dialog> directly inside <primer-dialog>. Use autofocus on the first field and data-primer-close on cancel.',
+    rows: [
+      { part: '<primer-dialog>', details: 'Upgrades light-DOM button + <dialog> with showModal() and focus wrap.' },
+      { part: 'aria-labelledby', details: 'Points to the visible dialog heading.' },
+      { part: 'aria-describedby', details: 'Optional short explanation of what will change.' },
+      { part: 'data-primer-close', details: 'Triggers cancel event and closes dialog safely.' },
+      { part: 'form method="dialog"', details: 'Closes on local submit; preventDefault() for remote saves.' },
+    ],
+  },
+];
+
+Reserve a modal dialog for edits or decisions that require protected focus. Switch the lab below between React and `@primer-web/dialog`.
+
+<Playground client:load {...lab} title="Dialog lab" />
+
+## Focus trap and Escape return
+
+Open **Rename view**, press `Tab` and `Shift+Tab` to confirm wrapping, try saving blank, then press `Escape` to verify focus returns.
+
+<FocusProbeBox label="Dialog focus trap probe">
+  <DialogFocusDemo client:load />
+</FocusProbeBox>
+
+## Do and don't
+
+<Compare
+  doTitle="Modal for focused edits"
+  dontTitle="Modal for quick details"
+  doNote="Renaming a record or confirming deletion justifies making the page inert."
+  dontNote="Brief summaries belong in a nonmodal popover so users keep working."
+>
+  <div slot="do" class="cmp-compare-dialog-preview">
+    <strong>Rename view</strong>
+    <span>Protected focus, form validation, Cancel / Save.</span>
+  </div>
+  <div slot="dont" class="cmp-compare-dialog-preview">
+    <strong>12 records · $1,420.50</strong>
+    <span>Blocks the whole screen just to display a count.</span>
+  </div>
+</Compare>
+
+## API
+
+<ApiSwitcher client:load tabs={apiTabs} ariaLabel="Dialog API implementation" />
+
+<DeepDive title="Tokens and dismissal edge cases">
+  <p>Treat <code>Escape</code> and scrim taps as cancellation. Keep unsaved drafts intact after errors, and close submitted forms only after confirmation.</p>
+  <p>If a successful action deletes the invoking row, move focus to a logical successor instead of leaving it on <code>document.body</code>. For brief nonblocking context, use <a href={`${base}components/popover/`}>Popover</a>.</p>
+  <TokenLinks tokens={lab.tokens} base={base} />
+</DeepDive>

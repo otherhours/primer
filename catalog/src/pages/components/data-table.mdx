@@ -1,0 +1,64 @@
+---
+layout: ../../layouts/Layout.astro
+title: Data table
+description: Compare records by column with aria-sort, tabular numerals, and container-based mobile restacking.
+section: components
+---
+import { Playground } from '../../components/learn/Playground';
+import Compare from '../../components/learn/Compare.astro';
+import FocusProbeBox from '../../components/learn/FocusProbeBox.astro';
+import DeepDive from '../../components/learn/DeepDive.astro';
+import TokenLinks from '../../components/component-pages/TokenLinks.astro';
+import { DataTableWidthDemo } from '../../components/component-pages/demos/DataTableWidthDemo';
+import { getLabProps } from '../../components/component-pages/spec-data';
+import '../../components/component-pages/component-pages.css';
+
+export const base = import.meta.env.BASE_URL;
+export const lab = getLabProps('data-table', base);
+
+Use `DataTable` when people compare values across columns. Sort locally only when every matching row is already loaded.
+
+<Playground client:load {...lab} title="Data table lab" />
+
+## Container restacking and empty recovery
+
+Drag the width slider across `640px` (`workspace.folio-breakpoint`) to watch the table restack. Tab to **USD** and press `Enter` — notice static cells stay out of Tab order.
+
+<FocusProbeBox label="Data table sort and responsive probe">
+  <DataTableWidthDemo client:load />
+</FocusProbeBox>
+
+## Do and don't
+
+<Compare
+  doTitle="Sort the complete dataset"
+  dontTitle="Sort only one page"
+  doNote="Attach compare() when all matching rows are present; otherwise delegate sorting to the query."
+  dontNote="Client-sorting page 1 hides higher or lower rows sitting on page 2."
+>
+  <div slot="do" class="cmp-compare-dialog-preview">
+    <strong>All 4 matching rows loaded</strong>
+    <span>Local <code>compare</code> keeps <code>aria-sort</code> truthful.</span>
+  </div>
+  <div slot="dont" class="cmp-compare-dialog-preview">
+    <strong>Page 1 of 12 loaded</strong>
+    <span>Local sort silently misorders records across pages.</span>
+  </div>
+</Compare>
+
+## React API
+
+`DataTable<T>` infers row types from `rows`.
+
+| Prop | Behavior |
+| --- | --- |
+| `caption` | Accessible table name via `aria-label` |
+| `rows` / `rowKey` | Read-only record array and stable React key getter |
+| `columns` | `{ id, header, cell(row), compare?(a, b), align? }` |
+| `defaultSort` | Optional `{ id, direction: 'ascending' \| 'descending' }` |
+| `empty` | Single spanning cell content; include a clear-filter action |
+
+<DeepDive title="Tokens and narrow-width semantics">
+  <p>The container query lives on <code>.primer-table-frame</code> so a narrow panel beside a sidebar restacks just like a phone screen. Explicit ARIA table roles preserve semantics in browsers that drop them when CSS changes <code>display</code>.</p>
+  <TokenLinks tokens={lab.tokens} base={base} />
+</DeepDive>

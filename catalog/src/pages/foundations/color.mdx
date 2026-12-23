@@ -1,0 +1,82 @@
+---
+layout: ../../layouts/Layout.astro
+title: Color & accents
+description: Preview all 8 Primer accents, inspect live semantic role resolution, and verify real WCAG contrast ratios across light and dark themes.
+section: foundations
+wide: true
+---
+import Compare from '../../components/learn/Compare.astro';
+import DeepDive from '../../components/learn/DeepDive.astro';
+import '../../components/foundations/foundations.css';
+import { ColorStudio } from '../../components/foundations/ColorStudio';
+import { buildAccentData, wcagRatio } from '../../components/foundations/foundations-data';
+
+export const base = import.meta.env.BASE_URL;
+export const data = buildAccentData();
+export const orangeLight = (data.accents.find(item => item.id === 'orange') ?? data.accents[0]).modes.light;
+export const vividOnBase = wcagRatio(orangeLight['color.accent.vivid'], orangeLight['color.background.base']).toFixed(2);
+export const whiteOnVivid = wcagRatio('#ffffff', orangeLight['color.accent.vivid']).toFixed(2);
+export const baseOnBase = wcagRatio(orangeLight['color.accent.base'], orangeLight['color.background.base']).toFixed(2);
+export const onFillOnFill = wcagRatio(orangeLight['color.accent.on-fill'], orangeLight['color.accent.fill']).toFixed(2);
+
+<ColorStudio
+  client:load
+  base={base}
+  defaultAccent={data.defaultAccent}
+  accents={data.accents}
+  ruleGroups={data.ruleGroups}
+/>
+
+<h2 id="semantic-roles">Why vivid is never text or a button fill</h2>
+
+Every accent splits decorative color (`color.accent.vivid`) from contrast-checked interface roles (`color.accent.base`, `color.accent.fill`, and `color.accent.on-fill`).
+
+<Compare
+  doTitle="Use contrast-checked accent roles"
+  dontTitle="Avoid vivid for text or fills"
+  doNote={`Orange light mode: ${baseOnBase}:1 link text and ${onFillOnFill}:1 button label (passes 4.5:1).`}
+  dontNote={`Orange light mode: ${vividOnBase}:1 link text and ${whiteOnVivid}:1 white-on-vivid button (fails 4.5:1).`}
+>
+  <div slot="do" class="fnd-vivid-demo">
+    <span class="fnd-vivid-btn" style={{ background: 'var(--primer-color-accent-fill)', color: 'var(--primer-color-accent-on-fill)' }}>Save expense</span>
+    <span class="fnd-vivid-text" style={{ color: 'var(--primer-color-accent-base)' }}>View receipt</span>
+  </div>
+  <div slot="dont" class="fnd-vivid-demo">
+    <span class="fnd-vivid-btn" style={{ background: orangeLight['color.accent.vivid'], color: '#ffffff' }}>Save expense</span>
+    <span class="fnd-vivid-text" style={{ color: orangeLight['color.accent.vivid'] }}>View receipt</span>
+  </div>
+</Compare>
+
+<DeepDive title="Secondary pairings and legacy sand compatibility">
+  <p>
+    Two editorial pairings extend the default accents with companion palette ramps. Use them for deliberate brand or reading surfaces; keep ordinary controls on semantic roles.
+  </p>
+  {data.secondaryPairings.map(pairing => (
+    <div style={{ marginTop: 'var(--primer-space-base)' }}>
+      <p style={{ margin: 0 }}>
+        <strong>{pairing.accent}</strong> + <code>{pairing.companion}</code> — {pairing.summary}
+      </p>
+      <div class="fnd-ramp-grid">
+        {pairing.swatches.map(swatch => (
+          <div class="fnd-ramp-item">
+            <span class="fnd-ramp-swatch" style={{ background: swatch.hex }} aria-hidden="true" />
+            <code>{swatch.name}</code>
+            <span>{swatch.hex}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+  <p style={{ marginTop: 'var(--primer-space-large-100)' }}>
+    <strong>Legacy sand ramp</strong> — Retained as internal deprecated primitives for compatibility. New surfaces use neutral paper tokens (<code>color.background.*</code> and <code>color.shell.*</code>).
+  </p>
+  <div class="fnd-ramp-grid">
+    {data.sandRamp.map(swatch => (
+      <div class="fnd-ramp-item">
+        <span class="fnd-ramp-swatch" style={{ background: swatch.hex }} aria-hidden="true" />
+        <code>{swatch.name}</code>
+        <span>{swatch.hex}</span>
+      </div>
+    ))}
+  </div>
+</DeepDive>

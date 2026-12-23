@@ -1,0 +1,21 @@
+---
+import './component-pages.css';
+
+interface Props {
+  tokens: { name: string; css?: string }[];
+  base?: string;
+}
+
+const { tokens, base = import.meta.env.BASE_URL } = Astro.props;
+---
+<div class="cmp-token-links">
+  {tokens.map(token => (
+    <a
+      class="cmp-token-link"
+      href={`${base}foundations/tokens/?token=${encodeURIComponent(token.name)}`}
+      title={token.css ?? token.name}
+    >
+      {token.name}
+    </a>
+  ))}
+</div>

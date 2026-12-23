@@ -1,0 +1,84 @@
+---
+layout: ../../layouts/Layout.astro
+title: Dropdown menu
+description: Contextual action menu with roving arrow keys, typeahead, and disabled item skipping, in React and Web Components.
+section: components
+---
+import { Playground } from '../../components/learn/Playground';
+import Compare from '../../components/learn/Compare.astro';
+import FocusProbeBox from '../../components/learn/FocusProbeBox.astro';
+import DeepDive from '../../components/learn/DeepDive.astro';
+import Pitfall from '../../components/learn/Pitfall.astro';
+import TokenLinks from '../../components/component-pages/TokenLinks.astro';
+import { ApiSwitcher } from '../../components/component-pages/ApiSwitcher';
+import { DropdownMenuFocusDemo } from '../../components/component-pages/demos/DropdownMenuFocusDemo';
+import { getLabProps } from '../../components/component-pages/spec-data';
+import '../../components/component-pages/component-pages.css';
+
+export const base = import.meta.env.BASE_URL;
+export const lab = getLabProps('dropdown-menu', base);
+export const apiTabs = [
+  {
+    id: 'react',
+    label: 'React (@primer)',
+    rows: [
+      { part: 'DropdownMenu', details: 'Accepts defaultOpen or controlled open / onOpenChange.' },
+      { part: 'DropdownMenuTrigger', details: 'Use asChild with a button. Name the record when rows share menus.' },
+      { part: 'DropdownMenuContent', details: 'Aligns to end by default; pass container for themed subtrees.' },
+      { part: 'DropdownMenuItem', details: 'Handle selection once via onSelect. disabled skips keyboard focus.' },
+    ],
+  },
+  {
+    id: 'web',
+    label: 'Web Component (@primer-web)',
+    note: 'Place a button and named <div popover> inside <primer-dropdown-menu>. Put one native <button> per command.',
+    rows: [
+      { part: '<primer-dropdown-menu>', details: 'Adds role="menu", Arrow/Home/End/typeahead navigation, and Escape return.' },
+      { part: 'button[role="menuitem"]', details: 'Handle click once for both pointer and keyboard activation.' },
+      { part: 'disabled', details: 'Removes unavailable actions from keyboard traversal.' },
+    ],
+  },
+];
+
+Group immediate verb actions for a record or view. Switch the lab below between React and `@primer-web/dropdown-menu`.
+
+<Playground client:load {...lab} title="Dropdown menu lab" />
+
+## Arrows, Home/End, and skipped items
+
+Press `ArrowDown` on **Record actions**. Try `Home`, `End`, and typing letters — notice disabled **Share** is skipped. Choose **Archive** to disable **Pin** too.
+
+<FocusProbeBox label="Dropdown menu keyboard probe">
+  <DropdownMenuFocusDemo client:load />
+</FocusProbeBox>
+
+<Pitfall title="One handler per action">
+  <p>Wire actions once via <code>onSelect</code> in React (or <code>click</code> in Web Components). Pairing separate click and select handlers fires commands twice.</p>
+</Pitfall>
+
+## Do and don't
+
+<Compare
+  doTitle="Menu for immediate commands"
+  dontTitle="Menu for persistent choices"
+  doNote="Each item runs a verb (Pin, Duplicate, Archive) and closes the menu."
+  dontNote="Persistent values like Date range belong in a native select."
+>
+  <div slot="do" class="cmp-compare-dialog-preview">
+    <strong>Record actions</strong>
+    <span>Pin · Duplicate · Archive</span>
+  </div>
+  <div slot="dont" class="cmp-compare-dialog-preview">
+    <strong>Filter range menu</strong>
+    <span>Past week · Past month · Past year (use <code>&lt;select&gt;</code>)</span>
+  </div>
+</Compare>
+
+## API
+
+<ApiSwitcher client:load tabs={apiTabs} ariaLabel="Dropdown menu API implementation" />
+
+<DeepDive title="Tokens and focus handoff">
+  <p>If an item opens a dialog, let the dialog claim focus rather than returning to the menu trigger. Menu panels wrap long labels and scroll vertically within viewport bounds.</p>
+  <TokenLinks tokens={lab.tokens} base={base} />
+</DeepDive>

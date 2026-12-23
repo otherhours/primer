@@ -1,0 +1,47 @@
+---
+import { NAV_SECTIONS, type SectionId } from '../../lib/nav';
+import { HeaderControls } from './HeaderControls';
+
+interface Props {
+  section: SectionId;
+  hasSidebar: boolean;
+}
+
+const { section, hasSidebar } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<header class="site-header">
+  <div class="site-header-inner">
+    {hasSidebar && (
+      <button
+        type="button"
+        class="site-menu-btn"
+        data-nav-open
+        aria-label="Open navigation"
+        aria-controls="site-sidebar"
+        aria-expanded="false"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    )}
+    <a href={base} class="site-brand">
+      <img src={`${base}assets/brand/primer-mark.svg`} alt="" width="24" height="24" />
+      <span>Primer</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      {NAV_SECTIONS.map(item => (
+        <a
+          href={base + item.href}
+          aria-current={section === item.id ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+    <div class="site-header-tools">
+      <HeaderControls client:load base={base} />
+    </div>
+  </div>
+</header>

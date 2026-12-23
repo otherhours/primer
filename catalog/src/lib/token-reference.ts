@@ -13,7 +13,7 @@ const routes = Object.keys(import.meta.glob('../../preview/examples/*.tsx', { qu
   .map(path => path.split('/').pop()!.replace('.tsx', ''));
 
 export function tokenHref(name: string) {
-  return `${import.meta.env.BASE_URL}tokens/explorer/?token=${encodeURIComponent(name)}`;
+  return `${import.meta.env.BASE_URL}foundations/tokens/?token=${encodeURIComponent(name)}`;
 }
 
 // Only recommend a utility when the installed @theme inline block exports its namespace.
@@ -42,7 +42,7 @@ const specs = contract.specs.filter(spec => spec.status === 'guidance').map(spec
   collect(spec.variants);
   if ('metrics' in spec) collect(spec.metrics);
   const slug = spec.name === 'menu' ? 'dropdown-menu' : spec.name;
-  const path = routes.includes(slug) ? `components/${slug}/` : `specs/#${spec.name}`;
+  const path = routes.includes(slug) ? `components/${slug}/` : `foundations/tokens/`;
   return { roles, label: slug.replaceAll('-', ' '), href: import.meta.env.BASE_URL + path };
 });
 

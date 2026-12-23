@@ -1,0 +1,81 @@
+---
+layout: ../../layouts/Layout.astro
+title: Quick start
+description: Choose Plain CSS, React 19, or Web Components, copy the verified command, and edit your first Button live.
+section: learn
+---
+import { QuickStartPicker } from '../../components/learn-pages/QuickStartPicker';
+import { Playground } from '../../components/learn/Playground';
+import TryIt from '../../components/learn/TryIt.astro';
+import DeepDive from '../../components/learn/DeepDive.astro';
+import { installCommand } from '../../lib/install.js';
+
+export const base = import.meta.env.BASE_URL;
+
+Pick the stack your app uses today. Primer never publishes to npm or locks your runtime to a source checkout.
+
+<QuickStartPicker client:load base={base} />
+
+## Edit your first control
+
+Change the label, switch `variant` to `"outline"` or `"destructive"`, or toggle `loading` to keep keyboard focus while saving.
+
+<Playground
+  client:load
+  mode="live"
+  language="tsx"
+  base={base}
+  title="Live Button editor"
+  task="Edit the label and variant prop to inspect rest, pressed, and focus-preserved loading states."
+  installReact={installCommand('button', 'react')}
+  code={`export default function FirstControl() {
+  const [saved, setSaved] = useState(false);
+
+  return (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+      <Button
+        variant="default"
+        onClick={() => setSaved(prev => !prev)}
+      >
+        {saved ? 'Saved draft' : 'Save draft'}
+      </Button>
+      <Button variant="outline">Preview</Button>
+      <Button variant="secondary" aria-pressed={saved} onClick={() => setSaved(prev => !prev)}>
+        {saved ? 'Pinned' : 'Pin'}
+      </Button>
+    </div>
+  );
+}`}
+/>
+
+<TryIt
+  id="qs-edit-button"
+  hint="Try variant=&quot;destructive&quot; for an irreversible command, or pass loading={true} and tab across the row."
+>
+  Change the primary <code>Button</code> label to <strong>Publish report</strong> and set its variant to <code>outline</code>, then click it to verify state updates live.
+</TryIt>
+
+<DeepDive title="Vite and components.json configuration">
+
+Point your project's `components.json` at the published Primer registry URL so `shadcn add` copies files straight into your app:
+
+```json
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "style": "new-york",
+  "rsc": false,
+  "tsx": true,
+  "aliases": {
+    "components": "@/components",
+    "ui": "@/components/ui",
+    "utils": "@/lib/utils"
+  },
+  "registries": {
+    "@primer": "https://otherhours.github.io/primer/r/{name}.json"
+  }
+}
+```
+
+Download `examples/primer-react-vite.zip` above for a complete React 19 + Vite setup that passes `tsc --noEmit && vite build`.
+
+</DeepDive>

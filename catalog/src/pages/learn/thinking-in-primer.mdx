@@ -1,0 +1,43 @@
+---
+layout: ../../layouts/Layout.astro
+title: Thinking in Primer
+description: Trace how a component part resolves to a semantic role and theme primitive, and see where Primer ownership ends.
+section: learn
+---
+import { TokenChainLab, HardcodedVsSemantic } from '../../components/learn-pages/TokenChainLab';
+import Compare from '../../components/learn/Compare.astro';
+import TryIt from '../../components/learn/TryIt.astro';
+import DeepDive from '../../components/learn/DeepDive.astro';
+
+New visual decisions flow one direction: **primitives → semantic roles → component guidance**. Switch ownership models or select any component part below to inspect live values from `dist/contract.json` and `dist/themes.json`.
+
+<TokenChainLab client:load />
+
+## Why semantic roles beat raw hex values
+
+Raw hex values break contrast the moment someone switches themes or picks an organization accent.
+
+<Compare
+  doTitle="Semantic roles adapt automatically"
+  dontTitle="Hardcoded hex locks out contrast"
+  doNote="color.background.base and color.text.base clear 4.5:1 across both light and dark themes."
+  dontNote="Hardcoding #111110, #f7f6f3, or vivid #f97015 breaks text readability and accent contrast."
+>
+  <HardcodedVsSemantic client:load slot="do" variant="do" />
+  <HardcodedVsSemantic client:load slot="dont" variant="dont" />
+</Compare>
+
+<TryIt
+  id="tip-trace-role"
+  hint="Compare color.accent.fill (constant #ad4200 for white text) against color.focus (adapts per theme)."
+>
+  Click <strong>Focus ring</strong> and <strong>Error border</strong> above, then toggle the Compare previews to light mode to see why semantic roles replace raw palette hexes.
+</TryIt>
+
+<DeepDive title="Deprecated aliases and contract guarantees">
+
+Primer keeps legacy aliases like `color.canvas` and `color.error` temporarily with `replacedBy` pointers inside `dist/contract.json`. Always author new code against canonical roles (`color.background.subdued`, `color.critical.base`).
+
+Every build verifies contrast floors automatically: **≥4.5:1** for reading text and button labels, and **≥3:1** for control boundaries, focus outlines, and chart series.
+
+</DeepDive>

@@ -1,0 +1,51 @@
+---
+layout: ../../layouts/Layout.astro
+title: Keyboard & focus
+description: Test Tab order, aria-disabled loading, roving menu arrows, dialog focus traps, and live-region announcements directly.
+section: learn
+---
+import FocusProbeBox from '../../components/learn/FocusProbeBox.astro';
+import Compare from '../../components/learn/Compare.astro';
+import TryIt from '../../components/learn/TryIt.astro';
+import Pitfall from '../../components/learn/Pitfall.astro';
+import DeepDive from '../../components/learn/DeepDive.astro';
+import { KeyboardArena, DisabledFocusCompare } from '../../components/learn-pages/KeyboardArena';
+
+Use `Tab`, `Shift+Tab`, arrow keys, `Enter`/`Space`, and `Escape` inside the arena below. The probe reads the focused element, role, accessible name, ARIA flags, and last key live.
+
+<FocusProbeBox label="Toolbar and overlay focus probe">
+  <KeyboardArena client:load />
+</FocusProbeBox>
+
+## Keep focus stable during async saves
+
+Use `aria-disabled="true"` plus `aria-busy="true"` when an in-flight action needs to hold focus, and guard repeat activation inside your handler.
+
+<Compare
+  doTitle="Keep focus with aria-disabled"
+  dontTitle="Native disabled drops focus"
+  doNote="Button remains focusable while saving; repeat clicks are blocked and status announces politely."
+  dontNote="Setting disabled removes the button from tab order mid-save and dumps focus back to document body."
+>
+  <DisabledFocusCompare client:load slot="do" mode="aria" />
+  <DisabledFocusCompare client:load slot="dont" mode="native" />
+</Compare>
+
+<TryIt
+  id="kaf-probe-focus"
+  hint="Look at the Focused and Role / Name readouts when you click Publish, open Actions, or hit Escape inside Confirm reset."
+>
+  Click <strong>Publish</strong> and keep pressing Space to confirm focus stays locked while busy. Next open <strong>Actions</strong>, arrow past disabled <strong>Share</strong>, then open <strong>Confirm reset</strong> and press <strong>Escape</strong> to verify focus returns to the trigger.
+</TryIt>
+
+<Pitfall title="Never disable a button purely to explain why it cannot run">
+  Native <code>disabled</code> skips Tab completely, so keyboard users may never discover what is unavailable. When a control needs explanation or holds focus during an async request, keep it focusable with <code>aria-disabled="true"</code>, block execution in code, and place the reason in visible text nearby.
+</Pitfall>
+
+<DeepDive title="How Dialog, Popover, and Dropdown menu differ">
+
+- **Dialog** is modal: traps Tab inside, sets background inert, closes on Escape, and restores focus to its opener.
+- **Popover** is nonmodal: anchored details that allow interacting elsewhere and dismiss on outside click or Escape.
+- **Dropdown menu** uses roving `tabindex` with `ArrowUp`/`ArrowDown`, skips disabled items, closes on selection or Escape, and returns focus to its trigger.
+
+</DeepDive>

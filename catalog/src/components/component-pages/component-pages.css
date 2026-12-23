@@ -1,0 +1,685 @@
+/* Scoped styles for /components/ gallery and component-page demos.
+   Uses only generated --primer-* semantic roles and zero nested card soup. */
+
+/* Gallery layout */
+.cmp-gallery {
+  display: grid;
+  gap: var(--primer-space-large-100);
+}
+
+.cmp-gallery-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--primer-space-small-100);
+}
+
+.cmp-gallery-search-row {
+  display: flex;
+  align-items: center;
+  gap: var(--primer-space-small-100);
+  flex-wrap: wrap;
+}
+
+.cmp-gallery-search-wrap {
+  position: relative;
+  flex: 1 1 280px;
+  min-width: 0;
+  max-width: 480px;
+}
+
+.cmp-gallery-search-icon {
+  position: absolute;
+  inset-inline-start: 12px;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  color: var(--primer-color-text-subdued);
+  pointer-events: none;
+}
+
+.cmp-gallery-search-wrap .primer-input {
+  padding-inline-start: 40px;
+}
+
+.cmp-gallery-count {
+  font-size: var(--primer-font-size-small-100);
+  color: var(--primer-color-text-subdued);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cmp-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--primer-space-small-200);
+}
+
+.cmp-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--primer-control-min-height);
+  padding-inline: var(--primer-space-small-100);
+  border: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+  border-radius: var(--primer-radius-full);
+  background: var(--primer-color-background-base);
+  color: var(--primer-color-text-subdued);
+  font: inherit;
+  font-size: var(--primer-font-size-small-100);
+  font-weight: var(--primer-font-weight-medium);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--primer-motion-duration-small-100) var(--primer-motion-easing-base),
+              color var(--primer-motion-duration-small-100) var(--primer-motion-easing-base),
+              border-color var(--primer-motion-duration-small-100) var(--primer-motion-easing-base);
+}
+
+.cmp-chip:hover {
+  background: var(--primer-color-background-strong);
+  color: var(--primer-color-text-base);
+  border-color: var(--primer-color-border-base);
+}
+
+.cmp-chip[aria-pressed="true"] {
+  background: var(--primer-color-accent-fill);
+  color: var(--primer-color-accent-on-fill);
+  border-color: var(--primer-color-accent-fill);
+  font-weight: var(--primer-font-weight-bold);
+}
+
+.cmp-gallery-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--primer-space-base);
+  padding: var(--primer-space-large-100);
+  border: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+  border-radius: var(--primer-radius-large-100);
+  background: var(--primer-color-background-subdued);
+}
+
+.cmp-gallery-empty p {
+  margin: 0;
+  color: var(--primer-color-text-subdued);
+}
+
+.cmp-gallery-section {
+  display: grid;
+  gap: var(--primer-space-base);
+}
+
+.cmp-gallery-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--primer-space-small-200) var(--primer-space-base);
+  margin: 0;
+}
+
+.cmp-gallery-section-head h2 {
+  margin: 0;
+  font-size: var(--primer-font-size-large-100);
+  font-weight: var(--primer-font-weight-bold);
+  letter-spacing: -0.02em;
+  color: var(--primer-color-text-base);
+}
+
+.cmp-gallery-section-head span {
+  font-size: var(--primer-font-size-small-100);
+  color: var(--primer-color-text-subdued);
+}
+
+.cmp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: var(--primer-space-base);
+}
+
+/* Single surface per component — tinted stage + hairline divider, zero nested cards */
+.cmp-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+  border-radius: var(--primer-radius-large-100);
+  background: var(--primer-color-background-base);
+  overflow: hidden;
+  transition: border-color var(--primer-motion-duration-small-100) var(--primer-motion-easing-base);
+}
+
+.cmp-card:hover {
+  border-color: var(--primer-color-border-base);
+}
+
+.cmp-card-featured {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 720px) {
+  .cmp-card-featured {
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  }
+
+  .cmp-card-featured .cmp-card-stage {
+    border-bottom: 0;
+    border-inline-end: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+  }
+
+  .cmp-card-featured .cmp-card-body {
+    justify-content: center;
+    padding: var(--primer-space-large-100);
+  }
+
+  .cmp-card-featured .cmp-card-meta {
+    margin-top: var(--primer-space-small-200);
+  }
+}
+
+.cmp-card-stage {
+  display: grid;
+  place-items: center;
+  min-height: 148px;
+  padding: var(--primer-space-base);
+  background: var(--primer-color-background-subdued);
+  border-bottom: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+}
+
+.cmp-card-stage .primer-field {
+  width: 100%;
+  max-width: 240px;
+}
+
+.cmp-card-stage dialog,
+.cmp-card-stage [popover] {
+  text-align: start;
+}
+
+.cmp-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--primer-space-base);
+  flex: 1;
+}
+
+.cmp-card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--primer-space-small-200);
+}
+
+.cmp-card-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--primer-space-small-200);
+  min-height: var(--primer-control-min-height);
+  width: 100%;
+  color: var(--primer-color-text-base);
+  font-size: var(--primer-font-size-base);
+  font-weight: var(--primer-font-weight-bold);
+  letter-spacing: -0.015em;
+  text-decoration: none;
+}
+
+.cmp-card-link:hover {
+  color: var(--primer-color-accent-base);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cmp-card-link svg {
+  color: var(--primer-color-text-subdued);
+  flex: none;
+}
+
+body.primer .cmp-card-desc {
+  margin: 0;
+  font-size: var(--primer-font-size-small-100);
+  line-height: 1.45;
+  color: var(--primer-color-text-subdued);
+}
+
+.cmp-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: var(--primer-space-small-200);
+  font-size: 12px;
+  color: var(--primer-color-text-subtle);
+}
+
+.cmp-spec-flag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--primer-radius-small-100);
+  background: var(--primer-color-background-strong);
+  color: var(--primer-color-text-base);
+  font-size: 12px;
+  font-weight: var(--primer-font-weight-medium);
+}
+
+.cmp-mini-table {
+  width: 100%;
+  max-width: 260px;
+  border-collapse: collapse;
+  font-size: var(--primer-font-size-small-100);
+  font-variant-numeric: tabular-nums;
+}
+
+.cmp-mini-table th,
+.cmp-mini-table td {
+  padding: 6px 8px;
+  border-bottom: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+  text-align: start;
+}
+
+.cmp-mini-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.cmp-mini-table th:last-child,
+.cmp-mini-table td:last-child {
+  text-align: end;
+}
+
+.cmp-mini-table th {
+  color: var(--primer-color-text-subdued);
+  font-weight: var(--primer-font-weight-medium);
+}
+
+.cmp-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: var(--primer-control-min-height);
+  padding-inline: 6px;
+  border: 0;
+  border-radius: var(--primer-control-radius);
+  background: transparent;
+  color: var(--primer-color-text-base);
+  font: inherit;
+  font-weight: var(--primer-font-weight-bold);
+  cursor: pointer;
+}
+
+.cmp-sort-btn:hover {
+  background: var(--primer-color-background-strong);
+}
+
+.cmp-gallery-workspace {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--primer-space-small-200);
+  width: 100%;
+}
+
+.cmp-gallery-workspace strong {
+  font-size: var(--primer-font-size-base);
+  color: var(--primer-color-text-base);
+}
+
+.cmp-gallery-workspace span {
+  font-size: var(--primer-font-size-small-100);
+  color: var(--primer-color-text-subdued);
+  font-variant-numeric: tabular-nums;
+}
+
+.cmp-gallery-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--primer-space-small-100);
+  padding-top: var(--primer-space-base);
+  border-top: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+  font-size: var(--primer-font-size-small-100);
+  color: var(--primer-color-text-subdued);
+}
+
+.cmp-gallery-footer a {
+  color: var(--primer-color-accent-base);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.cmp-menu-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cmp-menu-stage output {
+  position: absolute;
+  inset-block-start: calc(100% + 8px);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--primer-color-text-subdued);
+  white-space: nowrap;
+  max-width: 240px;
+  text-align: center;
+}
+
+/* Stacking context lift so Radix overlays sit cleanly above sticky .site-header (z-index: 20) */
+.cmp-overlay-host {
+  position: relative;
+  z-index: 40;
+}
+
+/* Shared inline demo layout helpers */
+.cmp-demo-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: var(--primer-space-base);
+}
+
+.cmp-demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--primer-space-small-100);
+}
+
+body.primer .cmp-demo-status {
+  margin: 0;
+  font-size: var(--primer-font-size-small-100);
+  color: var(--primer-color-text-subdued);
+  font-variant-numeric: tabular-nums;
+  min-height: 20px;
+}
+
+.cmp-demo-grid-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--primer-space-base);
+  align-items: start;
+}
+
+.cmp-demo-form-output {
+  margin: 0;
+  padding: var(--primer-space-small-100) var(--primer-space-base);
+  border-radius: var(--primer-radius-base);
+  background: var(--primer-color-background-subdued);
+  font-family: var(--primer-font-mono);
+  font-size: 12px;
+  color: var(--primer-color-text-base);
+  overflow-x: auto;
+}
+
+body.primer .cmp-demo-note {
+  margin: 0;
+  font-size: var(--primer-font-size-small-100);
+  color: var(--primer-color-text-subdued);
+}
+
+/* API switcher tabs (React / Web Component) */
+.cmp-api {
+  margin-block: var(--primer-space-base) var(--primer-space-large-100);
+}
+
+.cmp-api-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--primer-radius-base);
+  background: var(--primer-color-background-subdued);
+  border: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+  margin-bottom: var(--primer-space-small-100);
+}
+
+.cmp-api-tab {
+  min-height: var(--primer-control-min-height);
+  padding-inline: var(--primer-space-base);
+  border: 0;
+  border-radius: var(--primer-radius-small-100);
+  background: transparent;
+  color: var(--primer-color-text-subdued);
+  font: inherit;
+  font-size: var(--primer-font-size-small-100);
+  font-weight: var(--primer-font-weight-medium);
+  cursor: pointer;
+}
+
+.cmp-api-tab:hover {
+  color: var(--primer-color-text-base);
+}
+
+.cmp-api-tab[aria-selected="true"] {
+  background: var(--primer-color-background-base);
+  color: var(--primer-color-text-base);
+  font-weight: var(--primer-font-weight-bold);
+  box-shadow: inset 0 0 0 1px var(--primer-color-border-subdued);
+}
+
+/* Spec badge styles (strictly passive, non-interactive) */
+.cmp-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--primer-space-small-200);
+}
+
+.cmp-badge-row.is-grayscale {
+  filter: grayscale(1);
+}
+
+.cmp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: var(--primer-radius-small-100);
+  font-size: var(--primer-font-size-small-100);
+  font-weight: var(--primer-font-weight-medium);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.cmp-badge-neutral {
+  background: var(--primer-color-background-strong);
+  color: var(--primer-color-text-base);
+}
+
+.cmp-badge-accent {
+  background: var(--primer-color-accent-fill);
+  color: var(--primer-color-accent-on-fill);
+}
+
+.cmp-badge-critical {
+  background: var(--primer-color-critical-fill);
+  color: var(--primer-color-critical-on-fill);
+}
+
+/* Data table width slider */
+.cmp-width-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--primer-space-small-100);
+  min-width: 0;
+  max-width: 100%;
+}
+
+.cmp-width-slider-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--primer-space-small-100);
+  flex: 1 1 260px;
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--primer-font-size-small-100);
+  color: var(--primer-color-text-subdued);
+}
+
+.cmp-width-slider-wrap input[type="range"] {
+  flex: 1;
+  min-width: 120px;
+  max-width: 100%;
+  accent-color: var(--primer-color-accent-fill);
+  min-height: var(--primer-control-min-height);
+  cursor: pointer;
+}
+
+.cmp-width-readout {
+  font-family: var(--primer-font-mono);
+  font-size: 12px;
+  color: var(--primer-color-text-base);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cmp-table-viewport {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  border-radius: var(--primer-radius-base);
+  border: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+  padding: 0 var(--primer-space-small-100);
+  background: var(--primer-color-background-base);
+}
+
+/* Inline mini command palette */
+.cmp-palette-inline {
+  max-width: 440px;
+  border: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+  border-radius: var(--primer-radius-base);
+  padding: var(--primer-space-base);
+  background: var(--primer-color-shell-raised);
+}
+
+.cmp-palette-inline [role="option"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--primer-space-small-200);
+}
+
+.cmp-palette-tag {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+/* Token pill links inside DeepDive */
+.cmp-token-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: var(--primer-space-small-200);
+}
+
+.cmp-token-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: var(--primer-radius-small-100);
+  background: var(--primer-color-background-strong);
+  font-family: var(--primer-font-mono);
+  font-size: 12px;
+  color: var(--primer-color-accent-base);
+  text-decoration: none;
+}
+
+.cmp-token-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Kbd chip */
+.cmp-kbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: var(--primer-radius-small-100);
+  border: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+  background: var(--primer-color-background-strong);
+  font-family: var(--primer-font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--primer-color-text-subdued);
+}
+
+/* Compare stage inline form fixes */
+.cmp-compare-field {
+  width: 100%;
+  max-width: 280px;
+}
+
+.cmp-compare-dialog-preview {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  padding: var(--primer-space-small-100);
+  border-radius: var(--primer-radius-base);
+  border: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+  background: var(--primer-color-shell-raised);
+  font-size: var(--primer-font-size-small-100);
+}
+
+.cmp-compare-dialog-preview strong {
+  color: var(--primer-color-text-base);
+}
+
+.cmp-compare-dialog-preview span {
+  color: var(--primer-color-text-subdued);
+}
+
+/* Star icon filled state */
+.cmp-star-filled path {
+  fill: currentColor;
+}
+
+/* Workspace download strip */
+.cmp-download-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--primer-space-small-100);
+  padding: var(--primer-space-base);
+  margin-block: var(--primer-space-base);
+  border: var(--primer-control-border-width) solid var(--primer-color-border-subdued);
+  border-radius: var(--primer-radius-base);
+  background: var(--primer-color-background-subdued);
+}
+
+.cmp-download-strip p {
+  margin: 0;
+  font-size: var(--primer-font-size-small-100);
+  color: var(--primer-color-text-subdued);
+}
+
+.cmp-tryit-list {
+  margin: 0;
+  padding-inline-start: 1.2rem;
+  display: grid;
+  gap: 6px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .cmp-chip,
+  .cmp-card {
+    transition: none !important;
+  }
+}
+
+/* Button specimen alignment */
+.cmp-card-stage .primer-button,
+.cmp-demo-row .primer-button {
+  white-space: nowrap;
+}
