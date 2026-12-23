@@ -27,6 +27,7 @@ const groups = sections(Astro.locals.starlightRoute);
 <script>
   const menu = document.querySelector<HTMLElement>('.workspace-nav');
   if (menu) {
+    const syncs: (() => void)[] = [];
     for (const group of menu.querySelectorAll<HTMLDetailsElement>('[data-doc-group] > details')) {
       const key = 'primer:sidebar:' + import.meta.env.BASE_URL + group.parentElement!.dataset.docGroup;
       // Show the current route even if the group was previously collapsed.
@@ -37,12 +38,16 @@ const groups = sections(Astro.locals.starlightRoute);
         } catch { /* The static expansion state also works without storage. */ }
       }
       let wasOpen = group.open;
-      group.addEventListener('toggle', () => {
+      const persist = () => {
         if (group.open === wasOpen) return;
         wasOpen = group.open;
         try { localStorage.setItem(key, group.open ? 'open' : 'closed'); } catch { /* Session only. */ }
-      });
+      };
+      // <details> fires `toggle` asynchronously; flush on pagehide so rapid navigation keeps the change.
+      group.addEventListener('toggle', persist);
+      syncs.push(persist);
     }
+    window.addEventListener('pagehide', () => { for (const persist of syncs) persist(); });
 
     // Keep the active link in view without moving document focus.
     const active = menu.querySelector<HTMLElement>('[aria-current=page]');
