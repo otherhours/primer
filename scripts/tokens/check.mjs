@@ -7,7 +7,7 @@ import {fileURLToPath} from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
-const defaultUpstream = 'https://otherhours.gitlab.io/primer/design/current.json';
+const defaultUpstream = 'https://otherhours.github.io/primer/design/current.json';
 
 function parseArgs(argv) {
   let verify = false;

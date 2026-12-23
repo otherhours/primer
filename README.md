@@ -2,7 +2,7 @@
 
 Primer is the Otherhours design system for web and terminal applications. Its default theme is **Newton**. Use its tokens and HTML recipes anywhere, or copy editable React controls and Web Components into your app with shadcn.
 
-[Get started](docs/getting-started.md) · [Explore the registry](https://otherhours.gitlab.io/primer/registry/) · [Browse the catalog](https://otherhours.gitlab.io/primer/)
+[Get started](docs/getting-started.md) · [Explore the registry](https://otherhours.github.io/primer/registry/) · [Browse the catalog](https://otherhours.github.io/primer/)
 
 ## Share components across applications
 
@@ -11,14 +11,14 @@ Primer is the Otherhours design system for web and terminal applications. Its de
 
 ## Choose an integration
 
-- [Web Components](docs/web-components.md) provides Dialog, Popover and Dropdown Menu for static HTML, Astro and React 19. Download the [static starter](https://otherhours.gitlab.io/primer/examples/primer-web.zip) or install editable JavaScript with `@primer-web`.
+- [Web Components](docs/web-components.md) provides Dialog, Popover and Dropdown Menu for static HTML, Astro and React 19. Download the [static starter](https://otherhours.github.io/primer/examples/primer-web.zip) or install editable JavaScript with `@primer-web`.
 - [React 19 and Vite](docs/react.md) offers eight source components and a records workspace through the optional `@primer` shadcn registry. Tailwind v4 utilities are opt-in.
 - [Architecture and audit](docs/platform.md) explains how native controls, Radix and the existing CSS fit together.
 - [Adoption plan](docs/adoption.md) covers Atlas, Openband, Wick and Tally.
 
 ## Use the framework-independent design kit
 
-[Download the design kit](https://otherhours.gitlab.io/primer/design/primer-design.zip) and save the ZIP in your app’s root. From that directory, run the following commands.
+[Download the design kit](https://otherhours.github.io/primer/design/primer-design.zip) and save the ZIP in your app’s root. From that directory, run the following commands.
 
 ```sh
 mkdir -p .agents/skills
