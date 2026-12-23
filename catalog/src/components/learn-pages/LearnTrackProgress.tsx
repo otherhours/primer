@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { readProgress, resetProgress } from '../../lib/progress';
+import { readProgress, resetProgress, restoreProgress } from '../../lib/progress';
 import { CheckIcon, RotateIcon } from './icons';
 import './learn-pages.css';
 
@@ -60,6 +60,7 @@ const ALL_TASK_IDS = LESSONS.flatMap(lesson => lesson.taskIds);
 
 export function LearnTrackProgress({ base }: { base: string }) {
   const [progress, setProgress] = useState<Record<string, boolean>>({});
+  const [lastCleared, setLastCleared] = useState<Record<string, boolean> | null>(null);
 
   useEffect(() => {
     setProgress(readProgress());
@@ -87,15 +88,32 @@ export function LearnTrackProgress({ base }: { base: string }) {
         <p className="lt-summary" role="status" aria-live="polite">
           {doneCount} of {ALL_TASK_IDS.length} hands-on checks completed ({pct}%) · about 28 min total
         </p>
-        <button
-          type="button"
-          className="primer-button primer-button-ghost primer-button-small"
-          onClick={() => resetProgress()}
-          disabled={doneCount === 0}
-        >
-          <RotateIcon />
-          <span>Reset progress</span>
-        </button>
+        {lastCleared && doneCount === 0 ? (
+          <button
+            type="button"
+            className="primer-button primer-button-outline primer-button-small"
+            onClick={() => {
+              restoreProgress(lastCleared);
+              setLastCleared(null);
+            }}
+          >
+            <RotateIcon />
+            <span>Undo reset</span>
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="primer-button primer-button-ghost primer-button-small"
+            onClick={() => {
+              setLastCleared({ ...progress });
+              resetProgress();
+            }}
+            disabled={doneCount === 0}
+          >
+            <RotateIcon />
+            <span>Reset progress</span>
+          </button>
+        )}
       </div>
 
       <div className="lt-meter" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label="Lesson completion">

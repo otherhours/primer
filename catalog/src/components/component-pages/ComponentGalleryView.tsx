@@ -45,24 +45,6 @@ function SearchIcon() {
   );
 }
 
-function StarIcon({ filled }: { filled: boolean }) {
-  return (
-    <svg
-      className={filled ? 'cmp-star-filled' : undefined}
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M12 2.5 15 9l7 .8-5.2 4.9 1.4 7-6.2-3.5-6.2 3.5 1.4-7L2 9.8 9 9Z" />
-    </svg>
-  );
-}
-
 function ChevronDownIcon() {
   return (
     <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -103,7 +85,7 @@ const MINI_ROWS = [
 export function ComponentGalleryView({ base, items }: Props) {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<FilterId>('all');
-  const [starred, setStarred] = useState(false);
+  const [buttonStatus, setButtonStatus] = useState('');
   const [inputValue, setInputValue] = useState('Project expenses');
   const [selectValue, setSelectValue] = useState('month');
   const [menuStatus, setMenuStatus] = useState('');
@@ -173,17 +155,17 @@ export function ComponentGalleryView({ base, items }: Props) {
       case 'button':
         return (
           <div className="cmp-demo-row">
-            <Button
-              variant="secondary"
-              aria-pressed={starred}
-              onClick={() => setStarred(prev => !prev)}
-            >
-              <StarIcon filled={starred} />
-              Star view
+            <Button onClick={() => setButtonStatus('Saved view')}>
+              Save view
             </Button>
-            <span className="cmp-demo-status" role="status">
-              {starred ? 'Starred' : 'Not starred'}
-            </span>
+            <Button variant="outline" onClick={() => setButtonStatus('Cancelled')}>
+              Cancel
+            </Button>
+            {buttonStatus && (
+              <span className="cmp-demo-status" role="status">
+                {buttonStatus}
+              </span>
+            )}
           </div>
         );
 
@@ -220,7 +202,7 @@ export function ComponentGalleryView({ base, items }: Props) {
           'primer-dialog',
           null,
           <button type="button" className="primer-button primer-button-outline">
-            View changes
+            Open dialog
           </button>,
           <dialog aria-labelledby="gallery-dialog-title">
             <h3 id="gallery-dialog-title" style={{ margin: 0 }}>View changes</h3>
@@ -236,7 +218,7 @@ export function ComponentGalleryView({ base, items }: Props) {
           'primer-popover',
           null,
           <button type="button" className="primer-button primer-button-outline">
-            View totals
+            Open popover
           </button>,
           createElement(
             'div',
@@ -256,7 +238,7 @@ export function ComponentGalleryView({ base, items }: Props) {
               'primer-dropdown-menu',
               null,
               <button type="button" className="primer-button primer-button-outline">
-                View actions
+                Open menu
                 <ChevronDownIcon />
               </button>,
               createElement(

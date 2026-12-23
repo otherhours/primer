@@ -24,3 +24,10 @@ export function resetProgress(): void {
   } catch { /* ignore storage errors */ }
   window.dispatchEvent(new CustomEvent('primer:progresschange', { detail: {} }));
 }
+
+export function restoreProgress(snapshot: Record<string, boolean>): void {
+  try {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify(snapshot));
+  } catch { /* ignore storage errors */ }
+  window.dispatchEvent(new CustomEvent('primer:progresschange', { detail: snapshot }));
+}

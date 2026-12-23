@@ -70,7 +70,7 @@ export interface MotionEasingItem {
 }
 
 const ACCENT_META: Record<string, { label: string; note: string; pairedWith?: string }> = {
-  orange: { label: 'Orange', note: 'Default Newton accent on neutral paper' },
+  orange: { label: 'Orange', note: 'Default Primer accent on neutral paper' },
   violet: { label: 'Violet', note: 'Editorial emphasis with deep light-mode ink' },
   green: { label: 'Green', note: 'Grounded operational tone' },
   amber: { label: 'Amber', note: 'Warm archival contrast' },

@@ -13,8 +13,9 @@
 }
 .stage[data-example="data-table"] {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
+  padding-top: var(--primer-space-large-100);
   text-align: start;
 }
 .stage[data-example="data-table"] > * { width: min(100%, var(--primer-layout-content)); }

@@ -12,7 +12,7 @@ export interface AccentOption {
 }
 
 const ACCENT_META: Record<string, { label: string; swatch: string; note: string }> = {
-  orange: { label: 'Orange', swatch: '#f97015', note: 'Default Newton accent' },
+  orange: { label: 'Orange', swatch: '#ad4200', note: 'Default Primer accent' },
   violet: { label: 'Violet', swatch: '#7658f5', note: 'Expressive editorial focus' },
   green: { label: 'Green', swatch: '#1b5e3a', note: 'Grounded operational tone' },
   amber: { label: 'Amber', swatch: '#7a5610', note: 'Warm archival contrast' },
