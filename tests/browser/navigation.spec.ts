@@ -30,13 +30,15 @@ test('component discovery has one destination and pagination stays in its sectio
   await expect(page.locator('a[rel="next"]')).toHaveAttribute('href', new URL('components/button/', baseURL).pathname);
 });
 
-test('a returning reader can reopen a category or jump to a recent page', async ({ page }) => {
+test('a returning reader can reopen a category or jump to a recent page', async ({ page, baseURL }) => {
+  const storageKey = 'primer:sidebar:' + new URL(baseURL!).pathname + 'Registry';
   await page.goto('./components/dialog/');
   const group = page.locator('li[data-doc-group="Registry"] details');
   const summary = group.locator('summary');
   await expect(group).not.toHaveAttribute('open');
   await summary.press('Enter');
   await expect(group).toHaveAttribute('open');
+  await expect.poll(() => page.evaluate(key => localStorage.getItem(key), storageKey)).toBe('open');
   await page.goto('./components/button/');
   await expect(group).toHaveAttribute('open');
   await page.keyboard.press('Control+k');
@@ -46,6 +48,7 @@ test('a returning reader can reopen a category or jump to a recent page', async 
   await expect(page).toHaveURL(/\/components\/dialog\/$/);
   await summary.press('Enter');
   await expect(group).not.toHaveAttribute('open');
+  await expect.poll(() => page.evaluate(key => localStorage.getItem(key), storageKey)).toBe('closed');
   await page.goto('./registry/');
   await expect(group).toHaveAttribute('open');
 });
