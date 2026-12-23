@@ -552,6 +552,13 @@ body.primer .cmp-demo-note {
   background: var(--primer-color-background-base);
 }
 
+.focus-probe-stage .cmp-table-viewport {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+}
+
 /* Inline mini command palette */
 .cmp-palette-inline {
   max-width: 440px;

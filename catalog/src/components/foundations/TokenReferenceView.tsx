@@ -103,7 +103,7 @@ export function TokenReferenceView({ base, tokens }: TokenReferenceViewProps) {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return tokens.filter(token => {
+    const matches = tokens.filter(token => {
       const inScope = scope === 'current' ? !token.deprecated : token.group === scope;
       if (!inScope) return false;
       if (effectiveCategory && token.category !== effectiveCategory) return false;
@@ -121,6 +121,9 @@ export function TokenReferenceView({ base, tokens }: TokenReferenceViewProps) {
         .toLowerCase();
       return haystack.includes(q);
     });
+    if (effectiveCategory || q || exactToken) return matches;
+    // Lead with color tokens so Light/Dark columns showcase live swatches above the fold.
+    return [...matches].sort((a, b) => Number(b.type === 'color') - Number(a.type === 'color'));
   }, [tokens, scope, effectiveCategory, query, exactToken]);
 
   function clearUrlToken() {
@@ -269,24 +272,33 @@ export function TokenReferenceView({ base, tokens }: TokenReferenceViewProps) {
                       </span>
                     )}
                   </span>
-                  {(['light', 'dark'] as const).map(mode => (
-                    <span key={mode} className="fnd-tok-mode">
-                      <span className="fnd-tok-mode-label">{mode === 'light' ? 'Light' : 'Dark'}</span>
-                      {token.type === 'color' && (
-                        <span
-                          className="fnd-tok-swatch"
-                          style={{ background: String(token[mode]) }}
-                          aria-hidden="true"
-                        />
-                      )}
-                      <code>{formatVal(token[mode])}</code>
+                  {token.type !== 'color' && formatVal(token.light) === formatVal(token.dark) ? (
+                    <span className="fnd-tok-mode is-shared">
+                      <span className="fnd-tok-mode-label">Value</span>
+                      <code>{formatVal(token.light)}</code>
+                      <span className="fnd-tok-both-note">Both modes</span>
                     </span>
-                  ))}
+                  ) : (
+                    (['light', 'dark'] as const).map(mode => (
+                      <span key={mode} className="fnd-tok-mode">
+                        <span className="fnd-tok-mode-label">{mode === 'light' ? 'Light' : 'Dark'}</span>
+                        {token.type === 'color' && (
+                          <span
+                            className="fnd-tok-swatch"
+                            style={{ background: String(token[mode]) }}
+                            aria-hidden="true"
+                          />
+                        )}
+                        <code>{formatVal(token[mode])}</code>
+                      </span>
+                    ))
+                  )}
                   <svg className="fnd-tok-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="m9 18 6-6-6-6" />
                   </svg>
                 </summary>
 
+                {isOpen && (
                 <div className="fnd-tok-detail">
                   {token.note && <p>{token.note}</p>}
 
@@ -445,6 +457,7 @@ export function TokenReferenceView({ base, tokens }: TokenReferenceViewProps) {
                     </div>
                   )}
                 </div>
+                )}
               </details>
             );
           })}

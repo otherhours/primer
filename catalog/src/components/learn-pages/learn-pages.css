@@ -214,6 +214,12 @@ body.primer .hp-task strong {
   gap: 2px;
 }
 
+.hp-preview-label {
+  font-size: var(--primer-font-size-small-100);
+  color: var(--primer-color-text-subtle);
+  padding-inline-end: 4px;
+}
+
 .hp-swatch-btn {
   display: inline-flex;
   align-items: center;
@@ -534,6 +540,11 @@ body.primer .home-track-desc {
 
 .lt-row:hover {
   background: var(--primer-color-background-strong);
+}
+
+.lt-row:hover .lt-row-title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .lt-status-dot {
@@ -1272,12 +1283,19 @@ body.primer .pat-output {
     grid-template-columns: minmax(0, 1fr);
   }
   .lt-row {
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    row-gap: 4px;
   }
-  .lt-row-time,
-  .lt-row-badge {
+  .lt-row-copy {
+    grid-column: 2 / -1;
+  }
+  .lt-row-time {
     grid-column: 2;
     justify-self: start;
+  }
+  .lt-row-badge {
+    grid-column: 3;
+    justify-self: end;
   }
 }
 
@@ -1304,6 +1322,10 @@ body.primer .pat-output {
     display: grid;
     grid-template-columns: repeat(4, var(--primer-control-min-height));
   }
+  .hp-preview-label {
+    grid-column: 1 / -1;
+    padding-inline-end: 0;
+  }
   .hp-install {
     flex-direction: column;
     align-items: stretch;
@@ -1316,6 +1338,17 @@ body.primer .pat-output {
   }
   .hp-install .copy-chip {
     align-self: flex-end;
+  }
+  .qs-cmd {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .qs-cmd code {
+    flex: 1 1 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    overflow-x: visible;
+    line-height: 1.5;
   }
 }
 

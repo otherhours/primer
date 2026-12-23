@@ -84,7 +84,7 @@ export function DataTableWidthDemo() {
           />
         </div>
         <Button
-          variant="ghost"
+          variant="outline"
           size="small"
           onClick={() => {
             setFilter('zzz');

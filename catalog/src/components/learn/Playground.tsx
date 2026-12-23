@@ -447,6 +447,7 @@ function LivePlayground({
   const activeError = compileError || runtimeError;
   const heading = title || (language === 'html' ? 'HTML playground' : 'Live playground');
   const PreviewComp = compiled.component;
+  const editorRows = Math.max(8, Math.min(24, source.split('\n').length + 1));
 
   return (
     <section className="pg" aria-label={heading}>
@@ -474,6 +475,7 @@ function LivePlayground({
         <div className="pg-editor-pane">
           <textarea
             className="pg-editor"
+            rows={editorRows}
             aria-label={`${heading} ${language.toUpperCase()} editor`}
             spellCheck={false}
             autoCapitalize="off"
@@ -567,6 +569,14 @@ function LabPlayground({
 
   const effectiveImpl: Implementation = hasWeb ? impl : 'react';
 
+  useEffect(() => {
+    if (!hasWeb) return;
+    const requested = new URLSearchParams(window.location.search).get('implementation');
+    if (requested === 'web' || requested === 'react') {
+      setImpl(requested);
+    }
+  }, [hasWeb]);
+
   const buildPreviewUrl = useCallback(
     (targetTheme: LabTheme) => {
       if (effectiveImpl === 'web') {
@@ -621,7 +631,7 @@ function LabPlayground({
   const activeUsage = effectiveImpl === 'web' ? usageWeb : usageReact;
   const activeSource = effectiveImpl === 'web' ? sourceWeb : sourceReact;
   const activeInstall = effectiveImpl === 'web' ? installWeb : installReact;
-  const frameIsTall = tall || ['workspace', 'dialog', 'command-palette', 'data-table'].includes(componentName);
+  const frameIsTall = tall || ['workspace', 'dialog', 'command-palette'].includes(componentName);
 
   return (
     <section className="pg" data-lab={componentName} aria-label={title || `${componentName} playground`}>

@@ -5,6 +5,7 @@ export interface NavItem {
   href: string; // path relative to base, no leading slash, trailing slash for pages
   summary: string;
   section: Exclude<SectionId, 'home'>;
+  group?: string;
   keywords?: string[];
 }
 
@@ -124,6 +125,7 @@ export const NAV_SECTIONS: NavSection[] = [
         href: 'components/button/',
         summary: 'Actions, variants, loading focus preservation, and toggle state.',
         section: 'components',
+        group: 'Actions & forms',
         keywords: ['action', 'submit', 'aria-disabled', 'aria-pressed', 'loading'],
       },
       {
@@ -131,6 +133,7 @@ export const NAV_SECTIONS: NavSection[] = [
         href: 'components/input/',
         summary: 'Labeled text fields, validation timing, read-only, and disabled states.',
         section: 'components',
+        group: 'Actions & forms',
         keywords: ['form', 'field', 'validation', 'error', 'text'],
       },
       {
@@ -138,6 +141,7 @@ export const NAV_SECTIONS: NavSection[] = [
         href: 'components/select/',
         summary: 'Native single-choice picker preserving mobile and keyboard affordances.',
         section: 'components',
+        group: 'Actions & forms',
         keywords: ['dropdown', 'combobox', 'native', 'form', 'picker'],
       },
       {
@@ -145,6 +149,7 @@ export const NAV_SECTIONS: NavSection[] = [
         href: 'components/dialog/',
         summary: 'Modal focus trap, Escape dismissal, and trigger focus return.',
         section: 'components',
+        group: 'Overlays',
         keywords: ['modal', 'overlay', 'focus trap', 'radix', 'web component'],
       },
       {
@@ -152,6 +157,7 @@ export const NAV_SECTIONS: NavSection[] = [
         href: 'components/popover/',
         summary: 'Nonmodal anchored details with light dismiss and Escape return.',
         section: 'components',
+        group: 'Overlays',
         keywords: ['overlay', 'anchored', 'tooltip', 'radix', 'web component'],
       },
       {
@@ -159,6 +165,7 @@ export const NAV_SECTIONS: NavSection[] = [
         href: 'components/dropdown-menu/',
         summary: 'Action menu with roving arrow-key navigation and disabled items.',
         section: 'components',
+        group: 'Overlays',
         keywords: ['menu', 'actions', 'arrow keys', 'radix', 'web component'],
       },
       {
@@ -166,6 +173,7 @@ export const NAV_SECTIONS: NavSection[] = [
         href: 'components/command-palette/',
         summary: 'Keyboard-first quick search dialog using listbox semantics.',
         section: 'components',
+        group: 'Data & commands',
         keywords: ['search', 'palette', 'cmd k', 'listbox', 'shortcut'],
       },
       {
@@ -173,6 +181,7 @@ export const NAV_SECTIONS: NavSection[] = [
         href: 'components/data-table/',
         summary: 'Sortable expense ledger with tabular numerals and empty state.',
         section: 'components',
+        group: 'Data & commands',
         keywords: ['table', 'sort', 'grid', 'records', 'empty state'],
       },
       {
@@ -180,6 +189,7 @@ export const NAV_SECTIONS: NavSection[] = [
         href: 'components/badge/',
         summary: 'Passive status labels in neutral, accent, and critical tones.',
         section: 'components',
+        group: 'Data & commands',
         keywords: ['status', 'tag', 'pill', 'tone', 'guidance'],
       },
       {
@@ -187,6 +197,7 @@ export const NAV_SECTIONS: NavSection[] = [
         href: 'components/workspace/',
         summary: 'Atlas sample application composing navigation, filters, and editing.',
         section: 'components',
+        group: 'Application blocks',
         keywords: ['block', 'app', 'atlas', 'sidebar', 'expenses'],
       },
     ],

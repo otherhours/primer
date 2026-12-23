@@ -38,17 +38,32 @@ export function ColorStudio({
 }: ColorStudioProps) {
   const [mode, setMode] = useState<Mode>('dark');
   const [accentId, setAccentId] = useState<string>(defaultAccent);
+  const [siteMode, setSiteMode] = useState<Mode>('dark');
+  const [siteAccentId, setSiteAccentId] = useState<string>(defaultAccent);
+  const [previousSite, setPreviousSite] = useState<{ mode: Mode; accentId: string } | null>(null);
   const [ruleGroupId, setRuleGroupId] = useState<ContrastRuleGroup['id']>('core');
-  const [showFocusPreview, setShowFocusPreview] = useState(true);
+  const [showFocusPreview, setShowFocusPreview] = useState(false);
   const [status, setStatus] = useState('');
 
   useEffect(() => {
-    setMode(resolvedTheme());
-    const current = document.documentElement.dataset.primerAccent;
-    if (current && accents.some(item => item.id === current)) {
-      setAccentId(current);
-    }
-  }, [accents]);
+    const syncSite = () => {
+      const m = resolvedTheme();
+      const rawAccent = document.documentElement.dataset.primerAccent;
+      const a = rawAccent && accents.some(item => item.id === rawAccent) ? rawAccent : defaultAccent;
+      setSiteMode(m);
+      setSiteAccentId(a);
+      return { m, a };
+    };
+    const { m, a } = syncSite();
+    setMode(m);
+    setAccentId(a);
+    window.addEventListener('primer:themechange', syncSite);
+    window.addEventListener('primer:accentchange', syncSite);
+    return () => {
+      window.removeEventListener('primer:themechange', syncSite);
+      window.removeEventListener('primer:accentchange', syncSite);
+    };
+  }, [accents, defaultAccent]);
 
   const activeAccent = useMemo(
     () => accents.find(item => item.id === accentId) ?? accents[0],
@@ -84,10 +99,27 @@ export function ColorStudio({
 
   const failingCount = contrastRows.filter(row => !row.passes).length;
 
+  const matchesSite = mode === siteMode && accentId === siteAccentId;
+
   function handleApplyGlobal() {
+    setPreviousSite({ mode: siteMode, accentId: siteAccentId });
     applyTheme(mode);
     applyAccent((accentId === defaultAccent ? '' : accentId) as AccentId);
+    setSiteMode(mode);
+    setSiteAccentId(accentId);
     setStatus(`Applied ${activeAccent.label} (${mode}) across the documentation site.`);
+  }
+
+  function handleRevertGlobal() {
+    if (!previousSite) return;
+    applyTheme(previousSite.mode);
+    applyAccent((previousSite.accentId === defaultAccent ? '' : previousSite.accentId) as AccentId);
+    setSiteMode(previousSite.mode);
+    setSiteAccentId(previousSite.accentId);
+    setMode(previousSite.mode);
+    setAccentId(previousSite.accentId);
+    setPreviousSite(null);
+    setStatus('Reverted documentation theme.');
   }
 
   return (
@@ -115,9 +147,20 @@ export function ColorStudio({
             type="button"
             className="primer-button primer-button-outline primer-button-small"
             onClick={handleApplyGlobal}
+            disabled={matchesSite}
           >
-            Apply globally
+            {matchesSite ? 'Matches site theme' : `Apply ${activeAccent.label} (${mode})`}
           </button>
+
+          {previousSite && matchesSite && (
+            <button
+              type="button"
+              className="primer-button primer-button-ghost primer-button-small"
+              onClick={handleRevertGlobal}
+            >
+              Revert
+            </button>
+          )}
 
           <p className="fnd-status-inline" role="status" aria-live="polite" style={{ marginInlineStart: 'auto' }}>
             {status || `${activeAccent.label} · ${mode} preview (${activeAccent.note})`}

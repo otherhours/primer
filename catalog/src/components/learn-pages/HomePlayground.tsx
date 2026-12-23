@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Button } from '../../../../registry/ui/button';
 import {
   Dialog,
@@ -22,17 +22,8 @@ import {
   PopoverTrigger,
 } from '../../../../registry/ui/popover';
 import { installCommand } from '../../lib/install.js';
-import {
-  ACCENT_OPTIONS,
-  applyAccent,
-  applyTheme,
-  readAccent,
-  readTheme,
-  type AccentId,
-  type ThemeMode,
-} from '../../lib/theme';
 import { CopyButton } from '../learn/CopyButton';
-import { ChevronDownIcon, MonitorIcon, MoonIcon, SunIcon } from './icons';
+import { ChevronDownIcon } from './icons';
 import './learn-pages.css';
 
 type DemoId = 'dialog' | 'popover' | 'dropdown-menu';
@@ -56,55 +47,16 @@ const DEMOS: { id: DemoId; label: string; task: string }[] = [
   },
 ];
 
-const THEME_CYCLE: ThemeMode[] = ['dark', 'light', 'system'];
-const THEME_TEXT: Record<ThemeMode, string> = {
-  dark: 'Dark',
-  light: 'Light',
-  system: 'System',
-};
-
-function ThemeGlyph({ mode }: { mode: ThemeMode }) {
-  if (mode === 'light') return <SunIcon />;
-  if (mode === 'dark') return <MoonIcon />;
-  return <MonitorIcon />;
-}
-
 export function HomePlayground({ base: _base }: { base: string }) {
   const [demo, setDemo] = useState<DemoId>('dialog');
   const [stack, setStack] = useState<StackId>('react');
-  const [theme, setTheme] = useState<ThemeMode>('system');
-  const [accent, setAccent] = useState<AccentId>('');
   const [viewName, setViewName] = useState('Travel expenses');
   const [draftName, setDraftName] = useState('Travel expenses');
   const [dialogOpen, setDialogOpen] = useState(false);
   const [lastAction, setLastAction] = useState('Ready — open the control to test keyboard focus.');
 
-  useEffect(() => {
-    setTheme(readTheme());
-    setAccent(readAccent());
-    const onTheme = (event: Event) => setTheme((event as CustomEvent<{ theme: ThemeMode }>).detail.theme);
-    const onAccent = (event: Event) => setAccent((event as CustomEvent<{ accent: AccentId }>).detail.accent);
-    window.addEventListener('primer:themechange', onTheme);
-    window.addEventListener('primer:accentchange', onAccent);
-    return () => {
-      window.removeEventListener('primer:themechange', onTheme);
-      window.removeEventListener('primer:accentchange', onAccent);
-    };
-  }, []);
-
   const current = DEMOS.find(item => item.id === demo) ?? DEMOS[0];
   const command = installCommand(demo, stack, true);
-
-  function cycleTheme() {
-    const next = THEME_CYCLE[(THEME_CYCLE.indexOf(theme) + 1) % THEME_CYCLE.length];
-    setTheme(next);
-    applyTheme(next);
-  }
-
-  function pickAccent(next: AccentId) {
-    setAccent(next);
-    applyAccent(next);
-  }
 
   return (
     <section className="hp-bench" aria-label="Interactive Primer preview">
@@ -131,20 +83,20 @@ export function HomePlayground({ base: _base }: { base: string }) {
             aria-pressed={stack === 'react'}
             onClick={() => setStack('react')}
           >
-            @primer
+            React
           </button>
           <button
             type="button"
             aria-pressed={stack === 'web'}
             onClick={() => setStack('web')}
           >
-            @primer-web
+            Web Components
           </button>
         </div>
       </div>
 
       <p className="hp-task">
-        <strong>Try it:</strong> {current.task}
+        <strong>{stack === 'react' ? '@primer (React):' : '@primer-web (Web Components):'}</strong> {current.task}
       </p>
 
       <div className="hp-stage">
@@ -321,34 +273,6 @@ export function HomePlayground({ base: _base }: { base: string }) {
             </primer-dropdown-menu>
           )}
         </div>
-      </div>
-
-      <div className="hp-controls-strip">
-        <div className="hp-accents" role="group" aria-label="Accent color">
-          {ACCENT_OPTIONS.map(option => (
-            <button
-              key={option.id || 'orange'}
-              type="button"
-              className="hp-swatch-btn"
-              aria-label={`Accent: ${option.label}`}
-              aria-pressed={accent === option.id}
-              title={option.label}
-              onClick={() => pickAccent(option.id)}
-            >
-              <span className="hp-swatch-dot" style={{ background: option.swatch }} aria-hidden="true" />
-            </button>
-          ))}
-        </div>
-
-        <button
-          type="button"
-          className="hp-theme-btn"
-          onClick={cycleTheme}
-          aria-label={`Appearance: ${THEME_TEXT[theme]}. Click to cycle.`}
-        >
-          <ThemeGlyph mode={theme} />
-          <span>{THEME_TEXT[theme]}</span>
-        </button>
       </div>
 
       <div className="hp-install">

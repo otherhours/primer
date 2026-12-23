@@ -1,18 +1,35 @@
 ---
-import { getSection, normalizePath, NAV_SECTIONS, type SectionId } from '../../lib/nav';
+import { getSection, normalizePath, NAV_SECTIONS, type NavItem, type SectionId } from '../../lib/nav';
 
 interface Props {
   section: SectionId;
+  mobileOnly?: boolean;
 }
 
-const { section } = Astro.props;
+const { section, mobileOnly = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const current = normalizePath(Astro.url.pathname, base);
-const active = getSection(section);
-const others = NAV_SECTIONS.filter(item => item.id !== section);
+const active = mobileOnly ? undefined : getSection(section);
+const others = mobileOnly ? NAV_SECTIONS : NAV_SECTIONS.filter(item => item.id !== section);
+
+const itemGroups: Array<{ label?: string; items: NavItem[] }> = [];
+if (active) {
+  for (const item of active.items) {
+    const last = itemGroups[itemGroups.length - 1];
+    if (last && last.label === item.group) {
+      last.items.push(item);
+    } else {
+      itemGroups.push({ label: item.group, items: [item] });
+    }
+  }
+}
 ---
 <button type="button" class="site-drawer-backdrop" data-nav-close aria-label="Close navigation menu"></button>
-<aside class="site-sidebar" id="site-sidebar" aria-label="Section navigation">
+<aside
+  class={`site-sidebar${mobileOnly ? ' is-mobile-only' : ''}`}
+  id="site-sidebar"
+  aria-label={mobileOnly ? 'Site navigation' : 'Section navigation'}
+>
   <div class="site-sidebar-close-row">
     <span class="site-sidebar-close-label">Navigation</span>
     <button type="button" class="site-sidebar-close" data-nav-close aria-label="Close navigation">
@@ -24,15 +41,20 @@ const others = NAV_SECTIONS.filter(item => item.id !== section);
   {active && (
     <nav aria-label={active.label}>
       <p class="site-sidebar-title">{active.label}</p>
-      <ul>
-        {active.items.map(item => (
-          <li>
-            <a href={base + item.href} aria-current={current === item.href ? 'page' : undefined}>
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
+      {itemGroups.map(group => (
+        <>
+          {group.label && <p class="site-sidebar-group">{group.label}</p>}
+          <ul>
+            {group.items.map(item => (
+              <li>
+                <a href={base + item.href} aria-current={current === item.href ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </>
+      ))}
     </nav>
   )}
   <nav class="site-sidebar-cross" aria-label="All tracks">
@@ -40,7 +62,9 @@ const others = NAV_SECTIONS.filter(item => item.id !== section);
     <ul>
       {others.map(group => (
         <li>
-          <a href={base + group.href}>{group.label}</a>
+          <a href={base + group.href} aria-current={mobileOnly && section === group.id ? 'page' : undefined}>
+            {group.label}
+          </a>
         </li>
       ))}
     </ul>

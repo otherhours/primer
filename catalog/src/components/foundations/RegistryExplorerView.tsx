@@ -236,9 +236,9 @@ export function RegistryExplorerView({
           {status ? ` · ${status}` : ''}
         </span>
         <span>Tested with shadcn CLI {cliVersion}</span>
-        <a href={activeRegistry.manifestUrl}>
-          {activeRegistry.frozen ? 'Frozen release' : 'Development snapshot'}{' '}
-          <code>{activeRegistry.revision}</code>
+        <a href={activeRegistry.manifestUrl} title={activeRegistry.revision}>
+          {activeRegistry.frozen ? 'Frozen release' : 'Snapshot'}{' '}
+          <code>{activeRegistry.revision.split('-').pop()?.slice(0, 8) ?? activeRegistry.revision}</code>
         </a>
       </div>
 

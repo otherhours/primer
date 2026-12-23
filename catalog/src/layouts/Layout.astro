@@ -72,14 +72,17 @@ const pageTitle = title === 'Primer' ? 'Primer — Interactive Design System' : 
   </head>
   <body class="primer">
     <a class="skip-link" href="#main-content">Skip to content</a>
-    <Header section={section} hasSidebar={hasSidebar} />
+    <Header section={section} />
 
     {fullWidth ? (
-      <div class="site-shell full-width">
-        <main id="main-content">
-          <slot />
-        </main>
-      </div>
+      <>
+        <Sidebar section={section} mobileOnly={true} />
+        <div class="site-shell full-width">
+          <main id="main-content">
+            <slot />
+          </main>
+        </div>
+      </>
     ) : (
       <div class={`site-shell${showToc ? '' : ' no-toc'}`}>
         {hasSidebar && <Sidebar section={section} />}
@@ -125,7 +128,7 @@ const pageTitle = title === 'Primer' ? 'Primer — Interactive Design System' : 
 
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <span>Primer · Geist, neutral paper, orange, light &amp; dark.</span>
+        <span>Primer · Geist, neutral paper, semantic tokens, light &amp; dark.</span>
         <div style="display:flex;gap:16px;flex-wrap:wrap;">
           <a href={`${base}preview/`}>React workspace preview</a>
           <a href={`${base}web-preview/`}>Web Component preview</a>

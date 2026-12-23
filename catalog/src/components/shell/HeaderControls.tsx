@@ -231,6 +231,7 @@ export function HeaderControls({ base }: Props) {
             title="Switch accent"
           >
             <span className="accent-dot" aria-hidden="true" />
+            <span className="header-tool-label">{ACCENT_OPTIONS.find(option => option.id === accent)?.label ?? 'Orange'}</span>
           </button>
         </Popover.Trigger>
         <Popover.Portal>
@@ -263,6 +264,7 @@ export function HeaderControls({ base }: Props) {
         title={`${THEME_LABELS[theme]} (click to cycle)`}
       >
         <ThemeIcon mode={theme} />
+        <span className="header-tool-label">{theme === 'dark' ? 'Dark' : theme === 'light' ? 'Light' : 'System'}</span>
       </button>
     </div>
   );
