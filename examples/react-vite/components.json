@@ -12,6 +12,6 @@
     "hooks": "@/hooks"
   },
   "registries": {
-    "@primer": "https://otherhours.gitlab.io/primer/r/{name}.json"
+    "@primer": "https://otherhours.github.io/primer/r/{name}.json"
   }
 }

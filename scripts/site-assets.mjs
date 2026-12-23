@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process';
 import path from 'node:path';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const base = (process.env.PRIMER_SITE_BASE || '/').replace(/\/$/, '') + '/';
-const canonical = 'https://otherhours.gitlab.io/primer/';
+const canonical = 'https://otherhours.github.io/primer/';
 const site = process.env.PRIMER_SITE_URL ? new URL(base, process.env.PRIMER_SITE_URL).href : canonical;
 const target = path.join(root, 'catalog/public');
 await rm(target, {recursive:true, force:true});
@@ -65,6 +65,6 @@ for (const name of documents) {
     .replaceAll('](screens/', `](${base}examples/screens/`)
     .replace(/^# .+\n/, '')
     .replace(/\]\((?:\.\/)?([\w.-]+?)\.md(#[^)]*)?\)/g, (_,slug,anchor='') => `](${base}guides/${slugOf(slug)}/${anchor})`);
-  await writeFile(path.join(guides,`${slugOf(name)}.md`), `---\ntitle: ${JSON.stringify(title)}\neditUrl: https://gitlab.com/otherhours/primer/-/edit/main/docs/${name}\n---\n${body}`);
+  await writeFile(path.join(guides,`${slugOf(name)}.md`), `---\ntitle: ${JSON.stringify(title)}\neditUrl: https://github.com/otherhours/primer/edit/main/docs/${name}\n---\n${body}`);
 }
 console.log(`Synced ${documents.length} guides.`);

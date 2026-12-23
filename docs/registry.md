@@ -117,7 +117,7 @@ Open `http://127.0.0.1:8001/`. Select **Simulate approval** and watch “Pending
 
 ## What the registry publishes
 
-The producer has four files. Keep the [MIT license](https://gitlab.com/otherhours/primer/-/blob/main/LICENSE) in `registry/LICENSE` when reusing this example.
+The producer has four files. Keep the [MIT license](https://github.com/otherhours/primer/blob/main/LICENSE) in `registry/LICENSE` when reusing this example.
 
 ### The shared vocabulary
 

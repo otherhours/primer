@@ -17,9 +17,10 @@ import {cliVersion, installItems} from '../../catalog/src/lib/install.js';
 const site = process.env.PRIMER_REGISTRY_SITE;
 if (site !== undefined) {
   const url = new URL(site);
-  assert.ok(url.protocol === 'https:' && url.hostname.endsWith('.gitlab.io') &&
+  assert.ok(url.protocol === 'https:' &&
+    (url.hostname.endsWith('.github.io') || url.hostname.endsWith('.gitlab.io')) &&
     site === url.origin + url.pathname && site.endsWith('/'),
-    'PRIMER_REGISTRY_SITE must be an HTTPS GitLab Pages base URL ending in /');
+    'PRIMER_REGISTRY_SITE must be an HTTPS GitHub Pages or GitLab Pages base URL ending in /');
 }
 
 // Pages may still be serving a previous pipeline. Trust only the matching

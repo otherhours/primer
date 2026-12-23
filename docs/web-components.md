@@ -42,7 +42,7 @@ For a project with a configured UI alias, add this entry to the registries in `c
 ```json
 {
   "registries": {
-    "@primer-web": "https://otherhours.gitlab.io/primer/r/web/{name}.json"
+    "@primer-web": "https://otherhours.github.io/primer/r/web/{name}.json"
   }
 }
 ```
@@ -102,10 +102,10 @@ For a dialog, use the native `cancel` event and `preventDefault()` to guard unsa
 
 **Astro and static sites.** Keep the HTML in the page and register the element from a browser script. No React hydration is required. In an Astro component, use a processed script with local imports, or serve the files under `public/` and use module URLs relative to the deployed base path.
 
-**React 19.** Render the custom tags in JSX with `className` on their native children and `popover="auto"` on the panel. Handle actions via `onClick` and forms via `onSubmit`. Register the modules on the client after hydration in an SSR application. See the [typed example](https://gitlab.com/otherhours/primer/-/blob/main/examples/web-react/main.tsx) for JSX declarations and state updates. Keep the [React components](react.md) when you need Radix trigger composition, controlled state or existing portal behavior.
+**React 19.** Render the custom tags in JSX with `className` on their native children and `popover="auto"` on the panel. Handle actions via `onClick` and forms via `onSubmit`. Register the modules on the client after hydration in an SSR application. See the [typed example](https://github.com/otherhours/primer/blob/main/examples/web-react/main.tsx) for JSX declarations and state updates. Keep the [React components](react.md) when you need Radix trigger composition, controlled state or existing portal behavior.
 
 **Embedded browsers.** Use a modern browser with custom elements, ES modules, modal dialogs and the native [Popover API](https://developer.mozilla.org/en-US/docs/Web/API/Popover_API). Check for `showModal` on `HTMLDialogElement.prototype` and `showPopover` on `HTMLElement.prototype` before adopting these controls in a WebView. Retain working inline controls on unsupported hosts. For offline apps, serve local files and verify the target WebView's keyboard behavior.
 
 ## Upgrade safely
 
-Keep one version of each custom element per document. A second import will leave the first registration in place. Compare the [Web manifest](/r/web/manifest.json) separately from the React manifest. For a frozen release, use `https://otherhours.gitlab.io/primer/r/web/<revision>/{name}.json` so dependencies resolve at the same revision. A development build can be replaced. Commit local copies, review changes on a branch and restore the previous files and configuration together to roll back.
+Keep one version of each custom element per document. A second import will leave the first registration in place. Compare the [Web manifest](/r/web/manifest.json) separately from the React manifest. For a frozen release, use `https://otherhours.github.io/primer/r/web/<revision>/{name}.json` so dependencies resolve at the same revision. A development build can be replaced. Commit local copies, review changes on a branch and restore the previous files and configuration together to roll back.
