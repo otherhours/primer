@@ -39,8 +39,8 @@ test('Home playground switches Dialog, Popover, and Dropdown menu across React a
   for (const entry of cases) {
     await specimenGroup.getByRole('button', { name: entry.label, exact: true }).click();
     for (const [stack, btnLabel] of [
-      ['react', '@primer'],
-      ['web', '@primer-web'],
+      ['react', 'React'],
+      ['web', 'Web Components'],
     ] as const) {
       await stackGroup.getByRole('button', { name: btnLabel, exact: true }).click();
       await expect(installCode).toHaveText(installCommand(entry.id, stack, true));
@@ -347,6 +347,16 @@ test('TryIt completion persists to localStorage, shows on Learn hub, and clears 
   const resetBtn = page.getByRole('button', { name: 'Reset progress' });
   await resetBtn.click();
   await expect(page.getByText(/0 of 9 hands-on checks completed/)).toBeVisible();
-  await expect(resetBtn).toBeDisabled();
+  expect(await page.evaluate(() => localStorage.getItem('primer:learn-progress'))).toBeNull();
+
+  const undoBtn = page.getByRole('button', { name: 'Undo reset' });
+  await expect(undoBtn).toBeVisible();
+  await undoBtn.click();
+  await expect(page.getByText(/1 of 9 hands-on checks completed/)).toBeVisible();
+
+  await page.getByRole('button', { name: 'Reset progress' }).click();
+  await page.reload();
+  await expect(page.getByText(/0 of 9 hands-on checks completed/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Reset progress' })).toBeDisabled();
   expect(await page.evaluate(() => localStorage.getItem('primer:learn-progress'))).toBeNull();
 });
