@@ -9,11 +9,12 @@ import {themes} from './exporters/json.mjs';
 import {dtcg} from './exporters/dtcg.mjs';
 import {contract} from './exporters/contract.mjs';
 import {dts} from './exporters/dts.mjs';
+import {swift} from './exporters/swift.mjs';
 export {cssName} from './css-name.mjs';
 export {contrast} from './model.mjs';
 export {loadTokens} from './load.mjs';
 
-const exporters = {css, tailwind, json: themes, dtcg, contract, dts};
+const exporters = {css, tailwind, json: themes, dtcg, contract, dts, swift};
 export const tokensDirectory = fileURLToPath(new URL('../../tokens/', import.meta.url));
 
 export function compile(directory = tokensDirectory) {

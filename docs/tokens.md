@@ -1,6 +1,6 @@
 # Token contract
 
-YAML in `tokens/` is the source. `npm run build` writes CSS, `themes.json`, a DTCG exchange file, `contract.json`, and `tokens.d.ts`. Do not edit `dist/`. `contract.json` includes each public token's resolved `value`, so a consumer can see the decided length or color without inventing one.
+YAML in `tokens/` is the source. `npm run build` writes CSS, `themes.json`, a DTCG exchange file, `contract.json`, `tokens.d.ts`, and `PrimerTokens.swift`. Do not edit `dist/`. `contract.json` includes each public token's resolved `value`, so a consumer can see the decided length or color without inventing one.
 
 DTCG is an output for other tools. It is not the file people edit. Supernova and Tokens Studio are not part of this pipeline.
 
