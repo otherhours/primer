@@ -17,3 +17,6 @@ types:
 tailwind:
   exporter: tailwind
   output: dist/tailwind.css
+swift:
+  exporter: swift
+  output: dist/PrimerTokens.swift
